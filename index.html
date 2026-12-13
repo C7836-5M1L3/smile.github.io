@@ -68,6 +68,7 @@
                   <span class="fox-sparkle" aria-hidden="true">✦</span>
                   <svg
                     class="fox-companion"
+                    data-fox-tracker="home"
                     viewBox="0 0 145 95"
                     xmlns="http://www.w3.org/2000/svg"
                   >
@@ -116,23 +117,27 @@
                       <circle cx="81" cy="62" r="2.6" class="fox-tag" />
                     </g>
 
-                    <!-- Playful Head, Perky Ears & Blinking Eye -->
-                    <g class="fox-head">
-                      <polygon points="75,36 72,13 87,28" class="fox-ear fox-ear-left" />
-                      <polygon points="76,33 75,19 84,28" class="fox-ear-inner" />
-                      <polygon points="91,32 104,11 105,34" class="fox-ear fox-ear-right" />
-                      <polygon points="93,30 101,17 102,32" class="fox-ear-inner" />
+                    <!-- Cursor-Tracking Head Rig -->
+                    <g class="fox-head-track">
+                      <g class="fox-head">
+                        <polygon points="75,36 72,13 87,28" class="fox-ear fox-ear-left" />
+                        <polygon points="76,33 75,19 84,28" class="fox-ear-inner" />
+                        <polygon points="91,32 104,11 105,34" class="fox-ear fox-ear-right" />
+                        <polygon points="93,30 101,17 102,32" class="fox-ear-inner" />
 
-                      <!-- Face Polygon -->
-                      <polygon points="71,38 93,26 118,42 95,55" class="fox-fur-primary" />
-                      <!-- Soft Silver-White Cheeks -->
-                      <polygon points="73,42 95,55 84,57" class="fox-fur-shadow" />
-                      <polygon points="118,42 95,55 105,53" class="fox-fur-shadow" />
+                        <!-- Face Polygon -->
+                        <polygon points="71,38 93,26 118,42 95,55" class="fox-fur-primary" />
+                        <!-- Soft Silver-White Cheeks -->
+                        <polygon points="73,42 95,55 84,57" class="fox-fur-shadow" />
+                        <polygon points="118,42 95,55 105,53" class="fox-fur-shadow" />
 
-                      <!-- Playful Eye & Cute Nose -->
-                      <ellipse cx="97" cy="40" rx="2.7" ry="2.7" class="fox-eye" />
-                      <circle cx="98" cy="39" r="0.9" class="fox-eye-glint" />
-                      <circle cx="118" cy="42" r="2.7" class="fox-nose" />
+                        <!-- Cursor-Tracking Eye Rig -->
+                        <g class="fox-eye-track">
+                          <ellipse cx="97" cy="40" rx="2.7" ry="2.7" class="fox-eye" />
+                          <circle cx="98" cy="39" r="0.9" class="fox-eye-glint" />
+                        </g>
+                        <circle cx="118" cy="42" r="2.7" class="fox-nose" />
+                      </g>
                     </g>
                   </svg>
                 </div>
@@ -262,6 +267,7 @@
                 <span class="fox-sparkle" aria-hidden="true">✦</span>
                 <svg
                   class="fox-companion fox-companion--about"
+                  data-fox-tracker="about"
                   viewBox="0 0 145 95"
                   xmlns="http://www.w3.org/2000/svg"
                 >
@@ -310,20 +316,25 @@
                     <circle cx="81" cy="62" r="2.6" class="fox-tag" />
                   </g>
 
-                  <!-- Curious Tilting Head -->
-                  <g class="fox-head">
-                    <polygon points="75,36 72,13 87,28" class="fox-ear fox-ear-left" />
-                    <polygon points="76,33 75,19 84,28" class="fox-ear-inner" />
-                    <polygon points="91,32 104,11 105,34" class="fox-ear fox-ear-right" />
-                    <polygon points="93,30 101,17 102,32" class="fox-ear-inner" />
+                  <!-- Cursor-Tracking Head Rig -->
+                  <g class="fox-head-track">
+                    <g class="fox-head">
+                      <polygon points="75,36 72,13 87,28" class="fox-ear fox-ear-left" />
+                      <polygon points="76,33 75,19 84,28" class="fox-ear-inner" />
+                      <polygon points="91,32 104,11 105,34" class="fox-ear fox-ear-right" />
+                      <polygon points="93,30 101,17 102,32" class="fox-ear-inner" />
 
-                    <polygon points="71,38 93,26 118,42 95,55" class="fox-fur-primary" />
-                    <polygon points="73,42 95,55 84,57" class="fox-fur-shadow" />
-                    <polygon points="118,42 95,55 105,53" class="fox-fur-shadow" />
+                      <polygon points="71,38 93,26 118,42 95,55" class="fox-fur-primary" />
+                      <polygon points="73,42 95,55 84,57" class="fox-fur-shadow" />
+                      <polygon points="118,42 95,55 105,53" class="fox-fur-shadow" />
 
-                    <ellipse cx="97" cy="40" rx="2.7" ry="2.7" class="fox-eye" />
-                    <circle cx="98" cy="39" r="0.9" class="fox-eye-glint" />
-                    <circle cx="118" cy="42" r="2.7" class="fox-nose" />
+                      <!-- Cursor-Tracking Eye Rig -->
+                      <g class="fox-eye-track">
+                        <ellipse cx="97" cy="40" rx="2.7" ry="2.7" class="fox-eye" />
+                        <circle cx="98" cy="39" r="0.9" class="fox-eye-glint" />
+                      </g>
+                      <circle cx="118" cy="42" r="2.7" class="fox-nose" />
+                    </g>
                   </g>
                 </svg>
               </div>
