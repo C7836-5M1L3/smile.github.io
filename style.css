@@ -249,7 +249,7 @@ i.fa {
     fill: #a9a9b3;
 }
 
-/* Bio line: Perfect Screen Fit + Neon Green Motion Loop */
+/* Bio line: Perfect Screen Fit + Slow Neon Green Motion Loop */
 .para {
     width: 100%;
     max-width: 720px;
@@ -283,7 +283,7 @@ i.fa {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: neonSweep 3.8s linear infinite;
+    animation: neonSweep 6.5s linear infinite;
     filter: drop-shadow(0 0 6px rgba(127, 255, 0, 0.25));
 }
 
