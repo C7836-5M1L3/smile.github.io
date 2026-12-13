@@ -327,7 +327,6 @@ body.light-theme .nav-brand .arrow {
   overflow: visible;
 }
 
-/* Razor Wind Slash Across the Title */
 .eagle-wind-slash {
   position: absolute;
   bottom: 8px;
@@ -345,15 +344,12 @@ body.light-theme .nav-brand .arrow {
   );
   box-shadow: 0 0 18px #ffffff, 0 0 30px var(--accent-primary);
   transform-origin: left center;
-  transform: scaleX(0);
-  opacity: 0;
 }
 
 .hero-stage.is-striking .eagle-wind-slash {
-  animation: windSlashSweep 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: windSlashSweep 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Talon-Strike Sonic Shockwave */
 .eagle-shockwave {
   position: absolute;
   bottom: -2px;
@@ -371,7 +367,6 @@ body.light-theme .nav-brand .arrow {
   animation: sonicImpactRing 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.76s forwards;
 }
 
-/* Eagle Swooper Container */
 .eagle-swooper {
   position: absolute;
   bottom: 0;
@@ -393,7 +388,6 @@ body.light-theme .nav-brand .arrow {
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Face Eagle inward over EMIL BENZ MATHEW once perched */
 .eagle-swooper.is-perched .eagle-flip {
   transform: scaleX(-1);
 }
@@ -416,7 +410,6 @@ body.light-theme .nav-brand .arrow {
     eaglePerchHover 3.2s ease-in-out 1.1s infinite;
 }
 
-/* Articulated Eagle Wings */
 .eagle-wing-front {
   transform-origin: 82px 56px;
 }
@@ -433,7 +426,6 @@ body.light-theme .nav-brand .arrow {
   animation: wingAggressiveBeatBack 0.22s ease-in-out 5;
 }
 
-/* Interactive Click/Tap Wing Flare */
 .eagle-swooper.is-flaring .eagle-svg,
 .live-eagle-actor.is-flaring .eagle-svg {
   animation: eagleAggressiveFlare 0.72s cubic-bezier(0.22, 1, 0.36, 1) !important;
@@ -836,7 +828,6 @@ body.light-theme .button:hover {
   );
 }
 
-/* Glowing Goal Target-Lock Reticle */
 .target-reticle {
   position: absolute;
   bottom: 14px;
@@ -894,7 +885,6 @@ body.light-theme .button:hover {
   will-change: transform;
 }
 
-/* Razor Talon Slash Arcs */
 .talon-slash-fx {
   position: absolute;
   bottom: -10px;
@@ -914,7 +904,6 @@ body.light-theme .button:hover {
   animation: talonSlashFlash 0.55s ease-out forwards;
 }
 
-/* Live Eagle Action Animations */
 .live-eagle-actor.is-patrolling .eagle-svg--live {
   animation: eaglePatrolGlide 0.45s ease-in-out infinite;
 }
@@ -935,7 +924,6 @@ body.light-theme .button:hover {
   animation: eagleTalonStrikePose 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Action Trigger Pills on Page 2 */
 .eagle-action-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1101,7 +1089,6 @@ body.light-theme .about-link:hover {
     transform: rotate(12deg) scale(1.08);
   }
   80% {
-    /* Predatory talon flare before landing */
     transform: translateY(-16px) rotate(-18deg) scale(1.15);
   }
   92% {
