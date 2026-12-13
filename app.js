@@ -1,40 +1,38 @@
 document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
-  const glassStage = document.querySelector(".glass-stage");
+  const frameEl = document.querySelector(".editorial-frame");
   const themeToggleBtn = document.querySelector(".theme-toggle");
   const restartTopBtn = document.getElementById("restart-agent-top");
   const replayJourneyBtn = document.getElementById("replay-journey-btn");
 
-  // Pet-Agent Elements
-  const avatarWrap = document.querySelector(".agent-avatar-wrap");
-  const foxActor = document.getElementById("fox-actor");
-  const foxSvg = document.querySelector(".fox-companion[data-fox-tracker]");
+  // Astral Owl Companion Elements
+  const pedestalEl = document.querySelector(".companion-pedestal");
+  const owlActor = document.getElementById("companion-actor");
+  const owlSvg = document.querySelector(".astral-owl[data-gaze-tracker]");
   const speechEl = document.getElementById("agent-speech");
   const controlsEl = document.getElementById("agent-controls");
   const showcaseEl = document.getElementById("profile-showcase");
-  const neonRoles = document.querySelectorAll(".neon-role[data-emote]");
+  const roleItems = document.querySelectorAll(".role-item[data-emote]");
 
-  // Conversation State
-  let visitorName = "Friend";
+  let guestName = "Guest";
   let speechRunId = 0;
 
-  // Pointer & 3D Tilt State
   const pointer = {
     x: window.innerWidth * 0.5,
     y: window.innerHeight * 0.5,
     active: false,
   };
 
-  const cardTilt = {
+  const frameTilt = {
     currentX: 0,
     currentY: 0,
     targetX: 0,
     targetY: 0,
-    glareX: 50,
-    glareY: 18,
+    sheenX: 50,
+    sheenY: 15,
   };
 
-  const foxGaze = {
+  const owlGaze = {
     headX: 0,
     headY: 0,
     headRot: 0,
@@ -43,11 +41,12 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // ========================================================================
-  // 1. LIVE INTERACTIVE CANVAS BACKGROUND (Particles + Constellation Web)
+  // 1. LIVE CELESTIAL ASTROLABE & SILK-DUST CANVAS BACKGROUND
   // ========================================================================
   const canvas = document.getElementById("live-bg");
   const ctx = canvas ? canvas.getContext("2d") : null;
-  let particles = [];
+  let dustParticles = [];
+  let astrolabeAngle = 0;
 
   function resizeCanvas() {
     if (!canvas) return;
@@ -55,26 +54,78 @@ document.addEventListener("DOMContentLoaded", () => {
     canvas.height = window.innerHeight;
   }
 
-  function initParticles() {
+  function initSilkDust() {
     if (!canvas) return;
-    const count = Math.min(68, Math.floor((canvas.width * canvas.height) / 17000));
-    particles = Array.from({ length: count }, () => ({
+    const count = Math.min(64, Math.floor((canvas.width * canvas.height) / 18000));
+    dustParticles = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.42,
-      vy: (Math.random() - 0.5) * 0.42 - 0.12,
-      radius: Math.random() * 1.9 + 0.7,
-      alpha: Math.random() * 0.55 + 0.25,
+      vx: (Math.random() - 0.5) * 0.34,
+      vy: -Math.random() * 0.32 - 0.08,
+      radius: Math.random() * 2 + 0.7,
+      alpha: Math.random() * 0.55 + 0.2,
+      isGold: Math.random() > 0.42,
     }));
   }
 
   if (canvas && ctx) {
     resizeCanvas();
-    initParticles();
+    initSilkDust();
     window.addEventListener("resize", () => {
       resizeCanvas();
-      initParticles();
+      initSilkDust();
     });
+  }
+
+  function drawCelestialAstrolabe(isLight) {
+    if (!canvas || !ctx) return;
+    const cx = canvas.width * 0.5;
+    const cy = canvas.height * 0.48;
+    const baseRadius = Math.min(canvas.width, canvas.height) * 0.38;
+
+    astrolabeAngle += 0.0012;
+    const strokeMain = isLight
+      ? "rgba(158, 115, 36, 0.1)"
+      : "rgba(232, 200, 126, 0.11)";
+    const strokeSub = isLight
+      ? "rgba(158, 115, 36, 0.06)"
+      : "rgba(255, 250, 240, 0.07)";
+
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // Outer rotating meridian circle
+    ctx.save();
+    ctx.rotate(astrolabeAngle);
+    ctx.beginPath();
+    ctx.arc(0, 0, baseRadius, 0, Math.PI * 2);
+    ctx.strokeStyle = strokeMain;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Cardinal tick marks on meridian ring
+    for (let i = 0; i < 12; i++) {
+      const a = (i * Math.PI) / 6;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * (baseRadius - 6), Math.sin(a) * (baseRadius - 6));
+      ctx.lineTo(Math.cos(a) * (baseRadius + 6), Math.sin(a) * (baseRadius + 6));
+      ctx.strokeStyle = strokeMain;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Counter-rotating inner geometric ring
+    ctx.save();
+    ctx.rotate(-astrolabeAngle * 1.4);
+    ctx.beginPath();
+    ctx.arc(0, 0, baseRadius * 0.72, 0, Math.PI * 2);
+    ctx.setLineDash([4, 8]);
+    ctx.strokeStyle = strokeSub;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.restore();
   }
 
   function renderLiveBackground() {
@@ -82,11 +133,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const isLight = body.classList.contains("light-theme");
-    const dotColor = isLight ? "2, 132, 199" : "255, 255, 255";
-    const lineColor = isLight ? "14, 165, 233" : "186, 230, 253";
 
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
+    drawCelestialAstrolabe(isLight);
+
+    const goldRgb = isLight ? "158, 115, 36" : "232, 200, 126";
+    const pearlRgb = isLight ? "120, 83, 18" : "255, 250, 240";
+
+    for (let i = 0; i < dustParticles.length; i++) {
+      const p = dustParticles[i];
       p.x += p.vx;
       p.y += p.vy;
 
@@ -95,177 +149,161 @@ document.addEventListener("DOMContentLoaded", () => {
       if (p.y < 0) p.y = canvas.height;
       if (p.y > canvas.height) p.y = 0;
 
-      // Subtle pointer repulsion/attraction shimmer
       if (pointer.active) {
         const dx = pointer.x - p.x;
         const dy = pointer.y - p.y;
         const dist = Math.hypot(dx, dy);
-        if (dist < 150 && dist > 1) {
-          p.x -= (dx / dist) * 0.22;
-          p.y -= (dy / dist) * 0.22;
+        if (dist < 140 && dist > 1) {
+          p.x -= (dx / dist) * 0.2;
+          p.y -= (dy / dist) * 0.2;
         }
       }
 
+      const rgb = p.isGold ? goldRgb : pearlRgb;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${dotColor}, ${p.alpha})`;
+      ctx.fillStyle = `rgba(${rgb}, ${p.alpha})`;
       ctx.fill();
-
-      // Connect nearby particles for a sleek constellation network
-      for (let j = i + 1; j < particles.length; j++) {
-        const p2 = particles[j];
-        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-        if (dist < 115) {
-          const lineAlpha = (1 - dist / 115) * 0.16;
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(${lineColor}, ${lineAlpha.toFixed(3)})`;
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
-        }
-      }
     }
   }
 
   // ========================================================================
-  // 2. FOX TYPEWRITER SPEECH & MOOD CONTROLLER
+  // 2. CONCIERGE SPEECH & COMPANION MOOD CONTROLLER
   // ========================================================================
-  function setFoxMood(mood) {
-    if (!foxActor) return;
-    foxActor.classList.remove("is-greeting", "is-thinking", "is-celebrating");
-    void foxActor.offsetWidth;
+  function setCompanionMood(mood) {
+    if (!owlActor) return;
+    owlActor.classList.remove("is-greeting", "is-thinking", "is-celebrating");
+    void owlActor.offsetWidth;
     if (mood) {
-      foxActor.classList.add(`is-${mood}`);
+      owlActor.classList.add(`is-${mood}`);
     }
   }
 
-  function speakText(text, onComplete) {
+  function speakDialogue(message, onComplete) {
     if (!speechEl) return;
-    const currentRun = ++speechRunId;
+    const run = ++speechRunId;
     speechEl.textContent = "";
-    if (avatarWrap) avatarWrap.classList.add("is-speaking");
+    if (pedestalEl) pedestalEl.classList.add("is-speaking");
 
-    let index = 0;
-    function typeNext() {
-      if (currentRun !== speechRunId) return;
-      if (index < text.length) {
-        speechEl.textContent += text.charAt(index);
-        index++;
-        setTimeout(typeNext, 20);
+    let idx = 0;
+    function stepChar() {
+      if (run !== speechRunId) return;
+      if (idx < message.length) {
+        speechEl.textContent += message.charAt(idx);
+        idx++;
+        setTimeout(stepChar, 19);
       } else {
-        if (avatarWrap) avatarWrap.classList.remove("is-speaking");
+        if (pedestalEl) pedestalEl.classList.remove("is-speaking");
         if (typeof onComplete === "function") onComplete();
       }
     }
-    typeNext();
+    stepChar();
   }
 
   // ========================================================================
-  // 3. INTERACTIVE 3-STEP CONCIERGE FLOW
+  // 3. INTERACTIVE CONCIERGE FLOW
   // ========================================================================
-  function startStepOne() {
+  function beginConciergeStepOne() {
     if (showcaseEl) {
       showcaseEl.hidden = true;
       showcaseEl.classList.remove("is-unlocked");
     }
-    setFoxMood("greeting");
+    setCompanionMood("greeting");
 
-    speakText(
-      "Hey there! I'm Emil's digital companion. Before I unlock his world for you—what should I call you?",
+    speakDialogue(
+      "Welcome. I am Emil's private digital concierge. How may I address you before I present his portfolio?",
       () => {
-        setFoxMood("thinking");
+        setCompanionMood("thinking");
       }
     );
 
     controlsEl.innerHTML = `
-      <form class="name-prompt-form" id="visitor-name-form" autocomplete="off">
+      <form class="guest-form" id="guest-name-form" autocomplete="off">
         <input
           type="text"
-          id="visitor-name-input"
-          class="name-input"
+          id="guest-name-input"
+          class="guest-input"
           maxlength="24"
-          placeholder="Type your name..."
-          aria-label="Your name"
+          placeholder="Enter your name..."
+          aria-label="Enter your name"
         />
-        <button type="submit" class="primary-action-btn">Continue &rarr;</button>
+        <button type="submit" class="gold-submit-btn">Proceed &rarr;</button>
       </form>
-      <div class="chip-grid">
-        <button type="button" class="choice-chip" data-preset="Explorer">Just Exploring</button>
-        <button type="button" class="choice-chip" data-preset="Builder">A Fellow Builder</button>
-        <button type="button" class="choice-chip" data-preset="Innovator">Tech Enthusiast</button>
+      <div class="pill-row">
+        <button type="button" class="editorial-pill" data-guest="Distinguished Guest">Distinguished Guest</button>
+        <button type="button" class="editorial-pill" data-guest="Fellow Founder">Fellow Founder</button>
+        <button type="button" class="editorial-pill" data-guest="Tech Explorer">Tech Explorer</button>
       </div>
-      <button type="button" class="skip-link" id="skip-to-profile">Skip straight to Emil's profile &rarr;</button>
+      <button type="button" class="skip-prompt" id="skip-concierge">Enter directly to Emil's profile &rarr;</button>
     `;
 
-    const form = document.getElementById("visitor-name-form");
-    const input = document.getElementById("visitor-name-input");
+    const form = document.getElementById("guest-name-form");
+    const input = document.getElementById("guest-name-input");
 
     if (form && input) {
       form.addEventListener("submit", (e) => {
         e.preventDefault();
-        const cleaned = input.value.trim();
-        visitorName = cleaned || "Friend";
-        startStepTwo();
+        guestName = input.value.trim() || "Guest";
+        beginConciergeStepTwo();
       });
     }
 
-    controlsEl.querySelectorAll(".choice-chip[data-preset]").forEach((btn) => {
+    controlsEl.querySelectorAll(".editorial-pill[data-guest]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        visitorName = btn.dataset.preset;
-        startStepTwo();
+        guestName = btn.dataset.guest;
+        beginConciergeStepTwo();
       });
     });
 
-    const skipBtn = document.getElementById("skip-to-profile");
+    const skipBtn = document.getElementById("skip-concierge");
     if (skipBtn) {
       skipBtn.addEventListener("click", () => {
-        visitorName = "Friend";
-        unlockProfile("direct");
+        guestName = "Guest";
+        revealIdentity("direct");
       });
     }
   }
 
-  function startStepTwo() {
-    setFoxMood("thinking");
-    speakText(
-      `Nice to meet you, ${visitorName}. What brings you into Emil's space today?`
+  function beginConciergeStepTwo() {
+    setCompanionMood("thinking");
+    speakDialogue(
+      `A pleasure to welcome you, ${guestName}. Which facet of Emil's work brings you here today?`
     );
 
     controlsEl.innerHTML = `
-      <div class="chip-grid">
-        <button type="button" class="choice-chip" data-intent="business">Business &amp; Ventures</button>
-        <button type="button" class="choice-chip" data-intent="security">Cyber Security &amp; Tech</button>
-        <button type="button" class="choice-chip" data-intent="author">Books &amp; Mindset</button>
-        <button type="button" class="choice-chip" data-intent="direct">Connect Directly</button>
+      <div class="pill-row">
+        <button type="button" class="editorial-pill" data-focus="ventures">Entrepreneurship &amp; Ventures</button>
+        <button type="button" class="editorial-pill" data-focus="security">Cyber Security &amp; IT</button>
+        <button type="button" class="editorial-pill" data-focus="author">Writing &amp; Publications</button>
+        <button type="button" class="editorial-pill" data-focus="direct">Direct Connection</button>
       </div>
-      <button type="button" class="skip-link" id="skip-step-two">Unlock full profile now &rarr;</button>
+      <button type="button" class="skip-prompt" id="skip-step-two">Unlock full dossier now &rarr;</button>
     `;
 
-    controlsEl.querySelectorAll(".choice-chip[data-intent]").forEach((btn) => {
+    controlsEl.querySelectorAll(".editorial-pill[data-focus]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        unlockProfile(btn.dataset.intent);
+        revealIdentity(btn.dataset.focus);
       });
     });
 
     const skipTwo = document.getElementById("skip-step-two");
     if (skipTwo) {
-      skipTwo.addEventListener("click", () => unlockProfile("direct"));
+      skipTwo.addEventListener("click", () => revealIdentity("direct"));
     }
   }
 
-  function unlockProfile(intent) {
-    setFoxMood("celebrating");
+  function revealIdentity(focus) {
+    setCompanionMood("celebrating");
     controlsEl.innerHTML = "";
 
-    const tailoredMessages = {
-      business: `Got it, ${visitorName}! Connecting you with Emil—an Entrepreneur building modern ventures and high-growth digital ecosystems. Reach out anytime below:`,
-      security: `Awesome, ${visitorName}! Connecting you with Emil—a Cyber Security Enthusiast, Technophile & IT Nerd passionate about resilient systems. Explore his work below:`,
-      author: `Love that, ${visitorName}! Connecting you with Emil—an Author & Entrepreneur sharing sharp insights on strategy, technology, and growth. Connect below:`,
-      direct: `All set, ${visitorName}! Here is Emil Benz Mathew's official hub—pick your favorite platform below to connect directly:`,
+    const intros = {
+      ventures: `Splendid, ${guestName}. Allow me to introduce Emil Benz Mathew—an Entrepreneur crafting modern ventures and strategic digital initiatives. Direct channels are unlocked below:`,
+      security: `Excellent, ${guestName}. Presenting Emil Benz Mathew—a Cyber Security Enthusiast, Technophile, and IT Nerd dedicated to resilient systems. Connect with him below:`,
+      author: `Wonderful, ${guestName}. Introducing Emil Benz Mathew—an Author and Entrepreneur distilling clear insights on technology and growth. Explore his channels below:`,
+      direct: `Allow me to present Emil Benz Mathew, ${guestName}. All official communication and social channels are now unlocked for you below:`,
     };
 
-    speakText(tailoredMessages[intent] || tailoredMessages.direct);
+    speakDialogue(intros[focus] || intros.direct);
 
     if (showcaseEl) {
       showcaseEl.hidden = false;
@@ -275,62 +313,61 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Launch Step 1 automatically when the link is opened
-  startStepOne();
+  beginConciergeStepOne();
 
   if (restartTopBtn) {
-    restartTopBtn.addEventListener("click", startStepOne);
+    restartTopBtn.addEventListener("click", beginConciergeStepOne);
   }
 
   if (replayJourneyBtn) {
-    replayJourneyBtn.addEventListener("click", startStepOne);
+    replayJourneyBtn.addEventListener("click", beginConciergeStepOne);
   }
 
   // ========================================================================
-  // 4. ROLE-REACTIVE FOX EMOTES & INTERACTIVE PETTING
+  // 4. ROLE-REACTIVE EMBLEMS & COMPANION INTERACTION
   // ========================================================================
-  neonRoles.forEach((role) => {
-    const showEmote = () => {
-      if (!foxActor) return;
-      foxActor.dataset.activeEmote = role.dataset.emote;
-      foxActor.classList.add("has-emote");
+  roleItems.forEach((item) => {
+    const showEmblem = () => {
+      if (!owlActor) return;
+      owlActor.dataset.activeEmblem = item.dataset.emote;
+      owlActor.classList.add("has-emblem");
     };
-    const hideEmote = () => {
-      if (!foxActor) return;
-      foxActor.classList.remove("has-emote");
+    const hideEmblem = () => {
+      if (!owlActor) return;
+      owlActor.classList.remove("has-emblem");
     };
 
-    role.addEventListener("mouseenter", showEmote);
-    role.addEventListener("mouseleave", hideEmote);
-    role.addEventListener("focus", showEmote);
-    role.addEventListener("blur", hideEmote);
+    item.addEventListener("mouseenter", showEmblem);
+    item.addEventListener("mouseleave", hideEmblem);
+    item.addEventListener("focus", showEmblem);
+    item.addEventListener("blur", hideEmblem);
   });
 
-  if (foxActor) {
-    foxActor.addEventListener("click", () => {
-      foxActor.classList.remove("is-excited");
-      void foxActor.offsetWidth;
-      foxActor.classList.add("is-excited");
+  if (owlActor) {
+    owlActor.addEventListener("click", () => {
+      owlActor.classList.remove("is-excited");
+      void owlActor.offsetWidth;
+      owlActor.classList.add("is-excited");
     });
   }
 
   // ========================================================================
-  // 5. POINTER / TOUCH TRACKING + 3D GLASS STAGE + ANIMATION LOOP
+  // 5. POINTER / TOUCH GAZE TRACKING & 3D EDITORIAL FRAME TILT
   // ========================================================================
   function updatePointer(clientX, clientY) {
     pointer.x = clientX;
     pointer.y = clientY;
     pointer.active = true;
 
-    if (glassStage && window.innerWidth > 640) {
-      const rect = glassStage.getBoundingClientRect();
+    if (frameEl && window.innerWidth > 640) {
+      const rect = frameEl.getBoundingClientRect();
       const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
       const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
 
-      cardTilt.targetY = (relX - 0.5) * 5;
-      cardTilt.targetX = (0.5 - relY) * 5;
-      cardTilt.glareX = relX * 100;
-      cardTilt.glareY = relY * 100;
+      frameTilt.targetY = (relX - 0.5) * 4.6;
+      frameTilt.targetX = (0.5 - relY) * 4.6;
+      frameTilt.sheenX = relX * 100;
+      frameTilt.sheenY = relY * 100;
     }
   }
 
@@ -352,23 +389,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("mouseleave", () => {
     pointer.active = false;
-    cardTilt.targetX = 0;
-    cardTilt.targetY = 0;
+    frameTilt.targetX = 0;
+    frameTilt.targetY = 0;
   });
 
   function animateLoop() {
     renderLiveBackground();
 
-    if (glassStage) {
-      cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
-      cardTilt.currentY += (cardTilt.targetY - cardTilt.currentY) * 0.08;
-      glassStage.style.setProperty("--tilt-x", `${cardTilt.currentX.toFixed(2)}deg`);
-      glassStage.style.setProperty("--tilt-y", `${cardTilt.currentY.toFixed(2)}deg`);
-      glassStage.style.setProperty("--glare-x", `${cardTilt.glareX.toFixed(1)}%`);
-      glassStage.style.setProperty("--glare-y", `${cardTilt.glareY.toFixed(1)}%`);
+    if (frameEl) {
+      frameTilt.currentX += (frameTilt.targetX - frameTilt.currentX) * 0.08;
+      frameTilt.currentY += (frameTilt.targetY - frameTilt.currentY) * 0.08;
+      frameEl.style.setProperty("--tilt-x", `${frameTilt.currentX.toFixed(2)}deg`);
+      frameEl.style.setProperty("--tilt-y", `${frameTilt.currentY.toFixed(2)}deg`);
+      frameEl.style.setProperty("--sheen-x", `${frameTilt.sheenX.toFixed(1)}%`);
+      frameEl.style.setProperty("--sheen-y", `${frameTilt.sheenY.toFixed(1)}%`);
     }
 
-    if (foxSvg) {
+    if (owlSvg) {
       let targetHeadX = 0;
       let targetHeadY = 0;
       let targetHeadRot = 0;
@@ -376,9 +413,9 @@ document.addEventListener("DOMContentLoaded", () => {
       let targetEyeY = 0;
 
       if (pointer.active) {
-        const rect = foxSvg.getBoundingClientRect();
-        const anchorX = rect.left + rect.width * 0.66;
-        const anchorY = rect.top + rect.height * 0.42;
+        const rect = owlSvg.getBoundingClientRect();
+        const anchorX = rect.left + rect.width * 0.5;
+        const anchorY = rect.top + rect.height * 0.4;
 
         const dx = pointer.x - anchorX;
         const dy = pointer.y - anchorY;
@@ -389,25 +426,25 @@ document.addEventListener("DOMContentLoaded", () => {
         const normX = Math.cos(angle) * reach;
         const normY = Math.sin(angle) * reach;
 
-        targetHeadX = normX * 2.5;
-        targetHeadY = normY * 2;
-        targetHeadRot = normY * 10 + normX * 3.5;
+        targetHeadX = normX * 2.3;
+        targetHeadY = normY * 1.8;
+        targetHeadRot = normX * 7 + normY * 3;
 
-        targetEyeX = normX * 2.4;
-        targetEyeY = normY * 1.9;
+        targetEyeX = normX * 2.2;
+        targetEyeY = normY * 1.8;
       }
 
-      foxGaze.headX += (targetHeadX - foxGaze.headX) * 0.11;
-      foxGaze.headY += (targetHeadY - foxGaze.headY) * 0.11;
-      foxGaze.headRot += (targetHeadRot - foxGaze.headRot) * 0.11;
-      foxGaze.eyeX += (targetEyeX - foxGaze.eyeX) * 0.15;
-      foxGaze.eyeY += (targetEyeY - foxGaze.eyeY) * 0.15;
+      owlGaze.headX += (targetHeadX - owlGaze.headX) * 0.11;
+      owlGaze.headY += (targetHeadY - owlGaze.headY) * 0.11;
+      owlGaze.headRot += (targetHeadRot - owlGaze.headRot) * 0.11;
+      owlGaze.eyeX += (targetEyeX - owlGaze.eyeX) * 0.15;
+      owlGaze.eyeY += (targetEyeY - owlGaze.eyeY) * 0.15;
 
-      foxSvg.style.setProperty("--head-x", `${foxGaze.headX.toFixed(2)}px`);
-      foxSvg.style.setProperty("--head-y", `${foxGaze.headY.toFixed(2)}px`);
-      foxSvg.style.setProperty("--head-rot", `${foxGaze.headRot.toFixed(2)}deg`);
-      foxSvg.style.setProperty("--eye-x", `${foxGaze.eyeX.toFixed(2)}px`);
-      foxSvg.style.setProperty("--eye-y", `${foxGaze.eyeY.toFixed(2)}px`);
+      owlSvg.style.setProperty("--head-x", `${owlGaze.headX.toFixed(2)}px`);
+      owlSvg.style.setProperty("--head-y", `${owlGaze.headY.toFixed(2)}px`);
+      owlSvg.style.setProperty("--head-rot", `${owlGaze.headRot.toFixed(2)}deg`);
+      owlSvg.style.setProperty("--eye-x", `${owlGaze.eyeX.toFixed(2)}px`);
+      owlSvg.style.setProperty("--eye-y", `${owlGaze.eyeY.toFixed(2)}px`);
     }
 
     requestAnimationFrame(animateLoop);
@@ -416,9 +453,9 @@ document.addEventListener("DOMContentLoaded", () => {
   requestAnimationFrame(animateLoop);
 
   // ========================================================================
-  // 6. THEME TOGGLE & PERSISTENCE
+  // 6. THEME PERSISTENCE (Obsidian Noir <-> Warm Ivory)
   // ========================================================================
-  const savedTheme = localStorage.getItem("smile-theme");
+  const savedTheme = localStorage.getItem("smile-editorial-theme");
   if (savedTheme === "light") {
     body.classList.add("light-theme");
   }
@@ -426,10 +463,10 @@ document.addEventListener("DOMContentLoaded", () => {
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener("click", () => {
       body.classList.toggle("light-theme");
-      const currentTheme = body.classList.contains("light-theme")
+      const activeTheme = body.classList.contains("light-theme")
         ? "light"
         : "dark";
-      localStorage.setItem("smile-theme", currentTheme);
+      localStorage.setItem("smile-editorial-theme", activeTheme);
     });
   }
 });
