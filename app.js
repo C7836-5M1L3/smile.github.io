@@ -1,52 +1,73 @@
 document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
-  const frameEl = document.querySelector(".editorial-frame");
+  const cardContainer = document.querySelector(".main__container");
+  const heroStage = document.querySelector(".hero-stage");
+  const homeEagle = document.getElementById("home-eagle");
+  const homeView = document.querySelector(".home-view");
+  const aboutView = document.querySelector(".about");
+  const openAboutBtn = document.querySelector(".button:not(.remove)");
+  const closeAboutBtn = document.querySelector(".button.remove");
   const themeToggleBtn = document.querySelector(".theme-toggle");
-  const restartTopBtn = document.getElementById("restart-agent-top");
-  const replayJourneyBtn = document.getElementById("replay-journey-btn");
+  const replayIntroBtn = document.getElementById("replay-intro-btn");
 
-  // Astral Owl Companion Elements
-  const pedestalEl = document.querySelector(".companion-pedestal");
-  const owlActor = document.getElementById("companion-actor");
-  const owlSvg = document.querySelector(".astral-owl[data-gaze-tracker]");
-  const speechEl = document.getElementById("agent-speech");
-  const controlsEl = document.getElementById("agent-controls");
-  const showcaseEl = document.getElementById("profile-showcase");
-  const roleItems = document.querySelectorAll(".role-item[data-emote]");
+  // Page 2 Live Multi-Action Eagle Elements
+  const skyArena = document.getElementById("eagle-sky-arena");
+  const liveEagleActor = document.getElementById("live-eagle-actor");
+  const liveEagleFlip = document.getElementById("live-eagle-flip");
+  const targetReticle = document.getElementById("target-reticle");
+  const impactWave = document.getElementById("arena-impact-wave");
+  const actionPills = document.querySelectorAll(".action-pill[data-eagle-action]");
 
-  let guestName = "Guest";
-  let speechRunId = 0;
-
+  // Pointer & 3D Tilt State
   const pointer = {
     x: window.innerWidth * 0.5,
     y: window.innerHeight * 0.5,
     active: false,
+    inArena: false,
   };
 
-  const frameTilt = {
+  const cardTilt = {
     currentX: 0,
     currentY: 0,
     targetX: 0,
     targetY: 0,
-    sheenX: 50,
-    sheenY: 15,
+    glareX: 50,
+    glareY: 18,
   };
 
-  const owlGaze = {
+  let homeEagleReady = false;
+  let introTimer = null;
+  let windBoost = 1;
+
+  // Live Multi-Action Eagle State Machine (Page 2)
+  const liveEagle = {
+    x: 40,
+    y: 12,
+    targetX: 220,
+    direction: 1,
+    action: "patrol", // "patrol" | "dive" | "flare" | "slash"
+    nextActionAt: 0,
+    speed: 2.3,
+  };
+
+  const eagleTrackers = Array.from(
+    document.querySelectorAll(".eagle-svg[data-eagle-tracker]")
+  ).map((svg) => ({
+    svg,
+    id: svg.dataset.eagleTracker,
     headX: 0,
     headY: 0,
     headRot: 0,
     eyeX: 0,
     eyeY: 0,
-  };
+  }));
 
   // ========================================================================
-  // 1. LIVE CELESTIAL ASTROLABE & SILK-DUST CANVAS BACKGROUND
+  // 1. LIVE HIGH-ALTITUDE WIND & CONSTELLATION CANVAS BACKGROUND
   // ========================================================================
   const canvas = document.getElementById("live-bg");
   const ctx = canvas ? canvas.getContext("2d") : null;
-  let dustParticles = [];
-  let astrolabeAngle = 0;
+  let particles = [];
 
   function resizeCanvas() {
     if (!canvas) return;
@@ -54,78 +75,26 @@ document.addEventListener("DOMContentLoaded", () => {
     canvas.height = window.innerHeight;
   }
 
-  function initSilkDust() {
+  function initParticles() {
     if (!canvas) return;
-    const count = Math.min(64, Math.floor((canvas.width * canvas.height) / 18000));
-    dustParticles = Array.from({ length: count }, () => ({
+    const count = Math.min(72, Math.floor((canvas.width * canvas.height) / 16500));
+    particles = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.34,
-      vy: -Math.random() * 0.32 - 0.08,
-      radius: Math.random() * 2 + 0.7,
-      alpha: Math.random() * 0.55 + 0.2,
-      isGold: Math.random() > 0.42,
+      vx: Math.random() * 0.55 + 0.15,
+      vy: (Math.random() - 0.5) * 0.3,
+      radius: Math.random() * 1.9 + 0.7,
+      alpha: Math.random() * 0.55 + 0.25,
     }));
   }
 
   if (canvas && ctx) {
     resizeCanvas();
-    initSilkDust();
+    initParticles();
     window.addEventListener("resize", () => {
       resizeCanvas();
-      initSilkDust();
+      initParticles();
     });
-  }
-
-  function drawCelestialAstrolabe(isLight) {
-    if (!canvas || !ctx) return;
-    const cx = canvas.width * 0.5;
-    const cy = canvas.height * 0.48;
-    const baseRadius = Math.min(canvas.width, canvas.height) * 0.38;
-
-    astrolabeAngle += 0.0012;
-    const strokeMain = isLight
-      ? "rgba(158, 115, 36, 0.1)"
-      : "rgba(232, 200, 126, 0.11)";
-    const strokeSub = isLight
-      ? "rgba(158, 115, 36, 0.06)"
-      : "rgba(255, 250, 240, 0.07)";
-
-    ctx.save();
-    ctx.translate(cx, cy);
-
-    // Outer rotating meridian circle
-    ctx.save();
-    ctx.rotate(astrolabeAngle);
-    ctx.beginPath();
-    ctx.arc(0, 0, baseRadius, 0, Math.PI * 2);
-    ctx.strokeStyle = strokeMain;
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    // Cardinal tick marks on meridian ring
-    for (let i = 0; i < 12; i++) {
-      const a = (i * Math.PI) / 6;
-      ctx.beginPath();
-      ctx.moveTo(Math.cos(a) * (baseRadius - 6), Math.sin(a) * (baseRadius - 6));
-      ctx.lineTo(Math.cos(a) * (baseRadius + 6), Math.sin(a) * (baseRadius + 6));
-      ctx.strokeStyle = strokeMain;
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    // Counter-rotating inner geometric ring
-    ctx.save();
-    ctx.rotate(-astrolabeAngle * 1.4);
-    ctx.beginPath();
-    ctx.arc(0, 0, baseRadius * 0.72, 0, Math.PI * 2);
-    ctx.setLineDash([4, 8]);
-    ctx.strokeStyle = strokeSub;
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.restore();
-
-    ctx.restore();
   }
 
   function renderLiveBackground() {
@@ -133,19 +102,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const isLight = body.classList.contains("light-theme");
+    const dotColor = isLight ? "2, 132, 199" : "255, 255, 255";
+    const lineColor = isLight ? "14, 165, 233" : "186, 230, 253";
 
-    drawCelestialAstrolabe(isLight);
+    windBoost += (1 - windBoost) * 0.04;
 
-    const goldRgb = isLight ? "158, 115, 36" : "232, 200, 126";
-    const pearlRgb = isLight ? "120, 83, 18" : "255, 250, 240";
-
-    for (let i = 0; i < dustParticles.length; i++) {
-      const p = dustParticles[i];
-      p.x += p.vx;
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx * windBoost;
       p.y += p.vy;
 
-      if (p.x < 0) p.x = canvas.width;
       if (p.x > canvas.width) p.x = 0;
+      if (p.x < 0) p.x = canvas.width;
       if (p.y < 0) p.y = canvas.height;
       if (p.y > canvas.height) p.y = 0;
 
@@ -153,227 +121,323 @@ document.addEventListener("DOMContentLoaded", () => {
         const dx = pointer.x - p.x;
         const dy = pointer.y - p.y;
         const dist = Math.hypot(dx, dy);
-        if (dist < 140 && dist > 1) {
-          p.x -= (dx / dist) * 0.2;
-          p.y -= (dy / dist) * 0.2;
+        if (dist < 150 && dist > 1) {
+          p.x -= (dx / dist) * 0.24;
+          p.y -= (dy / dist) * 0.24;
         }
       }
 
-      const rgb = p.isGold ? goldRgb : pearlRgb;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${rgb}, ${p.alpha})`;
+      ctx.fillStyle = `rgba(${dotColor}, ${p.alpha})`;
       ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+        if (dist < 118) {
+          const lineAlpha = (1 - dist / 118) * 0.16;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = `rgba(${lineColor}, ${lineAlpha.toFixed(3)})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
     }
   }
 
   // ========================================================================
-  // 2. CONCIERGE SPEECH & COMPANION MOOD CONTROLLER
+  // 2. PAGE 1: AGGRESSIVE EAGLE SWOOP + "EMIL BENZ MATHEW" TRANSITION
   // ========================================================================
-  function setCompanionMood(mood) {
-    if (!owlActor) return;
-    owlActor.classList.remove("is-greeting", "is-thinking", "is-celebrating");
-    void owlActor.offsetWidth;
-    if (mood) {
-      owlActor.classList.add(`is-${mood}`);
+  function playAggressiveEagleIntro() {
+    if (!heroStage || !homeView) return;
+
+    homeEagleReady = false;
+    clearTimeout(introTimer);
+    windBoost = 5.5;
+
+    if (homeEagle) {
+      homeEagle.classList.remove("is-perched");
+      const svg = homeEagle.querySelector(".eagle-svg");
+      if (svg) svg.dataset.facing = "1";
     }
+
+    heroStage.classList.remove("is-striking");
+    homeView.classList.remove("is-animating");
+
+    void heroStage.offsetWidth;
+
+    heroStage.classList.add("is-striking");
+    homeView.classList.add("is-animating");
+
+    introTimer = setTimeout(() => {
+      homeEagleReady = true;
+      if (homeEagle) {
+        homeEagle.classList.add("is-perched");
+        const svg = homeEagle.querySelector(".eagle-svg");
+        if (svg) svg.dataset.facing = "-1";
+      }
+    }, 1060);
   }
 
-  function speakDialogue(message, onComplete) {
-    if (!speechEl) return;
-    const run = ++speechRunId;
-    speechEl.textContent = "";
-    if (pedestalEl) pedestalEl.classList.add("is-speaking");
+  playAggressiveEagleIntro();
 
-    let idx = 0;
-    function stepChar() {
-      if (run !== speechRunId) return;
-      if (idx < message.length) {
-        speechEl.textContent += message.charAt(idx);
-        idx++;
-        setTimeout(stepChar, 19);
+  if (homeEagle) {
+    homeEagle.addEventListener("click", () => {
+      homeEagle.classList.remove("is-flaring");
+      void homeEagle.offsetWidth;
+      homeEagle.classList.add("is-flaring");
+      windBoost = 3.2;
+    });
+  }
+
+  if (replayIntroBtn) {
+    replayIntroBtn.addEventListener("click", () => {
+      if (!homeView.classList.contains("active")) {
+        showHomeView(true);
       } else {
-        if (pedestalEl) pedestalEl.classList.remove("is-speaking");
-        if (typeof onComplete === "function") onComplete();
+        playAggressiveEagleIntro();
       }
-    }
-    stepChar();
+    });
   }
 
   // ========================================================================
-  // 3. INTERACTIVE CONCIERGE FLOW
+  // 3. PAGE 2: LIVE MULTI-ACTION AGGRESSIVE EAGLE ENGINE
   // ========================================================================
-  function beginConciergeStepOne() {
-    if (showcaseEl) {
-      showcaseEl.hidden = true;
-      showcaseEl.classList.remove("is-unlocked");
-    }
-    setCompanionMood("greeting");
+  function triggerArenaImpact(xCenter) {
+    if (!skyArena || !impactWave) return;
+    impactWave.style.left = `${xCenter}px`;
+    skyArena.classList.remove("is-impact");
+    void impactWave.offsetWidth;
+    skyArena.classList.add("is-impact");
+    windBoost = 4.2;
+  }
 
-    speakDialogue(
-      "Welcome. I am Emil's private digital concierge. How may I address you before I present his portfolio?",
-      () => {
-        setCompanionMood("thinking");
+  function triggerLiveEagleAction(actionType) {
+    if (!liveEagleActor || !skyArena) return;
+
+    const arenaW = skyArena.clientWidth || 340;
+    const eagleW = liveEagleActor.offsetWidth || 96;
+    const maxX = Math.max(20, arenaW - eagleW - 12);
+
+    liveEagleActor.classList.remove(
+      "is-patrolling",
+      "is-diving",
+      "is-flaring",
+      "is-slashing"
+    );
+    void liveEagleActor.offsetWidth;
+
+    liveEagle.action = actionType;
+
+    if (actionType === "dive") {
+      // Pick a target X and dive-bomb strike onto it
+      const strikeX =
+        pointer.active && pointer.inArena
+          ? liveEagle.targetX
+          : 20 + Math.random() * (maxX - 20);
+      liveEagle.direction = strikeX >= liveEagle.x ? 1 : -1;
+      liveEagle.x = strikeX;
+      liveEagleActor.classList.add("is-diving");
+      liveEagle.nextActionAt = performance.now() + 950;
+
+      if (targetReticle) {
+        targetReticle.style.left = `${strikeX + eagleW * 0.5}px`;
+        skyArena.classList.add("has-target");
       }
-    );
 
-    controlsEl.innerHTML = `
-      <form class="guest-form" id="guest-name-form" autocomplete="off">
-        <input
-          type="text"
-          id="guest-name-input"
-          class="guest-input"
-          maxlength="24"
-          placeholder="Enter your name..."
-          aria-label="Enter your name"
-        />
-        <button type="submit" class="gold-submit-btn">Proceed &rarr;</button>
-      </form>
-      <div class="pill-row">
-        <button type="button" class="editorial-pill" data-guest="Distinguished Guest">Distinguished Guest</button>
-        <button type="button" class="editorial-pill" data-guest="Fellow Founder">Fellow Founder</button>
-        <button type="button" class="editorial-pill" data-guest="Tech Explorer">Tech Explorer</button>
-      </div>
-      <button type="button" class="skip-prompt" id="skip-concierge">Enter directly to Emil's profile &rarr;</button>
-    `;
-
-    const form = document.getElementById("guest-name-form");
-    const input = document.getElementById("guest-name-input");
-
-    if (form && input) {
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        guestName = input.value.trim() || "Guest";
-        beginConciergeStepTwo();
-      });
+      setTimeout(() => {
+        triggerArenaImpact(strikeX + eagleW * 0.5);
+      }, 320);
+    } else if (actionType === "flare") {
+      liveEagleActor.classList.add("is-flaring");
+      liveEagle.nextActionAt = performance.now() + 900;
+      windBoost = 3.5;
+    } else if (actionType === "slash") {
+      // Lunge forward with razor talons
+      const lungeDelta = liveEagle.direction * 38;
+      liveEagle.x = Math.max(10, Math.min(maxX, liveEagle.x + lungeDelta));
+      liveEagleActor.classList.add("is-slashing");
+      liveEagle.nextActionAt = performance.now() + 750;
+      triggerArenaImpact(liveEagle.x + eagleW * 0.5);
+    } else {
+      // High-speed patrol swoop
+      let nextX = 14 + Math.random() * (maxX - 14);
+      if (Math.abs(nextX - liveEagle.x) < 75) {
+        nextX = liveEagle.x > maxX * 0.5 ? 18 : maxX - 18;
+      }
+      liveEagle.targetX = nextX;
+      liveEagleActor.classList.add("is-patrolling");
     }
+  }
 
-    controlsEl.querySelectorAll(".editorial-pill[data-guest]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        guestName = btn.dataset.guest;
-        beginConciergeStepTwo();
-      });
+  actionPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      triggerLiveEagleAction(pill.dataset.eagleAction);
     });
-
-    const skipBtn = document.getElementById("skip-concierge");
-    if (skipBtn) {
-      skipBtn.addEventListener("click", () => {
-        guestName = "Guest";
-        revealIdentity("direct");
-      });
-    }
-  }
-
-  function beginConciergeStepTwo() {
-    setCompanionMood("thinking");
-    speakDialogue(
-      `A pleasure to welcome you, ${guestName}. Which facet of Emil's work brings you here today?`
-    );
-
-    controlsEl.innerHTML = `
-      <div class="pill-row">
-        <button type="button" class="editorial-pill" data-focus="ventures">Entrepreneurship &amp; Ventures</button>
-        <button type="button" class="editorial-pill" data-focus="security">Cyber Security &amp; IT</button>
-        <button type="button" class="editorial-pill" data-focus="author">Writing &amp; Publications</button>
-        <button type="button" class="editorial-pill" data-focus="direct">Direct Connection</button>
-      </div>
-      <button type="button" class="skip-prompt" id="skip-step-two">Unlock full dossier now &rarr;</button>
-    `;
-
-    controlsEl.querySelectorAll(".editorial-pill[data-focus]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        revealIdentity(btn.dataset.focus);
-      });
-    });
-
-    const skipTwo = document.getElementById("skip-step-two");
-    if (skipTwo) {
-      skipTwo.addEventListener("click", () => revealIdentity("direct"));
-    }
-  }
-
-  function revealIdentity(focus) {
-    setCompanionMood("celebrating");
-    controlsEl.innerHTML = "";
-
-    const intros = {
-      ventures: `Splendid, ${guestName}. Allow me to introduce Emil Benz Mathew—an Entrepreneur crafting modern ventures and strategic digital initiatives. Direct channels are unlocked below:`,
-      security: `Excellent, ${guestName}. Presenting Emil Benz Mathew—a Cyber Security Enthusiast, Technophile, and IT Nerd dedicated to resilient systems. Connect with him below:`,
-      author: `Wonderful, ${guestName}. Introducing Emil Benz Mathew—an Author and Entrepreneur distilling clear insights on technology and growth. Explore his channels below:`,
-      direct: `Allow me to present Emil Benz Mathew, ${guestName}. All official communication and social channels are now unlocked for you below:`,
-    };
-
-    speakDialogue(intros[focus] || intros.direct);
-
-    if (showcaseEl) {
-      showcaseEl.hidden = false;
-      showcaseEl.classList.remove("is-unlocked");
-      void showcaseEl.offsetWidth;
-      showcaseEl.classList.add("is-unlocked");
-    }
-  }
-
-  beginConciergeStepOne();
-
-  if (restartTopBtn) {
-    restartTopBtn.addEventListener("click", beginConciergeStepOne);
-  }
-
-  if (replayJourneyBtn) {
-    replayJourneyBtn.addEventListener("click", beginConciergeStepOne);
-  }
-
-  // ========================================================================
-  // 4. ROLE-REACTIVE EMBLEMS & COMPANION INTERACTION
-  // ========================================================================
-  roleItems.forEach((item) => {
-    const showEmblem = () => {
-      if (!owlActor) return;
-      owlActor.dataset.activeEmblem = item.dataset.emote;
-      owlActor.classList.add("has-emblem");
-    };
-    const hideEmblem = () => {
-      if (!owlActor) return;
-      owlActor.classList.remove("has-emblem");
-    };
-
-    item.addEventListener("mouseenter", showEmblem);
-    item.addEventListener("mouseleave", hideEmblem);
-    item.addEventListener("focus", showEmblem);
-    item.addEventListener("blur", hideEmblem);
   });
 
-  if (owlActor) {
-    owlActor.addEventListener("click", () => {
-      owlActor.classList.remove("is-excited");
-      void owlActor.offsetWidth;
-      owlActor.classList.add("is-excited");
+  if (liveEagleActor) {
+    liveEagleActor.addEventListener("click", () => {
+      const combos = ["dive", "flare", "slash"];
+      const pick = combos[Math.floor(Math.random() * combos.length)];
+      triggerLiveEagleAction(pick);
     });
   }
 
+  function stepAboutLiveEagle(now) {
+    if (!aboutView.classList.contains("active") || !skyArena || !liveEagleActor) {
+      return;
+    }
+
+    const arenaW = skyArena.clientWidth || 340;
+    const eagleW = liveEagleActor.offsetWidth || 96;
+    const maxX = Math.max(20, arenaW - eagleW - 12);
+
+    // If user moves cursor/finger inside the arena, lock target onto it
+    if (pointer.active && pointer.inArena) {
+      const rect = skyArena.getBoundingClientRect();
+      const desiredX = Math.max(
+        10,
+        Math.min(maxX, pointer.x - rect.left - eagleW * 0.5)
+      );
+      liveEagle.targetX = desiredX;
+
+      if (targetReticle) {
+        targetReticle.style.left = `${desiredX + eagleW * 0.5}px`;
+        skyArena.classList.add("has-target");
+      }
+
+      if (Math.abs(liveEagle.targetX - liveEagle.x) > 16) {
+        liveEagle.action = "patrol";
+        liveEagleActor.classList.add("is-patrolling");
+        liveEagleActor.classList.remove("is-diving", "is-flaring", "is-slashing");
+      } else if (now > liveEagle.nextActionAt) {
+        // Reached cursor target: perform an aggressive strike!
+        triggerLiveEagleAction(Math.random() > 0.45 ? "slash" : "flare");
+      }
+    } else if (
+      liveEagle.action !== "patrol" &&
+      now > liveEagle.nextActionAt
+    ) {
+      // Cycle autonomously between aggressive patrol, dive-bomb, wing flare & talon slash
+      const roll = Math.random();
+      if (roll < 0.45) {
+        triggerLiveEagleAction("patrol");
+      } else if (roll < 0.72) {
+        triggerLiveEagleAction("dive");
+      } else if (roll < 0.88) {
+        triggerLiveEagleAction("slash");
+      } else {
+        triggerLiveEagleAction("flare");
+      }
+    }
+
+    if (liveEagle.action === "patrol") {
+      const diff = liveEagle.targetX - liveEagle.x;
+      if (Math.abs(diff) > 4) {
+        liveEagle.direction = diff > 0 ? 1 : -1;
+        liveEagle.x += Math.sign(diff) * Math.min(Math.abs(diff), liveEagle.speed);
+        liveEagleActor.classList.add("is-patrolling");
+      } else {
+        liveEagle.x = liveEagle.targetX;
+        const burstActions = ["dive", "flare", "slash"];
+        const chosen =
+          burstActions[Math.floor(Math.random() * burstActions.length)];
+        triggerLiveEagleAction(chosen);
+      }
+    }
+
+    liveEagleActor.style.transform = `translateX(${liveEagle.x.toFixed(1)}px)`;
+    if (liveEagleFlip) {
+      liveEagleFlip.style.transform = `scaleX(${liveEagle.direction})`;
+    }
+    const liveSvg = liveEagleActor.querySelector(".eagle-svg");
+    if (liveSvg) {
+      liveSvg.dataset.facing = String(liveEagle.direction);
+    }
+  }
+
   // ========================================================================
-  // 5. POINTER / TOUCH GAZE TRACKING & 3D EDITORIAL FRAME TILT
+  // 4. VIEW SWITCHING (Page 1 <-> Page 2)
   // ========================================================================
-  function updatePointer(clientX, clientY) {
+  function showAboutView() {
+    homeView.classList.remove("active");
+    homeView.setAttribute("aria-hidden", "true");
+
+    aboutView.classList.add("active");
+    aboutView.setAttribute("aria-hidden", "false");
+
+    if (skyArena && liveEagleActor) {
+      const arenaW = skyArena.clientWidth || 340;
+      const eagleW = liveEagleActor.offsetWidth || 96;
+      liveEagle.x = 12;
+      liveEagle.direction = 1;
+      liveEagle.targetX = Math.max(24, (arenaW - eagleW) * 0.5);
+      triggerLiveEagleAction("dive");
+    }
+  }
+
+  function showHomeView(replay = false) {
+    aboutView.classList.remove("active");
+    aboutView.setAttribute("aria-hidden", "true");
+    if (skyArena) skyArena.classList.remove("has-target");
+
+    homeView.classList.add("active");
+    homeView.setAttribute("aria-hidden", "false");
+
+    if (replay) {
+      playAggressiveEagleIntro();
+    }
+  }
+
+  if (openAboutBtn) {
+    openAboutBtn.addEventListener("click", showAboutView);
+  }
+
+  if (closeAboutBtn) {
+    closeAboutBtn.addEventListener("click", () => showHomeView(true));
+  }
+
+  // ========================================================================
+  // 5. POINTER / TOUCH TRACKING + 3D CARD TILT + PREDATOR GAZE LOOP
+  // ========================================================================
+  function handlePointer(clientX, clientY) {
     pointer.x = clientX;
     pointer.y = clientY;
     pointer.active = true;
 
-    if (frameEl && window.innerWidth > 640) {
-      const rect = frameEl.getBoundingClientRect();
+    if (cardContainer && window.innerWidth > 640) {
+      const rect = cardContainer.getBoundingClientRect();
       const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
       const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
 
-      frameTilt.targetY = (relX - 0.5) * 4.6;
-      frameTilt.targetX = (0.5 - relY) * 4.6;
-      frameTilt.sheenX = relX * 100;
-      frameTilt.sheenY = relY * 100;
+      cardTilt.targetY = (relX - 0.5) * 4.8;
+      cardTilt.targetX = (0.5 - relY) * 4.8;
+      cardTilt.glareX = relX * 100;
+      cardTilt.glareY = relY * 100;
+    }
+
+    if (aboutView.classList.contains("active") && skyArena) {
+      const rect = skyArena.getBoundingClientRect();
+      const inside =
+        clientX >= rect.left - 30 &&
+        clientX <= rect.right + 30 &&
+        clientY >= rect.top - 50 &&
+        clientY <= rect.bottom + 90;
+
+      pointer.inArena = inside;
+      if (!inside) {
+        skyArena.classList.remove("has-target");
+      }
     }
   }
 
   window.addEventListener(
     "pointermove",
-    (e) => updatePointer(e.clientX, e.clientY),
+    (e) => handlePointer(e.clientX, e.clientY),
     { passive: true }
   );
 
@@ -381,7 +445,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "touchmove",
     (e) => {
       if (e.touches && e.touches[0]) {
-        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+        handlePointer(e.touches[0].clientX, e.touches[0].clientY);
       }
     },
     { passive: true }
@@ -389,32 +453,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("mouseleave", () => {
     pointer.active = false;
-    frameTilt.targetX = 0;
-    frameTilt.targetY = 0;
+    pointer.inArena = false;
+    cardTilt.targetX = 0;
+    cardTilt.targetY = 0;
+    if (skyArena) skyArena.classList.remove("has-target");
   });
 
-  function animateLoop() {
+  function animateLoop(now) {
     renderLiveBackground();
 
-    if (frameEl) {
-      frameTilt.currentX += (frameTilt.targetX - frameTilt.currentX) * 0.08;
-      frameTilt.currentY += (frameTilt.targetY - frameTilt.currentY) * 0.08;
-      frameEl.style.setProperty("--tilt-x", `${frameTilt.currentX.toFixed(2)}deg`);
-      frameEl.style.setProperty("--tilt-y", `${frameTilt.currentY.toFixed(2)}deg`);
-      frameEl.style.setProperty("--sheen-x", `${frameTilt.sheenX.toFixed(1)}%`);
-      frameEl.style.setProperty("--sheen-y", `${frameTilt.sheenY.toFixed(1)}%`);
+    if (cardContainer) {
+      cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
+      cardTilt.currentY += (cardTilt.targetY - cardTilt.currentY) * 0.08;
+      cardContainer.style.setProperty("--tilt-x", `${cardTilt.currentX.toFixed(2)}deg`);
+      cardContainer.style.setProperty("--tilt-y", `${cardTilt.currentY.toFixed(2)}deg`);
+      cardContainer.style.setProperty("--glare-x", `${cardTilt.glareX.toFixed(1)}%`);
+      cardContainer.style.setProperty("--glare-y", `${cardTilt.glareY.toFixed(1)}%`);
     }
 
-    if (owlSvg) {
+    stepAboutLiveEagle(now);
+
+    eagleTrackers.forEach((tracker) => {
+      const isVisible =
+        (tracker.id === "home" &&
+          homeView.classList.contains("active") &&
+          homeEagleReady) ||
+        (tracker.id === "about" && aboutView.classList.contains("active"));
+
       let targetHeadX = 0;
       let targetHeadY = 0;
       let targetHeadRot = 0;
       let targetEyeX = 0;
       let targetEyeY = 0;
 
-      if (pointer.active) {
-        const rect = owlSvg.getBoundingClientRect();
-        const anchorX = rect.left + rect.width * 0.5;
+      if (pointer.active && isVisible) {
+        const rect = tracker.svg.getBoundingClientRect();
+        const facing = Number(tracker.svg.dataset.facing || "1");
+        const anchorX =
+          facing === 1
+            ? rect.left + rect.width * 0.68
+            : rect.left + rect.width * 0.32;
         const anchorY = rect.top + rect.height * 0.4;
 
         const dx = pointer.x - anchorX;
@@ -423,29 +501,29 @@ document.addEventListener("DOMContentLoaded", () => {
         const reach = Math.min(distance / 280, 1);
         const angle = Math.atan2(dy, dx);
 
-        const normX = Math.cos(angle) * reach;
+        const normX = Math.cos(angle) * reach * facing;
         const normY = Math.sin(angle) * reach;
 
-        targetHeadX = normX * 2.3;
-        targetHeadY = normY * 1.8;
-        targetHeadRot = normX * 7 + normY * 3;
+        targetHeadX = normX * 2.5;
+        targetHeadY = normY * 1.9;
+        targetHeadRot = normY * 10 + normX * 3.5;
 
-        targetEyeX = normX * 2.2;
+        targetEyeX = normX * 2.3;
         targetEyeY = normY * 1.8;
       }
 
-      owlGaze.headX += (targetHeadX - owlGaze.headX) * 0.11;
-      owlGaze.headY += (targetHeadY - owlGaze.headY) * 0.11;
-      owlGaze.headRot += (targetHeadRot - owlGaze.headRot) * 0.11;
-      owlGaze.eyeX += (targetEyeX - owlGaze.eyeX) * 0.15;
-      owlGaze.eyeY += (targetEyeY - owlGaze.eyeY) * 0.15;
+      tracker.headX += (targetHeadX - tracker.headX) * 0.12;
+      tracker.headY += (targetHeadY - tracker.headY) * 0.12;
+      tracker.headRot += (targetHeadRot - tracker.headRot) * 0.12;
+      tracker.eyeX += (targetEyeX - tracker.eyeX) * 0.16;
+      tracker.eyeY += (targetEyeY - tracker.eyeY) * 0.16;
 
-      owlSvg.style.setProperty("--head-x", `${owlGaze.headX.toFixed(2)}px`);
-      owlSvg.style.setProperty("--head-y", `${owlGaze.headY.toFixed(2)}px`);
-      owlSvg.style.setProperty("--head-rot", `${owlGaze.headRot.toFixed(2)}deg`);
-      owlSvg.style.setProperty("--eye-x", `${owlGaze.eyeX.toFixed(2)}px`);
-      owlSvg.style.setProperty("--eye-y", `${owlGaze.eyeY.toFixed(2)}px`);
-    }
+      tracker.svg.style.setProperty("--head-x", `${tracker.headX.toFixed(2)}px`);
+      tracker.svg.style.setProperty("--head-y", `${tracker.headY.toFixed(2)}px`);
+      tracker.svg.style.setProperty("--head-rot", `${tracker.headRot.toFixed(2)}deg`);
+      tracker.svg.style.setProperty("--eye-x", `${tracker.eyeX.toFixed(2)}px`);
+      tracker.svg.style.setProperty("--eye-y", `${tracker.eyeY.toFixed(2)}px`);
+    });
 
     requestAnimationFrame(animateLoop);
   }
@@ -453,9 +531,9 @@ document.addEventListener("DOMContentLoaded", () => {
   requestAnimationFrame(animateLoop);
 
   // ========================================================================
-  // 6. THEME PERSISTENCE (Obsidian Noir <-> Warm Ivory)
+  // 6. DARK / LIGHT THEME PERSISTENCE
   // ========================================================================
-  const savedTheme = localStorage.getItem("smile-editorial-theme");
+  const savedTheme = localStorage.getItem("smile-theme");
   if (savedTheme === "light") {
     body.classList.add("light-theme");
   }
@@ -463,10 +541,10 @@ document.addEventListener("DOMContentLoaded", () => {
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener("click", () => {
       body.classList.toggle("light-theme");
-      const activeTheme = body.classList.contains("light-theme")
+      const currentTheme = body.classList.contains("light-theme")
         ? "light"
         : "dark";
-      localStorage.setItem("smile-editorial-theme", activeTheme);
+      localStorage.setItem("smile-theme", currentTheme);
     });
   }
 });
