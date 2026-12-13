@@ -2,8 +2,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
   const cardContainer = document.querySelector(".main__container");
   const heroStage = document.querySelector(".hero-stage");
-  const foxStage = document.querySelector(".fox-stage");
   const homeFoxRunner = document.querySelector(".fox-runner");
+  const homeFoxSentinel = document.querySelector(".fox-sentinel");
   const homeView = document.querySelector(".home-view");
   const aboutView = document.querySelector(".about");
   const openAboutBtn = document.querySelector(".button:not(.remove)");
@@ -11,23 +11,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const themeToggleBtn = document.querySelector(".theme-toggle");
   const brandReplayBtn = document.querySelector(".nav-brand");
 
-  // Interactive Mini-Terminal Elements
-  const termBadgeBtn = document.querySelector(".terminal-badge");
-  const miniTerminal = document.getElementById("mini-terminal");
-  const termOutput = document.querySelector(".terminal-output");
-  const termForm = document.querySelector(".terminal-form");
-  const termInput = document.getElementById("terminal-input");
-
   // Role-Reactive Emote Elements
   const neonRoles = document.querySelectorAll(".neon-role[data-emote]");
 
-  // Page 2 Live Walking & Playing Fox Elements
+  // Page 2 Dual Live Foxes Elements
   const aboutArena = document.querySelector(".about-play-arena");
-  const aboutFoxActor = document.querySelector(".about-fox-actor");
-  const aboutFoxFlip = aboutFoxActor
-    ? aboutFoxActor.querySelector(".fox-flip")
-    : null;
   const arenaOrb = document.querySelector(".arena-toy-orb");
+  const aboutFoxOneEl = document.querySelector(".about-fox--one");
+  const aboutFoxTwoEl = document.querySelector(".about-fox--two");
 
   // Global Pointer & 3D Tilt State
   const pointer = {
@@ -50,15 +41,33 @@ document.addEventListener("DOMContentLoaded", () => {
   let introTimer = null;
   let surgeTimer = null;
 
-  // Live Autonomous + Interactive State for Second Page Fox
-  const liveFox = {
-    x: 160,
-    targetX: 220,
-    direction: 1,
-    mode: "walk",
-    modeTimer: 0,
-    speed: 1.45,
-  };
+  // Two Live Autonomous + Interactive Foxes on Page 2
+  const liveFoxes = [
+    {
+      id: "about-one",
+      el: aboutFoxOneEl,
+      flipEl: aboutFoxOneEl ? aboutFoxOneEl.querySelector(".fox-flip") : null,
+      x: 40,
+      targetX: 160,
+      direction: 1,
+      mode: "walk",
+      modeTimer: 0,
+      speed: 1.45,
+      offsetBias: -36,
+    },
+    {
+      id: "about-two",
+      el: aboutFoxTwoEl,
+      flipEl: aboutFoxTwoEl ? aboutFoxTwoEl.querySelector(".fox-flip") : null,
+      x: 240,
+      targetX: 110,
+      direction: -1,
+      mode: "walk",
+      modeTimer: 600,
+      speed: 1.25,
+      offsetBias: 38,
+    },
+  ];
 
   const foxTrackers = Array.from(
     document.querySelectorAll(".fox-companion[data-fox-tracker]")
@@ -87,6 +96,12 @@ document.addEventListener("DOMContentLoaded", () => {
     homeFoxReady = false;
     clearTimeout(introTimer);
 
+    if (homeFoxRunner) {
+      homeFoxRunner.classList.remove("is-perched");
+      const runnerSvg = homeFoxRunner.querySelector(".fox-companion");
+      if (runnerSvg) runnerSvg.dataset.facing = "1";
+    }
+
     heroStage.classList.remove("is-playing");
     homeView.classList.remove("is-revealed");
 
@@ -98,28 +113,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     introTimer = setTimeout(() => {
       homeFoxReady = true;
-    }, 1050);
+      if (homeFoxRunner) {
+        homeFoxRunner.classList.add("is-perched");
+        const runnerSvg = homeFoxRunner.querySelector(".fox-companion");
+        if (runnerSvg) runnerSvg.dataset.facing = "-1";
+      }
+    }, 1060);
   }
 
   playFoxIntro();
-
-  // Trigger Fox Backflip Trick (from terminal command `fox --trick`)
-  function triggerFoxBackflip() {
-    if (!homeFoxRunner) return;
-    homeFoxRunner.classList.remove("is-tricking");
-    if (foxStage) foxStage.classList.remove("is-trick-wave");
-
-    void homeFoxRunner.offsetWidth;
-
-    homeFoxRunner.classList.add("is-tricking");
-    if (foxStage) foxStage.classList.add("is-trick-wave");
-    triggerGridSurge(950);
-
-    setTimeout(() => {
-      homeFoxRunner.classList.remove("is-tricking");
-      if (foxStage) foxStage.classList.remove("is-trick-wave");
-    }, 900);
-  }
 
   // 2. Role-Reactive Fox Emotes on Page 1
   neonRoles.forEach((role) => {
@@ -140,143 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
     role.addEventListener("blur", clearEmote);
   });
 
-  // 3. Interactive `root@emil` Mini-Terminal
-  const cmdHistory = [];
-  let historyIndex = -1;
-
-  function appendTerminalLine(html, className = "") {
-    if (!termOutput) return;
-    const div = document.createElement("div");
-    div.className = `term-line ${className}`.trim();
-    div.innerHTML = html;
-    termOutput.appendChild(div);
-    termOutput.scrollTop = termOutput.scrollHeight;
-  }
-
-  function toggleTerminal(forceOpen) {
-    if (!miniTerminal || !termBadgeBtn) return;
-    const willOpen =
-      typeof forceOpen === "boolean" ? forceOpen : miniTerminal.hidden;
-
-    miniTerminal.hidden = !willOpen;
-    termBadgeBtn.setAttribute("aria-expanded", String(willOpen));
-
-    if (willOpen && termInput) {
-      setTimeout(() => termInput.focus(), 40);
-    }
-  }
-
-  if (termBadgeBtn) {
-    termBadgeBtn.addEventListener("click", () => toggleTerminal());
-  }
-
-  document.addEventListener("keydown", (e) => {
-    if (
-      e.key === "/" &&
-      homeView.classList.contains("active") &&
-      document.activeElement !== termInput
-    ) {
-      e.preventDefault();
-      toggleTerminal(true);
-    }
-  });
-
-  function runTerminalCommand(raw) {
-    const trimmed = raw.trim();
-    if (!trimmed) return;
-
-    cmdHistory.push(trimmed);
-    historyIndex = cmdHistory.length;
-
-    const safeInput = trimmed
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-    appendTerminalLine(`root@emil:~$ ${safeInput}`, "term-line--user");
-
-    const cmd = trimmed.toLowerCase();
-
-    switch (cmd) {
-      case "help":
-        appendTerminalLine(
-          `Commands: <span class="term-cmd">whoami</span>, <span class="term-cmd">ventures</span>, <span class="term-cmd">author</span>, <span class="term-cmd">security</span>, <span class="term-cmd">fox --trick</span>, <span class="term-cmd">about</span>, <span class="term-cmd">theme</span>, <span class="term-cmd">clear</span>`
-        );
-        break;
-      case "whoami":
-        appendTerminalLine(
-          "Emil Benz Mathew — Entrepreneur, Author, Cyber Security Enthusiast & IT Nerd."
-        );
-        break;
-      case "ventures":
-        appendTerminalLine(
-          "Entrepreneurship: Leading digital growth communities & scalable modern business initiatives."
-        );
-        break;
-      case "author":
-        appendTerminalLine(
-          "Author: Writing concise, high-impact frameworks on mindset, strategy & tech."
-        );
-        break;
-      case "security":
-        appendTerminalLine(
-          "Cyber Security: Focused on system hardening, digital defense & clean architecture."
-        );
-        break;
-      case "fox --trick":
-      case "fox":
-        appendTerminalLine("Executing acrobatic fox protocol...");
-        triggerFoxBackflip();
-        break;
-      case "about":
-        appendTerminalLine("Switching to About view...");
-        setTimeout(() => showAboutView(), 280);
-        break;
-      case "theme":
-        toggleTheme();
-        appendTerminalLine(
-          `Theme switched to ${
-            body.classList.contains("light-theme") ? "light" : "dark"
-          } mode.`
-        );
-        break;
-      case "clear":
-        if (termOutput) termOutput.innerHTML = "";
-        break;
-      default:
-        appendTerminalLine(
-          `Command not found: ${safeInput}. Type <span class="term-cmd">help</span>.`
-        );
-    }
-  }
-
-  if (termForm && termInput) {
-    termForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      runTerminalCommand(termInput.value);
-      termInput.value = "";
-    });
-
-    termInput.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowUp") {
-        e.preventDefault();
-        if (historyIndex > 0) {
-          historyIndex--;
-          termInput.value = cmdHistory[historyIndex];
-        }
-      } else if (e.key === "ArrowDown") {
-        e.preventDefault();
-        if (historyIndex < cmdHistory.length - 1) {
-          historyIndex++;
-          termInput.value = cmdHistory[historyIndex];
-        } else {
-          historyIndex = cmdHistory.length;
-          termInput.value = "";
-        }
-      }
-    });
-  }
-
-  // 4. Desktop Mouse + Mobile Touch Pointer Tracking
+  // 3. Desktop Mouse + Mobile Touch Pointer Tracking
   function handlePointerCoords(clientX, clientY) {
     pointer.x = clientX;
     pointer.y = clientY;
@@ -360,72 +226,83 @@ document.addEventListener("DOMContentLoaded", () => {
     cardTilt.targetY = 0;
   });
 
-  // 5. Second Page Live Fox Behavior Loop (Walking & Playing to the Screen)
-  function pickNewArenaWaypoint(maxWalkX) {
-    const minX = 16;
+  // 4. Second Page Dual Live Foxes Behavior Loop
+  function pickNewArenaWaypoint(foxObj, maxWalkX) {
+    const minX = 12;
     const span = Math.max(40, maxWalkX - minX);
     let nextX = minX + Math.random() * span;
-    if (Math.abs(nextX - liveFox.x) < 65) {
-      nextX = liveFox.x > maxWalkX * 0.5 ? minX + 20 : maxWalkX - 20;
+    if (Math.abs(nextX - foxObj.x) < 60) {
+      nextX = foxObj.x > maxWalkX * 0.5 ? minX + 18 : maxWalkX - 18;
     }
-    liveFox.targetX = Math.max(minX, Math.min(maxWalkX, nextX));
-    liveFox.mode = "walk";
+    foxObj.targetX = Math.max(minX, Math.min(maxWalkX, nextX));
+    foxObj.mode = "walk";
   }
 
-  function stepAboutLiveFox(now) {
-    if (!aboutView.classList.contains("active") || !aboutArena || !aboutFoxActor) {
+  function stepAboutLiveFoxes(now) {
+    if (!aboutView.classList.contains("active") || !aboutArena) {
       return;
     }
 
     const arenaWidth = aboutArena.clientWidth || 320;
-    const foxWidth = aboutFoxActor.offsetWidth || 68;
-    const maxWalkX = Math.max(24, arenaWidth - foxWidth - 16);
 
-    if (pointer.active && pointer.inAbout) {
-      const rect = aboutArena.getBoundingClientRect();
-      const desiredX = Math.max(
-        16,
-        Math.min(maxWalkX, pointer.x - rect.left - foxWidth * 0.5)
-      );
-      liveFox.targetX = desiredX;
+    liveFoxes.forEach((foxObj) => {
+      if (!foxObj.el) return;
+      const foxWidth = foxObj.el.offsetWidth || 68;
+      const maxWalkX = Math.max(20, arenaWidth - foxWidth - 12);
 
-      if (Math.abs(liveFox.targetX - liveFox.x) > 14) {
-        liveFox.mode = "walk";
-      } else {
-        liveFox.mode = "play-screen";
+      if (pointer.active && pointer.inAbout) {
+        const rect = aboutArena.getBoundingClientRect();
+        const desiredX = Math.max(
+          12,
+          Math.min(
+            maxWalkX,
+            pointer.x - rect.left - foxWidth * 0.5 + foxObj.offsetBias
+          )
+        );
+        foxObj.targetX = desiredX;
+
+        if (Math.abs(foxObj.targetX - foxObj.x) > 14) {
+          foxObj.mode = "walk";
+        } else {
+          foxObj.mode = "play-screen";
+        }
+      } else if (foxObj.mode === "play-screen" && now > foxObj.modeTimer) {
+        pickNewArenaWaypoint(foxObj, maxWalkX);
       }
-    } else if (liveFox.mode === "play-screen" && now > liveFox.modeTimer) {
-      pickNewArenaWaypoint(maxWalkX);
-    }
 
-    if (liveFox.mode === "walk") {
-      const diff = liveFox.targetX - liveFox.x;
-      if (Math.abs(diff) > 3) {
-        liveFox.direction = diff > 0 ? 1 : -1;
-        liveFox.x += Math.sign(diff) * Math.min(Math.abs(diff), liveFox.speed);
+      if (foxObj.mode === "walk") {
+        const diff = foxObj.targetX - foxObj.x;
+        if (Math.abs(diff) > 3) {
+          foxObj.direction = diff > 0 ? 1 : -1;
+          foxObj.x += Math.sign(diff) * Math.min(Math.abs(diff), foxObj.speed);
 
-        aboutFoxActor.classList.add("is-walking");
-        aboutFoxActor.classList.remove("is-playing-screen");
+          foxObj.el.classList.add("is-walking");
+          foxObj.el.classList.remove("is-playing-screen");
+        } else {
+          foxObj.x = foxObj.targetX;
+          foxObj.mode = "play-screen";
+          foxObj.modeTimer = now + 2200 + Math.random() * 1500;
+
+          foxObj.el.classList.remove("is-walking");
+          foxObj.el.classList.add("is-playing-screen");
+        }
       } else {
-        liveFox.x = liveFox.targetX;
-        liveFox.mode = "play-screen";
-        liveFox.modeTimer = now + 2400 + Math.random() * 1400;
-
-        aboutFoxActor.classList.remove("is-walking");
-        aboutFoxActor.classList.add("is-playing-screen");
+        foxObj.el.classList.remove("is-walking");
+        foxObj.el.classList.add("is-playing-screen");
       }
-    } else {
-      aboutFoxActor.classList.remove("is-walking");
-      aboutFoxActor.classList.add("is-playing-screen");
-    }
 
-    aboutFoxActor.style.transform = `translateX(${liveFox.x.toFixed(1)}px)`;
-    if (aboutFoxFlip) {
-      aboutFoxFlip.style.transform = `scaleX(${liveFox.direction})`;
-    }
+      foxObj.el.style.transform = `translateX(${foxObj.x.toFixed(1)}px)`;
+      if (foxObj.flipEl) {
+        foxObj.flipEl.style.transform = `scaleX(${foxObj.direction})`;
+      }
+      const svgEl = foxObj.el.querySelector(".fox-companion");
+      if (svgEl) {
+        svgEl.dataset.facing = String(foxObj.direction);
+      }
+    });
   }
 
-  // 6. Unified Animation Frame Loop
+  // 5. Unified Animation Frame Loop
   function animateFrame(now) {
     if (cardContainer) {
       cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
@@ -448,14 +325,15 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     }
 
-    stepAboutLiveFox(now);
+    stepAboutLiveFoxes(now);
 
     foxTrackers.forEach((tracker) => {
+      const isHomeTracker = tracker.id.startsWith("home");
       const isVisible =
-        (tracker.id === "home" &&
+        (isHomeTracker &&
           homeView.classList.contains("active") &&
           homeFoxReady) ||
-        (tracker.id === "about" && aboutView.classList.contains("active"));
+        (!isHomeTracker && aboutView.classList.contains("active"));
 
       let targetHeadX = 0;
       let targetHeadY = 0;
@@ -465,7 +343,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (pointer.active && isVisible) {
         const rect = tracker.svg.getBoundingClientRect();
-        const facing = tracker.id === "about" ? liveFox.direction : 1;
+        const facing = Number(tracker.svg.dataset.facing || "1");
 
         const headAnchorX =
           facing === 1
@@ -512,23 +390,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   requestAnimationFrame(animateFrame);
 
-  // 7. Playful Pounce when Clicking/Tapping Either Fox
+  // 6. Playful Pounce when Clicking/Tapping Any Stylish Fox
   document
-    .querySelectorAll(".fox-runner, .about-fox-actor")
+    .querySelectorAll(".fox-runner, .fox-sentinel, .about-fox-actor")
     .forEach((foxEl) => {
       foxEl.addEventListener("click", () => {
         foxEl.classList.remove("is-excited");
         void foxEl.offsetWidth;
         foxEl.classList.add("is-excited");
 
-        if (foxEl === aboutFoxActor) {
-          liveFox.mode = "play-screen";
-          liveFox.modeTimer = performance.now() + 2600;
+        const matchedLive = liveFoxes.find((f) => f.el === foxEl);
+        if (matchedLive) {
+          matchedLive.mode = "play-screen";
+          matchedLive.modeTimer = performance.now() + 2600;
         }
       });
     });
 
-  // Replay aggressive entrance when clicking `root@emil:~#`
+  // Replay entrance when clicking `root@emil:~#`
   if (brandReplayBtn) {
     brandReplayBtn.addEventListener("click", () => {
       if (!homeView.classList.contains("active")) {
@@ -539,7 +418,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 8. View Switching (Page 1 <-> Page 2)
+  // 7. View Switching (Page 1 <-> Page 2)
   function showAboutView() {
     homeView.classList.remove("active");
     homeView.setAttribute("aria-hidden", "true");
@@ -547,13 +426,22 @@ document.addEventListener("DOMContentLoaded", () => {
     aboutView.classList.add("active");
     aboutView.setAttribute("aria-hidden", "false");
 
-    if (aboutArena && aboutFoxActor) {
+    if (aboutArena) {
       const arenaWidth = aboutArena.clientWidth || 320;
-      const foxWidth = aboutFoxActor.offsetWidth || 68;
-      liveFox.x = 12;
-      liveFox.direction = 1;
-      liveFox.targetX = Math.max(30, (arenaWidth - foxWidth) * 0.5);
-      liveFox.mode = "walk";
+      if (liveFoxes[0] && liveFoxes[0].el) {
+        const w1 = liveFoxes[0].el.offsetWidth || 68;
+        liveFoxes[0].x = 12;
+        liveFoxes[0].direction = 1;
+        liveFoxes[0].targetX = Math.max(24, (arenaWidth - w1) * 0.34);
+        liveFoxes[0].mode = "walk";
+      }
+      if (liveFoxes[1] && liveFoxes[1].el) {
+        const w2 = liveFoxes[1].el.offsetWidth || 68;
+        liveFoxes[1].x = Math.max(24, arenaWidth - w2 - 12);
+        liveFoxes[1].direction = -1;
+        liveFoxes[1].targetX = Math.max(24, (arenaWidth - w2) * 0.66);
+        liveFoxes[1].mode = "walk";
+      }
     }
   }
 
@@ -578,7 +466,7 @@ document.addEventListener("DOMContentLoaded", () => {
     closeAboutBtn.addEventListener("click", () => showHomeView(true));
   }
 
-  // 9. Dark / Light Theme Persistence
+  // 8. Dark / Light Theme Persistence
   function toggleTheme() {
     body.classList.toggle("light-theme");
     const currentTheme = body.classList.contains("light-theme")
