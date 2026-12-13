@@ -35,11 +35,11 @@ a {
 #main.light .para p {
     background: linear-gradient(
         90deg,
-        #222222 0%,
-        #222222 35%,
-        rgb(24, 175, 40) 50%,
-        #222222 65%,
-        #222222 100%
+        #555555 0%,
+        #555555 36%,
+        #000000 50%,
+        #555555 64%,
+        #555555 100%
     );
     background-size: 220% auto;
     -webkit-background-clip: text;
@@ -249,7 +249,7 @@ i.fa {
     fill: #a9a9b3;
 }
 
-/* Bio line: Perfect Screen Fit + Slow Neon Green Motion Loop */
+/* Bio line: Perfect Screen Fit + Slow White Motion Loop */
 .para {
     width: 100%;
     max-width: 720px;
@@ -271,20 +271,19 @@ i.fa {
 
     background: linear-gradient(
         90deg,
-        #a9a9b3 0%,
-        #a9a9b3 35%,
-        rgb(32, 255, 51) 48%,
-        chartreuse 52%,
-        #a9a9b3 65%,
-        #a9a9b3 100%
+        #8c8c96 0%,
+        #8c8c96 36%,
+        #ffffff 50%,
+        #8c8c96 64%,
+        #8c8c96 100%
     );
     background-size: 220% auto;
     color: #a9a9b3;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: neonSweep 6.5s linear infinite;
-    filter: drop-shadow(0 0 6px rgba(127, 255, 0, 0.25));
+    animation: neonSweep 11s linear infinite;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.3));
 }
 
 .body a.button {
