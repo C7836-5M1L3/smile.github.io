@@ -1,25 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
-  const cardContainer = document.querySelector(".main__container");
   const heroStage = document.querySelector(".hero-stage");
-  const foxStage = document.querySelector(".fox-stage");
-  const homeFoxRunner = document.querySelector(".fox-runner");
   const homeView = document.querySelector(".home-view");
   const aboutView = document.querySelector(".about");
   const openAboutBtn = document.querySelector(".button:not(.remove)");
   const closeAboutBtn = document.querySelector(".button.remove");
   const themeToggleBtn = document.querySelector(".theme-toggle");
   const brandReplayBtn = document.querySelector(".nav-brand");
-
-  // Interactive Mini-Terminal Elements (#1)
-  const termBadgeBtn = document.querySelector(".terminal-badge");
-  const miniTerminal = document.getElementById("mini-terminal");
-  const termOutput = document.querySelector(".terminal-output");
-  const termForm = document.querySelector(".terminal-form");
-  const termInput = document.getElementById("terminal-input");
-
-  // Role-Reactive Emote Elements (#3)
-  const neonRoles = document.querySelectorAll(".neon-role[data-emote]");
 
   // Page 2 Live Walking & Playing Fox Elements
   const aboutArena = document.querySelector(".about-play-arena");
@@ -29,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     : null;
   const arenaOrb = document.querySelector(".arena-toy-orb");
 
-  // Global Pointer & 3D Tilt State (#5)
+  // Global Pointer State
   const pointer = {
     x: window.innerWidth * 0.5,
     y: window.innerHeight * 0.5,
@@ -37,25 +24,15 @@ document.addEventListener("DOMContentLoaded", () => {
     inAbout: false,
   };
 
-  const cardTilt = {
-    currentX: 0,
-    currentY: 0,
-    targetX: 0,
-    targetY: 0,
-    glareX: 50,
-    glareY: 20,
-  };
-
   let homeFoxReady = false;
   let introTimer = null;
-  let surgeTimer = null;
 
   // Live Autonomous + Interactive State for Second Page Fox
   const liveFox = {
     x: 180,
     targetX: 240,
-    direction: 1,
-    mode: "walk",
+    direction: 1, // 1 = right, -1 = left
+    mode: "walk", // "walk" | "play-screen"
     modeTimer: 0,
     speed: 1.45,
   };
@@ -72,14 +49,6 @@ document.addEventListener("DOMContentLoaded", () => {
     eyeY: 0,
   }));
 
-  function triggerGridSurge(duration = 1350) {
-    clearTimeout(surgeTimer);
-    body.classList.add("is-surging");
-    surgeTimer = setTimeout(() => {
-      body.classList.remove("is-surging");
-    }, duration);
-  }
-
   // 1. Trigger Aggressive Fox Dash + "EMIL BENZ MATHEW" Impact Transition
   function playFoxIntro() {
     if (!heroStage || !homeView) return;
@@ -94,7 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     heroStage.classList.add("is-playing");
     homeView.classList.add("is-revealed");
-    triggerGridSurge(1350);
 
     introTimer = setTimeout(() => {
       homeFoxReady = true;
@@ -103,181 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   playFoxIntro();
 
-  // Trigger Fox Backflip Trick (from terminal command `fox --trick`)
-  function triggerFoxBackflip() {
-    if (!homeFoxRunner) return;
-    homeFoxRunner.classList.remove("is-tricking");
-    if (foxStage) foxStage.classList.remove("is-trick-wave");
-
-    void homeFoxRunner.offsetWidth;
-
-    homeFoxRunner.classList.add("is-tricking");
-    if (foxStage) foxStage.classList.add("is-trick-wave");
-    triggerGridSurge(950);
-
-    setTimeout(() => {
-      homeFoxRunner.classList.remove("is-tricking");
-      if (foxStage) foxStage.classList.remove("is-trick-wave");
-    }, 900);
-  }
-
-  // 2. Role-Reactive Fox Emotes on Page 1 (#3)
-  neonRoles.forEach((role) => {
-    const activateEmote = () => {
-      if (!homeFoxRunner || !homeFoxReady) return;
-      homeFoxRunner.dataset.activeEmote = role.dataset.emote;
-      homeFoxRunner.classList.add("has-emote");
-    };
-
-    const clearEmote = () => {
-      if (!homeFoxRunner) return;
-      homeFoxRunner.classList.remove("has-emote");
-    };
-
-    role.addEventListener("mouseenter", activateEmote);
-    role.addEventListener("mouseleave", clearEmote);
-    role.addEventListener("focus", activateEmote);
-    role.addEventListener("blur", clearEmote);
-  });
-
-  // 3. Interactive `root@emil` Mini-Terminal (#1)
-  const cmdHistory = [];
-  let historyIndex = -1;
-
-  function appendTerminalLine(html, className = "") {
-    if (!termOutput) return;
-    const div = document.createElement("div");
-    div.className = `term-line ${className}`.trim();
-    div.innerHTML = html;
-    termOutput.appendChild(div);
-    termOutput.scrollTop = termOutput.scrollHeight;
-  }
-
-  function toggleTerminal(forceOpen) {
-    if (!miniTerminal || !termBadgeBtn) return;
-    const willOpen =
-      typeof forceOpen === "boolean" ? forceOpen : miniTerminal.hidden;
-
-    miniTerminal.hidden = !willOpen;
-    termBadgeBtn.setAttribute("aria-expanded", String(willOpen));
-
-    if (willOpen && termInput) {
-      setTimeout(() => termInput.focus(), 40);
-    }
-  }
-
-  if (termBadgeBtn) {
-    termBadgeBtn.addEventListener("click", () => toggleTerminal());
-  }
-
-  // Keyboard shortcut `/` to open terminal quickly on Page 1
-  document.addEventListener("keydown", (e) => {
-    if (
-      e.key === "/" &&
-      homeView.classList.contains("active") &&
-      document.activeElement !== termInput
-    ) {
-      e.preventDefault();
-      toggleTerminal(true);
-    }
-  });
-
-  function runTerminalCommand(raw) {
-    const trimmed = raw.trim();
-    if (!trimmed) return;
-
-    cmdHistory.push(trimmed);
-    historyIndex = cmdHistory.length;
-
-    const safeInput = trimmed
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-    appendTerminalLine(`root@emil:~$ ${safeInput}`, "term-line--user");
-
-    const cmd = trimmed.toLowerCase();
-
-    switch (cmd) {
-      case "help":
-        appendTerminalLine(
-          `Commands: <span class="term-cmd">whoami</span>, <span class="term-cmd">ventures</span>, <span class="term-cmd">author</span>, <span class="term-cmd">security</span>, <span class="term-cmd">fox --trick</span>, <span class="term-cmd">about</span>, <span class="term-cmd">theme</span>, <span class="term-cmd">clear</span>`
-        );
-        break;
-      case "whoami":
-        appendTerminalLine(
-          "Emil Benz Mathew — Entrepreneur, Author, Cyber Security Enthusiast & IT Nerd."
-        );
-        break;
-      case "ventures":
-        appendTerminalLine(
-          "Entrepreneurship: Leading digital growth communities & scalable modern business initiatives."
-        );
-        break;
-      case "author":
-        appendTerminalLine(
-          "Author: Writing concise, high-impact frameworks on mindset, strategy & tech."
-        );
-        break;
-      case "security":
-        appendTerminalLine(
-          "Cyber Security: Focused on system hardening, digital defense & clean architecture."
-        );
-        break;
-      case "fox --trick":
-      case "fox":
-        appendTerminalLine("Executing acrobatic fox protocol...");
-        triggerFoxBackflip();
-        break;
-      case "about":
-        appendTerminalLine("Switching to About view...");
-        setTimeout(() => showAboutView(), 280);
-        break;
-      case "theme":
-        toggleTheme();
-        appendTerminalLine(
-          `Theme switched to ${
-            body.classList.contains("light-theme") ? "light" : "dark"
-          } mode.`
-        );
-        break;
-      case "clear":
-        if (termOutput) termOutput.innerHTML = "";
-        break;
-      default:
-        appendTerminalLine(
-          `Command not found: ${safeInput}. Type <span class="term-cmd">help</span>.`
-        );
-    }
-  }
-
-  if (termForm && termInput) {
-    termForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      runTerminalCommand(termInput.value);
-      termInput.value = "";
-    });
-
-    termInput.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowUp") {
-        e.preventDefault();
-        if (historyIndex > 0) {
-          historyIndex--;
-          termInput.value = cmdHistory[historyIndex];
-        }
-      } else if (e.key === "ArrowDown") {
-        e.preventDefault();
-        if (historyIndex < cmdHistory.length - 1) {
-          historyIndex++;
-          termInput.value = cmdHistory[historyIndex];
-        } else {
-          historyIndex = cmdHistory.length;
-          termInput.value = "";
-        }
-      }
-    });
-  }
-
-  // 4. Pointer Tracking, 3D Card Tilt (#5) & Arena Interaction
+  // 2. Pointer Tracking & Arena Interaction
   window.addEventListener(
     "pointermove",
     (e) => {
@@ -285,22 +79,6 @@ document.addEventListener("DOMContentLoaded", () => {
       pointer.y = e.clientY;
       pointer.active = true;
 
-      // 3D Glass Card Tilt calculation (#5)
-      if (cardContainer && window.innerWidth > 640) {
-        const rect = cardContainer.getBoundingClientRect();
-        const relX = (e.clientX - rect.left) / rect.width;
-        const relY = (e.clientY - rect.top) / rect.height;
-
-        const clampedX = Math.max(0, Math.min(1, relX));
-        const clampedY = Math.max(0, Math.min(1, relY));
-
-        cardTilt.targetY = (clampedX - 0.5) * 5.2; // ±2.6deg
-        cardTilt.targetX = (0.5 - clampedY) * 5.2;
-        cardTilt.glareX = clampedX * 100;
-        cardTilt.glareY = clampedY * 100;
-      }
-
-      // Page 2 Fox Arena Orb & Cursor Chase
       if (aboutView.classList.contains("active") && aboutArena) {
         const rect = aboutArena.getBoundingClientRect();
         const isNearArena =
@@ -329,19 +107,15 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("mouseleave", () => {
     pointer.active = false;
     pointer.inAbout = false;
-    cardTilt.targetX = 0;
-    cardTilt.targetY = 0;
     if (aboutArena) aboutArena.classList.remove("has-orb");
   });
 
   window.addEventListener("blur", () => {
     pointer.active = false;
     pointer.inAbout = false;
-    cardTilt.targetX = 0;
-    cardTilt.targetY = 0;
   });
 
-  // 5. Second Page Live Fox Behavior Loop (Walking & Playing to the Screen)
+  // 3. Second Page Live Fox Behavior Loop (Walking & Playing to the Screen)
   function pickNewArenaWaypoint(maxWalkX) {
     const minX = 16;
     const span = Math.max(40, maxWalkX - minX);
@@ -362,6 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const foxWidth = aboutFoxActor.offsetWidth || 82;
     const maxWalkX = Math.max(24, arenaWidth - foxWidth - 16);
 
+    // If user moves cursor near the About arena, fox playfully chases it!
     if (pointer.active && pointer.inAbout) {
       const rect = aboutArena.getBoundingClientRect();
       const desiredX = Math.max(
@@ -388,6 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
         aboutFoxActor.classList.add("is-walking");
         aboutFoxActor.classList.remove("is-playing-screen");
       } else {
+        // Reached destination: step toward the screen and play!
         liveFox.x = liveFox.targetX;
         liveFox.mode = "play-screen";
         liveFox.modeTimer = now + 2400 + Math.random() * 1400;
@@ -406,30 +182,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 6. Unified Animation Frame Loop (3D Tilt + Live Fox + Head/Eye Gaze)
+  // 4. Unified Animation Frame Loop (Live Movement + Head/Eye Cursor Gaze)
   function animateFrame(now) {
-    // Smooth 3D card tilt interpolation (#5)
-    if (cardContainer) {
-      cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
-      cardTilt.currentY += (cardTilt.targetY - cardTilt.currentY) * 0.08;
-      cardContainer.style.setProperty(
-        "--tilt-x",
-        `${cardTilt.currentX.toFixed(2)}deg`
-      );
-      cardContainer.style.setProperty(
-        "--tilt-y",
-        `${cardTilt.currentY.toFixed(2)}deg`
-      );
-      cardContainer.style.setProperty(
-        "--glare-x",
-        `${cardTilt.glareX.toFixed(1)}%`
-      );
-      cardContainer.style.setProperty(
-        "--glare-y",
-        `${cardTilt.glareY.toFixed(1)}%`
-      );
-    }
-
     stepAboutLiveFox(now);
 
     foxTrackers.forEach((tracker) => {
@@ -461,6 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const reach = Math.min(distance / 280, 1);
         const angle = Math.atan2(dy, dx);
 
+        // Mirror horizontal vector when the Page 2 fox walks left
         const normX = Math.cos(angle) * reach * facing;
         const normY = Math.sin(angle) * reach;
 
@@ -494,7 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   requestAnimationFrame(animateFrame);
 
-  // 7. Playful Pounce when Clicking Either Fox
+  // 5. Playful Pounce when Clicking Either Fox
   document
     .querySelectorAll(".fox-runner, .about-fox-actor")
     .forEach((foxEl) => {
@@ -521,7 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 8. View Switching (Page 1 <-> Page 2)
+  // 6. View Switching (Page 1 <-> Page 2)
   function showAboutView() {
     homeView.classList.remove("active");
     homeView.setAttribute("aria-hidden", "true");
@@ -529,6 +284,7 @@ document.addEventListener("DOMContentLoaded", () => {
     aboutView.classList.add("active");
     aboutView.setAttribute("aria-hidden", "false");
 
+    // Start the second-page fox walking in from the left edge
     if (aboutArena && aboutFoxActor) {
       const arenaWidth = aboutArena.clientWidth || 440;
       const foxWidth = aboutFoxActor.offsetWidth || 82;
@@ -560,21 +316,19 @@ document.addEventListener("DOMContentLoaded", () => {
     closeAboutBtn.addEventListener("click", () => showHomeView(true));
   }
 
-  // 9. Dark / Light Theme Persistence
-  function toggleTheme() {
-    body.classList.toggle("light-theme");
-    const currentTheme = body.classList.contains("light-theme")
-      ? "light"
-      : "dark";
-    localStorage.setItem("smile-theme", currentTheme);
-  }
-
+  // 7. Dark / Light Theme Persistence
   const savedTheme = localStorage.getItem("smile-theme");
   if (savedTheme === "light") {
     body.classList.add("light-theme");
   }
 
   if (themeToggleBtn) {
-    themeToggleBtn.addEventListener("click", toggleTheme);
+    themeToggleBtn.addEventListener("click", () => {
+      body.classList.toggle("light-theme");
+      const currentTheme = body.classList.contains("light-theme")
+        ? "light"
+        : "dark";
+      localStorage.setItem("smile-theme", currentTheme);
+    });
   }
 });
