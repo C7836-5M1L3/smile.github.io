@@ -1,85 +1,100 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
-*{
+
+* {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
 }
-body{
+
+body {
     font-size: 18px;
     color: #a9a9b3;
     font-family: 'Poppins', sans-serif;
     overflow: hidden;
 }
-a{
+
+a {
     text-decoration: none;
 }
-/* dark mode */
-#main.light{
+
+/* light mode */
+#main.light {
     background: rgba(255, 255, 255, 0.432);
     color: black;
 }
-#main.light .header{
+
+#main.light .header {
     background: rgb(235, 235, 235);
 }
-#main.light .change{
+
+#main.light .change {
     fill: black;
 }
 
-/* end dark mode */
+#main.light .para p {
+    background: linear-gradient(
+        90deg,
+        #222222 0%,
+        #222222 35%,
+        rgb(24, 175, 40) 50%,
+        #222222 65%,
+        #222222 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: none;
+}
+/* end light mode */
+
 /* main section */
-#main{
+#main {
     width: 100%;
     height: 100vh;
     background-color: #292A2D;
-
-
 }
-.main__container{
+
+.main__container {
     margin: 0 auto;
     width: 100%;
     height: 100vh;
 }
+
 /* nav */
-.header{
+.header {
     width: 100%;
     height: 10vh;
     background-color: #272729;
 }
-nav{
+
+nav {
     margin: 0 auto;
     width: 60%;
     padding: 3vh;
 }
-nav img{
+
+nav img {
     float: right;
     width: 30px;
 }
-.logotext{
+
+.logotext {
     letter-spacing: .1em;
     font-size: 15px;
     font-weight: 900;
 }
-.logotext::after{
+
+.logotext::after {
     margin-left: 2px;
     content: '_';
     background: rgb(32, 255, 51);
     animation: blink .5s infinite alternate;
     -webkit-animation: blink .5s infinite alternate;
 }
-.logotext.open::after{
-    content: 'about';
-    font-family: 'Courier New', Courier, monospace;
-    border-bottom: 1px solid red;
-    background: transparent;
-    animation: none;
-    -webkit-animation: none;
-}
 
-
-
-}
-.logotext.open::after{
+.logotext.open::after {
     content: 'whoami';
     font-family: 'Courier New', Courier, monospace;
     border-bottom: 1px solid red;
@@ -88,27 +103,27 @@ nav img{
     -webkit-animation: none;
 }
 
-
-
-.name h1{
+.name h1 {
     font-size: 35px;
 }
-.dark{
+
+.dark {
     cursor: pointer;
 }
 /* end nav */
+
 /* body */
-#tabs{
+#tabs {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 100vh;
+    height: 90vh;
     width: 100%;
-
 }
 
-.body{
+.body {
     margin: 0 auto;
+    width: 100%;
     position: absolute;
     display: flex;
     align-items: center;
@@ -126,191 +141,260 @@ nav img{
     -ms-transition: all 1s ease;
     -o-transition: all 1s ease;
 }
-.body.close{
+
+.body.close {
     transform: translateY(200%);
     -webkit-transform: translateY(200%);
     -moz-transform: translateY(200%);
     -ms-transform: translateY(200%);
     -o-transform: translateY(200%);
 }
-.body:last-child{
+
+.body:last-child {
     transform: translateY(200%);
     -webkit-transform: translateY(200%);
     -moz-transform: translateY(200%);
     -ms-transform: translateY(200%);
     -o-transform: translateY(200%);
 }
-.about.open{
+
+.about.open {
     transform: translateY(0px);
     -webkit-transform: translateY(0px);
     -moz-transform: translateY(0px);
     -ms-transform: translateY(0px);
     -o-transform: translateY(0px);
 }
-.logo_img img.cofe{
+
+.logo_img img.cofe {
     display: block;
     width: 50%;
     height: 50%;
     border-radius: 50%;
-    background: radial-gradient(rgb(200, 0, 0),rgb(120,0,0),rgb(0, 0, 0));
-}
-.body .logo_img{
-    width: 100px;
-    height: 100px;  
-}
-.body .name{
-    padding: 4vh 0;
+    background: radial-gradient(rgb(200, 0, 0), rgb(120, 0, 0), rgb(0, 0, 0));
 }
 
-.name h1{
+.body .logo_img {
+    width: 100px;
+    height: 100px;
+}
+
+.body .name {
+    padding: 4vh 0;
+    text-align: center;
+}
+
+.name h1 {
     padding: 1vh;
     font-family: 'VT323', monospace;
     letter-spacing: 2px;
 }
-.name span{
+
+.name span {
     color: red;
 }
-i.fa{
+
+i.fa {
     font-size: 20px;
 }
-.btn{
+
+.btn {
     padding: 3vh;
 }
-.change{
+
+.change {
     padding: 2vh 0;
     fill: #a9a9b3;
     width: 24px;
+    transition: transform 0.25s ease, fill 0.25s ease;
 }
-.htb:hover{
+
+.htb:hover {
     fill: chartreuse;
-	transform:scale(1.15);
+    transform: scale(1.15);
 }
 
-    
-
-}
-.insta:hover{
-	fill:#E1306C;
-	transform:scale(1.15);
-}
-.telegram:hover{
-	fill: skyblue;
-	transform:scale(1.15);
-}
-.reddit:hover{
-	fill:#FF4500;
-	transform:scale(1.15);
+.insta:hover {
+    fill: #E1306C;
+    transform: scale(1.15);
 }
 
+.telegram:hover {
+    fill: skyblue;
+    transform: scale(1.15);
 }
-.discord:hover{
-	fill:#7289DA;
-	transform:scale(1.15);
-}
-.mail:hover{
-    fill:white
-	    transform:scale(1.15);
-}
-.right{
-  
-  padding: 1vh 0;
-  width: 24px;
-  display: flex;
-  flex-direction: column;
-  position: absolute;	
-  right: -150px;
-  fill: #a9a9b3;
-    }
 
-.para{
-/*     margin-right: 15px; */
+.reddit:hover {
+    fill: #FF4500;
+    transform: scale(1.15);
+}
+
+.discord:hover {
+    fill: #7289DA;
+    transform: scale(1.15);
+}
+
+.mail:hover {
+    fill: white;
+    transform: scale(1.15);
+}
+
+.right {
     padding: 1vh 0;
+    width: 24px;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    right: -150px;
+    fill: #a9a9b3;
 }
-.body a.button{
+
+/* Bio line: Perfect Screen Fit + Neon Green Motion Loop */
+.para {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1vh 22px;
+    text-align: center;
+}
+
+.para p {
+    width: 100%;
+    margin: 0 auto;
+    font-size: clamp(12.5px, 3.2vw, 15.5px);
+    line-height: 1.65;
+    letter-spacing: 0.45px;
+    font-weight: 500;
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+
+    background: linear-gradient(
+        90deg,
+        #a9a9b3 0%,
+        #a9a9b3 35%,
+        rgb(32, 255, 51) 48%,
+        chartreuse 52%,
+        #a9a9b3 65%,
+        #a9a9b3 100%
+    );
+    background-size: 220% auto;
+    color: #a9a9b3;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: neonSweep 3.8s linear infinite;
+    filter: drop-shadow(0 0 6px rgba(127, 255, 0, 0.25));
+}
+
+.body a.button {
     margin-top: 2vh;
     font-weight: 600;
     font-size: 15px;
-    padding: 1vh 3vh ;
+    padding: 1vh 3vh;
     display: inline-block;
     text-transform: uppercase;
     color: rgb(96, 192, 0);
     border-bottom: 2px solid chartreuse;
-    border-radius: 15px ;
-    -webkit-border-radius: 15px ;
-    -moz-border-radius: 15px ;
-    -ms-border-radius: 15px ;
-    -o-border-radius: 15px ;
+    border-radius: 15px;
+    -webkit-border-radius: 15px;
+    -moz-border-radius: 15px;
+    -ms-border-radius: 15px;
+    -o-border-radius: 15px;
 }
-.body a.button:hover{
+
+.body a.button:hover {
     color: rgb(130, 255, 5);
-    
 }
+
 /* about section */
-.about{
+.about {
     text-align: center;
     border-radius: 10px;
-    padding: 7vh 6vh ;
+    padding: 7vh 6vh;
     max-width: 500px;
-
 }
-.about h2{
+
+.about h2 {
     border-bottom: 1px solid chartreuse;
 }
-.about p{
+
+.about p {
     padding: 5vh 0 4vh 0;
 }
 /* end main section */
-@media screen and (max-width: 768px){
-    .header{
+
+@media screen and (max-width: 768px) {
+    .header {
         height: 9vh;
     }
-    nav{
+
+    nav {
         width: 100%;
     }
-    .logotext{
+
+    .logotext {
         font-size: 12px;
     }
-    .change{
+
+    .change {
         padding: 2vh 0;
         width: 20px;
     }
-    #tabs{
-        margin: 10% 0;
-        align-items: baseline;
+
+    #tabs {
+        margin: 0;
+        align-items: center;
     }
-    .body{
-        height: 60vh;
+
+    .body {
+        height: auto;
+        padding: 4vh 0;
     }
-    .body.about.open > p{
-	font-size: 16px;
+
+    .body.about.open > p {
+        font-size: 16px;
     }
-    .about{
-        max-width: 80%;
+
+    .about {
+        max-width: 85%;
     }
-    .para{
-	    font-size:13px;
-    .right{
+
+    .para {
+        padding: 1vh 18px;
+    }
+
+    .right {
         right: 0px;
-    }    
-    .logo_img img.cofe{
-        height: 120ish
-        
-        %;
     }
-    .body .name{
-        padding: 10vh 0 4vh 0;
+
+    .logo_img img.cofe {
+        height: 120%;
+    }
+
+    .body .name {
+        padding: 4vh 12px 2vh 12px;
     }
 }
-pre{
+
+pre {
     color: brown;
 }
 
 @keyframes blink {
-    from{
-        opacity: 1;ish
-        
-        
-    }to{
+    from {
+        opacity: 1;
+    }
+    to {
         opacity: 0;
+    }
+}
+
+@keyframes neonSweep {
+    0% {
+        background-position: 220% center;
+    }
+    100% {
+        background-position: -20% center;
     }
 }
