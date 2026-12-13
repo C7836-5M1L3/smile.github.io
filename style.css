@@ -1,22 +1,57 @@
 /* ==========================================================================
-   CLASSIC CYBER-TERMINAL THEME WITH SNOW-WHITE LUMINESCENCE
+   MULTI-FOX THEMES & LUMINOUS CYBER-LUXURY PALETTES
    ========================================================================== */
 :root {
-  --bg-page: #0b1019;
-  --bg-grid: rgba(255, 255, 255, 0.045);
-  --bg-card: rgba(18, 25, 38, 0.9);
-  --bg-pill: rgba(255, 255, 255, 0.06);
-  --border-subtle: rgba(255, 255, 255, 0.2);
+  --bg-page: #090b10;
+  --bg-card: rgba(16, 20, 29, 0.86);
+  --bg-pill: rgba(255, 255, 255, 0.055);
+  --bg-terminal: rgba(8, 10, 16, 0.9);
+  --border-subtle: rgba(255, 255, 255, 0.18);
   --border-bright: rgba(255, 255, 255, 0.45);
 
   --text-primary: #ffffff;
   --text-secondary: #e2e8f0;
+
+  /* Default Fox Theme: OBSIDIAN & 24K GOLD (Matches Suit & Lexus Aesthetic) */
+  --accent-primary: #fbbf24;
+  --accent-secondary: #f59e0b;
+  --aurora-1: rgba(251, 191, 36, 0.16);
+  --aurora-2: rgba(180, 83, 9, 0.18);
+  --aurora-3: rgba(255, 255, 255, 0.08);
+
+  --fox-fur: #18181b;
+  --fox-fur-shadow: #3f3f46;
+  --fox-fur-stroke: rgba(251, 191, 36, 0.72);
+  --fox-ear: #09090b;
+  --fox-ear-inner: #f59e0b;
+  --fox-tip: #fbbf24;
+  --fox-collar: #fbbf24;
+  --fox-tag: #ffffff;
+  --fox-eye: #fbbf24;
+  --fox-nose: #fbbf24;
+  --fox-glow: rgba(251, 191, 36, 0.65);
+
+  --neon-grad-mid: #fef3c7;
+  --neon-shadow-outer: rgba(251, 191, 36, 0.65);
+
+  --shadow-card: 0 28px 70px -15px rgba(0, 0, 0, 0.78),
+    0 0 36px rgba(251, 191, 36, 0.08),
+    0 0 0 1px var(--border-subtle);
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Fox Theme 2: ARCTIC SNOW-WHITE */
+body[data-fox-theme="arctic"] {
   --accent-primary: #38bdf8;
   --accent-secondary: #5eead4;
+  --aurora-1: rgba(56, 189, 248, 0.16);
+  --aurora-2: rgba(255, 255, 255, 0.11);
+  --aurora-3: rgba(45, 212, 191, 0.12);
 
-  /* Snow-White Tamed Fox Palette */
   --fox-fur: #ffffff;
   --fox-fur-shadow: #dbeafe;
+  --fox-fur-stroke: rgba(148, 163, 184, 0.42);
   --fox-ear: #f1f5f9;
   --fox-ear-inner: #fda4af;
   --fox-tip: #bae6fd;
@@ -24,45 +59,54 @@
   --fox-tag: #ffffff;
   --fox-eye: #0ea5e9;
   --fox-nose: #0f172a;
-  --fox-glow: rgba(255, 255, 255, 0.72);
+  --fox-glow: rgba(255, 255, 255, 0.75);
 
-  --shadow-card: 0 26px 65px -15px rgba(0, 0, 0, 0.72),
-    0 0 32px rgba(255, 255, 255, 0.06),
-    0 0 0 1px var(--border-subtle);
-  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --neon-grad-mid: #e0f2fe;
+  --neon-shadow-outer: rgba(186, 230, 253, 0.65);
 }
 
+/* Fox Theme 3: CYBER CRIMSON KITSUNE */
+body[data-fox-theme="crimson"] {
+  --accent-primary: #fb7185;
+  --accent-secondary: #f43f5e;
+  --aurora-1: rgba(244, 63, 94, 0.17);
+  --aurora-2: rgba(251, 113, 133, 0.12);
+  --aurora-3: rgba(255, 255, 255, 0.08);
+
+  --fox-fur: #fff1f2;
+  --fox-fur-shadow: #fecdd3;
+  --fox-fur-stroke: rgba(244, 63, 94, 0.45);
+  --fox-ear: #ffe4e6;
+  --fox-ear-inner: #f43f5e;
+  --fox-tip: #fb7185;
+  --fox-collar: #f43f5e;
+  --fox-tag: #ffffff;
+  --fox-eye: #f43f5e;
+  --fox-nose: #0f172a;
+  --fox-glow: rgba(244, 63, 94, 0.65);
+
+  --neon-grad-mid: #ffe4e6;
+  --neon-shadow-outer: rgba(251, 113, 133, 0.65);
+}
+
+/* Light / Day Mode Override */
 body.light-theme {
   --bg-page: #f8fafc;
-  --bg-grid: rgba(15, 23, 42, 0.04);
-  --bg-card: rgba(255, 255, 255, 0.97);
-  --bg-pill: rgba(241, 245, 249, 0.9);
+  --bg-card: rgba(255, 255, 255, 0.94);
+  --bg-pill: rgba(241, 245, 249, 0.92);
+  --bg-terminal: rgba(248, 250, 252, 0.96);
   --border-subtle: rgba(15, 23, 42, 0.12);
-  --border-bright: rgba(14, 165, 233, 0.4);
+  --border-bright: rgba(15, 23, 42, 0.3);
 
   --text-primary: #0f172a;
   --text-secondary: #334155;
-  --accent-primary: #0284c7;
-  --accent-secondary: #0d9488;
 
-  --fox-fur: #ffffff;
-  --fox-fur-shadow: #e2e8f0;
-  --fox-ear: #f8fafc;
-  --fox-ear-inner: #fb7185;
-  --fox-tip: #7dd3fc;
-  --fox-collar: #0284c7;
-  --fox-tag: #38bdf8;
-  --fox-eye: #0284c7;
-  --fox-nose: #0f172a;
-  --fox-glow: rgba(14, 165, 233, 0.34);
-
-  --shadow-card: 0 24px 55px -12px rgba(15, 23, 42, 0.12),
+  --shadow-card: 0 24px 55px -12px rgba(15, 23, 42, 0.14),
     0 0 0 1px var(--border-subtle);
 }
 
 /* ==========================================================================
-   RESET & BASE LAYOUT
+   RESET, LIVE BACKDROP & PARTICLE CANVAS
    ========================================================================== */
 *,
 *::before,
@@ -78,35 +122,113 @@ body {
 }
 
 body {
+  position: relative;
   font-family: var(--font-mono);
   background-color: var(--bg-page);
-  background-image: linear-gradient(var(--bg-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px),
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.12), transparent 58%);
-  background-size: 36px 36px, 36px 36px, 100% 100%;
   color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  transition: background-color 0.4s ease, color 0.4s ease;
+  transition: background-color 0.45s ease, color 0.45s ease;
   overflow-x: hidden;
 }
 
-#main {
+/* Live Ambient Aurora + Interactive Canvas */
+.live-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#live-bg-canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  max-width: 690px;
+  height: 100%;
+  display: block;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.85;
+  transition: background 0.6s ease;
+}
+
+.aurora-orb--1 {
+  top: -12%;
+  left: 10%;
+  width: 440px;
+  height: 440px;
+  background: var(--aurora-1);
+  animation: auroraDrift1 16s ease-in-out infinite alternate;
+}
+
+.aurora-orb--2 {
+  bottom: -14%;
+  right: 8%;
+  width: 480px;
+  height: 480px;
+  background: var(--aurora-2);
+  animation: auroraDrift2 20s ease-in-out infinite alternate;
+}
+
+.aurora-orb--3 {
+  top: 38%;
+  left: 42%;
+  width: 340px;
+  height: 340px;
+  background: var(--aurora-3);
+  animation: auroraDrift3 14s ease-in-out infinite alternate;
+}
+
+body.light-theme .aurora-orb {
+  opacity: 0.42;
+}
+
+/* ==========================================================================
+   3D GLASS TILT CONTAINER
+   ========================================================================== */
+#main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 720px;
+  perspective: 1200px;
 }
 
 .main__container {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --glare-x: 50%;
+  --glare-y: 20%;
   position: relative;
   background: var(--bg-card);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-radius: 22px;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-radius: 24px;
   box-shadow: var(--shadow-card);
   overflow: hidden;
-  transition: background 0.4s ease, box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  will-change: transform;
+  transition: background 0.45s ease, box-shadow 0.45s ease;
+}
+
+.card-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    450px circle at var(--glare-x) var(--glare-y),
+    rgba(255, 255, 255, 0.09),
+    transparent 65%
+  );
 }
 
 .main__container::before {
@@ -116,21 +238,24 @@ body {
   left: 0;
   right: 0;
   height: 2px;
+  z-index: 3;
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.95),
     var(--accent-primary),
-    rgba(255, 255, 255, 0.95),
+    #ffffff,
+    var(--accent-primary),
     transparent
   );
 }
 
 /* ==========================================================================
-   HEADER / TERMINAL BAR
+   HEADER / TERMINAL BAR & FOX THEME SWITCHER
    ========================================================================== */
 .header {
-  padding: 1.15rem 1.75rem;
+  position: relative;
+  z-index: 3;
+  padding: 1.05rem 1.65rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -138,6 +263,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .nav-brand {
@@ -145,11 +271,11 @@ body {
   border: none;
   color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   cursor: pointer;
   padding: 0.25rem 0.5rem;
   border-radius: 8px;
@@ -161,19 +287,53 @@ body {
 }
 
 .nav-brand .arrow {
-  color: #ffffff;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  color: var(--accent-primary);
+  text-shadow: 0 0 12px var(--fox-glow);
   font-size: 1rem;
 }
 
-body.light-theme .nav-brand .arrow {
-  color: var(--accent-primary);
-  text-shadow: none;
+.header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.fox-theme-btn {
+  height: 36px;
+  padding: 0 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-pill);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.fox-theme-btn:hover {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 16px var(--fox-glow);
+  transform: translateY(-1px);
+}
+
+.fox-theme-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  box-shadow: 0 0 8px var(--accent-primary);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 .dark.theme-toggle {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-pill);
@@ -186,1075 +346,150 @@ body.light-theme .nav-brand .arrow {
 }
 
 .dark.theme-toggle:hover {
-  border-color: var(--border-bright);
+  border-color: var(--accent-primary);
   color: var(--accent-primary);
   transform: rotate(18deg);
 }
 
 /* ==========================================================================
-   TABS & VIEW TRANSITIONS
+   TABS & NATURAL AUTO-SIZING VIEW TRANSITIONS
    ========================================================================== */
 #tabs {
   position: relative;
-  min-height: 440px;
-  display: grid;
-  align-items: center;
+  z-index: 3;
 }
 
 .body {
-  grid-area: 1 / 1;
-  padding: 2.6rem 2rem 2.4rem;
+  padding: 2.15rem 2rem 2.25rem;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.45s;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.42s;
 }
 
-.home-view {
-  opacity: 0;
-  transform: translateX(-24px);
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.home-view.active {
-  opacity: 1;
-  transform: translateX(0);
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.about {
-  opacity: 0;
-  transform: translateX(24px);
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.about.active {
-  opacity: 1;
-  transform: translateX(0);
-  visibility: visible;
-  pointer-events: auto;
-}
-
-/* ==========================================================================
-   PAGE 1: AGGRESSIVE FOX DASH + "EMIL BENZ MATHEW" IMPACT SLAM
-   ========================================================================== */
-.hero-stage {
-  position: relative;
-  width: 100%;
-  max-width: 590px;
-  padding-top: 50px;
-  margin-bottom: 1.25rem;
-}
-
-.hero-stage.is-playing {
-  animation: stageImpactTremor 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) 0.72s both;
-}
-
-.fox-stage {
+.home-view:not(.active),
+.about:not(.active) {
   position: absolute;
   top: 0;
   left: 0;
-  right: 0;
-  height: 58px;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  overflow: visible;
 }
 
-/* High-velocity plasma slash trail */
-.fox-trail {
-  position: absolute;
-  bottom: 4px;
-  left: 4%;
-  right: 4%;
-  height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #ffffff 35%,
-    var(--accent-primary) 75%,
-    #ffffff 95%,
-    transparent
-  );
-  box-shadow: 0 0 16px #ffffff, 0 0 28px var(--accent-primary);
-  transform-origin: left center;
-  transform: scaleX(0);
-  opacity: 0;
+.home-view:not(.active) {
+  transform: translateX(-24px);
 }
 
-.hero-stage.is-playing .fox-trail {
-  animation: aggressiveTrailSlash 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.about:not(.active) {
+  transform: translateX(24px);
 }
 
-/* Shockwave ring where the fox pounces & slams to a stop */
-.fox-shockwave {
-  position: absolute;
-  bottom: -4px;
-  right: 18px;
-  width: 44px;
-  height: 16px;
-  border-radius: 50%;
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 16px #ffffff, 0 0 26px var(--accent-primary);
-  opacity: 0;
-  transform: scale(0.2);
-}
-
-.hero-stage.is-playing .fox-shockwave {
-  animation: pounceShockwave 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.78s forwards;
-}
-
-.fox-runner {
-  position: absolute;
-  bottom: 0;
-  left: -82px;
-  width: 82px;
-  height: 52px;
-  opacity: 0;
+.home-view.active,
+.about.active {
+  position: relative;
+  opacity: 1;
+  transform: translateX(0);
+  visibility: visible;
   pointer-events: auto;
-  cursor: pointer;
-}
-
-.hero-stage.is-playing .fox-runner {
-  animation: foxAggressiveDash 1.05s cubic-bezier(0.18, 0.95, 0.25, 1) forwards;
-}
-
-.fox-flip {
-  width: 100%;
-  height: 100%;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.fox-companion {
-  --head-x: 0px;
-  --head-y: 0px;
-  --head-rot: 0deg;
-  --eye-x: 0px;
-  --eye-y: 0px;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 5px 15px var(--fox-glow));
-  transform-origin: 60% 80%;
-}
-
-.hero-stage.is-playing .fox-companion {
-  animation: foxAggressivePounce 1.05s cubic-bezier(0.2, 0.9, 0.28, 1) forwards,
-    foxIdleBreath 2.8s ease-in-out 1.1s infinite;
-}
-
-/* Cursor-driven head & eye tracking layers */
-.fox-head-track {
-  transform-origin: 86px 44px;
-  transform: translate(var(--head-x), var(--head-y)) rotate(var(--head-rot));
-  will-change: transform;
-}
-
-.fox-eye-track {
-  transform: translate(var(--eye-x), var(--eye-y));
-  will-change: transform;
-}
-
-/* Playful interactive jump when user clicks/pets the fox */
-.fox-runner.is-excited .fox-companion,
-.about-fox-actor.is-excited .fox-companion {
-  animation: foxPlayfulJump 0.65s cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-
-.fox-sparkle {
-  position: absolute;
-  top: -12px;
-  right: 10px;
-  font-size: 1rem;
-  color: #ffffff;
-  text-shadow: 0 0 10px #ffffff, 0 0 18px var(--accent-primary);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.fox-runner.is-excited .fox-sparkle,
-.about-fox-actor.is-excited .fox-sparkle,
-.about-fox-actor.is-playing-screen .fox-sparkle {
-  animation: sparklePop 0.85s ease-out infinite;
-}
-
-/* White Fox SVG Fills */
-.fox-fur-primary {
-  fill: var(--fox-fur);
-  stroke: rgba(148, 163, 184, 0.38);
-  stroke-width: 0.65;
-}
-
-.fox-fur-shadow {
-  fill: var(--fox-fur-shadow);
-}
-
-.fox-ear {
-  fill: var(--fox-ear);
-  stroke: rgba(148, 163, 184, 0.38);
-  stroke-width: 0.65;
-  transform-origin: 85px 32px;
-}
-
-.fox-ear-inner {
-  fill: var(--fox-ear-inner);
-}
-
-.fox-fur-tip {
-  fill: var(--fox-tip);
-}
-
-.fox-collar {
-  stroke: var(--fox-collar);
-}
-
-.fox-tag {
-  fill: var(--fox-tag);
-}
-
-.fox-eye {
-  fill: var(--fox-eye);
-  transform-origin: 97px 40px;
-  animation: foxBlink 4.2s infinite;
-}
-
-.fox-eye-glint {
-  fill: #ffffff;
-}
-
-.fox-nose {
-  fill: var(--fox-nose);
-}
-
-.fox-leg {
-  fill: var(--fox-fur-shadow);
-  transform-origin: top center;
-}
-
-.fox-tail {
-  transform-origin: 38px 60px;
-}
-
-/* Aggressive Dash Limb Motion (Page 1) */
-.hero-stage.is-playing .fox-leg-front-near,
-.hero-stage.is-playing .fox-leg-back-far {
-  animation: foxAggressiveStride 0.13s ease-in-out 7;
-}
-
-.hero-stage.is-playing .fox-leg-front-far,
-.hero-stage.is-playing .fox-leg-back-near {
-  animation: foxAggressiveStride 0.13s ease-in-out 0.065s 7;
-}
-
-.hero-stage.is-playing .fox-tail {
-  animation: foxTailSlash 0.18s ease-in-out 5,
-    foxTailIdle 2.4s ease-in-out 1.1s infinite;
-}
-
-.hero-stage.is-playing .fox-ear-right {
-  animation: foxEarTwitch 3.4s ease-in-out 1.3s infinite;
-}
-
-/* Name Typography & Aggressive Kinetic Slam Reveal */
-.name {
-  position: relative;
-  overflow: visible;
-  padding: 0.25rem 0;
-}
-
-.name h1 {
-  font-family: var(--font-display);
-  font-size: clamp(1.65rem, 5.2vw, 2.65rem);
-  font-weight: 900;
-  letter-spacing: 0.11em;
-  line-height: 1.2;
-  color: var(--text-primary);
-  white-space: nowrap;
-}
-
-.name .c {
-  color: #ffffff;
-  text-shadow: 0 0 24px rgba(255, 255, 255, 0.65),
-    0 0 38px rgba(56, 189, 248, 0.42);
-}
-
-body.light-theme .name .c {
-  color: var(--accent-primary);
-  text-shadow: none;
-}
-
-.name .word {
-  display: inline-block;
-}
-
-.name .word-space {
-  display: inline-block;
-  width: 0.35em;
-}
-
-.name .char {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(-28px) scale(1.65) skewX(-16deg);
-  filter: blur(8px);
-}
-
-.hero-stage.is-playing .name .char {
-  animation: charAggressiveSlam 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: calc(0.1s + var(--i) * 0.048s);
 }
 
 /* ==========================================================================
-   WHITE SHINING NEON BIO ROLES ("Entrepreneur || Author || ...")
+   CREATIVE EDITORIAL PORTRAIT FRAME (409508.jpg)
    ========================================================================== */
-.reveal-item {
-  opacity: 0;
-  transform: translateY(14px);
+@property --ring-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
-.home-view.is-revealed .reveal-item {
-  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: var(--delay, 1.05s);
+.portrait-wrapper {
+  margin-bottom: 0.65rem;
 }
 
-.para {
-  max-width: 560px;
-  margin-bottom: 1.45rem;
-}
-
-.neon-bio {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.42rem 0.55rem;
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1.75;
-  letter-spacing: 0.03em;
-}
-
-.neon-role {
+.portrait-frame {
   position: relative;
-  display: inline-block;
-  color: #ffffff;
-  background: linear-gradient(
-    110deg,
-    #ffffff 15%,
-    #e0f2fe 38%,
+  width: 176px;
+  height: 218px;
+  padding: 5px;
+  border-radius: 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-frame:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* Rotating Conic Luxury Rim */
+.portrait-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--ring-angle, 0deg),
+    transparent 15%,
+    var(--accent-primary) 35%,
     #ffffff 50%,
-    #cbd5e1 62%,
-    #ffffff 85%
+    var(--accent-primary) 65%,
+    transparent 85%
   );
-  background-size: 240% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85))
-    drop-shadow(0 0 16px rgba(255, 255, 255, 0.55));
-  animation: whiteNeonShine 3.6s linear infinite,
-    whiteNeonPulse 2.8s ease-in-out infinite alternate;
-  animation-delay: calc(var(--r, 0) * 0.35s);
-  transition: transform 0.25s ease, filter 0.25s ease;
-  cursor: default;
-}
-
-.neon-role:hover {
-  transform: translateY(-2px) scale(1.04);
-  filter: drop-shadow(0 0 8px #ffffff)
-    drop-shadow(0 0 22px rgba(255, 255, 255, 0.95))
-    drop-shadow(0 0 36px rgba(186, 230, 253, 0.85));
-}
-
-.neon-sep {
-  color: rgba(255, 255, 255, 0.65);
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
-  font-weight: 400;
-}
-
-body.light-theme .neon-role {
-  background: linear-gradient(
-    110deg,
-    #0f172a 20%,
-    #0284c7 45%,
-    #38bdf8 50%,
-    #0f172a 75%
-  );
-  background-size: 240% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 8px rgba(14, 165, 233, 0.28));
-}
-
-body.light-theme .neon-sep {
-  color: #64748b;
-  text-shadow: none;
-}
-
-/* ==========================================================================
-   TERMINAL BADGE, SOCIALS & BUTTONS
-   ========================================================================== */
-.terminal-badge {
-  margin-bottom: 1.7rem;
-}
-
-.terminal-badge pre {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: #ffffff;
-  background: var(--bg-pill);
-  border: 1px solid var(--border-subtle);
-  padding: 0.42rem 1.05rem;
-  border-radius: 999px;
-  letter-spacing: 0.05em;
-  box-shadow: 0 0 18px rgba(255, 255, 255, 0.08);
-}
-
-body.light-theme .terminal-badge pre {
-  color: var(--text-primary);
-}
-
-.cursor {
-  color: var(--accent-primary);
-  font-weight: 700;
-  animation: blinkCursor 1s steps(2, start) infinite;
-}
-
-.social {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-
-.social .btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-pill);
-  color: var(--text-primary);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  transition: transform 0.25s ease, border-color 0.25s ease,
-    box-shadow 0.25s ease, color 0.25s ease;
-}
-
-.social .btn svg.change {
-  width: 19px;
-  height: 19px;
-  fill: currentColor;
-  transition: transform 0.25s ease;
-}
-
-.social .btn:hover {
-  transform: translateY(-3px);
-  border-color: #ffffff;
-  color: #ffffff;
-  box-shadow: 0 8px 22px -6px rgba(255, 255, 255, 0.45);
-}
-
-body.light-theme .social .btn:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-  box-shadow: 0 10px 20px -8px rgba(2, 132, 199, 0.35);
-}
-
-.button {
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  color: var(--text-primary);
-  background: var(--bg-pill);
-  border: 1px solid var(--border-subtle);
-  padding: 0.65rem 1.65rem;
-  border-radius: 10px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.25s ease;
-}
-
-.button:hover {
-  border-color: #ffffff;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.22);
-  transform: translateY(-2px);
-}
-
-body.light-theme .button:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-  background: rgba(2, 132, 199, 0.08);
-  box-shadow: none;
-}
-
-/* ==========================================================================
-   SECOND PAGE (ABOUT VIEW): LIVE WALKING & PLAYING FOX TO THE SCREEN
-   ========================================================================== */
-.about-play-arena {
-  position: relative;
-  width: 100%;
-  max-width: 480px;
-  height: 86px;
-  margin-bottom: 0.85rem;
-  overflow: visible;
-}
-
-.arena-floor {
-  position: absolute;
-  bottom: 4px;
-  left: 8%;
-  right: 8%;
-  height: 1.5px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.45),
-    var(--accent-primary),
-    rgba(255, 255, 255, 0.45),
-    transparent
-  );
-}
-
-/* Glowing playful orb that floats in front of the fox */
-.arena-toy-orb {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 10px #ffffff, 0 0 20px var(--accent-primary);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.about-play-arena.has-orb .arena-toy-orb {
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spinRing 6s linear infinite;
   opacity: 0.9;
-  animation: orbFloat 1.6s ease-in-out infinite;
 }
 
-.about-fox-actor {
+/* Cyber-Luxury Corner Viewfinder Brackets */
+.hud-corner {
   position: absolute;
-  bottom: 4px;
-  left: 0;
-  width: 82px;
-  height: 52px;
-  cursor: pointer;
-  transform-origin: center bottom;
-  will-change: transform;
-  transition: filter 0.3s ease;
-}
-
-/* Soft glass-tap ripple when fox plays toward the screen */
-.fox-paw-tap {
-  position: absolute;
-  bottom: -6px;
-  left: 50%;
-  width: 54px;
+  width: 14px;
   height: 14px;
-  margin-left: -27px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 0 14px rgba(255, 255, 255, 0.65);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.about-fox-actor.is-playing-screen .fox-paw-tap {
-  animation: screenTapPulse 1.1s ease-out infinite;
-}
-
-/* Live Walking Gait on Page 2 */
-.about-fox-actor.is-walking .fox-companion--live {
-  animation: foxWalkBob 0.34s ease-in-out infinite;
-}
-
-.about-fox-actor.is-walking .fox-leg-front-near,
-.about-fox-actor.is-walking .fox-leg-back-far {
-  animation: foxWalkStride 0.34s ease-in-out infinite;
-}
-
-.about-fox-actor.is-walking .fox-leg-front-far,
-.about-fox-actor.is-walking .fox-leg-back-near {
-  animation: foxWalkStride 0.34s ease-in-out 0.17s infinite;
-}
-
-.about-fox-actor.is-walking .fox-tail {
-  animation: foxTailHappyWag 0.55s ease-in-out infinite;
-}
-
-/* Live Playing-to-Screen State (steps forward toward viewer, tilts & bounces) */
-.about-fox-actor.is-playing-screen .fox-companion--live {
-  animation: foxPlayToScreen 1.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-.about-fox-actor.is-playing-screen .fox-tail {
-  animation: foxTailHappyWag 0.42s ease-in-out infinite;
-}
-
-.about-fox-actor.is-playing-screen .fox-ear-left,
-.about-fox-actor.is-playing-screen .fox-ear-right {
-  animation: foxEarPerkPlay 1.1s ease-in-out infinite;
-}
-
-.about-badge {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 0 15px rgba(255, 255, 255, 0.18);
-  padding: 0.28rem 0.9rem;
-  border-radius: 999px;
-  margin-bottom: 0.85rem;
-}
-
-body.light-theme .about-badge {
-  color: var(--accent-primary);
-  background: rgba(2, 132, 199, 0.08);
-  border-color: rgba(2, 132, 199, 0.25);
-  box-shadow: none;
-}
-
-.about h2 {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  margin-bottom: 0.75rem;
-  text-shadow: 0 0 22px rgba(255, 255, 255, 0.25);
-}
-
-.about p {
-  font-size: 0.95rem;
-  line-height: 1.75;
-  color: var(--text-secondary);
-  margin-bottom: 1.65rem;
-}
-
-.about-links {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-bottom: 2.1rem;
-}
-
-.about-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.65rem 1.35rem;
-  border-radius: 10px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-pill);
-  color: var(--text-primary);
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: all 0.25s ease;
-}
-
-.about-link:hover {
-  border-color: #ffffff;
-  color: #ffffff;
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
-  transform: translateY(-2px);
-}
-
-body.light-theme .about-link:hover {
   border-color: var(--accent-primary);
-  color: var(--accent-primary);
-  box-shadow: none;
+  border-style: solid;
+  pointer-events: none;
+  z-index: 4;
+  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
-/* ==========================================================================
-   KEYFRAME ANIMATIONS
-   ========================================================================== */
-@keyframes foxAggressiveDash {
-  0% {
-    left: -86px;
-    opacity: 0;
-  }
-  6% {
-    opacity: 1;
-  }
-  74% {
-    left: calc(100% - 96px);
-    opacity: 1;
-  }
-  88% {
-    left: calc(100% - 76px);
-    opacity: 1;
-  }
-  100% {
-    left: calc(100% - 80px);
-    opacity: 1;
-  }
+.hud-corner--tl {
+  top: -3px;
+  left: -3px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 6px;
 }
 
-@keyframes foxAggressivePounce {
-  0% {
-    transform: translateY(3px) scaleX(1.18) scaleY(0.84) skewX(-12deg);
-  }
-  35% {
-    transform: translateY(-3px) scaleX(1.15) scaleY(0.88) skewX(-10deg);
-  }
-  68% {
-    transform: translateY(2px) scaleX(1.12) scaleY(0.9) skewX(-8deg);
-  }
-  80% {
-    /* High predatory leap */
-    transform: translateY(-22px) rotate(-14deg) scale(1.12);
-  }
-  91% {
-    /* Hard claw-skid landing */
-    transform: translateY(3px) rotate(4deg) scaleX(1.12) scaleY(0.86);
-  }
-  100% {
-    transform: translateY(0) rotate(0deg) scale(1);
-  }
+.hud-corner--tr {
+  top: -3px;
+  right: -3px;
+  border-width: 2px 2px 0 0;
+  border-top-right-radius: 6px;
 }
 
-@keyframes stageImpactTremor {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  20% {
-    transform: translate(-3px, 2px);
-  }
-  45% {
-    transform: translate(3px, -2px);
-  }
-  70% {
-    transform: translate(-2px, 1px);
-  }
+.hud-corner--bl {
+  bottom: -3px;
+  left: -3px;
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: 6px;
 }
 
-@keyframes aggressiveTrailSlash {
-  0% {
-    transform: scaleX(0);
-    opacity: 0;
-  }
-  12% {
-    opacity: 1;
-  }
-  75% {
-    transform: scaleX(1);
-    opacity: 0.95;
-  }
-  100% {
-    transform: scaleX(1);
-    opacity: 0.35;
-  }
+.hud-corner--br {
+  bottom: -3px;
+  right: -3px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 6px;
 }
 
-@keyframes pounceShockwave {
-  0% {
-    opacity: 0.95;
-    transform: scale(0.25);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2.1);
-  }
+.portrait-frame:hover .hud-corner--tl {
+  transform: translate(-2px, -2px);
 }
-
-@keyframes charAggressiveSlam {
-  0% {
-    opacity: 0;
-    transform: translateY(-28px) scale(1.65) skewX(-16deg);
-    filter: blur(8px);
-    color: #ffffff;
-  }
-  58% {
-    opacity: 1;
-    transform: translateY(5px) scale(0.94) skewX(4deg);
-    filter: blur(0);
-    color: #ffffff;
-    text-shadow: 0 0 24px #ffffff, 0 0 42px var(--accent-primary);
-  }
-  82% {
-    transform: translateY(-2px) scale(1.03) skewX(0deg);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1) skewX(0deg);
-    filter: blur(0);
-  }
-}
-
-@keyframes foxAggressiveStride {
-  0%,
-  100% {
-    transform: rotate(-34deg);
-  }
-  50% {
-    transform: rotate(36deg);
-  }
-}
-
-@keyframes foxTailSlash {
-  0%,
-  100% {
-    transform: rotate(-8deg);
-  }
-  50% {
-    transform: rotate(18deg);
-  }
-}
-
-/* Page 2 Live Walking & Playing Animations */
-@keyframes foxWalkBob {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-3.5px) rotate(1.5deg);
-  }
-}
-
-@keyframes foxWalkStride {
-  0%,
-  100% {
-    transform: rotate(-20deg);
-  }
-  50% {
-    transform: rotate(22deg);
-  }
-}
-
-@keyframes foxPlayToScreen {
-  0%,
-  100% {
-    transform: translateY(0) scale(1.08) rotate(0deg);
-  }
-  30% {
-    /* Steps closer toward the screen with a playful hop */
-    transform: translateY(-11px) scale(1.22) rotate(-5deg);
-  }
-  55% {
-    transform: translateY(1px) scale(1.16) rotate(4deg);
-  }
-  78% {
-    transform: translateY(-5px) scale(1.19) rotate(-2deg);
-  }
-}
-
-@keyframes foxEarPerkPlay {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  35% {
-    transform: rotate(-10deg) translateY(-1px);
-  }
-  70% {
-    transform: rotate(8deg);
-  }
-}
-
-@keyframes screenTapPulse {
-  0% {
-    opacity: 0.85;
-    transform: scale(0.5);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.65);
-  }
-}
-
-@keyframes orbFloat {
-  0%,
-  100% {
-    transform: translate(-50%, 0) scale(1);
-  }
-  50% {
-    transform: translate(-50%, -8px) scale(1.25);
-  }
-}
-
-@keyframes foxPlayfulJump {
-  0% {
-    transform: translateY(0) rotate(0deg) scale(1);
-  }
-  35% {
-    transform: translateY(-18px) rotate(-9deg) scale(1.16);
-  }
-  65% {
-    transform: translateY(-4px) rotate(4deg) scale(1.05);
-  }
-  100% {
-    transform: translateY(0) rotate(0deg) scale(1);
-  }
-}
-
-@keyframes sparklePop {
-  0% {
-    opacity: 0;
-    transform: translateY(4px) scale(0.5);
-  }
-  45% {
-    opacity: 1;
-    transform: translateY(-12px) scale(1.3);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-20px) scale(0.9);
-  }
-}
-
-@keyframes foxIdleBreath {
-  0%,
-  100% {
-    transform: translateY(0) scaleY(1);
-  }
-  50% {
-    transform: translateY(-2.5px) scaleY(1.02);
-  }
-}
-
-@keyframes foxTailIdle {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  50% {
-    transform: rotate(8deg);
-  }
-}
-
-@keyframes foxTailHappyWag {
-  0%,
-  100% {
-    transform: rotate(-6deg);
-  }
-  50% {
-    transform: rotate(18deg);
-  }
-}
-
-@keyframes foxBlink {
-  0%,
-  92%,
-  96%,
-  100% {
-    transform: scaleY(1);
-  }
-  94% {
-    transform: scaleY(0.1);
-  }
-}
-
-@keyframes foxEarTwitch {
-  0%,
-  88%,
-  100% {
-    transform: rotate(0deg);
-  }
-  92% {
-    transform: rotate(11deg);
-  }
-  96% {
-    transform: rotate(-3deg);
-  }
-}
-
-@keyframes whiteNeonShine {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-@keyframes whiteNeonPulse {
-  0% {
-    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.7))
-      drop-shadow(0 0 14px rgba(255, 255, 255, 0.45));
-  }
-  100% {
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1))
-      drop-shadow(0 0 22px rgba(255, 255, 255, 0.8))
-      drop-shadow(0 0 32px rgba(186, 230, 253, 0.6));
-  }
-}
-
-@keyframes fadeSlideUp {
-  0% {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes blinkCursor {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-/* ==========================================================================
-   RESPONSIVE ADJUSTMENTS
-   ========================================================================== */
-@media (max-width: 540px) {
-  body {
-    padding: 1rem;
-  }
-
-  .header {
-    padding: 1rem 1.25rem;
-  }
-
-  .body {
-    padding: 2.2rem 1.25rem 2rem;
-  }
-
-  .hero-stage {
-    padding-top: 44px;
-  }
-
-  .fox-runner,
-  .about-fox-actor {
-    width: 66px;
-    height: 44px;
-  }
-
-  .name h1 {
-    font-size: clamp(1.22rem, 5.6vw, 1.7rem);
-    letter-spacing: 0.08em;
-  }
-
-  .neon-bio {
-    font-size: 0.83rem;
-  }
-}
+.portrait-frame:
