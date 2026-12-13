@@ -58,61 +58,81 @@
 
         <!-- Interactive Views -->
         <section id="tabs" aria-live="polite">
-          <!-- Home View -->
+          <!-- Home View (Page 1) -->
           <div class="body home-view active">
-            <!-- Synchronized Fox & Name Stage -->
+            <!-- Synchronized White Tamed Fox & Name Stage -->
             <div class="hero-stage">
-              <div class="fox-stage" aria-hidden="true">
+              <div class="fox-stage">
                 <div class="fox-trail"></div>
-                <div class="fox-runner">
+                <div class="fox-runner" title="Pet the tamed fox!">
+                  <span class="fox-sparkle" aria-hidden="true">✦</span>
                   <svg
                     class="fox-companion"
-                    viewBox="0 0 140 90"
+                    viewBox="0 0 145 95"
                     xmlns="http://www.w3.org/2000/svg"
                   >
-                    <!-- Articulated Tail -->
+                    <!-- Fluffy White Articulated Tail -->
                     <g class="fox-tail">
                       <path
-                        d="M34 62 C12 58, 6 38, 18 26 C26 36, 34 45, 42 54 Z"
+                        d="M35 64 C10 60, 4 36, 18 23 C28 34, 36 45, 44 55 Z"
                         class="fox-fur-primary"
                       />
                       <path
-                        d="M18 26 C12 31, 10 38, 14 43 C19 39, 23 35, 24 31 Z"
+                        d="M18 23 C11 29, 9 37, 14 43 C20 38, 24 33, 26 28 Z"
                         class="fox-fur-tip"
                       />
                     </g>
 
-                    <!-- Torso & Striding Legs -->
+                    <!-- Torso & Striding Paws -->
                     <g class="fox-body">
                       <rect
-                        x="42"
-                        y="66"
+                        x="43"
+                        y="67"
                         width="6"
                         height="14"
                         rx="3"
                         class="fox-leg fox-leg-back"
                       />
                       <rect
-                        x="72"
-                        y="65"
+                        x="73"
+                        y="66"
                         width="6"
                         height="15"
                         rx="3"
                         class="fox-leg fox-leg-front"
                       />
-                      <polygon points="36,64 68,46 84,66 44,72" class="fox-fur-primary" />
-                      <polygon points="62,52 82,64 68,70" class="fox-fur-light" />
+                      <polygon points="36,65 69,46 86,67 45,73" class="fox-fur-primary" />
+                      <polygon points="62,52 84,65 69,71" class="fox-fur-shadow" />
+                      <!-- Tamed Companion Collar & Glowing Tag -->
+                      <line
+                        x1="68"
+                        y1="47"
+                        x2="82"
+                        y2="60"
+                        stroke-width="3.2"
+                        stroke-linecap="round"
+                        class="fox-collar"
+                      />
+                      <circle cx="81" cy="62" r="2.6" class="fox-tag" />
                     </g>
 
-                    <!-- Head, Ears & Glowing Eye -->
+                    <!-- Playful Head, Perky Ears & Blinking Eye -->
                     <g class="fox-head">
-                      <polygon points="74,36 72,14 86,28" class="fox-ear fox-ear-left" />
-                      <polygon points="90,32 102,12 104,34" class="fox-ear fox-ear-right" />
-                      <polygon points="70,38 92,26 116,42 94,54" class="fox-fur-primary" />
-                      <polygon points="72,42 94,54 84,56" class="fox-fur-light" />
-                      <polygon points="116,42 94,54 104,52" class="fox-fur-light" />
-                      <circle cx="96" cy="40" r="2.6" class="fox-eye" />
-                      <circle cx="116" cy="42" r="2.8" class="fox-nose" />
+                      <polygon points="75,36 72,13 87,28" class="fox-ear fox-ear-left" />
+                      <polygon points="76,33 75,19 84,28" class="fox-ear-inner" />
+                      <polygon points="91,32 104,11 105,34" class="fox-ear fox-ear-right" />
+                      <polygon points="93,30 101,17 102,32" class="fox-ear-inner" />
+
+                      <!-- Face Polygon -->
+                      <polygon points="71,38 93,26 118,42 95,55" class="fox-fur-primary" />
+                      <!-- Soft Silver-White Cheeks -->
+                      <polygon points="73,42 95,55 84,57" class="fox-fur-shadow" />
+                      <polygon points="118,42 95,55 105,53" class="fox-fur-shadow" />
+
+                      <!-- Playful Eye & Cute Nose -->
+                      <ellipse cx="97" cy="40" rx="2.7" ry="2.7" class="fox-eye" />
+                      <circle cx="98" cy="39" r="0.9" class="fox-eye-glint" />
+                      <circle cx="118" cy="42" r="2.7" class="fox-nose" />
                     </g>
                   </svg>
                 </div>
@@ -144,9 +164,18 @@
               </div>
             </div>
 
+            <!-- White Shining Neon Bio Roles -->
             <div class="para reveal-item" style="--delay: 1.25s">
               <p class="neon-bio">
-                Entrepreneur || Author || Cyber Security Enthusiast || Technophile || IT Nerd
+                <span class="neon-role" style="--r: 0">Entrepreneur</span>
+                <span class="neon-sep">||</span>
+                <span class="neon-role" style="--r: 1">Author</span>
+                <span class="neon-sep">||</span>
+                <span class="neon-role" style="--r: 2">Cyber Security Enthusiast</span>
+                <span class="neon-sep">||</span>
+                <span class="neon-role" style="--r: 3">Technophile</span>
+                <span class="neon-sep">||</span>
+                <span class="neon-role" style="--r: 4">IT Nerd</span>
               </p>
             </div>
 
@@ -226,9 +255,81 @@
             </button>
           </div>
 
-          <!-- About View -->
+          <!-- About View (Page 2 with Playful Tamed Fox) -->
           <div class="body about" aria-hidden="true">
-            <div class="about-badge">whoami</div>
+            <div class="about-fox-stage">
+              <div class="about-fox-pet" title="Playful tamed fox!">
+                <span class="fox-sparkle" aria-hidden="true">✦</span>
+                <svg
+                  class="fox-companion fox-companion--about"
+                  viewBox="0 0 145 95"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <!-- Fluffy White Tail -->
+                  <g class="fox-tail">
+                    <path
+                      d="M35 64 C10 60, 4 36, 18 23 C28 34, 36 45, 44 55 Z"
+                      class="fox-fur-primary"
+                    />
+                    <path
+                      d="M18 23 C11 29, 9 37, 14 43 C20 38, 24 33, 26 28 Z"
+                      class="fox-fur-tip"
+                    />
+                  </g>
+
+                  <!-- Seated Tamed Body -->
+                  <g class="fox-body">
+                    <rect
+                      x="44"
+                      y="68"
+                      width="7"
+                      height="12"
+                      rx="3.5"
+                      class="fox-leg fox-leg-back"
+                    />
+                    <rect
+                      x="72"
+                      y="67"
+                      width="7"
+                      height="13"
+                      rx="3.5"
+                      class="fox-leg fox-leg-front"
+                    />
+                    <polygon points="36,65 69,46 86,67 45,73" class="fox-fur-primary" />
+                    <polygon points="62,52 84,65 69,71" class="fox-fur-shadow" />
+                    <!-- Tamed Collar & Glowing Tag -->
+                    <line
+                      x1="68"
+                      y1="47"
+                      x2="82"
+                      y2="60"
+                      stroke-width="3.2"
+                      stroke-linecap="round"
+                      class="fox-collar"
+                    />
+                    <circle cx="81" cy="62" r="2.6" class="fox-tag" />
+                  </g>
+
+                  <!-- Curious Tilting Head -->
+                  <g class="fox-head">
+                    <polygon points="75,36 72,13 87,28" class="fox-ear fox-ear-left" />
+                    <polygon points="76,33 75,19 84,28" class="fox-ear-inner" />
+                    <polygon points="91,32 104,11 105,34" class="fox-ear fox-ear-right" />
+                    <polygon points="93,30 101,17 102,32" class="fox-ear-inner" />
+
+                    <polygon points="71,38 93,26 118,42 95,55" class="fox-fur-primary" />
+                    <polygon points="73,42 95,55 84,57" class="fox-fur-shadow" />
+                    <polygon points="118,42 95,55 105,53" class="fox-fur-shadow" />
+
+                    <ellipse cx="97" cy="40" rx="2.7" ry="2.7" class="fox-eye" />
+                    <circle cx="98" cy="39" r="0.9" class="fox-eye-glint" />
+                    <circle cx="118" cy="42" r="2.7" class="fox-nose" />
+                  </g>
+                </svg>
+              </div>
+              <div class="about-badge">whoami</div>
+            </div>
+
             <h2>About</h2>
             <p>
               Want to know more about me? Just take <br />
