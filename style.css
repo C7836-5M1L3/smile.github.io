@@ -49,4 +49,1370 @@ body.light-theme {
   --eagle-silver: #cbd5e1;
   --eagle-wing-back: #94a3b8;
   --eagle-beak: #334155;
-  --eagle-beak-lower: #647
+  --eagle-beak-lower: #64748b;
+  --eagle-talon: #1e293b;
+  --eagle-eye: #0284c7;
+  --eagle-brow: #0f172a;
+  --eagle-glow: rgba(2, 132, 199, 0.32);
+
+  --shadow-card: 0 26px 60px -15px rgba(15, 23, 42, 0.12),
+    0 0 0 1px var(--border-subtle);
+}
+
+/* ==========================================================================
+   RESET & LIVE INTERACTIVE BACKGROUND
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+body {
+  position: relative;
+  font-family: var(--font-mono);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  transition: background-color 0.45s ease, color 0.45s ease;
+  overflow-x: hidden;
+}
+
+#live-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-aurora {
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+      circle at 22% 18%,
+      rgba(56, 189, 248, 0.14),
+      transparent 46%
+    ),
+    radial-gradient(
+      circle at 78% 80%,
+      rgba(255, 255, 255, 0.09),
+      transparent 50%
+    );
+  animation: auroraDrift 14s ease-in-out infinite alternate;
+}
+
+body.light-theme .ambient-aurora {
+  background: radial-gradient(
+      circle at 22% 18%,
+      rgba(14, 165, 233, 0.12),
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 78% 80%,
+      rgba(94, 234, 212, 0.12),
+      transparent 50%
+    );
+}
+
+/* ==========================================================================
+   GLASS CARD CONTAINER & 3D PERSPECTIVE TILT
+   ========================================================================== */
+#main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 690px;
+  perspective: 1200px;
+}
+
+.main__container {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --glare-x: 50%;
+  --glare-y: 18%;
+  position: relative;
+  background: var(--bg-card);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  will-change: transform;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.main__container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.95),
+    var(--accent-primary),
+    rgba(255, 255, 255, 0.95),
+    transparent
+  );
+}
+
+.card-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    450px circle at var(--glare-x) var(--glare-y),
+    rgba(255, 255, 255, 0.085),
+    transparent 65%
+  );
+}
+
+/* ==========================================================================
+   HEADER / TERMINAL BAR
+   ========================================================================== */
+.header {
+  position: relative;
+  z-index: 3;
+  padding: 1.15rem 1.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-brand {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  transition: background-color 0.25s ease;
+}
+
+.nav-brand:hover {
+  background-color: var(--bg-pill);
+}
+
+.nav-brand .arrow {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+}
+
+body.light-theme .nav-brand .arrow {
+  color: var(--accent-primary);
+  text-shadow: none;
+}
+
+.dark.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-pill);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.dark.theme-toggle:hover {
+  border-color: var(--border-glow);
+  color: var(--accent-primary);
+  transform: rotate(18deg);
+}
+
+/* ==========================================================================
+   VIEWS & SMOOTH TRANSITIONS
+   ========================================================================== */
+#tabs {
+  position: relative;
+  z-index: 3;
+}
+
+.body {
+  padding: 2.35rem 1.85rem 2.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.42s;
+}
+
+.home-view:not(.active),
+.about:not(.active) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.home-view:not(.active) {
+  transform: translateX(-24px);
+}
+
+.about:not(.active) {
+  transform: translateX(24px);
+}
+
+.home-view.active,
+.about.active {
+  position: relative;
+  opacity: 1;
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   PAGE 1: AGGRESSIVE EAGLE SWOOP + "EMIL BENZ MATHEW" TRANSITION
+   ========================================================================== */
+.hero-stage {
+  position: relative;
+  width: 100%;
+  max-width: 590px;
+  padding-top: 64px;
+  margin-bottom: 1.25rem;
+}
+
+.hero-stage.is-striking {
+  animation: stageImpactTremor 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) 0.72s both;
+}
+
+.eagle-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Razor Wind Slash Across the Title */
+.eagle-wind-slash {
+  position: absolute;
+  bottom: 8px;
+  left: 3%;
+  right: 3%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff 32%,
+    var(--accent-primary) 72%,
+    #ffffff 94%,
+    transparent
+  );
+  box-shadow: 0 0 18px #ffffff, 0 0 30px var(--accent-primary);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.hero-stage.is-striking .eagle-wind-slash {
+  animation: windSlashSweep 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Talon-Strike Sonic Shockwave */
+.eagle-shockwave {
+  position: absolute;
+  bottom: -2px;
+  right: 16px;
+  width: 52px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 18px #ffffff, 0 0 28px var(--accent-primary);
+  opacity: 0;
+  transform: scale(0.2);
+}
+
+.hero-stage.is-striking .eagle-shockwave {
+  animation: sonicImpactRing 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.76s forwards;
+}
+
+/* Eagle Swooper Container */
+.eagle-swooper {
+  position: absolute;
+  bottom: 0;
+  left: calc(100% - 96px);
+  width: 98px;
+  height: 66px;
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.hero-stage.is-striking .eagle-swooper {
+  animation: eagleDiveAcross 1.05s cubic-bezier(0.18, 0.95, 0.25, 1) both;
+}
+
+.eagle-flip {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Face Eagle inward over EMIL BENZ MATHEW once perched */
+.eagle-swooper.is-perched .eagle-flip {
+  transform: scaleX(-1);
+}
+
+.eagle-svg {
+  --head-x: 0px;
+  --head-y: 0px;
+  --head-rot: 0deg;
+  --eye-x: 0px;
+  --eye-y: 0px;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 16px var(--eagle-glow));
+  transform-origin: 55% 75%;
+}
+
+.hero-stage.is-striking .eagle-swooper .eagle-svg {
+  animation: eagleStrikePose 1.05s cubic-bezier(0.2, 0.9, 0.28, 1) both,
+    eaglePerchHover 3.2s ease-in-out 1.1s infinite;
+}
+
+/* Articulated Eagle Wings */
+.eagle-wing-front {
+  transform-origin: 82px 56px;
+}
+
+.eagle-wing-back {
+  transform-origin: 76px 52px;
+}
+
+.hero-stage.is-striking .eagle-swooper .eagle-wing-front {
+  animation: wingAggressiveBeat 0.22s ease-in-out 5;
+}
+
+.hero-stage.is-striking .eagle-swooper .eagle-wing-back {
+  animation: wingAggressiveBeatBack 0.22s ease-in-out 5;
+}
+
+/* Interactive Click/Tap Wing Flare */
+.eagle-swooper.is-flaring .eagle-svg,
+.live-eagle-actor.is-flaring .eagle-svg {
+  animation: eagleAggressiveFlare 0.72s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.eagle-swooper.is-flaring .eagle-wing-front,
+.live-eagle-actor.is-flaring .eagle-wing-front {
+  animation: wingAggressiveBeat 0.16s ease-in-out 4 !important;
+}
+
+.eagle-swooper.is-flaring .eagle-wing-back,
+.live-eagle-actor.is-flaring .eagle-wing-back {
+  animation: wingAggressiveBeatBack 0.16s ease-in-out 4 !important;
+}
+
+.eagle-head-track {
+  transform-origin: 108px 50px;
+  transform: translate(var(--head-x), var(--head-y)) rotate(var(--head-rot));
+  will-change: transform;
+}
+
+.eagle-eye-track {
+  transform: translate(var(--eye-x), var(--eye-y));
+  will-change: transform;
+}
+
+/* Eagle Vector Styling */
+.eagle-plumage-white {
+  fill: var(--eagle-white);
+  stroke: rgba(148, 163, 184, 0.38);
+  stroke-width: 0.65;
+}
+
+.eagle-plumage-silver {
+  fill: var(--eagle-silver);
+}
+
+.eagle-wing-secondary {
+  fill: var(--eagle-wing-back);
+  opacity: 0.9;
+}
+
+.eagle-beak {
+  fill: var(--eagle-beak);
+  stroke: rgba(148, 163, 184, 0.45);
+  stroke-width: 0.6;
+}
+
+.eagle-beak-lower {
+  fill: var(--eagle-beak-lower);
+}
+
+.eagle-talon-claw {
+  fill: none;
+  stroke: var(--eagle-talon);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eagle-eye {
+  fill: var(--eagle-eye);
+}
+
+.eagle-eye-glint {
+  fill: #ffffff;
+}
+
+.eagle-brow {
+  stroke: var(--eagle-brow);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.eagle-sparkle {
+  position: absolute;
+  top: -12px;
+  right: 12px;
+  font-size: 1rem;
+  color: #ffffff;
+  text-shadow: 0 0 10px #ffffff, 0 0 18px var(--accent-primary);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.eagle-swooper.is-flaring .eagle-sparkle,
+.live-eagle-actor.is-flaring .eagle-sparkle,
+.live-eagle-actor.is-diving .eagle-sparkle {
+  animation: sparklePop 0.75s ease-out infinite;
+}
+
+/* Name Typography & Aggressive Slam Reveal */
+.name {
+  position: relative;
+  padding-bottom: 0.6rem;
+}
+
+.name h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 5.3vw, 2.7rem);
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  line-height: 1.2;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.name .c {
+  color: #ffffff;
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.7),
+    0 0 40px rgba(56, 189, 248, 0.42);
+}
+
+body.light-theme .name .c {
+  color: var(--accent-primary);
+  text-shadow: none;
+}
+
+.name .word {
+  display: inline-block;
+}
+
+.name .word-space {
+  display: inline-block;
+  width: 0.34em;
+}
+
+.name .char {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.25s ease;
+}
+
+.name .char:hover {
+  transform: translateY(-4px) scale(1.08);
+  text-shadow: 0 0 22px #ffffff, 0 0 36px var(--accent-primary);
+}
+
+.hero-stage.is-striking .name .char {
+  animation: charAggressiveSlam 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(0.1s + var(--i) * 0.048s);
+}
+
+.name-beam {
+  position: absolute;
+  bottom: 0;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.95),
+    var(--accent-primary),
+    rgba(255, 255, 255, 0.95),
+    transparent
+  );
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.55);
+}
+
+.hero-stage.is-striking .name-beam {
+  animation: beamExpand 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+/* ==========================================================================
+   WHITE SHINING NEON BIO ROLES
+   ========================================================================== */
+.home-view.is-animating .reveal-item {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--delay, 0.92s);
+}
+
+.para {
+  max-width: 565px;
+  margin-bottom: 1.45rem;
+}
+
+.neon-bio {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.42rem 0.55rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.75;
+  letter-spacing: 0.03em;
+}
+
+.neon-role {
+  display: inline-block;
+  color: #ffffff;
+  background: linear-gradient(
+    110deg,
+    #ffffff 15%,
+    #e0f2fe 38%,
+    #ffffff 50%,
+    #cbd5e1 62%,
+    #ffffff 85%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85))
+    drop-shadow(0 0 16px rgba(255, 255, 255, 0.55));
+  animation: whiteNeonShine 3.6s linear infinite,
+    whiteNeonPulse 2.8s ease-in-out infinite alternate;
+  animation-delay: calc(var(--r, 0) * 0.35s);
+  transition: transform 0.25s ease, filter 0.25s ease;
+  cursor: default;
+}
+
+.neon-role:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: drop-shadow(0 0 8px #ffffff)
+    drop-shadow(0 0 22px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0 36px rgba(186, 230, 253, 0.85));
+}
+
+.neon-sep {
+  color: rgba(255, 255, 255, 0.65);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+  font-weight: 400;
+}
+
+body.light-theme .neon-role {
+  background: linear-gradient(
+    110deg,
+    #0f172a 20%,
+    #0284c7 45%,
+    #38bdf8 50%,
+    #0f172a 75%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 8px rgba(14, 165, 233, 0.28));
+}
+
+body.light-theme .neon-sep {
+  color: #64748b;
+  text-shadow: none;
+}
+
+/* ==========================================================================
+   TERMINAL SIGNATURE & SOCIAL MEDIA CONNECTS
+   ========================================================================== */
+.terminal-badge {
+  margin-bottom: 1.65rem;
+}
+
+.terminal-badge pre {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: #ffffff;
+  background: var(--bg-pill);
+  border: 1px solid var(--border-subtle);
+  padding: 0.42rem 1.1rem;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.08);
+}
+
+body.light-theme .terminal-badge pre {
+  color: var(--text-primary);
+}
+
+.cursor {
+  color: var(--accent-primary);
+  font-weight: 700;
+  animation: blinkCursor 1s steps(2, start) infinite;
+}
+
+.social {
+  width: 100%;
+  max-width: 520px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.9rem;
+}
+
+.social .btn {
+  padding: 0.72rem 0.5rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-pill);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.25s ease;
+}
+
+.social .btn svg.change {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  transition: transform 0.25s ease;
+}
+
+.social .btn-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.25s ease;
+}
+
+.social .btn:hover {
+  transform: translateY(-3px);
+  border-color: #ffffff;
+  color: #ffffff;
+  background: var(--bg-pill-hover);
+  box-shadow: 0 10px 24px -8px rgba(255, 255, 255, 0.42);
+}
+
+.social .btn:hover svg.change {
+  transform: scale(1.12);
+}
+
+.social .btn:hover .btn-label {
+  color: #ffffff;
+}
+
+body.light-theme .social .btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  box-shadow: 0 10px 20px -8px rgba(2, 132, 199, 0.28);
+}
+
+body.light-theme .social .btn:hover .btn-label {
+  color: var(--accent-primary);
+}
+
+.button {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--text-primary);
+  background: var(--bg-pill);
+  border: 1px solid var(--border-subtle);
+  padding: 0.65rem 1.75rem;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.button:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+  background: var(--bg-pill-hover);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+}
+
+body.light-theme .button:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   PAGE 2: LIVE MULTI-ACTION AGGRESSIVE EAGLE + WHY EAGLE / FOCUS ON GOALS
+   ========================================================================== */
+.eagle-sky-arena {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  height: 112px;
+  margin-bottom: 0.75rem;
+  overflow: visible;
+}
+
+.sky-horizon {
+  position: absolute;
+  bottom: 6px;
+  left: 6%;
+  right: 6%;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    var(--accent-primary),
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+}
+
+/* Glowing Goal Target-Lock Reticle */
+.target-reticle {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border-radius: 50%;
+  border: 1.5px dashed #ffffff;
+  box-shadow: 0 0 12px #ffffff, 0 0 20px var(--accent-primary);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.target-reticle::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+}
+
+.eagle-sky-arena.has-target .target-reticle {
+  opacity: 0.92;
+  animation: reticleSpin 2.4s linear infinite;
+}
+
+.arena-impact-wave {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 64px;
+  height: 18px;
+  margin-left: -32px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 18px #ffffff, 0 0 28px var(--accent-primary);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.eagle-sky-arena.is-impact .arena-impact-wave {
+  animation: sonicImpactRing 0.65s ease-out forwards;
+}
+
+.live-eagle-actor {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 102px;
+  height: 68px;
+  cursor: pointer;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Razor Talon Slash Arcs */
+.talon-slash-fx {
+  position: absolute;
+  bottom: -10px;
+  right: -12px;
+  width: 64px;
+  height: 48px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 14px var(--accent-primary));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.live-eagle-actor.is-slashing .talon-slash-fx {
+  animation: talonSlashFlash 0.55s ease-out forwards;
+}
+
+/* Live Eagle Action Animations */
+.live-eagle-actor.is-patrolling .eagle-svg--live {
+  animation: eaglePatrolGlide 0.45s ease-in-out infinite;
+}
+
+.live-eagle-actor.is-patrolling .eagle-wing-front {
+  animation: wingAggressiveBeat 0.45s ease-in-out infinite;
+}
+
+.live-eagle-actor.is-patrolling .eagle-wing-back {
+  animation: wingAggressiveBeatBack 0.45s ease-in-out infinite;
+}
+
+.live-eagle-actor.is-diving .eagle-svg--live {
+  animation: eagleDiveStrike 0.72s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+}
+
+.live-eagle-actor.is-slashing .eagle-svg--live {
+  animation: eagleTalonStrikePose 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Action Trigger Pills on Page 2 */
+.eagle-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.action-pill {
+  background: var(--bg-pill);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.action-pill:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+  background: var(--bg-pill-hover);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+body.light-theme .action-pill:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.about-badge {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.18);
+  padding: 0.26rem 0.88rem;
+  border-radius: 999px;
+  margin-bottom: 0.7rem;
+}
+
+body.light-theme .about-badge {
+  color: var(--accent-primary);
+  background: rgba(2, 132, 199, 0.08);
+  border-color: rgba(2, 132, 199, 0.25);
+  box-shadow: none;
+}
+
+.about h2 {
+  font-family: var(--font-display);
+  font-size: 1.95rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.65rem;
+  text-shadow: 0 0 22px rgba(255, 255, 255, 0.25);
+}
+
+.eagle-manifesto {
+  max-width: 530px;
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin-bottom: 1.65rem;
+}
+
+.eagle-manifesto strong {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+}
+
+body.light-theme .eagle-manifesto strong {
+  color: var(--accent-primary);
+  text-shadow: none;
+}
+
+.about-links {
+  width: 100%;
+  max-width: 440px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.15rem;
+  border-radius: 11px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-pill);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.about-link:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+  background: var(--bg-pill-hover);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+body.light-theme .about-link:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   KEYFRAME ANIMATIONS
+   ========================================================================== */
+@keyframes auroraDrift {
+  0% {
+    transform: translate(-3%, -2%) scale(1);
+  }
+  100% {
+    transform: translate(3%, 2%) scale(1.06);
+  }
+}
+
+@keyframes eagleDiveAcross {
+  0% {
+    left: -102px;
+    bottom: 28px;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  72% {
+    left: calc(100% - 114px);
+    bottom: 12px;
+    opacity: 1;
+  }
+  86% {
+    left: calc(100% - 92px);
+    bottom: -2px;
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 96px);
+    bottom: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes eagleStrikePose {
+  0% {
+    transform: rotate(16deg) scale(1.12);
+  }
+  65% {
+    transform: rotate(12deg) scale(1.08);
+  }
+  80% {
+    /* Predatory talon flare before landing */
+    transform: translateY(-16px) rotate(-18deg) scale(1.15);
+  }
+  92% {
+    transform: translateY(3px) rotate(4deg) scale(0.96);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes wingAggressiveBeat {
+  0%,
+  100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(-34deg) scaleY(0.76);
+  }
+}
+
+@keyframes wingAggressiveBeatBack {
+  0%,
+  100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(-22deg) scaleY(0.82);
+  }
+}
+
+@keyframes eagleAggressiveFlare {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  38% {
+    transform: translateY(-18px) rotate(-14deg) scale(1.18);
+  }
+  70% {
+    transform: translateY(-4px) rotate(5deg) scale(1.06);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes eaglePerchHover {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes eaglePatrolGlide {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(4deg);
+  }
+}
+
+@keyframes eagleDiveStrike {
+  0% {
+    transform: translateY(-28px) rotate(-18deg) scale(1.05);
+  }
+  45% {
+    transform: translateY(12px) rotate(26deg) scale(1.22);
+  }
+  72% {
+    transform: translateY(-8px) rotate(-14deg) scale(1.14);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes eagleTalonStrikePose {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-14px) rotate(-22deg) scale(1.2);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes talonSlashFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-12deg);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.15) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35) rotate(8deg);
+  }
+}
+
+@keyframes reticleSpin {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.18);
+  }
+  to {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes stageImpactTremor {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3px, 2px);
+  }
+  45% {
+    transform: translate(3px, -2px);
+  }
+  70% {
+    transform: translate(-2px, 1px);
+  }
+}
+
+@keyframes windSlashSweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  75% {
+    transform: scaleX(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0.4;
+  }
+}
+
+@keyframes sonicImpactRing {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.15);
+  }
+}
+
+@keyframes charAggressiveSlam {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.65) skewX(-16deg);
+    filter: blur(8px);
+    color: #ffffff;
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(5px) scale(0.94) skewX(4deg);
+    filter: blur(0);
+    color: #ffffff;
+    text-shadow: 0 0 24px #ffffff, 0 0 42px var(--accent-primary);
+  }
+  82% {
+    transform: translateY(-2px) scale(1.03) skewX(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) skewX(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes beamExpand {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0.85;
+  }
+}
+
+@keyframes sparklePop {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.5);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-12px) scale(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.9);
+  }
+}
+
+@keyframes whiteNeonShine {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes whiteNeonPulse {
+  0% {
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.7))
+      drop-shadow(0 0 14px rgba(255, 255, 255, 0.45));
+  }
+  100% {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1))
+      drop-shadow(0 0 22px rgba(255, 255, 255, 0.8))
+      drop-shadow(0 0 32px rgba(186, 230, 253, 0.6));
+  }
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blinkCursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE MOBILE ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 540px) {
+  body {
+    padding: 1rem;
+  }
+
+  .header {
+    padding: 1rem 1.25rem;
+  }
+
+  .body {
+    padding: 2.15rem 1.2rem 1.95rem;
+  }
+
+  .hero-stage {
+    padding-top: 56px;
+  }
+
+  .eagle-swooper,
+  .live-eagle-actor {
+    width: 82px;
+    height: 55px;
+  }
+
+  .eagle-swooper {
+    left: calc(100% - 82px);
+  }
+
+  .name h1 {
+    font-size: clamp(1.18rem, 5.4vw, 1.65rem);
+    letter-spacing: 0.08em;
+  }
+
+  .neon-bio {
+    font-size: 0.82rem;
+  }
+
+  .social {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+
+  .social .btn {
+    flex-direction: row;
+    padding: 0.68rem 0.9rem;
+    gap: 0.55rem;
+  }
+
+  .about-links {
+    grid-template-columns: 1fr;
+  }
+}
