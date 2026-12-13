@@ -42,10 +42,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Live Multi-Action Eagle State Machine (Page 2)
   const liveEagle = {
     x: 40,
-    y: 12,
     targetX: 220,
     direction: 1,
-    action: "patrol", // "patrol" | "dive" | "flare" | "slash"
+    action: "patrol",
     nextActionAt: 0,
     speed: 2.3,
   };
@@ -233,7 +232,6 @@ document.addEventListener("DOMContentLoaded", () => {
     liveEagle.action = actionType;
 
     if (actionType === "dive") {
-      // Pick a target X and dive-bomb strike onto it
       const strikeX =
         pointer.active && pointer.inArena
           ? liveEagle.targetX
@@ -256,14 +254,12 @@ document.addEventListener("DOMContentLoaded", () => {
       liveEagle.nextActionAt = performance.now() + 900;
       windBoost = 3.5;
     } else if (actionType === "slash") {
-      // Lunge forward with razor talons
       const lungeDelta = liveEagle.direction * 38;
       liveEagle.x = Math.max(10, Math.min(maxX, liveEagle.x + lungeDelta));
       liveEagleActor.classList.add("is-slashing");
       liveEagle.nextActionAt = performance.now() + 750;
       triggerArenaImpact(liveEagle.x + eagleW * 0.5);
     } else {
-      // High-speed patrol swoop
       let nextX = 14 + Math.random() * (maxX - 14);
       if (Math.abs(nextX - liveEagle.x) < 75) {
         nextX = liveEagle.x > maxX * 0.5 ? 18 : maxX - 18;
@@ -296,7 +292,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const eagleW = liveEagleActor.offsetWidth || 96;
     const maxX = Math.max(20, arenaW - eagleW - 12);
 
-    // If user moves cursor/finger inside the arena, lock target onto it
     if (pointer.active && pointer.inArena) {
       const rect = skyArena.getBoundingClientRect();
       const desiredX = Math.max(
@@ -315,14 +310,12 @@ document.addEventListener("DOMContentLoaded", () => {
         liveEagleActor.classList.add("is-patrolling");
         liveEagleActor.classList.remove("is-diving", "is-flaring", "is-slashing");
       } else if (now > liveEagle.nextActionAt) {
-        // Reached cursor target: perform an aggressive strike!
         triggerLiveEagleAction(Math.random() > 0.45 ? "slash" : "flare");
       }
     } else if (
       liveEagle.action !== "patrol" &&
       now > liveEagle.nextActionAt
     ) {
-      // Cycle autonomously between aggressive patrol, dive-bomb, wing flare & talon slash
       const roll = Math.random();
       if (roll < 0.45) {
         triggerLiveEagleAction("patrol");
@@ -493,7 +486,7 @@ document.addEventListener("DOMContentLoaded", () => {
           facing === 1
             ? rect.left + rect.width * 0.68
             : rect.left + rect.width * 0.32;
-        const anchorY = rect.top + rect.height * 0.4;
+        const anchorY = rTop(rect) + rect.height * 0.4;
 
         const dx = pointer.x - anchorX;
         const dy = pointer.y - anchorY;
@@ -526,6 +519,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     requestAnimationFrame(animateLoop);
+  }
+
+  function rTop(rect) {
+    return rect.top;
   }
 
   requestAnimationFrame(animateLoop);
