@@ -1,54 +1,63 @@
 /* ==========================================================================
-   CLASSIC CYBER-TERMINAL THEME & VARIABLES
+   CLASSIC CYBER-TERMINAL THEME WITH EXTRA WHITE LUMINESCENCE
    ========================================================================== */
 :root {
-  --bg-page: #090d14;
-  --bg-grid: rgba(56, 189, 248, 0.04);
-  --bg-card: rgba(15, 22, 34, 0.88);
-  --bg-pill: rgba(255, 255, 255, 0.04);
-  --border-subtle: rgba(148, 163, 184, 0.16);
-  --border-glow: rgba(56, 189, 248, 0.35);
+  --bg-page: #0b1019;
+  --bg-grid: rgba(255, 255, 255, 0.045);
+  --bg-card: rgba(18, 25, 38, 0.9);
+  --bg-pill: rgba(255, 255, 255, 0.06);
+  --border-subtle: rgba(255, 255, 255, 0.2);
+  --border-bright: rgba(255, 255, 255, 0.45);
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
   --accent-primary: #38bdf8;
-  --accent-secondary: #2dd4bf;
+  --accent-secondary: #5eead4;
 
-  /* Fox Palette */
-  --fox-fur: #f97316;
-  --fox-fur-deep: #ea580c;
-  --fox-light: #fff7ed;
-  --fox-eye: #38bdf8;
-  --fox-nose: #090d14;
-  --fox-glow: rgba(249, 115, 22, 0.45);
+  /* Snow-White Tamed Fox Palette ("Korch koode veluppam") */
+  --fox-fur: #ffffff;
+  --fox-fur-shadow: #dbeafe;
+  --fox-ear: #f1f5f9;
+  --fox-ear-inner: #fda4af;
+  --fox-tip: #bae6fd;
+  --fox-collar: #38bdf8;
+  --fox-tag: #ffffff;
+  --fox-eye: #0ea5e9;
+  --fox-nose: #0f172a;
+  --fox-glow: rgba(255, 255, 255, 0.65);
 
-  --shadow-card: 0 24px 60px -15px rgba(0, 0, 0, 0.7),
+  --shadow-card: 0 26px 65px -15px rgba(0, 0, 0, 0.72),
+    0 0 32px rgba(255, 255, 255, 0.06),
     0 0 0 1px var(--border-subtle);
   --font-display: "Outfit", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 body.light-theme {
-  --bg-page: #eef2f6;
+  --bg-page: #f8fafc;
   --bg-grid: rgba(15, 23, 42, 0.04);
-  --bg-card: rgba(255, 255, 255, 0.94);
-  --bg-pill: rgba(15, 23, 42, 0.04);
-  --border-subtle: rgba(15, 23, 42, 0.1);
-  --border-glow: rgba(2, 132, 199, 0.35);
+  --bg-card: rgba(255, 255, 255, 0.97);
+  --bg-pill: rgba(241, 245, 249, 0.9);
+  --border-subtle: rgba(15, 23, 42, 0.12);
+  --border-bright: rgba(14, 165, 233, 0.4);
 
   --text-primary: #0f172a;
-  --text-secondary: #475569;
+  --text-secondary: #334155;
   --accent-primary: #0284c7;
   --accent-secondary: #0d9488;
 
-  --fox-fur: #ea580c;
-  --fox-fur-deep: #c2410c;
-  --fox-light: #ffedd5;
+  --fox-fur: #ffffff;
+  --fox-fur-shadow: #e2e8f0;
+  --fox-ear: #f8fafc;
+  --fox-ear-inner: #fb7185;
+  --fox-tip: #7dd3fc;
+  --fox-collar: #0284c7;
+  --fox-tag: #38bdf8;
   --fox-eye: #0284c7;
   --fox-nose: #0f172a;
-  --fox-glow: rgba(234, 88, 12, 0.3);
+  --fox-glow: rgba(14, 165, 233, 0.32);
 
-  --shadow-card: 0 24px 50px -12px rgba(15, 23, 42, 0.12),
+  --shadow-card: 0 24px 55px -12px rgba(15, 23, 42, 0.12),
     0 0 0 1px var(--border-subtle);
 }
 
@@ -73,7 +82,7 @@ body {
   background-color: var(--bg-page);
   background-image: linear-gradient(var(--bg-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px),
-    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), transparent 55%);
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.12), transparent 58%);
   background-size: 36px 36px, 36px 36px, 100% 100%;
   color: var(--text-primary);
   display: flex;
@@ -86,21 +95,21 @@ body {
 
 #main {
   width: 100%;
-  max-width: 680px;
+  max-width: 690px;
 }
 
 .main__container {
   position: relative;
   background: var(--bg-card);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 22px;
   box-shadow: var(--shadow-card);
   overflow: hidden;
   transition: background 0.4s ease, box-shadow 0.4s ease;
 }
 
-/* Subtle top accent bar */
+/* Luminous white-cyan top border highlight */
 .main__container::before {
   content: "";
   position: absolute;
@@ -111,11 +120,11 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    var(--fox-fur),
+    rgba(255, 255, 255, 0.9),
     var(--accent-primary),
+    rgba(255, 255, 255, 0.9),
     transparent
   );
-  opacity: 0.85;
 }
 
 /* ==========================================================================
@@ -153,12 +162,14 @@ body {
 }
 
 .nav-brand .arrow {
-  color: var(--fox-fur);
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
   font-size: 1rem;
 }
 
-.nav-brand .logotext {
-  letter-spacing: 0.03em;
+body.light-theme .nav-brand .arrow {
+  color: var(--accent-primary);
+  text-shadow: none;
 }
 
 .dark.theme-toggle {
@@ -176,7 +187,7 @@ body {
 }
 
 .dark.theme-toggle:hover {
-  border-color: var(--accent-primary);
+  border-color: var(--border-bright);
   color: var(--accent-primary);
   transform: rotate(18deg);
 }
@@ -186,14 +197,14 @@ body {
    ========================================================================== */
 #tabs {
   position: relative;
-  min-height: 410px;
+  min-height: 430px;
   display: grid;
   align-items: center;
 }
 
 .body {
   grid-area: 1 / 1;
-  padding: 2.75rem 2rem 2.5rem;
+  padding: 2.6rem 2rem 2.4rem;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -232,14 +243,14 @@ body {
 }
 
 /* ==========================================================================
-   SYNCHRONIZED FOX + "EMIL BENZ MATHEW" FIRST TRANSITION
+   SYNCHRONIZED WHITE FOX + "EMIL BENZ MATHEW" FIRST TRANSITION
    ========================================================================== */
 .hero-stage {
   position: relative;
   width: 100%;
-  max-width: 580px;
-  padding-top: 46px;
-  margin-bottom: 1.15rem;
+  max-width: 590px;
+  padding-top: 48px;
+  margin-bottom: 1.25rem;
 }
 
 .fox-stage {
@@ -247,12 +258,11 @@ body {
   top: 0;
   left: 0;
   right: 0;
-  height: 54px;
+  height: 56px;
   pointer-events: none;
   overflow: visible;
 }
 
-/* Glowing energy trail laid down by the fox */
 .fox-trail {
   position: absolute;
   bottom: 4px;
@@ -263,7 +273,7 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    var(--fox-fur),
+    rgba(255, 255, 255, 0.95),
     var(--accent-primary),
     transparent
   );
@@ -276,14 +286,15 @@ body {
   animation: trailSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Horizontal runner across the name */
 .fox-runner {
   position: absolute;
   bottom: 0;
   left: -68px;
-  width: 74px;
-  height: 48px;
+  width: 78px;
+  height: 50px;
   opacity: 0;
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 .hero-stage.is-playing .fox-runner {
@@ -294,34 +305,79 @@ body {
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 6px 12px var(--fox-glow));
+  filter: drop-shadow(0 5px 14px var(--fox-glow));
   transform-origin: 60% 80%;
 }
 
 .hero-stage.is-playing .fox-companion {
   animation: foxStrideAndPerch 1.3s ease-out forwards,
-    foxIdleBreath 3.2s ease-in-out 1.35s infinite;
+    foxIdleBreath 3s ease-in-out 1.35s infinite;
 }
 
-/* Fox SVG Parts */
+/* Playful interactive jump when user clicks/pets the fox */
+.fox-runner.is-excited .fox-companion,
+.about-fox-pet.is-excited .fox-companion {
+  animation: foxPlayfulJump 0.65s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.fox-sparkle {
+  position: absolute;
+  top: -10px;
+  right: 8px;
+  font-size: 0.95rem;
+  color: #ffffff;
+  text-shadow: 0 0 10px #ffffff, 0 0 18px var(--accent-primary);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fox-runner.is-excited .fox-sparkle,
+.about-fox-pet.is-excited .fox-sparkle {
+  animation: sparklePop 0.7s ease-out forwards;
+}
+
+/* White Fox SVG Fills */
 .fox-fur-primary {
   fill: var(--fox-fur);
-  transition: fill 0.4s ease;
+  stroke: rgba(148, 163, 184, 0.35);
+  stroke-width: 0.6;
 }
 
-.fox-fur-tip,
-.fox-fur-light {
-  fill: var(--fox-light);
-  transition: fill 0.4s ease;
+.fox-fur-shadow {
+  fill: var(--fox-fur-shadow);
 }
 
 .fox-ear {
-  fill: var(--fox-fur-deep);
+  fill: var(--fox-ear);
+  stroke: rgba(148, 163, 184, 0.35);
+  stroke-width: 0.6;
   transform-origin: 85px 32px;
+}
+
+.fox-ear-inner {
+  fill: var(--fox-ear-inner);
+}
+
+.fox-fur-tip {
+  fill: var(--fox-tip);
+}
+
+.fox-collar {
+  stroke: var(--fox-collar);
+}
+
+.fox-tag {
+  fill: var(--fox-tag);
 }
 
 .fox-eye {
   fill: var(--fox-eye);
+  transform-origin: 97px 40px;
+  animation: foxBlink 4.2s infinite;
+}
+
+.fox-eye-glint {
+  fill: #ffffff;
 }
 
 .fox-nose {
@@ -329,7 +385,7 @@ body {
 }
 
 .fox-leg {
-  fill: var(--fox-fur-deep);
+  fill: var(--fox-fur-shadow);
   transform-origin: top center;
 }
 
@@ -347,19 +403,12 @@ body {
 }
 
 .hero-stage.is-playing .fox-tail {
-  animation: foxTailWag 0.3s ease-in-out 4,
-    foxTailIdle 2.8s ease-in-out 1.35s infinite;
+  animation: foxTailWag 0.28s ease-in-out 5,
+    foxTailIdle 2.4s ease-in-out 1.35s infinite;
 }
 
 .hero-stage.is-playing .fox-ear-right {
-  animation: foxEarTwitch 4s ease-in-out 1.8s infinite;
-}
-
-/* Hover interaction on title makes fox react */
-.hero-stage:hover .fox-ear-left,
-.hero-stage:hover .fox-ear-right {
-  transform: translateY(-2px) rotate(-4deg);
-  transition: transform 0.25s ease;
+  animation: foxEarTwitch 3.6s ease-in-out 1.6s infinite;
 }
 
 /* Name Typography & Character Reveal */
@@ -380,8 +429,14 @@ body {
 }
 
 .name .c {
+  color: #ffffff;
+  text-shadow: 0 0 22px rgba(255, 255, 255, 0.55),
+    0 0 36px rgba(56, 189, 248, 0.35);
+}
+
+body.light-theme .name .c {
   color: var(--accent-primary);
-  text-shadow: 0 0 28px rgba(56, 189, 248, 0.28);
+  text-shadow: none;
 }
 
 .name .word {
@@ -400,14 +455,13 @@ body {
   filter: blur(6px);
 }
 
-/* Each letter awakens in sync with the fox passing above it */
 .hero-stage.is-playing .name .char {
   animation: charAwaken 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   animation-delay: calc(0.16s + var(--i) * 0.062s);
 }
 
 /* ==========================================================================
-   SECONDARY CONTENT CASCADE (BIO, TERMINAL TAG, SOCIALS, BUTTON)
+   WHITE SHINING NEON BIO ROLES ("Entrepreneur || Author || ...")
    ========================================================================== */
 .reveal-item {
   opacity: 0;
@@ -420,39 +474,110 @@ body {
 }
 
 .para {
-  max-width: 520px;
-  margin-bottom: 1.35rem;
+  max-width: 560px;
+  margin-bottom: 1.45rem;
 }
 
 .neon-bio {
-  font-size: 0.9rem;
-  line-height: 1.7;
-  color: var(--text-secondary);
-  letter-spacing: 0.02em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.42rem 0.55rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.75;
+  letter-spacing: 0.03em;
 }
 
+.neon-role {
+  position: relative;
+  display: inline-block;
+  color: #ffffff;
+  background: linear-gradient(
+    110deg,
+    #ffffff 15%,
+    #e0f2fe 38%,
+    #ffffff 50%,
+    #cbd5e1 62%,
+    #ffffff 85%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85))
+    drop-shadow(0 0 16px rgba(255, 255, 255, 0.55));
+  animation: whiteNeonShine 3.6s linear infinite,
+    whiteNeonPulse 2.8s ease-in-out infinite alternate;
+  animation-delay: calc(var(--r, 0) * 0.35s);
+  transition: transform 0.25s ease, filter 0.25s ease;
+  cursor: default;
+}
+
+.neon-role:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: drop-shadow(0 0 8px #ffffff)
+    drop-shadow(0 0 22px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0 36px rgba(186, 230, 253, 0.85));
+}
+
+.neon-sep {
+  color: rgba(255, 255, 255, 0.65);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+  font-weight: 400;
+}
+
+/* Crisp readability adjustment when switched to Light Theme */
+body.light-theme .neon-role {
+  background: linear-gradient(
+    110deg,
+    #0f172a 20%,
+    #0284c7 45%,
+    #38bdf8 50%,
+    #0f172a 75%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 8px rgba(14, 165, 233, 0.28));
+}
+
+body.light-theme .neon-sep {
+  color: #64748b;
+  text-shadow: none;
+}
+
+/* ==========================================================================
+   TERMINAL BADGE, SOCIALS & BUTTONS
+   ========================================================================== */
 .terminal-badge {
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.7rem;
 }
 
 .terminal-badge pre {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: var(--accent-secondary);
+  color: #ffffff;
   background: var(--bg-pill);
   border: 1px solid var(--border-subtle);
-  padding: 0.42rem 1rem;
+  padding: 0.42rem 1.05rem;
   border-radius: 999px;
   letter-spacing: 0.05em;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.08);
+}
+
+body.light-theme .terminal-badge pre {
+  color: var(--text-primary);
 }
 
 .cursor {
-  color: var(--fox-fur);
+  color: var(--accent-primary);
   font-weight: 700;
   animation: blinkCursor 1s steps(2, start) infinite;
 }
 
-/* Social Buttons */
 .social {
   display: flex;
   align-items: center;
@@ -485,23 +610,24 @@ body {
 
 .social .btn:hover {
   transform: translateY(-3px);
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: 0 8px 22px -6px rgba(255, 255, 255, 0.45);
+}
+
+body.light-theme .social .btn:hover {
   border-color: var(--accent-primary);
   color: var(--accent-primary);
-  box-shadow: 0 10px 20px -8px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 10px 20px -8px rgba(2, 132, 199, 0.35);
 }
 
-.social .btn:hover svg.change {
-  transform: scale(1.1);
-}
-
-/* Navigation Action Buttons (>> and <<) */
 .button {
   font-family: var(--font-mono);
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.15em;
   color: var(--text-primary);
-  background: transparent;
+  background: var(--bg-pill);
   border: 1px solid var(--border-subtle);
   padding: 0.65rem 1.65rem;
   border-radius: 10px;
@@ -511,25 +637,77 @@ body {
 }
 
 .button:hover {
-  border-color: var(--fox-fur);
-  color: var(--fox-fur);
-  background: rgba(249, 115, 22, 0.08);
+  border-color: #ffffff;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.22);
   transform: translateY(-2px);
 }
 
+body.light-theme .button:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: rgba(2, 132, 199, 0.08);
+  box-shadow: none;
+}
+
 /* ==========================================================================
-   ABOUT VIEW STYLING
+   SECOND PAGE (ABOUT VIEW) + PLAYFUL TAMED FOX
    ========================================================================== */
+.about-fox-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.about-fox-pet {
+  position: relative;
+  width: 84px;
+  height: 54px;
+  margin-bottom: 0.35rem;
+  cursor: pointer;
+}
+
+.about.active .about-fox-pet {
+  animation: aboutFoxBounceIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.about.active .fox-companion--about {
+  animation: foxIdleBreath 2.8s ease-in-out 0.75s infinite;
+}
+
+.about.active .fox-companion--about .fox-tail {
+  animation: foxTailHappyWag 1.35s ease-in-out infinite;
+}
+
+.about.active .fox-companion--about .fox-head {
+  transform-origin: 88px 44px;
+  animation: foxCuriousHeadTilt 3.6s ease-in-out infinite;
+}
+
+.about.active .fox-companion--about .fox-ear-left {
+  animation: foxEarTwitch 3.2s ease-in-out 0.8s infinite;
+}
+
 .about-badge {
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: var(--fox-fur);
-  background: rgba(249, 115, 22, 0.1);
-  border: 1px solid rgba(249, 115, 22, 0.25);
-  padding: 0.28rem 0.85rem;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.18);
+  padding: 0.28rem 0.9rem;
   border-radius: 999px;
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+body.light-theme .about-badge {
+  color: var(--accent-primary);
+  background: rgba(2, 132, 199, 0.08);
+  border-color: rgba(2, 132, 199, 0.25);
+  box-shadow: none;
 }
 
 .about h2 {
@@ -537,14 +715,15 @@ body {
   font-size: 2rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 0 22px rgba(255, 255, 255, 0.25);
 }
 
 .about p {
   font-size: 0.95rem;
   line-height: 1.75;
   color: var(--text-secondary);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.65rem;
 }
 
 .about-links {
@@ -552,7 +731,7 @@ body {
   gap: 1rem;
   flex-wrap: wrap;
   justify-content: center;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2.1rem;
 }
 
 .about-link {
@@ -571,9 +750,16 @@ body {
 }
 
 .about-link:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+body.light-theme .about-link:hover {
   border-color: var(--accent-primary);
   color: var(--accent-primary);
-  transform: translateY(-2px);
+  box-shadow: none;
 }
 
 /* ==========================================================================
@@ -588,11 +774,11 @@ body {
     opacity: 1;
   }
   86% {
-    left: calc(100% - 82px);
+    left: calc(100% - 84px);
     opacity: 1;
   }
   100% {
-    left: calc(100% - 76px);
+    left: calc(100% - 78px);
     opacity: 1;
   }
 }
@@ -617,12 +803,58 @@ body {
     transform: translateY(-4px) rotate(2deg);
   }
   88% {
-    /* Celebratory hop at the end of the name */
-    transform: translateY(-13px) rotate(-7deg) scale(1.04);
+    transform: translateY(-14px) rotate(-7deg) scale(1.05);
   }
   100% {
-    /* Settle perched above MATHEW */
     transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes aboutFoxBounceIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.75) rotate(-8deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.06) rotate(4deg);
+  }
+  80% {
+    transform: translateY(2px) scale(0.98) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes foxPlayfulJump {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  35% {
+    transform: translateY(-16px) rotate(-8deg) scale(1.08);
+  }
+  65% {
+    transform: translateY(-4px) rotate(4deg) scale(1.02);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes sparklePop {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.5);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.9);
   }
 }
 
@@ -632,7 +864,7 @@ body {
     transform: translateY(0) scaleY(1);
   }
   50% {
-    transform: translateY(-2px) scaleY(1.02);
+    transform: translateY(-2.5px) scaleY(1.02);
   }
 }
 
@@ -652,7 +884,7 @@ body {
     transform: rotate(0deg);
   }
   50% {
-    transform: rotate(14deg);
+    transform: rotate(15deg);
   }
 }
 
@@ -662,7 +894,42 @@ body {
     transform: rotate(0deg);
   }
   50% {
-    transform: rotate(7deg);
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes foxTailHappyWag {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes foxCuriousHeadTilt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-8deg) translateY(-1px);
+  }
+  65% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes foxBlink {
+  0%,
+  92%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.1);
   }
 }
 
@@ -673,7 +940,7 @@ body {
     transform: rotate(0deg);
   }
   92% {
-    transform: rotate(10deg);
+    transform: rotate(11deg);
   }
   96% {
     transform: rotate(-3deg);
@@ -686,15 +953,15 @@ body {
     opacity: 0;
   }
   15% {
-    opacity: 0.9;
+    opacity: 0.95;
   }
   80% {
     transform: scaleX(1);
-    opacity: 0.65;
+    opacity: 0.75;
   }
   100% {
     transform: scaleX(1);
-    opacity: 0.22;
+    opacity: 0.3;
   }
 }
 
@@ -703,19 +970,40 @@ body {
     opacity: 0;
     transform: translateY(24px) scale(0.88);
     filter: blur(6px);
-    color: var(--fox-fur);
+    color: #ffffff;
   }
   55% {
     opacity: 1;
     transform: translateY(-4px) scale(1.04);
     filter: blur(0);
-    color: var(--fox-fur);
-    text-shadow: 0 0 18px var(--fox-glow);
+    color: #ffffff;
+    text-shadow: 0 0 22px #ffffff, 0 0 36px rgba(186, 230, 253, 0.9);
   }
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
     filter: blur(0);
+  }
+}
+
+@keyframes whiteNeonShine {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes whiteNeonPulse {
+  0% {
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.7))
+      drop-shadow(0 0 14px rgba(255, 255, 255, 0.45));
+  }
+  100% {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1))
+      drop-shadow(0 0 22px rgba(255, 255, 255, 0.8))
+      drop-shadow(0 0 32px rgba(186, 230, 253, 0.6));
   }
 }
 
@@ -754,16 +1042,16 @@ body {
   }
 
   .body {
-    padding: 2.25rem 1.25rem 2rem;
+    padding: 2.2rem 1.25rem 2rem;
   }
 
   .hero-stage {
-    padding-top: 40px;
+    padding-top: 42px;
   }
 
   .fox-runner {
-    width: 60px;
-    height: 40px;
+    width: 64px;
+    height: 42px;
   }
 
   .name h1 {
@@ -772,6 +1060,6 @@ body {
   }
 
   .neon-bio {
-    font-size: 0.82rem;
+    font-size: 0.83rem;
   }
 }
