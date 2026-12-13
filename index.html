@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;700;800;900&display=swap"
       rel="stylesheet"
     />
     <link
@@ -19,15 +19,29 @@
     <link rel="stylesheet" href="style.css" type="text/css" />
   </head>
   <body>
+    <!-- Background Grid Data-Packet Pulses (#5) -->
+    <div class="grid-pulses" aria-hidden="true">
+      <span class="grid-pulse grid-pulse--h1"></span>
+      <span class="grid-pulse grid-pulse--h2"></span>
+      <span class="grid-pulse grid-pulse--v1"></span>
+      <span class="grid-pulse grid-pulse--v2"></span>
+      <span class="grid-node grid-node--1"></span>
+      <span class="grid-node grid-node--2"></span>
+      <span class="grid-node grid-node--3"></span>
+    </div>
+
     <main id="main">
       <div class="main__container">
+        <!-- Specular Glass Reflection Layer (#5) -->
+        <div class="card-glare" aria-hidden="true"></div>
+
         <!-- Top Terminal Bar -->
         <header class="header">
           <nav aria-label="Primary Terminal Bar">
             <button
               type="button"
               class="nav-brand"
-              title="Replay Fox Entrance"
+              title="Replay Aggressive Fox Entrance"
               aria-label="Replay entrance animation"
             >
               <span class="arrow" aria-hidden="true"><i class="fa fa-terminal"></i></span>
@@ -58,88 +72,133 @@
 
         <!-- Interactive Views -->
         <section id="tabs" aria-live="polite">
-          <!-- Home View (Page 1) -->
+          <!-- Page 1: Aggressive Fox Dash, Role Emotes & Interactive Mini-Terminal -->
           <div class="body home-view active">
-            <!-- Synchronized White Tamed Fox & Name Stage -->
             <div class="hero-stage">
               <div class="fox-stage">
                 <div class="fox-trail"></div>
+                <div class="fox-shockwave"></div>
                 <div class="fox-runner" title="Pet the tamed fox!">
                   <span class="fox-sparkle" aria-hidden="true">✦</span>
-                  <svg
-                    class="fox-companion"
-                    data-fox-tracker="home"
-                    viewBox="0 0 145 95"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <!-- Fluffy White Articulated Tail -->
-                    <g class="fox-tail">
+
+                  <!-- Role-Reactive Holographic Emote Bubble (#3) -->
+                  <div class="fox-emote-holo" aria-hidden="true">
+                    <!-- Entrepreneur -->
+                    <svg class="emote-icon emote--entrepreneur" viewBox="0 0 24 24">
+                      <path d="M12 2L2 9l10 13L22 9 12 2zm0 3.2L18.2 9 12 17.5 5.8 9 12 5.2z" />
+                    </svg>
+                    <!-- Author -->
+                    <svg class="emote-icon emote--author" viewBox="0 0 24 24">
                       <path
-                        d="M35 64 C10 60, 4 36, 18 23 C28 34, 36 45, 44 55 Z"
-                        class="fox-fur-primary"
+                        d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5v-18zm2.5-.5a.5.5 0 0 0-.5.5v13.6c.16-.06.33-.1.5-.1H18V4H6.5z"
                       />
+                    </svg>
+                    <!-- Cyber Security -->
+                    <svg class="emote-icon emote--security" viewBox="0 0 24 24">
                       <path
-                        d="M18 23 C11 29, 9 37, 14 43 C20 38, 24 33, 26 28 Z"
-                        class="fox-fur-tip"
+                        d="M12 2L4 5.5v6.2c0 5.1 3.4 9.8 8 11.3 4.6-1.5 8-6.2 8-11.3V5.5L12 2zm0 4.5a2.5 2.5 0 0 1 2.5 2.5v1.5h.5v5h-6v-5h.5V9A2.5 2.5 0 0 1 12 6.5zm0 1.5a1 1 0 0 0-1 1v1.5h2V9a1 1 0 0 0-1-1z"
                       />
-                    </g>
-
-                    <!-- Torso & Striding Paws -->
-                    <g class="fox-body">
-                      <rect
-                        x="43"
-                        y="67"
-                        width="6"
-                        height="14"
-                        rx="3"
-                        class="fox-leg fox-leg-back"
+                    </svg>
+                    <!-- Technophile -->
+                    <svg class="emote-icon emote--technophile" viewBox="0 0 24 24">
+                      <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                    </svg>
+                    <!-- IT Nerd -->
+                    <svg class="emote-icon emote--itnerd" viewBox="0 0 24 24">
+                      <path
+                        d="M8.7 16.6L4.1 12l4.6-4.6L7.3 6l-6 6 6 6 1.4-1.4zm6.6 0l4.6-4.6-4.6-4.6L16.7 6l6 6-6 6-1.4-1.4z"
                       />
-                      <rect
-                        x="73"
-                        y="66"
-                        width="6"
-                        height="15"
-                        rx="3"
-                        class="fox-leg fox-leg-front"
-                      />
-                      <polygon points="36,65 69,46 86,67 45,73" class="fox-fur-primary" />
-                      <polygon points="62,52 84,65 69,71" class="fox-fur-shadow" />
-                      <!-- Tamed Companion Collar & Glowing Tag -->
-                      <line
-                        x1="68"
-                        y1="47"
-                        x2="82"
-                        y2="60"
-                        stroke-width="3.2"
-                        stroke-linecap="round"
-                        class="fox-collar"
-                      />
-                      <circle cx="81" cy="62" r="2.6" class="fox-tag" />
-                    </g>
+                    </svg>
+                  </div>
 
-                    <!-- Cursor-Tracking Head Rig -->
-                    <g class="fox-head-track">
-                      <g class="fox-head">
-                        <polygon points="75,36 72,13 87,28" class="fox-ear fox-ear-left" />
-                        <polygon points="76,33 75,19 84,28" class="fox-ear-inner" />
-                        <polygon points="91,32 104,11 105,34" class="fox-ear fox-ear-right" />
-                        <polygon points="93,30 101,17 102,32" class="fox-ear-inner" />
-
-                        <!-- Face Polygon -->
-                        <polygon points="71,38 93,26 118,42 95,55" class="fox-fur-primary" />
-                        <!-- Soft Silver-White Cheeks -->
-                        <polygon points="73,42 95,55 84,57" class="fox-fur-shadow" />
-                        <polygon points="118,42 95,55 105,53" class="fox-fur-shadow" />
-
-                        <!-- Cursor-Tracking Eye Rig -->
-                        <g class="fox-eye-track">
-                          <ellipse cx="97" cy="40" rx="2.7" ry="2.7" class="fox-eye" />
-                          <circle cx="98" cy="39" r="0.9" class="fox-eye-glint" />
-                        </g>
-                        <circle cx="118" cy="42" r="2.7" class="fox-nose" />
+                  <div class="fox-flip">
+                    <svg
+                      class="fox-companion"
+                      data-fox-tracker="home"
+                      viewBox="0 0 145 95"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <!-- Fluffy White Articulated Tail -->
+                      <g class="fox-tail">
+                        <path
+                          d="M35 64 C10 60, 4 36, 18 23 C28 34, 36 45, 44 55 Z"
+                          class="fox-fur-primary"
+                        />
+                        <path
+                          d="M18 23 C11 29, 9 37, 14 43 C20 38, 24 33, 26 28 Z"
+                          class="fox-fur-tip"
+                        />
                       </g>
-                    </g>
-                  </svg>
+
+                      <!-- Torso & 4-Paw Stride Rig -->
+                      <g class="fox-body">
+                        <rect
+                          x="41"
+                          y="67"
+                          width="5.5"
+                          height="14"
+                          rx="2.75"
+                          class="fox-leg fox-leg-back-far"
+                        />
+                        <rect
+                          x="47"
+                          y="67"
+                          width="5.5"
+                          height="14"
+                          rx="2.75"
+                          class="fox-leg fox-leg-back-near"
+                        />
+                        <rect
+                          x="70"
+                          y="66"
+                          width="5.5"
+                          height="15"
+                          rx="2.75"
+                          class="fox-leg fox-leg-front-far"
+                        />
+                        <rect
+                          x="76"
+                          y="66"
+                          width="5.5"
+                          height="15"
+                          rx="2.75"
+                          class="fox-leg fox-leg-front-near"
+                        />
+                        <polygon points="36,65 69,46 86,67 45,73" class="fox-fur-primary" />
+                        <polygon points="62,52 84,65 69,71" class="fox-fur-shadow" />
+                        <line
+                          x1="68"
+                          y1="47"
+                          x2="82"
+                          y2="60"
+                          stroke-width="3.2"
+                          stroke-linecap="round"
+                          class="fox-collar"
+                        />
+                        <circle cx="81" cy="62" r="2.6" class="fox-tag" />
+                      </g>
+
+                      <!-- Cursor-Tracking Head Rig -->
+                      <g class="fox-head-track">
+                        <g class="fox-head">
+                          <polygon points="75,36 72,13 87,28" class="fox-ear fox-ear-left" />
+                          <polygon points="76,33 75,19 84,28" class="fox-ear-inner" />
+                          <polygon points="91,32 104,11 105,34" class="fox-ear fox-ear-right" />
+                          <polygon points="93,30 101,17 102,32" class="fox-ear-inner" />
+
+                          <polygon points="71,38 93,26 118,42 95,55" class="fox-fur-primary" />
+                          <polygon points="73,42 95,55 84,57" class="fox-fur-shadow" />
+                          <polygon points="118,42 95,55 105,53" class="fox-fur-shadow" />
+
+                          <g class="fox-eye-track">
+                            <ellipse cx="97" cy="40" rx="2.8" ry="2.8" class="fox-eye" />
+                            <circle cx="98" cy="39" r="0.95" class="fox-eye-glint" />
+                          </g>
+                          <circle cx="118" cy="42" r="2.7" class="fox-nose" />
+                        </g>
+                      </g>
+                    </svg>
+                  </div>
                 </div>
               </div>
 
@@ -169,26 +228,64 @@
               </div>
             </div>
 
-            <!-- White Shining Neon Bio Roles -->
-            <div class="para reveal-item" style="--delay: 1.25s">
+            <!-- White Shining Neon Bio Roles (Interactive with Fox Emotes #3) -->
+            <div class="para reveal-item" style="--delay: 1.05s">
               <p class="neon-bio">
-                <span class="neon-role" style="--r: 0">Entrepreneur</span>
+                <span class="neon-role" tabindex="0" data-emote="entrepreneur" style="--r: 0"
+                  >Entrepreneur</span
+                >
                 <span class="neon-sep">||</span>
-                <span class="neon-role" style="--r: 1">Author</span>
+                <span class="neon-role" tabindex="0" data-emote="author" style="--r: 1"
+                  >Author</span
+                >
                 <span class="neon-sep">||</span>
-                <span class="neon-role" style="--r: 2">Cyber Security Enthusiast</span>
+                <span class="neon-role" tabindex="0" data-emote="security" style="--r: 2"
+                  >Cyber Security Enthusiast</span
+                >
                 <span class="neon-sep">||</span>
-                <span class="neon-role" style="--r: 3">Technophile</span>
+                <span class="neon-role" tabindex="0" data-emote="technophile" style="--r: 3"
+                  >Technophile</span
+                >
                 <span class="neon-sep">||</span>
-                <span class="neon-role" style="--r: 4">IT Nerd</span>
+                <span class="neon-role" tabindex="0" data-emote="itnerd" style="--r: 4"
+                  >IT Nerd</span
+                >
               </p>
             </div>
 
-            <div class="terminal-badge reveal-item" style="--delay: 1.38s">
-              <pre>root@emil<span class="cursor">_</span></pre>
+            <!-- Interactive Mini-Terminal Trigger & Drawer (#1) -->
+            <div class="terminal-wrapper reveal-item" style="--delay: 1.18s">
+              <button
+                type="button"
+                class="terminal-badge"
+                aria-expanded="false"
+                aria-controls="mini-terminal"
+                title="Click to open interactive terminal"
+              >
+                <span class="term-prompt">root@emil<span class="cursor">_</span></span>
+                <span class="term-hint">[cmd]</span>
+              </button>
+
+              <div id="mini-terminal" class="mini-terminal" hidden>
+                <div class="terminal-output" role="log" aria-live="polite">
+                  <div class="term-line term-line--muted">
+                    SMILE Shell v2.6 — Type <span class="term-cmd">help</span> for commands.
+                  </div>
+                </div>
+                <form class="terminal-form" autocomplete="off">
+                  <label for="terminal-input" class="terminal-label">root@emil:~$</label>
+                  <input
+                    id="terminal-input"
+                    class="terminal-input"
+                    type="text"
+                    spellcheck="false"
+                    placeholder="help | fox --trick | ventures"
+                  />
+                </form>
+              </div>
             </div>
 
-            <div class="social reveal-item" style="--delay: 1.5s">
+            <div class="social reveal-item" style="--delay: 1.3s">
               <a
                 href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
                 target="_blank"
@@ -253,129 +350,15 @@
             <button
               type="button"
               class="button reveal-item"
-              style="--delay: 1.62s"
+              style="--delay: 1.42s"
               aria-label="Open About section"
             >
               &gt;&gt;
             </button>
           </div>
 
-          <!-- About View (Page 2 with Playful Tamed Fox) -->
+          <!-- Page 2: Live Walking & Playing Fox + Bento Highlight Cards (#2) -->
           <div class="body about" aria-hidden="true">
-            <div class="about-fox-stage">
-              <div class="about-fox-pet" title="Playful tamed fox!">
-                <span class="fox-sparkle" aria-hidden="true">✦</span>
-                <svg
-                  class="fox-companion fox-companion--about"
-                  data-fox-tracker="about"
-                  viewBox="0 0 145 95"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <!-- Fluffy White Tail -->
-                  <g class="fox-tail">
-                    <path
-                      d="M35 64 C10 60, 4 36, 18 23 C28 34, 36 45, 44 55 Z"
-                      class="fox-fur-primary"
-                    />
-                    <path
-                      d="M18 23 C11 29, 9 37, 14 43 C20 38, 24 33, 26 28 Z"
-                      class="fox-fur-tip"
-                    />
-                  </g>
-
-                  <!-- Seated Tamed Body -->
-                  <g class="fox-body">
-                    <rect
-                      x="44"
-                      y="68"
-                      width="7"
-                      height="12"
-                      rx="3.5"
-                      class="fox-leg fox-leg-back"
-                    />
-                    <rect
-                      x="72"
-                      y="67"
-                      width="7"
-                      height="13"
-                      rx="3.5"
-                      class="fox-leg fox-leg-front"
-                    />
-                    <polygon points="36,65 69,46 86,67 45,73" class="fox-fur-primary" />
-                    <polygon points="62,52 84,65 69,71" class="fox-fur-shadow" />
-                    <!-- Tamed Collar & Glowing Tag -->
-                    <line
-                      x1="68"
-                      y1="47"
-                      x2="82"
-                      y2="60"
-                      stroke-width="3.2"
-                      stroke-linecap="round"
-                      class="fox-collar"
-                    />
-                    <circle cx="81" cy="62" r="2.6" class="fox-tag" />
-                  </g>
-
-                  <!-- Cursor-Tracking Head Rig -->
-                  <g class="fox-head-track">
-                    <g class="fox-head">
-                      <polygon points="75,36 72,13 87,28" class="fox-ear fox-ear-left" />
-                      <polygon points="76,33 75,19 84,28" class="fox-ear-inner" />
-                      <polygon points="91,32 104,11 105,34" class="fox-ear fox-ear-right" />
-                      <polygon points="93,30 101,17 102,32" class="fox-ear-inner" />
-
-                      <polygon points="71,38 93,26 118,42 95,55" class="fox-fur-primary" />
-                      <polygon points="73,42 95,55 84,57" class="fox-fur-shadow" />
-                      <polygon points="118,42 95,55 105,53" class="fox-fur-shadow" />
-
-                      <!-- Cursor-Tracking Eye Rig -->
-                      <g class="fox-eye-track">
-                        <ellipse cx="97" cy="40" rx="2.7" ry="2.7" class="fox-eye" />
-                        <circle cx="98" cy="39" r="0.9" class="fox-eye-glint" />
-                      </g>
-                      <circle cx="118" cy="42" r="2.7" class="fox-nose" />
-                    </g>
-                  </g>
-                </svg>
-              </div>
-              <div class="about-badge">whoami</div>
-            </div>
-
-            <h2>About</h2>
-            <p>
-              Want to know more about me? Just take <br />
-              a look around!
-            </p>
-            <div class="about-links">
-              <a
-                href="https://www.linkedin.com/in/emil-benz-mathew-4215a5406"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="about-link"
-                >LinkedIn <span>&#8599;</span></a
-              >
-              <a
-                href="https://github.com/C7836-5M1L3"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="about-link"
-                >GitHub <span>&#8599;</span></a
-              >
-            </div>
-
-            <button
-              type="button"
-              class="button remove"
-              aria-label="Return to main view"
-            >
-              &lt;&lt;
-            </button>
-            <div class="right"></div>
-          </div>
-        </section>
-      </div>
-    </main>
-
-    <script src="app.js"></script>
-  </body>
-</html>
+            <div class="about-play-arena" aria-label="Live interactive white fox">
+              <div class="arena-floor"></div>
+              <div class="arena-toy-orb" aria
