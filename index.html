@@ -9,191 +9,208 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-    />
-    <link rel="stylesheet" href="style.css?v=5" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=6" type="text/css" />
   </head>
   <body>
-    <!-- Live Interactive Particle & Aurora Background -->
+    <!-- Live Celestial Astrolabe & Silk-Dust Canvas Background -->
     <canvas id="live-bg" aria-hidden="true"></canvas>
-    <div class="ambient-aurora" aria-hidden="true"></div>
+    <div class="ambient-vignette" aria-hidden="true"></div>
 
     <main id="main">
-      <div class="glass-stage">
-        <div class="card-glare" aria-hidden="true"></div>
+      <div class="editorial-frame">
+        <!-- Classic Corner Hairline Ornaments -->
+        <span class="corner corner--tl" aria-hidden="true"></span>
+        <span class="corner corner--tr" aria-hidden="true"></span>
+        <span class="corner corner--bl" aria-hidden="true"></span>
+        <span class="corner corner--br" aria-hidden="true"></span>
+        <div class="card-sheen" aria-hidden="true"></div>
 
-        <!-- Minimalist Top Bar -->
+        <!-- Top Classic Monogram Header -->
         <header class="top-bar">
           <button
             type="button"
-            class="brand-pill"
+            class="monogram-btn"
             id="restart-agent-top"
-            title="Restart Digital Companion"
-            aria-label="Restart Digital Companion"
+            title="Restart Concierge Greeting"
+            aria-label="Restart Concierge Greeting"
           >
-            <span class="status-dot" aria-hidden="true"></span>
-            <span class="brand-text">root@emil</span>
+            <span class="monogram-crest">EBM</span>
+            <span class="monogram-divider" aria-hidden="true"></span>
+            <span class="monogram-sub">SMILE // CONCIERGE</span>
           </button>
 
           <button
             type="button"
             class="theme-toggle"
-            aria-label="Switch light and dark theme"
+            aria-label="Switch Noir and Ivory theme"
             title="Switch Theme"
           >
             <svg
               viewBox="0 0 24 24"
-              width="19"
-              height="19"
+              width="18"
+              height="18"
               fill="currentColor"
               aria-hidden="true"
             >
               <path
-                d="M20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69zM12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6c3.31 0 6 2.69 6 6s-2.69 6-6 6z"
+                d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"
               />
             </svg>
           </button>
         </header>
 
-        <!-- Center Digital Pet-Agent Sanctuary -->
-        <section class="agent-sanctuary" aria-live="polite">
-          <div class="agent-avatar-wrap">
-            <div class="aura-ring aura-ring--outer" aria-hidden="true"></div>
-            <div class="aura-ring aura-ring--inner" aria-hidden="true"></div>
-            <div class="voice-wave" aria-hidden="true"></div>
+        <!-- Main Concierge & Identity Stage -->
+        <section class="concierge-stage" aria-live="polite">
+          <!-- Astral Snow-White & Champagne-Gold Owl Companion -->
+          <div class="companion-pedestal">
+            <div class="astrolabe-ring astrolabe-ring--outer" aria-hidden="true"></div>
+            <div class="astrolabe-ring astrolabe-ring--inner" aria-hidden="true"></div>
+            <div class="speech-pulse" aria-hidden="true"></div>
 
-            <div class="fox-actor is-greeting" id="fox-actor" title="Tap to interact with Emil's companion!">
-              <span class="fox-sparkle" aria-hidden="true">✦</span>
+            <div
+              class="owl-actor is-greeting"
+              id="companion-actor"
+              title="Tap to interact with Emil's Astral Companion"
+            >
+              <span class="companion-sparkle" aria-hidden="true">✦</span>
 
-              <!-- Role-Reactive Holographic Icon -->
-              <div class="fox-emote-holo" aria-hidden="true">
-                <svg class="emote-icon emote--entrepreneur" viewBox="0 0 24 24">
+              <!-- Role-Reactive Golden Emblem -->
+              <div class="companion-emblem" aria-hidden="true">
+                <svg class="emblem-icon emblem--entrepreneur" viewBox="0 0 24 24">
                   <path d="M12 2L2 9l10 13L22 9 12 2zm0 3.2L18.2 9 12 17.5 5.8 9 12 5.2z" />
                 </svg>
-                <svg class="emote-icon emote--author" viewBox="0 0 24 24">
+                <svg class="emblem-icon emblem--author" viewBox="0 0 24 24">
                   <path
                     d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5v-18zm2.5-.5a.5.5 0 0 0-.5.5v13.6c.16-.06.33-.1.5-.1H18V4H6.5z"
                   />
                 </svg>
-                <svg class="emote-icon emote--security" viewBox="0 0 24 24">
+                <svg class="emblem-icon emblem--security" viewBox="0 0 24 24">
                   <path
                     d="M12 2L4 5.5v6.2c0 5.1 3.4 9.8 8 11.3 4.6-1.5 8-6.2 8-11.3V5.5L12 2zm0 4.5a2.5 2.5 0 0 1 2.5 2.5v1.5h.5v5h-6v-5h.5V9A2.5 2.5 0 0 1 12 6.5zm0 1.5a1 1 0 0 0-1 1v1.5h2V9a1 1 0 0 0-1-1z"
                   />
                 </svg>
-                <svg class="emote-icon emote--technophile" viewBox="0 0 24 24">
+                <svg class="emblem-icon emblem--technophile" viewBox="0 0 24 24">
                   <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
                 </svg>
-                <svg class="emote-icon emote--itnerd" viewBox="0 0 24 24">
+                <svg class="emblem-icon emblem--itnerd" viewBox="0 0 24 24">
                   <path
                     d="M8.7 16.6L4.1 12l4.6-4.6L7.3 6l-6 6 6 6 1.4-1.4zm6.6 0l4.6-4.6-4.6-4.6L16.7 6l6 6-6 6-1.4-1.4z"
                   />
                 </svg>
               </div>
 
-              <!-- Stylish Snow-White Arctic Kitsune Agent -->
+              <!-- Custom Geometric Vector Astral Owl -->
               <svg
-                class="fox-companion"
-                data-fox-tracker="agent"
-                viewBox="0 0 160 105"
+                class="astral-owl"
+                data-gaze-tracker="owl"
+                viewBox="0 0 160 116"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                <!-- Multi-Plume Flowing White Tail -->
-                <g class="fox-tail">
-                  <path
-                    d="M44 68 C14 64, 4 38, 22 20 C33 33, 41 46, 50 58 Z"
-                    class="fox-coat-white"
-                  />
-                  <path
-                    d="M42 64 C16 54, 14 26, 34 15 C41 29, 45 43, 51 56 Z"
-                    class="fox-coat-platinum"
-                  />
-                  <path
-                    d="M22 20 C14 27, 12 36, 17 42 C24 37, 28 31, 31 25 Z"
-                    class="fox-accent-ice"
-                  />
-                </g>
+                <!-- Perch Bar -->
+                <line x1="46" y1="102" x2="114" y2="102" class="owl-perch" />
+                <circle cx="46" cy="102" r="2.2" class="owl-gold-fill" />
+                <circle cx="114" cy="102" r="2.2" class="owl-gold-fill" />
 
-                <!-- Sculpted Torso, Paws & Flowing Cyber Scarf -->
-                <g class="fox-body">
-                  <rect x="48" y="72" width="5.5" height="16" rx="2.75" class="fox-leg" />
-                  <rect x="55" y="72" width="5.5" height="16" rx="2.75" class="fox-leg" />
-                  <rect x="82" y="71" width="5.5" height="17" rx="2.75" class="fox-leg" />
-                  <rect x="89" y="71" width="5.5" height="17" rx="2.75" class="fox-leg" />
+                <!-- Tail Feathers -->
+                <polygon points="71,94 80,111 89,94" class="owl-platinum-fill" />
+                <polygon points="75,94 80,107 85,94" class="owl-gold-fill" />
 
-                  <path
-                    d="M42 68 Q65 51 95 56 L102 73 Q72 80 46 75 Z"
-                    class="fox-coat-white"
-                  />
-                  <path
-                    d="M72 56 Q93 58 101 72 Q85 77 70 73 Z"
-                    class="fox-coat-platinum"
-                  />
+                <!-- Articulated Wings -->
+                <path
+                  d="M52 54 Q33 72 47 95 Q59 84 57 62 Z"
+                  class="owl-wing owl-wing--left"
+                />
+                <path
+                  d="M108 54 Q127 72 113 95 Q101 84 103 62 Z"
+                  class="owl-wing owl-wing--right"
+                />
 
-                  <!-- Flowing Scarf & Celestial Charm -->
-                  <path
-                    d="M77 53 Q89 51 99 63 L93 68 Q82 59 74 58 Z"
-                    class="fox-scarf-band"
-                  />
-                  <path
-                    d="M76 56 Q61 63 50 61 Q59 68 74 62 Z"
-                    class="fox-scarf-tail"
-                  />
-                  <polygon points="95,66 98,70 95,74 92,70" class="fox-charm" />
-                </g>
+                <!-- Sculpted Ivory Torso -->
+                <path
+                  d="M54 54 Q80 46 106 54 Q109 84 80 97 Q51 84 54 54 Z"
+                  class="owl-ivory-fill"
+                />
+
+                <!-- Champagne-Gold Chest Plumage -->
+                <path
+                  d="M65 65 Q80 73 95 65"
+                  class="owl-plumage-line"
+                />
+                <path
+                  d="M68 74 Q80 81 92 74"
+                  class="owl-plumage-line"
+                />
+                <path
+                  d="M72 83 Q80 88 88 83"
+                  class="owl-plumage-line"
+                />
+
+                <!-- Talons -->
+                <path d="M69 96 L67 103 M72 96 L72 103" class="owl-talon" />
+                <path d="M88 96 L88 103 M91 96 L93 103" class="owl-talon" />
 
                 <!-- Cursor-Tracking Head Rig -->
-                <g class="fox-head-track">
-                  <g class="fox-head">
-                    <polygon points="84,41 80,14 97,32" class="fox-ear-white" />
-                    <polygon points="86,38 84,21 94,32" class="fox-ear-inner" />
-                    <polygon points="101,37 116,12 117,39" class="fox-ear-white" />
-                    <polygon points="104,35 113,19 114,37" class="fox-ear-inner" />
+                <g class="owl-head-track">
+                  <g class="owl-head">
+                    <!-- Crown Ear Tufts -->
+                    <polygon points="57,36 45,17 68,29" class="owl-ivory-fill" />
+                    <polygon points="56,33 49,21 64,29" class="owl-gold-fill" />
+                    <polygon points="103,36 115,17 92,29" class="owl-ivory-fill" />
+                    <polygon points="104,33 111,21 96,29" class="owl-gold-fill" />
 
-                    <!-- Sculpted Face -->
+                    <!-- Head Silhouette -->
                     <path
-                      d="M80 43 Q102 28 131 46 Q112 61 86 58 Z"
-                      class="fox-coat-white"
+                      d="M52 44 Q54 25 80 25 Q106 25 108 44 Q106 62 80 64 Q54 62 52 44 Z"
+                      class="owl-ivory-fill"
                     />
-                    <path
-                      d="M82 48 Q98 58 112 56 Q96 63 83 56 Z"
-                      class="fox-coat-platinum"
-                    />
-                    <polygon points="103,33 107,36 103,39 100,36" class="fox-crest" />
 
-                    <!-- Cursor-Tracking Eye Rig -->
-                    <g class="fox-eye-track">
-                      <ellipse cx="107" cy="43.5" rx="2.9" ry="2.9" class="fox-eye" />
-                      <circle cx="108" cy="42.5" r="1" class="fox-eye-glint" />
+                    <!-- Facial Disc Frames -->
+                    <circle cx="68" cy="45" r="12.5" class="owl-disc" />
+                    <circle cx="92" cy="45" r="12.5" class="owl-disc" />
+
+                    <!-- Classic Golden Monocle Lens on Right Eye -->
+                    <circle cx="92" cy="45" r="14.5" class="owl-monocle" />
+                    <line x1="106.5" y1="45" x2="111" y2="53" class="owl-monocle-chain" />
+
+                    <!-- Cursor-Tracking Eyes -->
+                    <g class="owl-eye-track">
+                      <circle cx="68" cy="45" r="4.3" class="owl-eye" />
+                      <circle cx="69.3" cy="43.6" r="1.4" class="owl-eye-glint" />
+
+                      <circle cx="92" cy="45" r="4.3" class="owl-eye" />
+                      <circle cx="93.3" cy="43.6" r="1.4" class="owl-eye-glint" />
                     </g>
-                    <circle cx="131" cy="46" r="2.7" class="fox-nose" />
+
+                    <!-- Diamond Gold Beak -->
+                    <polygon points="80,47 76.2,53.5 80,58.5 83.8,53.5" class="owl-gold-fill" />
                   </g>
                 </g>
               </svg>
             </div>
           </div>
 
-          <div class="agent-tag">DIGITAL COMPANION // SMILE</div>
+          <div class="concierge-kicker">PRIVATE DIGITAL CONCIERGE</div>
 
-          <!-- Conversational Agent Speech Box -->
-          <div class="agent-speech-box">
-            <p id="agent-speech" class="agent-speech"></p>
+          <!-- Dialogue Card -->
+          <div class="dialogue-card">
+            <p id="agent-speech" class="dialogue-text"></p>
           </div>
 
-          <!-- Dynamic Interactive Step Controls (Injected by app.js) -->
+          <!-- Step-by-Step Interactive Prompts -->
           <div id="agent-controls" class="agent-controls"></div>
 
-          <!-- Final Unlocked Identity & Connect Hub -->
+          <!-- Unlocked Classic Editorial Identity Showcase -->
           <div id="profile-showcase" class="profile-showcase" hidden>
-            <div class="divider-glow" aria-hidden="true"></div>
+            <div class="ornament-divider" aria-hidden="true">
+              <span></span><i>&#9830;</i><span></span>
+            </div>
 
-            <div class="hero-name">
+            <div class="editorial-title">
               <h1 aria-label="EMIL BENZ MATHEW">
-                <span class="c"
+                <span class="gold-accent"
                   ><span class="char" style="--i: 0">E</span
                   ><span class="char" style="--i: 1">M</span
                   ><span class="char" style="--i: 2">I</span
@@ -216,36 +233,36 @@
               </h1>
             </div>
 
-            <!-- White Shining Neon Roles -->
-            <p class="neon-bio">
-              <span class="neon-role" tabindex="0" data-emote="entrepreneur" style="--r: 0"
+            <!-- White-Gold Shining Neon Role Strip -->
+            <p class="shining-roles">
+              <span class="role-item" tabindex="0" data-emote="entrepreneur" style="--r: 0"
                 >Entrepreneur</span
               >
-              <span class="neon-sep">||</span>
-              <span class="neon-role" tabindex="0" data-emote="author" style="--r: 1"
+              <span class="role-sep">||</span>
+              <span class="role-item" tabindex="0" data-emote="author" style="--r: 1"
                 >Author</span
               >
-              <span class="neon-sep">||</span>
-              <span class="neon-role" tabindex="0" data-emote="security" style="--r: 2"
+              <span class="role-sep">||</span>
+              <span class="role-item" tabindex="0" data-emote="security" style="--r: 2"
                 >Cyber Security Enthusiast</span
               >
-              <span class="neon-sep">||</span>
-              <span class="neon-role" tabindex="0" data-emote="technophile" style="--r: 3"
+              <span class="role-sep">||</span>
+              <span class="role-item" tabindex="0" data-emote="technophile" style="--r: 3"
                 >Technophile</span
               >
-              <span class="neon-sep">||</span>
-              <span class="neon-role" tabindex="0" data-emote="itnerd" style="--r: 4"
+              <span class="role-sep">||</span>
+              <span class="role-item" tabindex="0" data-emote="itnerd" style="--r: 4"
                 >IT Nerd</span
               >
             </p>
 
-            <!-- Premium Social & Connect Dock -->
-            <div class="connect-dock">
+            <!-- Classic Connect Grid -->
+            <div class="connect-grid">
               <a
                 href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="connect-btn"
+                class="connect-card"
                 aria-label="Instagram"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -254,13 +271,14 @@
                   />
                 </svg>
                 <span>Instagram</span>
+                <span class="arrow-out" aria-hidden="true">&#8599;</span>
               </a>
 
               <a
                 href="https://t.me/Em1777777"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="connect-btn"
+                class="connect-card"
                 aria-label="Telegram"
               >
                 <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -269,13 +287,14 @@
                   />
                 </svg>
                 <span>Telegram</span>
+                <span class="arrow-out" aria-hidden="true">&#8599;</span>
               </a>
 
               <a
                 href="https://github.com/C7836-5M1L3"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="connect-btn"
+                class="connect-card"
                 aria-label="GitHub"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -284,13 +303,14 @@
                   />
                 </svg>
                 <span>GitHub</span>
+                <span class="arrow-out" aria-hidden="true">&#8599;</span>
               </a>
 
               <a
                 href="https://www.linkedin.com/in/emil-benz-mathew-4215a5406"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="connect-btn"
+                class="connect-card"
                 aria-label="LinkedIn"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -299,17 +319,18 @@
                   />
                 </svg>
                 <span>LinkedIn</span>
+                <span class="arrow-out" aria-hidden="true">&#8599;</span>
               </a>
             </div>
 
-            <button type="button" id="replay-journey-btn" class="replay-btn">
-              Talk to Companion Again &#8634;
+            <button type="button" id="replay-journey-btn" class="restart-link">
+              New Concierge Session &#8634;
             </button>
           </div>
         </section>
       </div>
     </main>
 
-    <script src="app.js?v=5"></script>
+    <script src="app.js?v=6"></script>
   </body>
 </html>
