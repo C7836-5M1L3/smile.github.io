@@ -1,31 +1,28 @@
 document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
-  const cardContainer = document.querySelector(".main__container");
-  const heroStage = document.querySelector(".hero-stage");
-  const homeFoxRunner = document.querySelector(".fox-runner");
-  const homeFoxSentinel = document.querySelector(".fox-sentinel");
-  const homeView = document.querySelector(".home-view");
-  const aboutView = document.querySelector(".about");
-  const openAboutBtn = document.querySelector(".button:not(.remove)");
-  const closeAboutBtn = document.querySelector(".button.remove");
+  const glassStage = document.querySelector(".glass-stage");
   const themeToggleBtn = document.querySelector(".theme-toggle");
-  const brandReplayBtn = document.querySelector(".nav-brand");
+  const restartTopBtn = document.getElementById("restart-agent-top");
+  const replayJourneyBtn = document.getElementById("replay-journey-btn");
 
-  // Role-Reactive Emote Elements
+  // Pet-Agent Elements
+  const avatarWrap = document.querySelector(".agent-avatar-wrap");
+  const foxActor = document.getElementById("fox-actor");
+  const foxSvg = document.querySelector(".fox-companion[data-fox-tracker]");
+  const speechEl = document.getElementById("agent-speech");
+  const controlsEl = document.getElementById("agent-controls");
+  const showcaseEl = document.getElementById("profile-showcase");
   const neonRoles = document.querySelectorAll(".neon-role[data-emote]");
 
-  // Page 2 Dual Live Foxes Elements
-  const aboutArena = document.querySelector(".about-play-arena");
-  const arenaOrb = document.querySelector(".arena-toy-orb");
-  const aboutFoxOneEl = document.querySelector(".about-fox--one");
-  const aboutFoxTwoEl = document.querySelector(".about-fox--two");
+  // Conversation State
+  let visitorName = "Friend";
+  let speechRunId = 0;
 
-  // Global Pointer & 3D Tilt State
+  // Pointer & 3D Tilt State
   const pointer = {
     x: window.innerWidth * 0.5,
     y: window.innerHeight * 0.5,
     active: false,
-    inAbout: false,
   };
 
   const cardTilt = {
@@ -34,160 +31,312 @@ document.addEventListener("DOMContentLoaded", () => {
     targetX: 0,
     targetY: 0,
     glareX: 50,
-    glareY: 20,
+    glareY: 18,
   };
 
-  let homeFoxReady = false;
-  let introTimer = null;
-  let surgeTimer = null;
-
-  // Two Live Autonomous + Interactive Foxes on Page 2
-  const liveFoxes = [
-    {
-      id: "about-one",
-      el: aboutFoxOneEl,
-      flipEl: aboutFoxOneEl ? aboutFoxOneEl.querySelector(".fox-flip") : null,
-      x: 40,
-      targetX: 160,
-      direction: 1,
-      mode: "walk",
-      modeTimer: 0,
-      speed: 1.45,
-      offsetBias: -36,
-    },
-    {
-      id: "about-two",
-      el: aboutFoxTwoEl,
-      flipEl: aboutFoxTwoEl ? aboutFoxTwoEl.querySelector(".fox-flip") : null,
-      x: 240,
-      targetX: 110,
-      direction: -1,
-      mode: "walk",
-      modeTimer: 600,
-      speed: 1.25,
-      offsetBias: 38,
-    },
-  ];
-
-  const foxTrackers = Array.from(
-    document.querySelectorAll(".fox-companion[data-fox-tracker]")
-  ).map((svg) => ({
-    svg,
-    id: svg.dataset.foxTracker,
+  const foxGaze = {
     headX: 0,
     headY: 0,
     headRot: 0,
     eyeX: 0,
     eyeY: 0,
-  }));
+  };
 
-  function triggerGridSurge(duration = 1350) {
-    clearTimeout(surgeTimer);
-    body.classList.add("is-surging");
-    surgeTimer = setTimeout(() => {
-      body.classList.remove("is-surging");
-    }, duration);
+  // ========================================================================
+  // 1. LIVE INTERACTIVE CANVAS BACKGROUND (Particles + Constellation Web)
+  // ========================================================================
+  const canvas = document.getElementById("live-bg");
+  const ctx = canvas ? canvas.getContext("2d") : null;
+  let particles = [];
+
+  function resizeCanvas() {
+    if (!canvas) return;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
   }
 
-  // 1. Trigger Aggressive Fox Dash + "EMIL BENZ MATHEW" Impact Transition
-  function playFoxIntro() {
-    if (!heroStage || !homeView) return;
+  function initParticles() {
+    if (!canvas) return;
+    const count = Math.min(68, Math.floor((canvas.width * canvas.height) / 17000));
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.42,
+      vy: (Math.random() - 0.5) * 0.42 - 0.12,
+      radius: Math.random() * 1.9 + 0.7,
+      alpha: Math.random() * 0.55 + 0.25,
+    }));
+  }
 
-    homeFoxReady = false;
-    clearTimeout(introTimer);
+  if (canvas && ctx) {
+    resizeCanvas();
+    initParticles();
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      initParticles();
+    });
+  }
 
-    if (homeFoxRunner) {
-      homeFoxRunner.classList.remove("is-perched");
-      const runnerSvg = homeFoxRunner.querySelector(".fox-companion");
-      if (runnerSvg) runnerSvg.dataset.facing = "1";
+  function renderLiveBackground() {
+    if (!canvas || !ctx) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const isLight = body.classList.contains("light-theme");
+    const dotColor = isLight ? "2, 132, 199" : "255, 255, 255";
+    const lineColor = isLight ? "14, 165, 233" : "186, 230, 253";
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0) p.x = canvas.width;
+      if (p.x > canvas.width) p.x = 0;
+      if (p.y < 0) p.y = canvas.height;
+      if (p.y > canvas.height) p.y = 0;
+
+      // Subtle pointer repulsion/attraction shimmer
+      if (pointer.active) {
+        const dx = pointer.x - p.x;
+        const dy = pointer.y - p.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 150 && dist > 1) {
+          p.x -= (dx / dist) * 0.22;
+          p.y -= (dy / dist) * 0.22;
+        }
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${dotColor}, ${p.alpha})`;
+      ctx.fill();
+
+      // Connect nearby particles for a sleek constellation network
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+        if (dist < 115) {
+          const lineAlpha = (1 - dist / 115) * 0.16;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = `rgba(${lineColor}, ${lineAlpha.toFixed(3)})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  // ========================================================================
+  // 2. FOX TYPEWRITER SPEECH & MOOD CONTROLLER
+  // ========================================================================
+  function setFoxMood(mood) {
+    if (!foxActor) return;
+    foxActor.classList.remove("is-greeting", "is-thinking", "is-celebrating");
+    void foxActor.offsetWidth;
+    if (mood) {
+      foxActor.classList.add(`is-${mood}`);
+    }
+  }
+
+  function speakText(text, onComplete) {
+    if (!speechEl) return;
+    const currentRun = ++speechRunId;
+    speechEl.textContent = "";
+    if (avatarWrap) avatarWrap.classList.add("is-speaking");
+
+    let index = 0;
+    function typeNext() {
+      if (currentRun !== speechRunId) return;
+      if (index < text.length) {
+        speechEl.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeNext, 20);
+      } else {
+        if (avatarWrap) avatarWrap.classList.remove("is-speaking");
+        if (typeof onComplete === "function") onComplete();
+      }
+    }
+    typeNext();
+  }
+
+  // ========================================================================
+  // 3. INTERACTIVE 3-STEP CONCIERGE FLOW
+  // ========================================================================
+  function startStepOne() {
+    if (showcaseEl) {
+      showcaseEl.hidden = true;
+      showcaseEl.classList.remove("is-unlocked");
+    }
+    setFoxMood("greeting");
+
+    speakText(
+      "Hey there! I'm Emil's digital companion. Before I unlock his world for you—what should I call you?",
+      () => {
+        setFoxMood("thinking");
+      }
+    );
+
+    controlsEl.innerHTML = `
+      <form class="name-prompt-form" id="visitor-name-form" autocomplete="off">
+        <input
+          type="text"
+          id="visitor-name-input"
+          class="name-input"
+          maxlength="24"
+          placeholder="Type your name..."
+          aria-label="Your name"
+        />
+        <button type="submit" class="primary-action-btn">Continue &rarr;</button>
+      </form>
+      <div class="chip-grid">
+        <button type="button" class="choice-chip" data-preset="Explorer">Just Exploring</button>
+        <button type="button" class="choice-chip" data-preset="Builder">A Fellow Builder</button>
+        <button type="button" class="choice-chip" data-preset="Innovator">Tech Enthusiast</button>
+      </div>
+      <button type="button" class="skip-link" id="skip-to-profile">Skip straight to Emil's profile &rarr;</button>
+    `;
+
+    const form = document.getElementById("visitor-name-form");
+    const input = document.getElementById("visitor-name-input");
+
+    if (form && input) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const cleaned = input.value.trim();
+        visitorName = cleaned || "Friend";
+        startStepTwo();
+      });
     }
 
-    heroStage.classList.remove("is-playing");
-    homeView.classList.remove("is-revealed");
+    controlsEl.querySelectorAll(".choice-chip[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        visitorName = btn.dataset.preset;
+        startStepTwo();
+      });
+    });
 
-    void heroStage.offsetWidth;
-
-    heroStage.classList.add("is-playing");
-    homeView.classList.add("is-revealed");
-    triggerGridSurge(1350);
-
-    introTimer = setTimeout(() => {
-      homeFoxReady = true;
-      if (homeFoxRunner) {
-        homeFoxRunner.classList.add("is-perched");
-        const runnerSvg = homeFoxRunner.querySelector(".fox-companion");
-        if (runnerSvg) runnerSvg.dataset.facing = "-1";
-      }
-    }, 1060);
+    const skipBtn = document.getElementById("skip-to-profile");
+    if (skipBtn) {
+      skipBtn.addEventListener("click", () => {
+        visitorName = "Friend";
+        unlockProfile("direct");
+      });
+    }
   }
 
-  playFoxIntro();
+  function startStepTwo() {
+    setFoxMood("thinking");
+    speakText(
+      `Nice to meet you, ${visitorName}. What brings you into Emil's space today?`
+    );
 
-  // 2. Role-Reactive Fox Emotes on Page 1
+    controlsEl.innerHTML = `
+      <div class="chip-grid">
+        <button type="button" class="choice-chip" data-intent="business">Business &amp; Ventures</button>
+        <button type="button" class="choice-chip" data-intent="security">Cyber Security &amp; Tech</button>
+        <button type="button" class="choice-chip" data-intent="author">Books &amp; Mindset</button>
+        <button type="button" class="choice-chip" data-intent="direct">Connect Directly</button>
+      </div>
+      <button type="button" class="skip-link" id="skip-step-two">Unlock full profile now &rarr;</button>
+    `;
+
+    controlsEl.querySelectorAll(".choice-chip[data-intent]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        unlockProfile(btn.dataset.intent);
+      });
+    });
+
+    const skipTwo = document.getElementById("skip-step-two");
+    if (skipTwo) {
+      skipTwo.addEventListener("click", () => unlockProfile("direct"));
+    }
+  }
+
+  function unlockProfile(intent) {
+    setFoxMood("celebrating");
+    controlsEl.innerHTML = "";
+
+    const tailoredMessages = {
+      business: `Got it, ${visitorName}! Connecting you with Emil—an Entrepreneur building modern ventures and high-growth digital ecosystems. Reach out anytime below:`,
+      security: `Awesome, ${visitorName}! Connecting you with Emil—a Cyber Security Enthusiast, Technophile & IT Nerd passionate about resilient systems. Explore his work below:`,
+      author: `Love that, ${visitorName}! Connecting you with Emil—an Author & Entrepreneur sharing sharp insights on strategy, technology, and growth. Connect below:`,
+      direct: `All set, ${visitorName}! Here is Emil Benz Mathew's official hub—pick your favorite platform below to connect directly:`,
+    };
+
+    speakText(tailoredMessages[intent] || tailoredMessages.direct);
+
+    if (showcaseEl) {
+      showcaseEl.hidden = false;
+      showcaseEl.classList.remove("is-unlocked");
+      void showcaseEl.offsetWidth;
+      showcaseEl.classList.add("is-unlocked");
+    }
+  }
+
+  // Launch Step 1 automatically when the link is opened
+  startStepOne();
+
+  if (restartTopBtn) {
+    restartTopBtn.addEventListener("click", startStepOne);
+  }
+
+  if (replayJourneyBtn) {
+    replayJourneyBtn.addEventListener("click", startStepOne);
+  }
+
+  // ========================================================================
+  // 4. ROLE-REACTIVE FOX EMOTES & INTERACTIVE PETTING
+  // ========================================================================
   neonRoles.forEach((role) => {
-    const activateEmote = () => {
-      if (!homeFoxRunner || !homeFoxReady) return;
-      homeFoxRunner.dataset.activeEmote = role.dataset.emote;
-      homeFoxRunner.classList.add("has-emote");
+    const showEmote = () => {
+      if (!foxActor) return;
+      foxActor.dataset.activeEmote = role.dataset.emote;
+      foxActor.classList.add("has-emote");
+    };
+    const hideEmote = () => {
+      if (!foxActor) return;
+      foxActor.classList.remove("has-emote");
     };
 
-    const clearEmote = () => {
-      if (!homeFoxRunner) return;
-      homeFoxRunner.classList.remove("has-emote");
-    };
-
-    role.addEventListener("mouseenter", activateEmote);
-    role.addEventListener("mouseleave", clearEmote);
-    role.addEventListener("focus", activateEmote);
-    role.addEventListener("blur", clearEmote);
+    role.addEventListener("mouseenter", showEmote);
+    role.addEventListener("mouseleave", hideEmote);
+    role.addEventListener("focus", showEmote);
+    role.addEventListener("blur", hideEmote);
   });
 
-  // 3. Desktop Mouse + Mobile Touch Pointer Tracking
-  function handlePointerCoords(clientX, clientY) {
+  if (foxActor) {
+    foxActor.addEventListener("click", () => {
+      foxActor.classList.remove("is-excited");
+      void foxActor.offsetWidth;
+      foxActor.classList.add("is-excited");
+    });
+  }
+
+  // ========================================================================
+  // 5. POINTER / TOUCH TRACKING + 3D GLASS STAGE + ANIMATION LOOP
+  // ========================================================================
+  function updatePointer(clientX, clientY) {
     pointer.x = clientX;
     pointer.y = clientY;
     pointer.active = true;
 
-    if (cardContainer && window.innerWidth > 640) {
-      const rect = cardContainer.getBoundingClientRect();
-      const relX = (clientX - rect.left) / rect.width;
-      const relY = (clientY - rect.top) / rect.height;
+    if (glassStage && window.innerWidth > 640) {
+      const rect = glassStage.getBoundingClientRect();
+      const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
 
-      const clampedX = Math.max(0, Math.min(1, relX));
-      const clampedY = Math.max(0, Math.min(1, relY));
-
-      cardTilt.targetY = (clampedX - 0.5) * 5.2;
-      cardTilt.targetX = (0.5 - clampedY) * 5.2;
-      cardTilt.glareX = clampedX * 100;
-      cardTilt.glareY = clampedY * 100;
-    }
-
-    if (aboutView.classList.contains("active") && aboutArena) {
-      const rect = aboutArena.getBoundingClientRect();
-      const isNearArena =
-        clientX >= rect.left - 40 &&
-        clientX <= rect.right + 40 &&
-        clientY >= rect.top - 60 &&
-        clientY <= rect.bottom + 140;
-
-      pointer.inAbout = isNearArena;
-
-      if (isNearArena && arenaOrb) {
-        const clampedOrbX = Math.max(
-          24,
-          Math.min(rect.width - 24, clientX - rect.left)
-        );
-        arenaOrb.style.left = `${clampedOrbX}px`;
-        aboutArena.classList.add("has-orb");
-      } else if (aboutArena) {
-        aboutArena.classList.remove("has-orb");
-      }
+      cardTilt.targetY = (relX - 0.5) * 5;
+      cardTilt.targetX = (0.5 - relY) * 5;
+      cardTilt.glareX = relX * 100;
+      cardTilt.glareY = relY * 100;
     }
   }
 
   window.addEventListener(
     "pointermove",
-    (e) => handlePointerCoords(e.clientX, e.clientY),
+    (e) => updatePointer(e.clientX, e.clientY),
     { passive: true }
   );
 
@@ -195,17 +344,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "touchmove",
     (e) => {
       if (e.touches && e.touches[0]) {
-        handlePointerCoords(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    },
-    { passive: true }
-  );
-
-  window.addEventListener(
-    "touchstart",
-    (e) => {
-      if (e.touches && e.touches[0]) {
-        handlePointerCoords(e.touches[0].clientX, e.touches[0].clientY);
+        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
       }
     },
     { passive: true }
@@ -213,274 +352,84 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("mouseleave", () => {
     pointer.active = false;
-    pointer.inAbout = false;
-    cardTilt.targetX = 0;
-    cardTilt.targetY = 0;
-    if (aboutArena) aboutArena.classList.remove("has-orb");
-  });
-
-  window.addEventListener("blur", () => {
-    pointer.active = false;
-    pointer.inAbout = false;
     cardTilt.targetX = 0;
     cardTilt.targetY = 0;
   });
 
-  // 4. Second Page Dual Live Foxes Behavior Loop
-  function pickNewArenaWaypoint(foxObj, maxWalkX) {
-    const minX = 12;
-    const span = Math.max(40, maxWalkX - minX);
-    let nextX = minX + Math.random() * span;
-    if (Math.abs(nextX - foxObj.x) < 60) {
-      nextX = foxObj.x > maxWalkX * 0.5 ? minX + 18 : maxWalkX - 18;
-    }
-    foxObj.targetX = Math.max(minX, Math.min(maxWalkX, nextX));
-    foxObj.mode = "walk";
-  }
+  function animateLoop() {
+    renderLiveBackground();
 
-  function stepAboutLiveFoxes(now) {
-    if (!aboutView.classList.contains("active") || !aboutArena) {
-      return;
-    }
-
-    const arenaWidth = aboutArena.clientWidth || 320;
-
-    liveFoxes.forEach((foxObj) => {
-      if (!foxObj.el) return;
-      const foxWidth = foxObj.el.offsetWidth || 68;
-      const maxWalkX = Math.max(20, arenaWidth - foxWidth - 12);
-
-      if (pointer.active && pointer.inAbout) {
-        const rect = aboutArena.getBoundingClientRect();
-        const desiredX = Math.max(
-          12,
-          Math.min(
-            maxWalkX,
-            pointer.x - rect.left - foxWidth * 0.5 + foxObj.offsetBias
-          )
-        );
-        foxObj.targetX = desiredX;
-
-        if (Math.abs(foxObj.targetX - foxObj.x) > 14) {
-          foxObj.mode = "walk";
-        } else {
-          foxObj.mode = "play-screen";
-        }
-      } else if (foxObj.mode === "play-screen" && now > foxObj.modeTimer) {
-        pickNewArenaWaypoint(foxObj, maxWalkX);
-      }
-
-      if (foxObj.mode === "walk") {
-        const diff = foxObj.targetX - foxObj.x;
-        if (Math.abs(diff) > 3) {
-          foxObj.direction = diff > 0 ? 1 : -1;
-          foxObj.x += Math.sign(diff) * Math.min(Math.abs(diff), foxObj.speed);
-
-          foxObj.el.classList.add("is-walking");
-          foxObj.el.classList.remove("is-playing-screen");
-        } else {
-          foxObj.x = foxObj.targetX;
-          foxObj.mode = "play-screen";
-          foxObj.modeTimer = now + 2200 + Math.random() * 1500;
-
-          foxObj.el.classList.remove("is-walking");
-          foxObj.el.classList.add("is-playing-screen");
-        }
-      } else {
-        foxObj.el.classList.remove("is-walking");
-        foxObj.el.classList.add("is-playing-screen");
-      }
-
-      foxObj.el.style.transform = `translateX(${foxObj.x.toFixed(1)}px)`;
-      if (foxObj.flipEl) {
-        foxObj.flipEl.style.transform = `scaleX(${foxObj.direction})`;
-      }
-      const svgEl = foxObj.el.querySelector(".fox-companion");
-      if (svgEl) {
-        svgEl.dataset.facing = String(foxObj.direction);
-      }
-    });
-  }
-
-  // 5. Unified Animation Frame Loop
-  function animateFrame(now) {
-    if (cardContainer) {
+    if (glassStage) {
       cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
       cardTilt.currentY += (cardTilt.targetY - cardTilt.currentY) * 0.08;
-      cardContainer.style.setProperty(
-        "--tilt-x",
-        `${cardTilt.currentX.toFixed(2)}deg`
-      );
-      cardContainer.style.setProperty(
-        "--tilt-y",
-        `${cardTilt.currentY.toFixed(2)}deg`
-      );
-      cardContainer.style.setProperty(
-        "--glare-x",
-        `${cardTilt.glareX.toFixed(1)}%`
-      );
-      cardContainer.style.setProperty(
-        "--glare-y",
-        `${cardTilt.glareY.toFixed(1)}%`
-      );
+      glassStage.style.setProperty("--tilt-x", `${cardTilt.currentX.toFixed(2)}deg`);
+      glassStage.style.setProperty("--tilt-y", `${cardTilt.currentY.toFixed(2)}deg`);
+      glassStage.style.setProperty("--glare-x", `${cardTilt.glareX.toFixed(1)}%`);
+      glassStage.style.setProperty("--glare-y", `${cardTilt.glareY.toFixed(1)}%`);
     }
 
-    stepAboutLiveFoxes(now);
-
-    foxTrackers.forEach((tracker) => {
-      const isHomeTracker = tracker.id.startsWith("home");
-      const isVisible =
-        (isHomeTracker &&
-          homeView.classList.contains("active") &&
-          homeFoxReady) ||
-        (!isHomeTracker && aboutView.classList.contains("active"));
-
+    if (foxSvg) {
       let targetHeadX = 0;
       let targetHeadY = 0;
       let targetHeadRot = 0;
       let targetEyeX = 0;
       let targetEyeY = 0;
 
-      if (pointer.active && isVisible) {
-        const rect = tracker.svg.getBoundingClientRect();
-        const facing = Number(tracker.svg.dataset.facing || "1");
+      if (pointer.active) {
+        const rect = foxSvg.getBoundingClientRect();
+        const anchorX = rect.left + rect.width * 0.66;
+        const anchorY = rect.top + rect.height * 0.42;
 
-        const headAnchorX =
-          facing === 1
-            ? rect.left + rect.width * 0.66
-            : rect.left + rect.width * 0.34;
-        const headAnchorY = rect.top + rect.height * 0.42;
-
-        const dx = pointer.x - headAnchorX;
-        const dy = pointer.y - headAnchorY;
+        const dx = pointer.x - anchorX;
+        const dy = pointer.y - anchorY;
         const distance = Math.hypot(dx, dy);
         const reach = Math.min(distance / 280, 1);
         const angle = Math.atan2(dy, dx);
 
-        const normX = Math.cos(angle) * reach * facing;
+        const normX = Math.cos(angle) * reach;
         const normY = Math.sin(angle) * reach;
 
         targetHeadX = normX * 2.5;
-        targetHeadY = normY * 1.95;
-        targetHeadRot = normY * 11 + normX * 3.5;
+        targetHeadY = normY * 2;
+        targetHeadRot = normY * 10 + normX * 3.5;
 
         targetEyeX = normX * 2.4;
         targetEyeY = normY * 1.9;
       }
 
-      const ease = 0.11;
-      tracker.headX += (targetHeadX - tracker.headX) * ease;
-      tracker.headY += (targetHeadY - tracker.headY) * ease;
-      tracker.headRot += (targetHeadRot - tracker.headRot) * ease;
-      tracker.eyeX += (targetEyeX - tracker.eyeX) * 0.15;
-      tracker.eyeY += (targetEyeY - tracker.eyeY) * 0.15;
+      foxGaze.headX += (targetHeadX - foxGaze.headX) * 0.11;
+      foxGaze.headY += (targetHeadY - foxGaze.headY) * 0.11;
+      foxGaze.headRot += (targetHeadRot - foxGaze.headRot) * 0.11;
+      foxGaze.eyeX += (targetEyeX - foxGaze.eyeX) * 0.15;
+      foxGaze.eyeY += (targetEyeY - foxGaze.eyeY) * 0.15;
 
-      tracker.svg.style.setProperty("--head-x", `${tracker.headX.toFixed(2)}px`);
-      tracker.svg.style.setProperty("--head-y", `${tracker.headY.toFixed(2)}px`);
-      tracker.svg.style.setProperty(
-        "--head-rot",
-        `${tracker.headRot.toFixed(2)}deg`
-      );
-      tracker.svg.style.setProperty("--eye-x", `${tracker.eyeX.toFixed(2)}px`);
-      tracker.svg.style.setProperty("--eye-y", `${tracker.eyeY.toFixed(2)}px`);
-    });
-
-    requestAnimationFrame(animateFrame);
-  }
-
-  requestAnimationFrame(animateFrame);
-
-  // 6. Playful Pounce when Clicking/Tapping Any Stylish Fox
-  document
-    .querySelectorAll(".fox-runner, .fox-sentinel, .about-fox-actor")
-    .forEach((foxEl) => {
-      foxEl.addEventListener("click", () => {
-        foxEl.classList.remove("is-excited");
-        void foxEl.offsetWidth;
-        foxEl.classList.add("is-excited");
-
-        const matchedLive = liveFoxes.find((f) => f.el === foxEl);
-        if (matchedLive) {
-          matchedLive.mode = "play-screen";
-          matchedLive.modeTimer = performance.now() + 2600;
-        }
-      });
-    });
-
-  // Replay entrance when clicking `root@emil:~#`
-  if (brandReplayBtn) {
-    brandReplayBtn.addEventListener("click", () => {
-      if (!homeView.classList.contains("active")) {
-        showHomeView(true);
-      } else {
-        playFoxIntro();
-      }
-    });
-  }
-
-  // 7. View Switching (Page 1 <-> Page 2)
-  function showAboutView() {
-    homeView.classList.remove("active");
-    homeView.setAttribute("aria-hidden", "true");
-
-    aboutView.classList.add("active");
-    aboutView.setAttribute("aria-hidden", "false");
-
-    if (aboutArena) {
-      const arenaWidth = aboutArena.clientWidth || 320;
-      if (liveFoxes[0] && liveFoxes[0].el) {
-        const w1 = liveFoxes[0].el.offsetWidth || 68;
-        liveFoxes[0].x = 12;
-        liveFoxes[0].direction = 1;
-        liveFoxes[0].targetX = Math.max(24, (arenaWidth - w1) * 0.34);
-        liveFoxes[0].mode = "walk";
-      }
-      if (liveFoxes[1] && liveFoxes[1].el) {
-        const w2 = liveFoxes[1].el.offsetWidth || 68;
-        liveFoxes[1].x = Math.max(24, arenaWidth - w2 - 12);
-        liveFoxes[1].direction = -1;
-        liveFoxes[1].targetX = Math.max(24, (arenaWidth - w2) * 0.66);
-        liveFoxes[1].mode = "walk";
-      }
+      foxSvg.style.setProperty("--head-x", `${foxGaze.headX.toFixed(2)}px`);
+      foxSvg.style.setProperty("--head-y", `${foxGaze.headY.toFixed(2)}px`);
+      foxSvg.style.setProperty("--head-rot", `${foxGaze.headRot.toFixed(2)}deg`);
+      foxSvg.style.setProperty("--eye-x", `${foxGaze.eyeX.toFixed(2)}px`);
+      foxSvg.style.setProperty("--eye-y", `${foxGaze.eyeY.toFixed(2)}px`);
     }
+
+    requestAnimationFrame(animateLoop);
   }
 
-  function showHomeView(replay = false) {
-    aboutView.classList.remove("active");
-    aboutView.setAttribute("aria-hidden", "true");
-    if (aboutArena) aboutArena.classList.remove("has-orb");
+  requestAnimationFrame(animateLoop);
 
-    homeView.classList.add("active");
-    homeView.setAttribute("aria-hidden", "false");
-
-    if (replay) {
-      playFoxIntro();
-    }
-  }
-
-  if (openAboutBtn) {
-    openAboutBtn.addEventListener("click", showAboutView);
-  }
-
-  if (closeAboutBtn) {
-    closeAboutBtn.addEventListener("click", () => showHomeView(true));
-  }
-
-  // 8. Dark / Light Theme Persistence
-  function toggleTheme() {
-    body.classList.toggle("light-theme");
-    const currentTheme = body.classList.contains("light-theme")
-      ? "light"
-      : "dark";
-    localStorage.setItem("smile-theme", currentTheme);
-  }
-
+  // ========================================================================
+  // 6. THEME TOGGLE & PERSISTENCE
+  // ========================================================================
   const savedTheme = localStorage.getItem("smile-theme");
   if (savedTheme === "light") {
     body.classList.add("light-theme");
   }
 
   if (themeToggleBtn) {
-    themeToggleBtn.addEventListener("click", toggleTheme);
+    themeToggleBtn.addEventListener("click", () => {
+      body.classList.toggle("light-theme");
+      const currentTheme = body.classList.contains("light-theme")
+        ? "light"
+        : "dark";
+      localStorage.setItem("smile-theme", currentTheme);
+    });
   }
 });
