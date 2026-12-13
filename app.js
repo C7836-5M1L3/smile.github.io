@@ -11,14 +11,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const themeToggleBtn = document.querySelector(".theme-toggle");
   const brandReplayBtn = document.querySelector(".nav-brand");
 
-  // Interactive Mini-Terminal Elements (#1)
+  // Interactive Mini-Terminal Elements
   const termBadgeBtn = document.querySelector(".terminal-badge");
   const miniTerminal = document.getElementById("mini-terminal");
   const termOutput = document.querySelector(".terminal-output");
   const termForm = document.querySelector(".terminal-form");
   const termInput = document.getElementById("terminal-input");
 
-  // Role-Reactive Emote Elements (#3)
+  // Role-Reactive Emote Elements
   const neonRoles = document.querySelectorAll(".neon-role[data-emote]");
 
   // Page 2 Live Walking & Playing Fox Elements
@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
     : null;
   const arenaOrb = document.querySelector(".arena-toy-orb");
 
-  // Global Pointer & 3D Tilt State (#5)
+  // Global Pointer & 3D Tilt State
   const pointer = {
     x: window.innerWidth * 0.5,
     y: window.innerHeight * 0.5,
@@ -52,8 +52,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Live Autonomous + Interactive State for Second Page Fox
   const liveFox = {
-    x: 180,
-    targetX: 240,
+    x: 160,
+    targetX: 220,
     direction: 1,
     mode: "walk",
     modeTimer: 0,
@@ -121,7 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 900);
   }
 
-  // 2. Role-Reactive Fox Emotes on Page 1 (#3)
+  // 2. Role-Reactive Fox Emotes on Page 1
   neonRoles.forEach((role) => {
     const activateEmote = () => {
       if (!homeFoxRunner || !homeFoxReady) return;
@@ -140,7 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
     role.addEventListener("blur", clearEmote);
   });
 
-  // 3. Interactive `root@emil` Mini-Terminal (#1)
+  // 3. Interactive `root@emil` Mini-Terminal
   const cmdHistory = [];
   let historyIndex = -1;
 
@@ -170,7 +170,6 @@ document.addEventListener("DOMContentLoaded", () => {
     termBadgeBtn.addEventListener("click", () => toggleTerminal());
   }
 
-  // Keyboard shortcut `/` to open terminal quickly on Page 1
   document.addEventListener("keydown", (e) => {
     if (
       e.key === "/" &&
@@ -277,50 +276,70 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 4. Pointer Tracking, 3D Card Tilt (#5) & Arena Interaction
+  // 4. Desktop Mouse + Mobile Touch Pointer Tracking
+  function handlePointerCoords(clientX, clientY) {
+    pointer.x = clientX;
+    pointer.y = clientY;
+    pointer.active = true;
+
+    if (cardContainer && window.innerWidth > 640) {
+      const rect = cardContainer.getBoundingClientRect();
+      const relX = (clientX - rect.left) / rect.width;
+      const relY = (clientY - rect.top) / rect.height;
+
+      const clampedX = Math.max(0, Math.min(1, relX));
+      const clampedY = Math.max(0, Math.min(1, relY));
+
+      cardTilt.targetY = (clampedX - 0.5) * 5.2;
+      cardTilt.targetX = (0.5 - clampedY) * 5.2;
+      cardTilt.glareX = clampedX * 100;
+      cardTilt.glareY = clampedY * 100;
+    }
+
+    if (aboutView.classList.contains("active") && aboutArena) {
+      const rect = aboutArena.getBoundingClientRect();
+      const isNearArena =
+        clientX >= rect.left - 40 &&
+        clientX <= rect.right + 40 &&
+        clientY >= rect.top - 60 &&
+        clientY <= rect.bottom + 140;
+
+      pointer.inAbout = isNearArena;
+
+      if (isNearArena && arenaOrb) {
+        const clampedOrbX = Math.max(
+          24,
+          Math.min(rect.width - 24, clientX - rect.left)
+        );
+        arenaOrb.style.left = `${clampedOrbX}px`;
+        aboutArena.classList.add("has-orb");
+      } else if (aboutArena) {
+        aboutArena.classList.remove("has-orb");
+      }
+    }
+  }
+
   window.addEventListener(
     "pointermove",
+    (e) => handlePointerCoords(e.clientX, e.clientY),
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "touchmove",
     (e) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-      pointer.active = true;
-
-      // 3D Glass Card Tilt calculation (#5)
-      if (cardContainer && window.innerWidth > 640) {
-        const rect = cardContainer.getBoundingClientRect();
-        const relX = (e.clientX - rect.left) / rect.width;
-        const relY = (e.clientY - rect.top) / rect.height;
-
-        const clampedX = Math.max(0, Math.min(1, relX));
-        const clampedY = Math.max(0, Math.min(1, relY));
-
-        cardTilt.targetY = (clampedX - 0.5) * 5.2; // ±2.6deg
-        cardTilt.targetX = (0.5 - clampedY) * 5.2;
-        cardTilt.glareX = clampedX * 100;
-        cardTilt.glareY = clampedY * 100;
+      if (e.touches && e.touches[0]) {
+        handlePointerCoords(e.touches[0].clientX, e.touches[0].clientY);
       }
+    },
+    { passive: true }
+  );
 
-      // Page 2 Fox Arena Orb & Cursor Chase
-      if (aboutView.classList.contains("active") && aboutArena) {
-        const rect = aboutArena.getBoundingClientRect();
-        const isNearArena =
-          e.clientX >= rect.left - 40 &&
-          e.clientX <= rect.right + 40 &&
-          e.clientY >= rect.top - 60 &&
-          e.clientY <= rect.bottom + 140;
-
-        pointer.inAbout = isNearArena;
-
-        if (isNearArena && arenaOrb) {
-          const clampedOrbX = Math.max(
-            24,
-            Math.min(rect.width - 24, e.clientX - rect.left)
-          );
-          arenaOrb.style.left = `${clampedOrbX}px`;
-          aboutArena.classList.add("has-orb");
-        } else if (aboutArena) {
-          aboutArena.classList.remove("has-orb");
-        }
+  window.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches && e.touches[0]) {
+        handlePointerCoords(e.touches[0].clientX, e.touches[0].clientY);
       }
     },
     { passive: true }
@@ -358,8 +377,8 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const arenaWidth = aboutArena.clientWidth || 440;
-    const foxWidth = aboutFoxActor.offsetWidth || 82;
+    const arenaWidth = aboutArena.clientWidth || 320;
+    const foxWidth = aboutFoxActor.offsetWidth || 68;
     const maxWalkX = Math.max(24, arenaWidth - foxWidth - 16);
 
     if (pointer.active && pointer.inAbout) {
@@ -406,9 +425,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 6. Unified Animation Frame Loop (3D Tilt + Live Fox + Head/Eye Gaze)
+  // 6. Unified Animation Frame Loop
   function animateFrame(now) {
-    // Smooth 3D card tilt interpolation (#5)
     if (cardContainer) {
       cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
       cardTilt.currentY += (cardTilt.targetY - cardTilt.currentY) * 0.08;
@@ -494,7 +512,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   requestAnimationFrame(animateFrame);
 
-  // 7. Playful Pounce when Clicking Either Fox
+  // 7. Playful Pounce when Clicking/Tapping Either Fox
   document
     .querySelectorAll(".fox-runner, .about-fox-actor")
     .forEach((foxEl) => {
@@ -530,11 +548,11 @@ document.addEventListener("DOMContentLoaded", () => {
     aboutView.setAttribute("aria-hidden", "false");
 
     if (aboutArena && aboutFoxActor) {
-      const arenaWidth = aboutArena.clientWidth || 440;
-      const foxWidth = aboutFoxActor.offsetWidth || 82;
+      const arenaWidth = aboutArena.clientWidth || 320;
+      const foxWidth = aboutFoxActor.offsetWidth || 68;
       liveFox.x = 12;
       liveFox.direction = 1;
-      liveFox.targetX = Math.max(40, (arenaWidth - foxWidth) * 0.52);
+      liveFox.targetX = Math.max(30, (arenaWidth - foxWidth) * 0.5);
       liveFox.mode = "walk";
     }
   }
