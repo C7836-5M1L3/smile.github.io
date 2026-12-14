@@ -717,7 +717,6 @@ body.light-theme .white-live-capsule {
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.75))
     drop-shadow(0 0 18px rgba(255, 255, 255, 0.38));
-  /* Smooth, slow, living white shine + gentle wave float */
   animation: pureWhiteSlowWave 11s ease-in-out infinite,
     pureWhiteSlowGlow 5.5s ease-in-out infinite alternate,
     pureWhiteSlowFloat 6.5s ease-in-out infinite;
