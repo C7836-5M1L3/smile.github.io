@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const homeView = document.getElementById("home-view");
   const achievementsView = document.getElementById("achievements-view");
 
-  // Intro Sequence Elements ("It's me..." -> "Your Emil..." -> "EMIL BENZ MATHEW")
+  // Intro Sequence Elements ("It's me, your" -> "EMIL BENZ MATHEW")
   const preludePhrase = document.getElementById("prelude-phrase");
   const heroHeading = document.getElementById("hero-heading");
 
@@ -158,7 +158,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. CINEMATIC NAME SEQUENCE: "It's me..." -> "Your Emil..." -> "EMIL BENZ MATHEW"
+  // 2. CINEMATIC SEQUENCE: "It's me, your" -> "EMIL BENZ MATHEW" -> STAGGERED BOXES
   // ========================================================================
   function clearSequenceTimers() {
     sequenceTimers.forEach((id) => clearTimeout(id));
@@ -169,42 +169,28 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!preludePhrase || !heroHeading || !homeView) return;
 
     clearSequenceTimers();
-    preludePhrase.classList.remove("is-visible", "is-fading-out");
+    preludePhrase.classList.remove("is-visible");
     heroHeading.classList.remove("is-revealed");
-    homeView.classList.remove("is-content-ready");
+    homeView.classList.remove("is-sequence-running");
 
-    void heroHeading.offsetWidth;
+    void homeView.offsetWidth;
 
-    // Step 1: "It's me..."
-    preludePhrase.textContent = "It's me...";
+    // Trigger slow staggered box cascade across Page 1
+    homeView.classList.add("is-sequence-running");
+
+    // Step 1: Smoothly reveal "It's me, your"
+    preludePhrase.textContent = "It's me, your";
     sequenceTimers.push(
       setTimeout(() => {
         preludePhrase.classList.add("is-visible");
-      }, 150)
+      }, 280)
     );
 
-    // Step 2: Fade out "It's me..." -> Fade in "Your Emil..."
-    sequenceTimers.push(
-      setTimeout(() => {
-        preludePhrase.classList.remove("is-visible");
-        preludePhrase.classList.add("is-fading-out");
-      }, 1150)
-    );
-
-    sequenceTimers.push(
-      setTimeout(() => {
-        preludePhrase.textContent = "Your Emil...";
-        preludePhrase.classList.remove("is-fading-out");
-        preludePhrase.classList.add("is-visible");
-      }, 1550)
-    );
-
-    // Step 3: Slow stylish reveal of "EMIL BENZ MATHEW" + live shimmer loop
+    // Step 2: Slow, stylish 3D reveal of "EMIL BENZ MATHEW"
     sequenceTimers.push(
       setTimeout(() => {
         heroHeading.classList.add("is-revealed");
-        homeView.classList.add("is-content-ready");
-      }, 2250)
+      }, 1050)
     );
   }
 
@@ -231,7 +217,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 4. VIEW SWITCHING (Overview <-> Achievements & Connect)
   // ========================================================================
   function showOverview(replay = false) {
-    achievementsView.classList.remove("active");
+    achievementsView.classList.remove("active", "is-ach-entering");
     achievementsView.setAttribute("aria-hidden", "true");
 
     homeView.classList.add("active");
@@ -253,8 +239,11 @@ document.addEventListener("DOMContentLoaded", () => {
     homeView.classList.remove("active");
     homeView.setAttribute("aria-hidden", "true");
 
+    achievementsView.classList.remove("is-ach-entering");
     achievementsView.classList.add("active");
     achievementsView.setAttribute("aria-hidden", "false");
+    void achievementsView.offsetWidth;
+    achievementsView.classList.add("is-ach-entering");
 
     if (tabOverview && tabAchievements) {
       tabAchievements.classList.add("active");
