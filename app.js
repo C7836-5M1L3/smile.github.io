@@ -325,4 +325,261 @@ document.addEventListener("DOMContentLoaded", () => {
   // 3. PROFILE PHOTO LOCAL PREVIEW (profile.jpg)
   // ========================================================================
   if (profileInput && profileImg) {
-    profileInput.add
+    profileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        profileImg.src = ev.target.result;
+        profileImg.style.display = "block";
+        if (avatarFallback) avatarFallback.style.display = "none";
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // ========================================================================
+  // 4. SAVE CONTACT (.VCF) & COPY LINK ACTIONS
+  // ========================================================================
+  if (saveContactBtn) {
+    saveContactBtn.addEventListener("click", () => {
+      const vcf = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Mathew;Emil Benz;;;",
+        "FN:Emil Benz Mathew",
+        "TITLE:Entrepreneur & Author",
+        "TEL;TYPE=CELL,VOICE:+917012586026",
+        `URL:${window.location.href}`,
+        "END:VCARD",
+      ].join("\n");
+
+      const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Emil_Benz_Mathew.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Contact card downloaded");
+    });
+  }
+
+  if (copyLinkBtn) {
+    copyLinkBtn.addEventListener("click", async () => {
+      const shareUrl = window.location.href;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+      } catch {
+        const temp = document.createElement("input");
+        temp.value = shareUrl;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+      showToast("Profile link copied");
+    });
+  }
+
+  // ========================================================================
+  // 5. UNIQUE 3D DIMENSIONAL PORTAL & LIGHT-SWEEP PAGE SWITCHING
+  // ========================================================================
+  function triggerPortalSweep(direction) {
+    warpBoost = 4.4;
+    if (!portalSweep) return;
+    portalSweep.classList.remove("is-sweeping-forward", "is-sweeping-backward");
+    void portalSweep.offsetWidth;
+    portalSweep.classList.add(
+      direction === "forward" ? "is-sweeping-forward" : "is-sweeping-backward"
+    );
+  }
+
+  function showOverview(replay = false) {
+    if (!homeView.classList.contains("active")) {
+      triggerPortalSweep("backward");
+    }
+
+    achievementsView.classList.remove("active", "is-ach-entering");
+    achievementsView.setAttribute("aria-hidden", "true");
+
+    homeView.classList.add("active");
+    homeView.setAttribute("aria-hidden", "false");
+
+    if (tabOverview && tabAchievements) {
+      tabOverview.classList.add("active");
+      tabOverview.setAttribute("aria-selected", "true");
+      tabAchievements.classList.remove("active");
+      tabAchievements.setAttribute("aria-selected", "false");
+    }
+
+    if (replay) {
+      playIdentitySequence();
+    }
+  }
+
+  function showAchievements() {
+    if (!achievementsView.classList.contains("active")) {
+      triggerPortalSweep("forward");
+    }
+
+    homeView.classList.remove("active");
+    homeView.setAttribute("aria-hidden", "true");
+
+    achievementsView.classList.remove("is-ach-entering");
+    achievementsView.classList.add("active");
+    achievementsView.setAttribute("aria-hidden", "false");
+    void achievementsView.offsetWidth;
+    achievementsView.classList.add("is-ach-entering");
+
+    if (tabOverview && tabAchievements) {
+      tabAchievements.classList.add("active");
+      tabAchievements.setAttribute("aria-selected", "true");
+      tabOverview.classList.remove("active");
+      tabOverview.setAttribute("aria-selected", "false");
+    }
+  }
+
+  if (tabOverview) tabOverview.addEventListener("click", () => showOverview(true));
+  if (brandHomeBtn) brandHomeBtn.addEventListener("click", () => showOverview(true));
+  if (tabAchievements) tabAchievements.addEventListener("click", showAchievements);
+  if (openAchievementsBtn) openAchievementsBtn.addEventListener("click", showAchievements);
+  if (backOverviewBtn) backOverviewBtn.addEventListener("click", () => showOverview(false));
+
+  // ========================================================================
+  // 6. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX
+  // ========================================================================
+  document.querySelectorAll(".photo-card").forEach((card) => {
+    const fileInput = card.querySelector(".photo-file-input");
+    const imgEl = card.querySelector(".achievement-img");
+    const placeholderEl = card.querySelector(".photo-placeholder");
+    const frameEl = card.querySelector(".photo-frame");
+    const titleEl = card.querySelector("h3");
+
+    if (fileInput && imgEl) {
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          imgEl.src = ev.target.result;
+          imgEl.style.display = "block";
+          if (placeholderEl) placeholderEl.style.display = "none";
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (frameEl && imgEl && lightbox && lightboxImg) {
+      frameEl.addEventListener("click", () => {
+        if (imgEl.style.display === "none" || !imgEl.complete) return;
+        lightboxImg.src = imgEl.src;
+        if (lightboxCaption && titleEl) {
+          lightboxCaption.textContent = titleEl.textContent;
+        }
+        lightbox.hidden = false;
+      });
+    }
+  });
+
+  function closeLightbox() {
+    if (lightbox) lightbox.hidden = true;
+  }
+
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightboxX) lightboxX.addEventListener("click", closeLightbox);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLightbox();
+  });
+
+  // ========================================================================
+  // 7. POINTER / TOUCH PARALLAX & ANIMATION LOOP
+  // ========================================================================
+  function handlePointer(clientX, clientY) {
+    pointer.x = clientX;
+    pointer.y = clientY;
+    pointer.active = true;
+
+    if (cardContainer && window.innerWidth > 640) {
+      const rect = cardContainer.getBoundingClientRect();
+      const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+
+      cardTilt.targetY = (relX - 0.5) * 4.4;
+      cardTilt.targetX = (0.5 - relY) * 4.4;
+      cardTilt.specX = relX * 100;
+      cardTilt.specY = relY * 100;
+    }
+  }
+
+  window.addEventListener(
+    "pointermove",
+    (e) => handlePointer(e.clientX, e.clientY),
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "touchmove",
+    (e) => {
+      if (e.touches && e.touches[0]) {
+        handlePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    },
+    { passive: true }
+  );
+
+  document.addEventListener("mouseleave", () => {
+    pointer.active = false;
+    cardTilt.targetX = 0;
+    cardTilt.targetY = 0;
+  });
+
+  function animateLoop() {
+    renderCosmicBackground();
+
+    if (cardContainer) {
+      cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
+      cardTilt.currentY += (cardTilt.targetY - cardTilt.currentY) * 0.08;
+      cardContainer.style.setProperty(
+        "--tilt-x",
+        `${cardTilt.currentX.toFixed(2)}deg`
+      );
+      cardContainer.style.setProperty(
+        "--tilt-y",
+        `${cardTilt.currentY.toFixed(2)}deg`
+      );
+      cardContainer.style.setProperty(
+        "--spec-x",
+        `${cardTilt.specX.toFixed(1)}%`
+      );
+      cardContainer.style.setProperty(
+        "--spec-y",
+        `${cardTilt.specY.toFixed(1)}%`
+      );
+    }
+
+    requestAnimationFrame(animateLoop);
+  }
+
+  requestAnimationFrame(animateLoop);
+
+  // ========================================================================
+  // 8. DARK / LIGHT THEME PERSISTENCE
+  // ========================================================================
+  const savedTheme = localStorage.getItem("ebm-theme");
+  if (savedTheme === "light") {
+    body.classList.add("light-theme");
+  }
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      body.classList.toggle("light-theme");
+      const currentTheme = body.classList.contains("light-theme")
+        ? "light"
+        : "dark";
+      localStorage.setItem("ebm-theme", currentTheme);
+    });
+  }
+});
