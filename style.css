@@ -826,7 +826,7 @@ body.light-theme .cta-next-btn {
 }
 
 /* ==========================================================================
-   PAGE 2: WIND-FLUTTERING THAI FLAG, CLEAN HEADLINE & SWIPE TRANSITION
+   PAGE 2: REALISTIC WIND-FLUTTERING THAI FLAG & ORDERED CARD
    ========================================================================== */
 .achievements-view {
   padding: 2.35rem 1.85rem 2.35rem;
@@ -860,35 +860,45 @@ body.light-theme .cta-next-btn {
   color: var(--text-secondary);
 }
 
-/* Wind-Fluttering Thailand Flag Emblem */
+/* Realistic Waving Thailand Flag (Flagpole + Cloth Flutter + Wind Sheen) */
 .thai-flag-stage {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  perspective: 260px;
+  padding-left: 4px;
+  perspective: 280px;
   flex-shrink: 0;
+}
+
+.thai-flag-pole {
+  width: 2.5px;
+  height: 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e2e8f0, #64748b);
+  margin-right: 1px;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.25);
 }
 
 .thai-flag-chip {
   position: relative;
   display: inline-flex;
   flex-direction: column;
-  width: 36px;
+  width: 38px;
   height: 24px;
-  border-radius: 4px;
+  border-radius: 2px 5px 5px 2px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.34);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
   transform-origin: left center;
 }
 
 .thai-flag-chip--sm {
-  width: 25px;
+  width: 26px;
   height: 16px;
 }
 
 .thai-flag-waving {
-  animation: thaiFlagWindFlutter 1.45s ease-in-out infinite;
+  animation: thaiFlagRealisticFlutter 1.5s ease-in-out infinite;
 }
 
 .thai-wind-sheen {
@@ -897,13 +907,13 @@ body.light-theme .cta-next-btn {
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0.18) 0%,
-    rgba(255, 255, 255, 0.34) 35%,
-    rgba(0, 0, 0, 0.14) 68%,
-    rgba(255, 255, 255, 0.22) 100%
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(255, 255, 255, 0.38) 32%,
+    rgba(0, 0, 0, 0.16) 64%,
+    rgba(255, 255, 255, 0.26) 100%
   );
-  background-size: 200% 100%;
-  animation: thaiFlagWindRipple 1.45s linear infinite;
+  background-size: 220% 100%;
+  animation: thaiFlagWindRipple 1.5s linear infinite;
 }
 
 .thai-stripe--red {
@@ -1030,7 +1040,8 @@ body.light-theme .thailand-story-drawer {
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
+  font-weight: 600;
   letter-spacing: 0.12em;
   color: var(--accent-primary);
 }
@@ -1412,22 +1423,22 @@ body.light-theme .placeholder-code {
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
-@keyframes thaiFlagWindFlutter {
+@keyframes thaiFlagRealisticFlutter {
   0%,
   100% {
-    transform: skewY(-3.5deg) scaleX(1) rotateY(0deg) translateY(0);
+    transform: skewY(-4deg) scaleX(1) rotateY(0deg) translateY(0);
   }
-  20% {
-    transform: skewY(5.5deg) scaleX(0.94) rotateY(-18deg) translateY(-1.5px);
+  18% {
+    transform: skewY(6.5deg) scaleX(0.93) rotateY(-22deg) translateY(-1.8px);
   }
-  45% {
-    transform: skewY(-5deg) scaleX(1.03) rotateY(12deg) translateY(1px);
+  42% {
+    transform: skewY(-5.5deg) scaleX(1.03) rotateY(14deg) translateY(1.2px);
   }
-  70% {
-    transform: skewY(4.5deg) scaleX(0.95) rotateY(-15deg) translateY(-1px);
+  68% {
+    transform: skewY(5deg) scaleX(0.94) rotateY(-18deg) translateY(-1.2px);
   }
-  88% {
-    transform: skewY(-2deg) scaleX(1.01) rotateY(6deg) translateY(0.5px);
+  86% {
+    transform: skewY(-2.5deg) scaleX(1.01) rotateY(8deg) translateY(0.6px);
   }
 }
 
@@ -1436,7 +1447,7 @@ body.light-theme .placeholder-code {
     background-position: 0% 0%;
   }
   100% {
-    background-position: 200% 0%;
+    background-position: 220% 0%;
   }
 }
 
