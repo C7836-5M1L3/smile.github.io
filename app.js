@@ -9,12 +9,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeConnectBtn = document.getElementById("close-connect-btn");
   const themeToggleBtn = document.getElementById("theme-toggle");
   const replayIntroBtn = document.getElementById("replay-intro-btn");
-  const neonRoles = document.querySelectorAll(".neon-role");
+  const whiteLiveRoles = document.querySelectorAll(".white-live-role");
 
   // Page 2 Live Multi-Action Eagle Elements
   const skyArena = document.getElementById("eagle-sky-arena");
   const liveEagleActor = document.getElementById("live-eagle-actor");
-  const liveEagleFlip = document.getElementById("live-eagle-flip");
+  const liveEagleBank = document.getElementById("live-eagle-bank");
   const targetReticle = document.getElementById("target-reticle");
   const impactWave = document.getElementById("arena-impact-wave");
   const actionPills = document.querySelectorAll(
@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Live Multi-Action Eagle State Machine (Page 2)
   const liveEagle = {
     x: 40,
-    targetX: 220,
+    targetX: 200,
     direction: 1,
     action: "patrol",
     nextActionAt: 0,
@@ -133,7 +133,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     warpSpeed += (1 - warpSpeed) * 0.045;
 
-    // Radial wind-tunnel streaks during close-up eagle dive
     if (warpSpeed > 1.25) {
       const cx = canvas.width * 0.5;
       const cy = canvas.height * 0.42;
@@ -159,7 +158,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // Floating Constellation Particles
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       p.x += p.vx * warpSpeed;
@@ -200,7 +198,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // Click/Tap Shockwave Ripples
     for (let i = clickRipples.length - 1; i >= 0; i--) {
       const r = clickRipples[i];
       r.radius += 4.2;
@@ -237,8 +234,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (homeEagle) {
       homeEagle.classList.remove("is-perched");
-      const svg = homeEagle.querySelector(".eagle-svg");
-      if (svg) svg.dataset.facing = "1";
     }
 
     if (cardContainer) {
@@ -259,8 +254,6 @@ document.addEventListener("DOMContentLoaded", () => {
       homeEagleReady = true;
       if (homeEagle) {
         homeEagle.classList.add("is-perched");
-        const svg = homeEagle.querySelector(".eagle-svg");
-        if (svg) svg.dataset.facing = "-1";
       }
     }, 1150);
   }
@@ -271,8 +264,7 @@ document.addEventListener("DOMContentLoaded", () => {
     homeEagle.addEventListener("click", triggerHomeEagleFlare);
   }
 
-  // Subtle wing flare when hovering over any of your roles
-  neonRoles.forEach((role) => {
+  whiteLiveRoles.forEach((role) => {
     role.addEventListener("mouseenter", () => {
       if (homeEagleReady) triggerHomeEagleFlare();
     });
@@ -304,8 +296,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!liveEagleActor || !skyArena) return;
 
     const arenaW = skyArena.clientWidth || 340;
-    const eagleW = liveEagleActor.offsetWidth || 96;
-    const maxX = Math.max(20, arenaW - eagleW - 12);
+    const eagleW = liveEagleActor.offsetWidth || 112;
+    const maxX = Math.max(16, arenaW - eagleW - 12);
 
     liveEagleActor.classList.remove(
       "is-patrolling",
@@ -321,7 +313,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const strikeX =
         pointer.active && pointer.inArena
           ? liveEagle.targetX
-          : 20 + Math.random() * (maxX - 20);
+          : 16 + Math.random() * (maxX - 16);
       liveEagle.direction = strikeX >= liveEagle.x ? 1 : -1;
       liveEagle.x = strikeX;
       liveEagleActor.classList.add("is-diving");
@@ -340,14 +332,14 @@ document.addEventListener("DOMContentLoaded", () => {
       liveEagle.nextActionAt = performance.now() + 900;
       warpSpeed = 3.2;
     } else if (actionType === "slash") {
-      const lungeDelta = liveEagle.direction * 38;
+      const lungeDelta = liveEagle.direction * 36;
       liveEagle.x = Math.max(10, Math.min(maxX, liveEagle.x + lungeDelta));
       liveEagleActor.classList.add("is-slashing");
       liveEagle.nextActionAt = performance.now() + 750;
       triggerArenaImpact(liveEagle.x + eagleW * 0.5);
     } else {
       let nextX = 14 + Math.random() * (maxX - 14);
-      if (Math.abs(nextX - liveEagle.x) < 75) {
+      if (Math.abs(nextX - liveEagle.x) < 70) {
         nextX = liveEagle.x > maxX * 0.5 ? 18 : maxX - 18;
       }
       liveEagle.targetX = nextX;
@@ -379,8 +371,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const arenaW = skyArena.clientWidth || 340;
-    const eagleW = liveEagleActor.offsetWidth || 96;
-    const maxX = Math.max(20, arenaW - eagleW - 12);
+    const eagleW = liveEagleActor.offsetWidth || 112;
+    const maxX = Math.max(16, arenaW - eagleW - 12);
 
     if (pointer.active && pointer.inArena) {
       const rect = skyArena.getBoundingClientRect();
@@ -418,11 +410,13 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    let bankAngle = 0;
     if (liveEagle.action === "patrol") {
       const diff = liveEagle.targetX - liveEagle.x;
       if (Math.abs(diff) > 4) {
         liveEagle.direction = diff > 0 ? 1 : -1;
         liveEagle.x += Math.sign(diff) * Math.min(Math.abs(diff), liveEagle.speed);
+        bankAngle = liveEagle.direction * 11;
         liveEagleActor.classList.add("is-patrolling");
       } else {
         liveEagle.x = liveEagle.targetX;
@@ -434,12 +428,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     liveEagleActor.style.transform = `translateX(${liveEagle.x.toFixed(1)}px)`;
-    if (liveEagleFlip) {
-      liveEagleFlip.style.transform = `scaleX(${liveEagle.direction})`;
-    }
-    const liveSvg = liveEagleActor.querySelector(".eagle-svg");
-    if (liveSvg) {
-      liveSvg.dataset.facing = String(liveEagle.direction);
+    if (liveEagleBank) {
+      liveEagleBank.style.transform = `rotate(${bankAngle}deg)`;
     }
   }
 
@@ -455,10 +445,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (skyArena && liveEagleActor) {
       const arenaW = skyArena.clientWidth || 340;
-      const eagleW = liveEagleActor.offsetWidth || 96;
+      const eagleW = liveEagleActor.offsetWidth || 112;
       liveEagle.x = 12;
       liveEagle.direction = 1;
-      liveEagle.targetX = Math.max(24, (arenaW - eagleW) * 0.5);
+      liveEagle.targetX = Math.max(20, (arenaW - eagleW) * 0.5);
       triggerLiveEagleAction("dive");
     }
   }
@@ -583,12 +573,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (pointer.active && isVisible) {
         const rect = tracker.svg.getBoundingClientRect();
-        const facing = Number(tracker.svg.dataset.facing || "1");
-        const anchorX =
-          facing === 1
-            ? rect.left + rect.width * 0.68
-            : rect.left + rect.width * 0.32;
-        const anchorY = rect.top + rect.height * 0.4;
+        const anchorX = rect.left + rect.width * 0.5;
+        const anchorY = rect.top + rect.height * 0.34;
 
         const dx = pointer.x - anchorX;
         const dy = pointer.y - anchorY;
@@ -596,15 +582,15 @@ document.addEventListener("DOMContentLoaded", () => {
         const reach = Math.min(distance / 280, 1);
         const angle = Math.atan2(dy, dx);
 
-        const normX = Math.cos(angle) * reach * facing;
+        const normX = Math.cos(angle) * reach;
         const normY = Math.sin(angle) * reach;
 
-        targetHeadX = normX * 2.5;
-        targetHeadY = normY * 1.9;
-        targetHeadRot = normY * 10 + normX * 3.5;
+        targetHeadX = normX * 2.8;
+        targetHeadY = normY * 2;
+        targetHeadRot = normX * 9 + normY * 3.5;
 
-        targetEyeX = normX * 2.3;
-        targetEyeY = normY * 1.8;
+        targetEyeX = normX * 2.2;
+        targetEyeY = normY * 1.6;
       }
 
       tracker.headX += (targetHeadX - tracker.headX) * 0.12;
