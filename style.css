@@ -124,7 +124,7 @@ body {
 }
 
 /* ==========================================================================
-   FROSTED GLASS CARD SHELL & PAGE / THAILAND TRANSITIONS
+   FROSTED GLASS CARD SHELL
    ========================================================================== */
 #main {
   position: relative;
@@ -205,29 +205,6 @@ body {
 
 .portal-sweep.is-sweeping-backward {
   animation: portalCurtainBackward 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Unique Thailand Horizon & Stamp Sweep on Entering Thailand View */
-.thailand-sweep {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 7;
-  background: linear-gradient(
-    125deg,
-    transparent 15%,
-    rgba(237, 28, 36, 0.2) 34%,
-    rgba(255, 255, 255, 0.34) 48%,
-    rgba(36, 29, 79, 0.28) 56%,
-    rgba(56, 189, 248, 0.22) 68%,
-    transparent 88%
-  );
-  transform: translateX(-135%) skewX(-10deg);
-  opacity: 0;
-}
-
-.thailand-sweep.is-sweeping {
-  animation: thailandHorizonSweep 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* ==========================================================================
@@ -849,7 +826,7 @@ body.light-theme .cta-next-btn {
 }
 
 /* ==========================================================================
-   PAGE 2: REALISTIC SVG THAI FLAG LOGO, SOLO THAILAND VIEW & TYPEWRITER
+   PAGE 2: REALISTIC SVG THAI FLAG LOGO, SOLO THAILAND VIEW & SWIPE TRANSITION
    ========================================================================== */
 .achievements-view {
   padding: 2.35rem 1.85rem 2.35rem;
@@ -887,7 +864,7 @@ body.light-theme .cta-next-btn {
   color: var(--text-secondary);
 }
 
-/* Realistic Waving Thailand SVG Flag Logo */
+/* Realistic Waving Thailand SVG Flag Logo (Flagpole + Cloth Flutter + Wind Sheen) */
 .thai-flag-stage {
   position: relative;
   display: inline-flex;
@@ -1007,12 +984,12 @@ body.light-theme .thai-open-pill {
   background: linear-gradient(135deg, #2563eb, #1d4ed8);
 }
 
-/* Solo Thailand View */
+/* Solo Thailand View (Shows ONLY Thailand Story & 3 Thailand Photos) */
 .thailand-solo-view {
   width: 100%;
   text-align: left;
-  padding: 0.45rem 0.2rem 0.3rem;
-  animation: thailandPageEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  padding: 0.35rem 0.15rem 0.25rem;
+  animation: drawerUnfold 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .thailand-solo-view[hidden] {
@@ -1024,19 +1001,15 @@ body.light-theme .thai-open-pill {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.75rem;
 }
 
 .thai-drawer-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.32rem 0.7rem;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.28);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--accent-primary);
@@ -1056,65 +1029,41 @@ body.light-theme .thai-open-pill {
 
 .thailand-solo-view h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.18rem, 4vw, 1.42rem);
+  font-size: 1.28rem;
   font-weight: 700;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.65rem;
   color: var(--text-primary);
-  line-height: 1.3;
 }
 
 .thai-story-copy {
-  min-height: 145px;
-  padding: 1rem 1.1rem;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(56, 189, 248, 0.16);
   font-size: 0.88rem;
-  line-height: 1.78;
+  line-height: 1.75;
   color: var(--text-secondary);
-  margin-bottom: 1.3rem;
+  margin-bottom: 1.25rem;
 }
 
-.typewriter-cursor {
-  display: inline-block;
-  width: 2px;
-  height: 1em;
-  margin-left: 2px;
-  vertical-align: -2px;
-  background: var(--accent-primary);
-  animation: cursorBlink 0.9s steps(2, start) infinite;
+.thai-story-copy strong {
+  color: var(--text-primary);
+}
+
+.thai-story-copy em {
+  color: var(--accent-primary);
+  font-style: italic;
 }
 
 .thai-trio-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.85rem;
-  margin-bottom: 1.55rem;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
 }
 
 .thai-trio-item {
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
   text-align: center;
-  opacity: 0;
-  transform: translateY(18px) scale(0.97);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.thai-trio-item.is-shown {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.thai-trio-item.is-shown:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-strong);
-  box-shadow: 0 16px 32px -12px rgba(56, 189, 248, 0.28);
 }
 
 .thai-trio-frame {
@@ -1126,10 +1075,9 @@ body.light-theme .thai-open-pill {
 }
 
 .thai-trio-item figcaption {
-  padding: 0.58rem 0.5rem;
+  padding: 0.55rem 0.45rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  font-weight: 500;
   color: var(--text-secondary);
 }
 
@@ -1480,38 +1428,14 @@ body.light-theme .placeholder-code {
   }
 }
 
-@keyframes thailandHorizonSweep {
+@keyframes drawerUnfold {
   0% {
     opacity: 0;
-    transform: translateX(-135%) skewX(-10deg);
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(135%) skewX(-10deg);
-  }
-}
-
-@keyframes thailandPageEnter {
-  0% {
-    opacity: 0;
-    transform: translateY(18px) scale(0.97);
+    transform: translateY(-10px) scale(0.98);
   }
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes cursorBlink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
   }
 }
 
