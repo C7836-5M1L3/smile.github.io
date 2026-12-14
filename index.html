@@ -4,37 +4,38 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Emil Benz Mathew — Entrepreneur &amp; Author</title>
+    <title>Emil Benz Mathew</title>
     <link rel="icon" href="logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=15" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=18" type="text/css" />
   </head>
   <body>
-    <!-- Subtle Live Ambient Background -->
+    <!-- Live Interactive Particle & Aurora Background -->
     <canvas id="live-bg" aria-hidden="true"></canvas>
-    <div class="ambient-glow" aria-hidden="true"></div>
+    <div class="aurora-orb aurora-orb--one" aria-hidden="true"></div>
+    <div class="aurora-orb aurora-orb--two" aria-hidden="true"></div>
+    <div class="mesh-grid" aria-hidden="true"></div>
 
     <main id="main">
-      <div class="executive-shell" id="tilt-card">
+      <div class="glass-card" id="tilt-card">
         <div class="card-specular" aria-hidden="true"></div>
 
-        <!-- International Standard Executive Header -->
+        <!-- Top Navigation Bar -->
         <header class="top-header">
           <nav aria-label="Primary Navigation">
             <button
               type="button"
               class="brand-mark"
               id="brand-home-btn"
-              title="Emil Benz Mathew"
+              title="Replay Intro"
             >
+              <span class="live-indicator" aria-hidden="true"></span>
               <span class="monogram">EBM</span>
-              <span class="brand-sep" aria-hidden="true"></span>
-              <span class="brand-label">PORTFOLIO</span>
             </button>
 
             <div class="header-actions">
@@ -85,67 +86,92 @@
         <!-- Two-Page View Container -->
         <section id="tabs" aria-live="polite">
           <!-- ==============================================================
-               PAGE 1: EXECUTIVE PERSONAL INTRODUCTION
+               PAGE 1: CINEMATIC IDENTITY, VERIFIED PROFILE & SOCIALS
                ============================================================== -->
-          <div class="view-panel home-view active is-entering" id="home-view">
-            <div class="eyebrow-pill reveal-item" style="--delay: 0.08s">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>ENTREPRENEUR &bull; AUTHOR &bull; TECHNOLOGIST</span>
+          <div class="view-panel home-view active" id="home-view">
+            <!-- Circular Profile Avatar with Verified Tick Badge -->
+            <div class="profile-avatar-stage" id="avatar-stage">
+              <div class="avatar-halo" aria-hidden="true"></div>
+              <label class="avatar-circle" title="Emil Benz Mathew">
+                <input type="file" accept="image/*" id="profile-file-input" hidden />
+                <img
+                  src="profile.jpg"
+                  alt="Emil Benz Mathew"
+                  id="profile-photo-img"
+                  onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';"
+                />
+                <span class="avatar-fallback" id="avatar-fallback">EBM</span>
+              </label>
+
+              <!-- Verified Checkmark Badge -->
+              <span class="verified-badge" title="Verified Official Profile" aria-label="Verified">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"
+                  />
+                </svg>
+              </span>
             </div>
 
-            <!-- Stylish Kinetic Executive Name Heading -->
-            <div class="hero-heading">
-              <h1 aria-label="EMIL BENZ MATHEW">
-                <span class="first-name"
-                  ><span class="char" style="--i: 0">E</span
-                  ><span class="char" style="--i: 1">M</span
-                  ><span class="char" style="--i: 2">I</span
-                  ><span class="char" style="--i: 3">L</span></span
-                ><span class="word-space"> </span
-                ><span class="last-name"
-                  ><span class="char" style="--i: 4">B</span
-                  ><span class="char" style="--i: 5">E</span
-                  ><span class="char" style="--i: 6">N</span
-                  ><span class="char" style="--i: 7">Z</span></span
-                ><span class="word-space"> </span
-                ><span class="last-name"
-                  ><span class="char" style="--i: 8">M</span
-                  ><span class="char" style="--i: 9">A</span
-                  ><span class="char" style="--i: 10">T</span
-                  ><span class="char" style="--i: 11">H</span
-                  ><span class="char" style="--i: 12">E</span
-                  ><span class="char" style="--i: 13">W</span></span
-                >
-              </h1>
-              <div class="heading-rule" aria-hidden="true"></div>
+            <!-- Cinematic "It's me..." -> "Your Emil..." -> "EMIL BENZ MATHEW" Reveal -->
+            <div class="identity-sequence" id="identity-sequence">
+              <div class="prelude-stage" aria-live="polite">
+                <span class="prelude-phrase" id="prelude-phrase">It's me...</span>
+              </div>
+
+              <div class="hero-heading" id="hero-heading">
+                <h1 aria-label="EMIL BENZ MATHEW">
+                  <span class="first-name"
+                    ><span class="char" style="--i: 0">E</span
+                    ><span class="char" style="--i: 1">M</span
+                    ><span class="char" style="--i: 2">I</span
+                    ><span class="char" style="--i: 3">L</span></span
+                  ><span class="word-space"> </span
+                  ><span class="last-name"
+                    ><span class="char" style="--i: 4">B</span
+                    ><span class="char" style="--i: 5">E</span
+                    ><span class="char" style="--i: 6">N</span
+                    ><span class="char" style="--i: 7">Z</span></span
+                  ><span class="word-space"> </span
+                  ><span class="last-name"
+                    ><span class="char" style="--i: 8">M</span
+                    ><span class="char" style="--i: 9">A</span
+                    ><span class="char" style="--i: 10">T</span
+                    ><span class="char" style="--i: 11">H</span
+                    ><span class="char" style="--i: 12">E</span
+                    ><span class="char" style="--i: 13">W</span></span
+                  >
+                </h1>
+                <div class="heading-beam" aria-hidden="true"></div>
+              </div>
             </div>
 
-            <!-- White Slow Live Effect Role Strip -->
-            <div class="roles-wrapper reveal-item" style="--delay: 0.62s">
-              <div class="white-live-capsule">
-                <p class="white-live-bio">
-                  <span class="white-live-role" style="--r: 0">Entrepreneur</span>
-                  <span class="white-live-sep">||</span>
-                  <span class="white-live-role" style="--r: 1">Author</span>
-                  <span class="white-live-sep">||</span>
-                  <span class="white-live-role" style="--r: 2">Cyber security enthusiast</span>
-                  <span class="white-live-sep">||</span>
-                  <span class="white-live-role" style="--r: 3">Technophile</span>
-                  <span class="white-live-sep">||</span>
-                  <span class="white-live-role" style="--r: 4">IT Nerd</span>
+            <!-- Single Clean Role Strip -->
+            <div class="roles-wrapper stagger-item" style="--stagger: 0">
+              <div class="role-capsule">
+                <p class="role-strip">
+                  <span class="role-item" style="--r: 0">Entrepreneur</span>
+                  <span class="role-sep">||</span>
+                  <span class="role-item" style="--r: 1">Author</span>
+                  <span class="role-sep">||</span>
+                  <span class="role-item" style="--r: 2">Cyber security enthusiast</span>
+                  <span class="role-sep">||</span>
+                  <span class="role-item" style="--r: 3">Technophile</span>
+                  <span class="role-sep">||</span>
+                  <span class="role-item" style="--r: 4">IT Nerd</span>
                 </p>
               </div>
             </div>
 
-            <!-- Executive Summary Statement -->
-            <p class="executive-summary reveal-item" style="--delay: 0.76s">
-              Building scalable business ventures, authoring practical growth
-              frameworks, and engineering resilient digital ecosystems with
-              uncompromising precision.
+            <!-- Inspiring & Ambitious Young Founder Writing -->
+            <p class="ambitious-bio stagger-item" style="--stagger: 1">
+              Turning bold vision into real-world impact—empowering ambitious
+              minds, authoring ideas that spark growth, and mastering modern
+              technology to build a lasting legacy.
             </p>
 
             <!-- Social Media Connects -->
-            <div class="social-grid reveal-item" style="--delay: 0.9s">
+            <div class="social-grid stagger-item" style="--stagger: 2">
               <a
                 href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
                 target="_blank"
@@ -210,9 +236,9 @@
             <!-- Next Page CTA -->
             <button
               type="button"
-              class="cta-next-btn reveal-item"
+              class="cta-next-btn stagger-item"
               id="open-achievements-btn"
-              style="--delay: 1.04s"
+              style="--stagger: 3"
             >
               <span>Achievements &amp; Connect</span>
               <span class="cta-arrow" aria-hidden="true">&rarr;</span>
@@ -231,7 +257,7 @@
               </p>
             </div>
 
-            <!-- Achievement Photo Gallery (Ready for achievement-1.jpg, achievement-2.jpg, achievement-3.jpg) -->
+            <!-- Achievement Photo Gallery -->
             <div class="photo-gallery-grid">
               <figure class="photo-card" data-slot="0">
                 <div class="photo-frame">
@@ -252,7 +278,7 @@
                   <p>Achieved senior executive leadership recognition at age 20 through consistent team building and retail excellence.</p>
                   <label class="upload-chip">
                     <input type="file" accept="image/*" class="photo-file-input" hidden />
-                    Preview Local Photo
+                    Preview Photo
                   </label>
                 </figcaption>
               </figure>
@@ -276,7 +302,7 @@
                   <p>Leading business training sessions and engaging directly with industry mentors on stage before large audiences.</p>
                   <label class="upload-chip">
                     <input type="file" accept="image/*" class="photo-file-input" hidden />
-                    Preview Local Photo
+                    Preview Photo
                   </label>
                 </figcaption>
               </figure>
@@ -300,33 +326,33 @@
                   <p>Combining persuasive business communication with hands-on web development and cyber security research.</p>
                   <label class="upload-chip">
                     <input type="file" accept="image/*" class="photo-file-input" hidden />
-                    Preview Local Photo
+                    Preview Photo
                   </label>
                 </figcaption>
               </figure>
             </div>
 
-            <!-- Executive Milestones Strip -->
+            <!-- Milestones Strip -->
             <div class="milestones-row">
               <div class="milestone-item">
                 <span class="milestone-num">01</span>
                 <div>
-                  <h4>Venture &amp; Team Expansion</h4>
-                  <p>Built and mentored growing entrepreneurial partner networks and daily digital training sessions.</p>
+                  <h4>Leadership &amp; Growth</h4>
+                  <p>Empowering emerging builders through structured mentorship and daily morning strategy sessions.</p>
                 </div>
               </div>
               <div class="milestone-item">
                 <span class="milestone-num">02</span>
                 <div>
-                  <h4>Author &amp; Stage Communication</h4>
-                  <p>Crafted structured frameworks on discipline, leadership, and high-impact public speaking.</p>
+                  <h4>Author &amp; Stage Presence</h4>
+                  <p>Writing actionable frameworks on mindset, self-discipline, and persuasive communication.</p>
                 </div>
               </div>
               <div class="milestone-item">
                 <span class="milestone-num">03</span>
                 <div>
-                  <h4>Cyber Security &amp; Web Engineering</h4>
-                  <p>Developing modern web interfaces while advancing offensive and defensive security skills.</p>
+                  <h4>Cyber Security &amp; Web Tech</h4>
+                  <p>Engineering modern digital platforms while advancing offensive and defensive security skills.</p>
                 </div>
               </div>
             </div>
@@ -398,6 +424,6 @@
       </div>
     </div>
 
-    <script src="app.js?v=15"></script>
+    <script src="app.js?v=18"></script>
   </body>
 </html>
