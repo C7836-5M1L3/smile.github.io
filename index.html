@@ -9,10 +9,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=11" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=13" type="text/css" />
   </head>
   <body>
     <!-- Live Multi-Layer Atmospheric Canvas & Emerald-Platinum Aura -->
@@ -30,7 +30,7 @@
         <div class="card-glare" aria-hidden="true"></div>
         <div class="screen-flash" aria-hidden="true"></div>
 
-        <!-- Classic Monogram & Terminal Top Bar -->
+        <!-- Classic Terminal Top Bar -->
         <header class="header">
           <nav aria-label="Primary Navigation">
             <button
@@ -69,7 +69,7 @@
         <!-- Interactive Two-Page Experience -->
         <section id="tabs" aria-live="polite">
           <!-- ==============================================================
-               PAGE 1: PERSONAL INTRODUCTION + CLOSE-UP EAGLE TRANSITION
+               PAGE 1: PERSONAL INTRODUCTION + CLOSE-UP APEX EAGLE TRANSITION
                ============================================================== -->
           <div class="body home-view active is-animating" id="home-view">
             <div class="hero-stage is-closeup-striking" id="hero-stage">
@@ -80,116 +80,126 @@
                   aria-hidden="true"
                 ></div>
 
-                <!-- Apex Snow-White & Platinum Eagle -->
+                <!-- Sculpted Spread-Wing Apex Eagle -->
                 <div
                   class="eagle-swooper"
                   id="home-eagle"
                   title="Tap the Apex Eagle!"
                 >
                   <span class="eagle-sparkle" aria-hidden="true">✦</span>
-                  <div class="eagle-flip">
+                  <div class="eagle-bank" id="home-eagle-bank">
                     <svg
                       class="eagle-svg"
                       data-eagle-tracker="home"
-                      data-facing="1"
-                      viewBox="0 0 180 120"
+                      viewBox="0 0 260 150"
                       xmlns="http://www.w3.org/2000/svg"
                     >
-                      <!-- Far Wing -->
-                      <g class="eagle-wing-back">
-                        <path
-                          d="M78 52 C62 22, 34 10, 14 16 C28 24, 42 32, 54 44 L36 38 C46 46, 58 52, 72 58 Z"
-                          class="eagle-wing-secondary"
-                        />
-                      </g>
+                      <defs>
+                        <linearGradient id="wingUpperGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#ffffff" />
+                          <stop offset="58%" stop-color="#e2e8f0" />
+                          <stop offset="100%" stop-color="#94a3b8" />
+                        </linearGradient>
+                        <linearGradient id="wingPinionGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#f8fafc" />
+                          <stop offset="65%" stop-color="#cbd5e1" />
+                          <stop offset="100%" stop-color="#64748b" />
+                        </linearGradient>
+                        <linearGradient id="chestShieldGrad1" x1="50%" y1="0%" x2="50%" y2="100%">
+                          <stop offset="0%" stop-color="#ffffff" />
+                          <stop offset="62%" stop-color="#e2e8f0" />
+                          <stop offset="100%" stop-color="#94a3b8" />
+                        </linearGradient>
+                        <linearGradient id="beakGoldGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#ffffff" />
+                          <stop offset="55%" stop-color="#a7f3d0" />
+                          <stop offset="100%" stop-color="#10b981" />
+                        </linearGradient>
+                      </defs>
 
-                      <!-- Fanned Tail Plumes -->
+                      <!-- Tail Fan Blades -->
                       <g class="eagle-tail">
-                        <polygon
-                          points="56,74 22,82 32,72 18,70 36,64"
-                          class="eagle-plumage-white"
+                        <polygon points="130,96 106,134 118,130 130,142 142,130 154,134" fill="url(#wingPinionGrad1)" />
+                        <polygon points="130,98 119,131 130,139 141,131" fill="#ffffff" opacity="0.85" />
+                      </g>
+
+                      <!-- Left Swept-Back Razor Wing -->
+                      <g class="eagle-wing-left">
+                        <path d="M96 64 L10 22 L28 38 L86 72 Z" fill="url(#wingPinionGrad1)" />
+                        <path d="M92 68 L6 42 L26 54 L84 76 Z" fill="url(#wingPinionGrad1)" />
+                        <path d="M90 73 L14 62 L34 71 L84 80 Z" fill="url(#wingPinionGrad1)" />
+                        <path d="M90 77 L28 80 L46 86 L86 84 Z" fill="url(#wingPinionGrad1)" />
+                        <path d="M92 81 L46 95 L62 98 L92 88 Z" fill="url(#wingPinionGrad1)" />
+                        <path
+                          d="M116 62 C92 38, 52 18, 8 18 C36 34, 62 52, 96 76 L114 74 Z"
+                          fill="url(#wingUpperGrad1)"
                         />
-                        <polygon
-                          points="56,74 26,88 38,76"
-                          class="eagle-plumage-silver"
+                        <path
+                          d="M113 64 C90 44, 58 28, 24 26 C50 40, 74 54, 100 72 Z"
+                          fill="#ffffff"
+                          opacity="0.7"
                         />
                       </g>
 
-                      <!-- Predatory Torso & Razor Talons -->
+                      <!-- Right Swept-Back Razor Wing -->
+                      <g class="eagle-wing-right">
+                        <path d="M164 64 L250 22 L232 38 L174 72 Z" fill="url(#wingPinionGrad1)" />
+                        <path d="M168 68 L254 42 L234 54 L176 76 Z" fill="url(#wingPinionGrad1)" />
+                        <path d="M170 73 L246 62 L226 71 L176 80 Z" fill="url(#wingPinionGrad1)" />
+                        <path d="M170 77 L232 80 L214 86 L174 84 Z" fill="url(#wingPinionGrad1)" />
+                        <path d="M168 81 L214 95 L198 98 L168 88 Z" fill="url(#wingPinionGrad1)" />
+                        <path
+                          d="M144 62 C168 38, 208 18, 252 18 C224 34, 198 52, 164 76 L146 74 Z"
+                          fill="url(#wingUpperGrad1)"
+                        />
+                        <path
+                          d="M147 64 C170 44, 202 28, 236 26 C210 40, 186 54, 160 72 Z"
+                          fill="#ffffff"
+                          opacity="0.7"
+                        />
+                      </g>
+
+                      <!-- Armored Chest Shield & Razor Talons -->
                       <g class="eagle-body">
                         <path
-                          d="M54 66 Q80 48 112 58 Q106 78 76 80 Q58 78 54 66 Z"
-                          class="eagle-plumage-white"
+                          d="M112 56 L130 48 L148 56 L144 92 L130 108 L116 92 Z"
+                          fill="url(#chestShieldGrad1)"
                         />
-                        <path
-                          d="M74 58 Q96 56 111 62 Q98 75 74 75 Z"
-                          class="eagle-plumage-silver"
-                        />
+                        <path d="M118 70 L130 78 L142 70" class="eagle-chevron" />
+                        <path d="M120 80 L130 88 L140 80" class="eagle-chevron" />
+                        <path d="M122 90 L130 97 L138 90" class="eagle-chevron" />
+
                         <g class="eagle-talons">
-                          <path
-                            d="M84 77 L93 88 L101 85 M93 88 L97 93"
-                            class="eagle-talon-claw"
-                          />
-                          <path
-                            d="M74 78 L81 90 L89 88 M81 90 L84 95"
-                            class="eagle-talon-claw"
-                          />
+                          <path d="M117 95 L107 110 L100 107 M107 110 L105 117 M107 110 L113 116" class="eagle-talon-claw" />
+                          <path d="M143 95 L153 110 L160 107 M153 110 L155 117 M153 110 L147 116" class="eagle-talon-claw" />
                         </g>
                       </g>
 
-                      <!-- Foreground Primary Wing -->
-                      <g class="eagle-wing-front">
-                        <path
-                          d="M84 56 C64 20, 28 4, 4 12 C22 22, 38 30, 52 42 L26 36 C42 46, 56 52, 70 58 L44 56 C58 62, 70 65, 84 66 Z"
-                          class="eagle-plumage-white"
-                        />
-                        <path
-                          d="M80 56 C62 28, 36 16, 16 20 C34 28, 50 38, 68 54 Z"
-                          class="eagle-plumage-silver"
-                        />
-                      </g>
-
-                      <!-- Cursor-Tracking Fierce Head & Hooked Beak -->
+                      <!-- Cursor-Tracking Fierce Predator Head & Hooked Beak -->
                       <g class="eagle-head-track">
                         <g class="eagle-head">
-                          <path
-                            d="M102 45 Q116 34 134 44 Q126 57 104 58 Z"
-                            class="eagle-plumage-white"
-                          />
-                          <polygon
-                            points="104,43 94,36 108,40"
-                            class="eagle-plumage-white"
-                          />
-                          <polygon
-                            points="102,47 91,43 105,45"
-                            class="eagle-plumage-silver"
-                          />
+                          <polygon points="130,22 121,36 130,33 139,36" fill="#ffffff" />
+                          <polygon points="116,32 108,43 119,41" fill="#e2e8f0" />
+                          <polygon points="144,32 152,43 141,41" fill="#e2e8f0" />
 
                           <path
-                            d="M131 44 Q146 45 148 55 Q141 52 132 52 Z"
-                            class="eagle-beak"
-                          />
-                          <path
-                            d="M131 51 L141 52 L133 56 Z"
-                            class="eagle-beak-lower"
+                            d="M115 44 C116 30, 144 30, 145 44 C145 55, 137 62, 130 64 C123 62, 115 55, 115 44 Z"
+                            fill="#ffffff"
                           />
 
                           <g class="eagle-eye-track">
-                            <circle cx="122" cy="46.5" r="3.1" class="eagle-eye" />
-                            <circle
-                              cx="123"
-                              cy="45.5"
-                              r="1.05"
-                              class="eagle-eye-glint"
-                            />
+                            <polygon points="119,43 127,46 121,48" class="eagle-eye" />
+                            <polygon points="141,43 133,46 139,48" class="eagle-eye" />
+                            <circle cx="123" cy="45.5" r="1" fill="#ffffff" />
+                            <circle cx="137" cy="45.5" r="1" fill="#ffffff" />
                           </g>
-                          <line
-                            x1="115"
-                            y1="43"
-                            x2="128"
-                            y2="45.5"
-                            class="eagle-brow"
+                          <path d="M117 41 L128 45.5 M143 41 L132 45.5" class="eagle-brow" />
+
+                          <path
+                            d="M125 48 Q130 45 135 48 L133 60 Q130 66 127 60 Z"
+                            fill="url(#beakGoldGrad1)"
                           />
+                          <path d="M127 55 L130 65 L133 55 Z" fill="#050a08" opacity="0.35" />
                         </g>
                       </g>
                     </svg>
@@ -226,21 +236,21 @@
               </div>
             </div>
 
-            <!-- Slow Silk-Shining Bio Roles -->
+            <!-- Pure White Slow Live Effect Roles -->
             <div class="para reveal-item" style="--delay: 1s">
-              <p class="neon-bio">
-                <span class="neon-role" style="--r: 0">Entrepreneur</span>
-                <span class="neon-sep">||</span>
-                <span class="neon-role" style="--r: 1">Author</span>
-                <span class="neon-sep">||</span>
-                <span class="neon-role" style="--r: 2"
-                  >Cyber Security Enthusiast</span
-                >
-                <span class="neon-sep">||</span>
-                <span class="neon-role" style="--r: 3">Technophile</span>
-                <span class="neon-sep">||</span>
-                <span class="neon-role" style="--r: 4">IT Nerd</span>
-              </p>
+              <div class="white-live-capsule">
+                <p class="white-live-bio">
+                  <span class="white-live-role" style="--r: 0">Entrepreneur</span>
+                  <span class="white-live-sep">||</span>
+                  <span class="white-live-role" style="--r: 1">Author</span>
+                  <span class="white-live-sep">||</span>
+                  <span class="white-live-role" style="--r: 2">Cyber security enthusiast</span>
+                  <span class="white-live-sep">||</span>
+                  <span class="white-live-role" style="--r: 3">Technophile</span>
+                  <span class="white-live-sep">||</span>
+                  <span class="white-live-role" style="--r: 4">IT Nerd</span>
+                </p>
+              </div>
             </div>
 
             <!-- Classic Terminal Signature Pill -->
@@ -248,7 +258,7 @@
               <pre>root@emil<span class="cursor">_</span></pre>
             </div>
 
-            <!-- Previous Social Media Connects -->
+            <!-- Social Media Connects -->
             <div class="social reveal-item" style="--delay: 1.28s">
               <a
                 href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
@@ -347,7 +357,7 @@
           </div>
 
           <!-- ==============================================================
-               PAGE 2: LIVE MULTI-ACTION AGGRESSIVE EAGLE + CONNECT ME THROUGH!
+               PAGE 2: LIVE MULTI-ACTION APEX EAGLE + CONNECT ME THROUGH!
                ============================================================== -->
           <div class="body about" id="connect-view" aria-hidden="true">
             <!-- Live Multi-Action Eagle Sky Arena -->
@@ -385,104 +395,114 @@
                   <path d="M18 4 Q54 14 74 38" />
                 </svg>
 
-                <div class="eagle-flip" id="live-eagle-flip">
+                <div class="eagle-bank" id="live-eagle-bank">
                   <svg
                     class="eagle-svg eagle-svg--live"
                     data-eagle-tracker="about"
-                    data-facing="1"
-                    viewBox="0 0 180 120"
+                    viewBox="0 0 260 150"
                     xmlns="http://www.w3.org/2000/svg"
                   >
-                    <g class="eagle-wing-back">
+                    <defs>
+                      <linearGradient id="wingUpperGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="58%" stop-color="#e2e8f0" />
+                        <stop offset="100%" stop-color="#94a3b8" />
+                      </linearGradient>
+                      <linearGradient id="wingPinionGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#f8fafc" />
+                        <stop offset="65%" stop-color="#cbd5e1" />
+                        <stop offset="100%" stop-color="#64748b" />
+                      </linearGradient>
+                      <linearGradient id="chestShieldGrad2" x1="50%" y1="0%" x2="50%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="62%" stop-color="#e2e8f0" />
+                        <stop offset="100%" stop-color="#94a3b8" />
+                      </linearGradient>
+                      <linearGradient id="beakGoldGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="55%" stop-color="#a7f3d0" />
+                        <stop offset="100%" stop-color="#10b981" />
+                      </linearGradient>
+                    </defs>
+
+                    <g class="eagle-tail">
+                      <polygon points="130,96 106,134 118,130 130,142 142,130 154,134" fill="url(#wingPinionGrad2)" />
+                      <polygon points="130,98 119,131 130,139 141,131" fill="#ffffff" opacity="0.85" />
+                    </g>
+
+                    <g class="eagle-wing-left">
+                      <path d="M96 64 L10 22 L28 38 L86 72 Z" fill="url(#wingPinionGrad2)" />
+                      <path d="M92 68 L6 42 L26 54 L84 76 Z" fill="url(#wingPinionGrad2)" />
+                      <path d="M90 73 L14 62 L34 71 L84 80 Z" fill="url(#wingPinionGrad2)" />
+                      <path d="M90 77 L28 80 L46 86 L86 84 Z" fill="url(#wingPinionGrad2)" />
+                      <path d="M92 81 L46 95 L62 98 L92 88 Z" fill="url(#wingPinionGrad2)" />
                       <path
-                        d="M78 52 C62 22, 34 10, 14 16 C28 24, 42 32, 54 44 L36 38 C46 46, 58 52, 72 58 Z"
-                        class="eagle-wing-secondary"
+                        d="M116 62 C92 38, 52 18, 8 18 C36 34, 62 52, 96 76 L114 74 Z"
+                        fill="url(#wingUpperGrad2)"
+                      />
+                      <path
+                        d="M113 64 C90 44, 58 28, 24 26 C50 40, 74 54, 100 72 Z"
+                        fill="#ffffff"
+                        opacity="0.7"
                       />
                     </g>
 
-                    <g class="eagle-tail">
-                      <polygon
-                        points="56,74 22,82 32,72 18,70 36,64"
-                        class="eagle-plumage-white"
+                    <g class="eagle-wing-right">
+                      <path d="M164 64 L250 22 L232 38 L174 72 Z" fill="url(#wingPinionGrad2)" />
+                      <path d="M168 68 L254 42 L234 54 L176 76 Z" fill="url(#wingPinionGrad2)" />
+                      <path d="M170 73 L246 62 L226 71 L176 80 Z" fill="url(#wingPinionGrad2)" />
+                      <path d="M170 77 L232 80 L214 86 L174 84 Z" fill="url(#wingPinionGrad2)" />
+                      <path d="M168 81 L214 95 L198 98 L168 88 Z" fill="url(#wingPinionGrad2)" />
+                      <path
+                        d="M144 62 C168 38, 208 18, 252 18 C224 34, 198 52, 164 76 L146 74 Z"
+                        fill="url(#wingUpperGrad2)"
                       />
-                      <polygon
-                        points="56,74 26,88 38,76"
-                        class="eagle-plumage-silver"
+                      <path
+                        d="M147 64 C170 44, 202 28, 236 26 C210 40, 186 54, 160 72 Z"
+                        fill="#ffffff"
+                        opacity="0.7"
                       />
                     </g>
 
                     <g class="eagle-body">
                       <path
-                        d="M54 66 Q80 48 112 58 Q106 78 76 80 Q58 78 54 66 Z"
-                        class="eagle-plumage-white"
+                        d="M112 56 L130 48 L148 56 L144 92 L130 108 L116 92 Z"
+                        fill="url(#chestShieldGrad2)"
                       />
-                      <path
-                        d="M74 58 Q96 56 111 62 Q98 75 74 75 Z"
-                        class="eagle-plumage-silver"
-                      />
-                      <g class="eagle-talons">
-                        <path
-                          d="M84 77 L93 88 L101 85 M93 88 L97 93"
-                          class="eagle-talon-claw"
-                        />
-                        <path
-                          d="M74 78 L81 90 L89 88 M81 90 L84 95"
-                          class="eagle-talon-claw"
-                        />
-                      </g>
-                    </g>
+                      <path d="M118 70 L130 78 L142 70" class="eagle-chevron" />
+                      <path d="M120 80 L130 88 L140 80" class="eagle-chevron" />
+                      <path d="M122 90 L130 97 L138 90" class="eagle-chevron" />
 
-                    <g class="eagle-wing-front">
-                      <path
-                        d="M84 56 C64 20, 28 4, 4 12 C22 22, 38 30, 52 42 L26 36 C42 46, 56 52, 70 58 L44 56 C58 62, 70 65, 84 66 Z"
-                        class="eagle-plumage-white"
-                      />
-                      <path
-                        d="M80 56 C62 28, 36 16, 16 20 C34 28, 50 38, 68 54 Z"
-                        class="eagle-plumage-silver"
-                      />
+                      <g class="eagle-talons">
+                        <path d="M117 95 L107 110 L100 107 M107 110 L105 117 M107 110 L113 116" class="eagle-talon-claw" />
+                        <path d="M143 95 L153 110 L160 107 M153 110 L155 117 M153 110 L147 116" class="eagle-talon-claw" />
+                      </g>
                     </g>
 
                     <g class="eagle-head-track">
                       <g class="eagle-head">
-                        <path
-                          d="M102 45 Q116 34 134 44 Q126 57 104 58 Z"
-                          class="eagle-plumage-white"
-                        />
-                        <polygon
-                          points="104,43 94,36 108,40"
-                          class="eagle-plumage-white"
-                        />
-                        <polygon
-                          points="102,47 91,43 105,45"
-                          class="eagle-plumage-silver"
-                        />
+                        <polygon points="130,22 121,36 130,33 139,36" fill="#ffffff" />
+                        <polygon points="116,32 108,43 119,41" fill="#e2e8f0" />
+                        <polygon points="144,32 152,43 141,41" fill="#e2e8f0" />
 
                         <path
-                          d="M131 44 Q146 45 148 55 Q141 52 132 52 Z"
-                          class="eagle-beak"
-                        />
-                        <path
-                          d="M131 51 L141 52 L133 56 Z"
-                          class="eagle-beak-lower"
+                          d="M115 44 C116 30, 144 30, 145 44 C145 55, 137 62, 130 64 C123 62, 115 55, 115 44 Z"
+                          fill="#ffffff"
                         />
 
                         <g class="eagle-eye-track">
-                          <circle cx="122" cy="46.5" r="3.1" class="eagle-eye" />
-                          <circle
-                            cx="123"
-                            cy="45.5"
-                            r="1.05"
-                            class="eagle-eye-glint"
-                          />
+                          <polygon points="119,43 127,46 121,48" class="eagle-eye" />
+                          <polygon points="141,43 133,46 139,48" class="eagle-eye" />
+                          <circle cx="123" cy="45.5" r="1" fill="#ffffff" />
+                          <circle cx="137" cy="45.5" r="1" fill="#ffffff" />
                         </g>
-                        <line
-                          x1="115"
-                          y1="43"
-                          x2="128"
-                          y2="45.5"
-                          class="eagle-brow"
+                        <path d="M117 41 L128 45.5 M143 41 L132 45.5" class="eagle-brow" />
+
+                        <path
+                          d="M125 48 Q130 45 135 48 L133 60 Q130 66 127 60 Z"
+                          fill="url(#beakGoldGrad2)"
                         />
+                        <path d="M127 55 L130 65 L133 55 Z" fill="#050a08" opacity="0.35" />
                       </g>
                     </g>
                   </svg>
@@ -517,9 +537,18 @@
 
             <div class="about-badge">DIRECT NETWORK</div>
             <h2>Connect Me Through!</h2>
-            <p class="connect-subtitle">
-              Tap any channel below to connect directly for ventures,
-              publications, or cyber security collaborations.
+
+            <!-- Pure White Slow Live Effect Role Strip on Page 2 -->
+            <p class="white-live-bio white-live-bio--compact">
+              <span class="white-live-role" style="--r: 0">Entrepreneur</span>
+              <span class="white-live-sep">||</span>
+              <span class="white-live-role" style="--r: 1">Author</span>
+              <span class="white-live-sep">||</span>
+              <span class="white-live-role" style="--r: 2">Cyber security enthusiast</span>
+              <span class="white-live-sep">||</span>
+              <span class="white-live-role" style="--r: 3">Technophile</span>
+              <span class="white-live-sep">||</span>
+              <span class="white-live-role" style="--r: 4">IT Nerd</span>
             </p>
 
             <!-- Architectural 2x2 Social & Direct Connect Grid -->
@@ -578,6 +607,6 @@
       </div>
     </main>
 
-    <script src="app.js?v=11"></script>
+    <script src="app.js?v=13"></script>
   </body>
 </html>
