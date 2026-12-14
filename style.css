@@ -14,16 +14,12 @@
   --accent-primary: #10b981;
   --accent-bright: #6ee7b7;
 
-  /* Snow-White & Platinum Apex Eagle Palette */
-  --eagle-white: #ffffff;
-  --eagle-silver: #e2e8f0;
-  --eagle-wing-back: #94a3b8;
-  --eagle-beak: #f8fafc;
-  --eagle-beak-lower: #94a3b8;
+  /* Spread-Wing Apex Eagle Palette */
   --eagle-talon: #ffffff;
   --eagle-eye: #10b981;
   --eagle-brow: #050a08;
-  --eagle-glow: rgba(110, 231, 183, 0.55);
+  --eagle-chevron: rgba(16, 185, 129, 0.45);
+  --eagle-glow: rgba(110, 231, 183, 0.58);
 
   --shadow-card: 0 32px 85px -18px rgba(0, 0, 0, 0.88),
     0 0 42px rgba(16, 185, 129, 0.09),
@@ -47,15 +43,11 @@ body.light-theme {
   --accent-primary: #059669;
   --accent-bright: #047857;
 
-  --eagle-white: #ffffff;
-  --eagle-silver: #cbd5e1;
-  --eagle-wing-back: #94a3b8;
-  --eagle-beak: #1e293b;
-  --eagle-beak-lower: #64748b;
   --eagle-talon: #091511;
   --eagle-eye: #059669;
   --eagle-brow: #091511;
-  --eagle-glow: rgba(5, 150, 105, 0.3);
+  --eagle-chevron: rgba(5, 150, 105, 0.4);
+  --eagle-glow: rgba(5, 150, 105, 0.34);
 
   --shadow-card: 0 28px 65px -16px rgba(9, 21, 17, 0.12),
     0 0 0 1px var(--border-subtle);
@@ -147,7 +139,7 @@ body.light-theme .ambient-lattice {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 700px;
+  max-width: 710px;
   perspective: 1250px;
 }
 
@@ -187,7 +179,6 @@ body.light-theme .ambient-lattice {
   );
 }
 
-/* Swiss Corner Brackets */
 .corner-mark {
   position: absolute;
   width: 14px;
@@ -370,13 +361,13 @@ body.light-theme .ambient-lattice {
 }
 
 /* ==========================================================================
-   PAGE 1: CLOSE-UP SCREEN EAGLE DIVE + PLAYFAIR EDITORIAL NAME REVEAL
+   PAGE 1: SPREAD-WING APEX EAGLE CLOSE-UP DIVE + PLAYFAIR EDITORIAL REVEAL
    ========================================================================== */
 .hero-stage {
   position: relative;
   width: 100%;
   max-width: 610px;
-  padding-top: 68px;
+  padding-top: 72px;
   margin-bottom: 1.3rem;
 }
 
@@ -389,7 +380,7 @@ body.light-theme .ambient-lattice {
   top: 0;
   left: 0;
   right: 0;
-  height: 74px;
+  height: 78px;
   pointer-events: none;
   overflow: visible;
   z-index: 8;
@@ -399,9 +390,9 @@ body.light-theme .ambient-lattice {
   position: absolute;
   top: 10px;
   left: 50%;
-  width: 92px;
-  height: 92px;
-  margin-left: -46px;
+  width: 96px;
+  height: 96px;
+  margin-left: -48px;
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.95);
   box-shadow: 0 0 24px #ffffff, 0 0 42px var(--accent-primary);
@@ -426,9 +417,10 @@ body.light-theme .ambient-lattice {
 .eagle-swooper {
   position: absolute;
   bottom: 0;
-  left: calc(100% - 96px);
-  width: 98px;
-  height: 66px;
+  left: 50%;
+  width: 132px;
+  height: 76px;
+  margin-left: -66px;
   opacity: 1;
   pointer-events: auto;
   cursor: pointer;
@@ -438,14 +430,10 @@ body.light-theme .ambient-lattice {
   animation: eagleScreenCloseUpDive 1.15s cubic-bezier(0.18, 0.95, 0.25, 1) both;
 }
 
-.eagle-flip {
+.eagle-bank {
   width: 100%;
   height: 100%;
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.eagle-swooper.is-perched .eagle-flip {
-  transform: scaleX(-1);
 }
 
 .eagle-svg {
@@ -458,28 +446,41 @@ body.light-theme .ambient-lattice {
   height: 100%;
   overflow: visible;
   filter: drop-shadow(0 8px 18px var(--eagle-glow));
-  transform-origin: 55% 75%;
+  transform-origin: 50% 60%;
 }
 
 .hero-stage.is-closeup-striking .eagle-swooper .eagle-svg {
-  animation: eagleCloseUpWingPose 1.15s cubic-bezier(0.2, 0.9, 0.28, 1) both,
-    eaglePerchHover 3.2s ease-in-out 1.2s infinite;
+  animation: eaglePerchHover 3.2s ease-in-out 1.2s infinite;
 }
 
-.eagle-wing-front {
-  transform-origin: 82px 56px;
+.eagle-wing-left {
+  transform-origin: 114px 66px;
 }
 
-.eagle-wing-back {
-  transform-origin: 76px 52px;
+.eagle-wing-right {
+  transform-origin: 146px 66px;
 }
 
-.hero-stage.is-closeup-striking .eagle-swooper .eagle-wing-front {
-  animation: wingAggressiveBeat 0.19s ease-in-out 6;
+.hero-stage.is-closeup-striking .eagle-swooper .eagle-wing-left,
+.eagle-swooper.is-flaring .eagle-wing-left,
+.live-eagle-actor.is-flaring .eagle-wing-left,
+.live-eagle-actor.is-patrolling .eagle-wing-left {
+  animation: spreadWingLeftBeat 0.38s ease-in-out infinite;
 }
 
-.hero-stage.is-closeup-striking .eagle-swooper .eagle-wing-back {
-  animation: wingAggressiveBeatBack 0.19s ease-in-out 6;
+.hero-stage.is-closeup-striking .eagle-swooper .eagle-wing-right,
+.eagle-swooper.is-flaring .eagle-wing-right,
+.live-eagle-actor.is-flaring .eagle-wing-right,
+.live-eagle-actor.is-patrolling .eagle-wing-right {
+  animation: spreadWingRightBeat 0.38s ease-in-out infinite;
+}
+
+.eagle-swooper.is-perched:not(.is-flaring) .eagle-wing-left {
+  animation: wingIdleBreatheLeft 3.4s ease-in-out infinite;
+}
+
+.eagle-swooper.is-perched:not(.is-flaring) .eagle-wing-right {
+  animation: wingIdleBreatheRight 3.4s ease-in-out infinite;
 }
 
 .eagle-swooper.is-flaring .eagle-svg,
@@ -487,18 +488,8 @@ body.light-theme .ambient-lattice {
   animation: eagleAggressiveFlare 0.72s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-.eagle-swooper.is-flaring .eagle-wing-front,
-.live-eagle-actor.is-flaring .eagle-wing-front {
-  animation: wingAggressiveBeat 0.16s ease-in-out 4 !important;
-}
-
-.eagle-swooper.is-flaring .eagle-wing-back,
-.live-eagle-actor.is-flaring .eagle-wing-back {
-  animation: wingAggressiveBeatBack 0.16s ease-in-out 4 !important;
-}
-
 .eagle-head-track {
-  transform-origin: 108px 50px;
+  transform-origin: 130px 48px;
   transform: translate(var(--head-x), var(--head-y)) rotate(var(--head-rot));
   will-change: transform;
 }
@@ -508,36 +499,17 @@ body.light-theme .ambient-lattice {
   will-change: transform;
 }
 
-/* Eagle Vector Styling */
-.eagle-plumage-white {
-  fill: var(--eagle-white);
-  stroke: rgba(148, 163, 184, 0.38);
-  stroke-width: 0.65;
-}
-
-.eagle-plumage-silver {
-  fill: var(--eagle-silver);
-}
-
-.eagle-wing-secondary {
-  fill: var(--eagle-wing-back);
-  opacity: 0.9;
-}
-
-.eagle-beak {
-  fill: var(--eagle-beak);
-  stroke: rgba(148, 163, 184, 0.45);
-  stroke-width: 0.6;
-}
-
-.eagle-beak-lower {
-  fill: var(--eagle-beak-lower);
+.eagle-chevron {
+  fill: none;
+  stroke: var(--eagle-chevron);
+  stroke-width: 1.5;
+  stroke-linecap: round;
 }
 
 .eagle-talon-claw {
   fill: none;
   stroke: var(--eagle-talon);
-  stroke-width: 1.8;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -546,20 +518,17 @@ body.light-theme .ambient-lattice {
   fill: var(--eagle-eye);
 }
 
-.eagle-eye-glint {
-  fill: #ffffff;
-}
-
 .eagle-brow {
+  fill: none;
   stroke: var(--eagle-brow);
-  stroke-width: 1.7;
+  stroke-width: 2.1;
   stroke-linecap: round;
 }
 
 .eagle-sparkle {
   position: absolute;
-  top: -12px;
-  right: 12px;
+  top: -10px;
+  right: 16px;
   font-size: 1rem;
   color: var(--accent-bright);
   text-shadow: 0 0 12px var(--accent-primary);
@@ -681,7 +650,8 @@ body.light-theme .name .c .char {
 }
 
 /* ==========================================================================
-   SLOW SILK-SHINING BIO ROLES ("Entrepreneur || Author || ...")
+   PURE WHITE SLOW LIVE EFFECT ROLES
+   ("Entrepreneur || Author || Cyber security enthusiast || Technophile || IT Nerd")
    ========================================================================== */
 .home-view.is-animating .reveal-item {
   animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -689,77 +659,106 @@ body.light-theme .name .c .char {
 }
 
 .para {
-  max-width: 575px;
+  width: 100%;
+  max-width: 615px;
   margin-bottom: 1.45rem;
 }
 
-.neon-bio {
+.white-live-capsule {
+  position: relative;
+  padding: 0.72rem 1.15rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 28px rgba(255, 255, 255, 0.05);
+  animation: capsuleWhiteBreathe 7s ease-in-out infinite alternate;
+}
+
+body.light-theme .white-live-capsule {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.12);
+}
+
+.white-live-bio {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.42rem 0.55rem;
-  font-size: 0.92rem;
+  gap: 0.38rem 0.52rem;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.75;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.025em;
 }
 
-.neon-role {
+.white-live-bio--compact {
+  font-size: 0.78rem;
+  margin-bottom: 1.45rem;
+  max-width: 540px;
+}
+
+.white-live-role {
   display: inline-block;
   color: #ffffff;
   background: linear-gradient(
     110deg,
-    #ffffff 12%,
-    #a7f3d0 36%,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.92) 32%,
     #ffffff 50%,
-    #cbd5e1 64%,
-    #ffffff 88%
+    rgba(255, 255, 255, 0.92) 68%,
+    rgba(255, 255, 255, 0.72) 100%
   );
-  background-size: 260% 100%;
+  background-size: 280% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85))
-    drop-shadow(0 0 16px rgba(110, 231, 183, 0.45));
-  /* Slow 10-second hypnotic silk shine */
-  animation: slowSilkShine 10s ease-in-out infinite,
-    slowSilkPulse 5s ease-in-out infinite alternate;
-  animation-delay: calc(var(--r, 0) * 0.95s);
+  filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.75))
+    drop-shadow(0 0 18px rgba(255, 255, 255, 0.38));
+  /* Smooth, slow, living white shine + gentle wave float */
+  animation: pureWhiteSlowWave 11s ease-in-out infinite,
+    pureWhiteSlowGlow 5.5s ease-in-out infinite alternate,
+    pureWhiteSlowFloat 6.5s ease-in-out infinite;
+  animation-delay: calc(var(--r, 0) * 1.1s);
   transition: transform 0.3s ease, filter 0.3s ease;
   cursor: default;
 }
 
-.neon-role:hover {
-  transform: translateY(-2px) scale(1.04);
-  filter: drop-shadow(0 0 8px #ffffff)
-    drop-shadow(0 0 22px rgba(255, 255, 255, 0.95))
-    drop-shadow(0 0 36px rgba(110, 231, 183, 0.85));
+.white-live-role:hover {
+  transform: translateY(-3px) scale(1.04);
+  filter: drop-shadow(0 0 10px #ffffff)
+    drop-shadow(0 0 24px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0 38px rgba(255, 255, 255, 0.7));
 }
 
-.neon-sep {
-  color: var(--accent-bright);
-  opacity: 0.7;
+.white-live-sep {
+  color: rgba(255, 255, 255, 0.6);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
   font-weight: 400;
+  animation: pureWhiteSlowGlow 5.5s ease-in-out infinite alternate;
 }
 
-body.light-theme .neon-role {
+body.light-theme .white-live-role {
   background: linear-gradient(
     110deg,
-    #091511 20%,
-    #059669 45%,
-    #10b981 50%,
-    #091511 75%
+    #1e293b 15%,
+    #0f172a 38%,
+    #64748b 50%,
+    #0f172a 62%,
+    #1e293b 85%
   );
-  background-size: 260% 100%;
+  background-size: 280% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 8px rgba(5, 150, 105, 0.22));
+  filter: drop-shadow(0 1px 6px rgba(15, 23, 42, 0.14));
 }
 
-body.light-theme .neon-sep {
+body.light-theme .white-live-sep {
   color: #64748b;
+  text-shadow: none;
 }
 
 /* ==========================================================================
@@ -868,13 +867,13 @@ body.light-theme .neon-sep {
 }
 
 /* ==========================================================================
-   PAGE 2: LIVE MULTI-ACTION AGGRESSIVE EAGLE + CONNECT ME THROUGH!
+   PAGE 2: LIVE MULTI-ACTION APEX EAGLE + CONNECT ME THROUGH!
    ========================================================================== */
 .eagle-sky-arena {
   position: relative;
   width: 100%;
   max-width: 520px;
-  height: 112px;
+  height: 116px;
   margin-bottom: 0.75rem;
   overflow: visible;
 }
@@ -946,8 +945,8 @@ body.light-theme .neon-sep {
   position: absolute;
   bottom: 12px;
   left: 0;
-  width: 102px;
-  height: 68px;
+  width: 130px;
+  height: 75px;
   cursor: pointer;
   transform-origin: center center;
   will-change: transform;
@@ -956,12 +955,13 @@ body.light-theme .neon-sep {
 .talon-slash-fx {
   position: absolute;
   bottom: -10px;
-  right: -12px;
+  left: 50%;
+  margin-left: -32px;
   width: 64px;
   height: 48px;
   fill: none;
   stroke: var(--accent-bright);
-  stroke-width: 2.4;
+  stroke-width: 2.5;
   stroke-linecap: round;
   filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 14px var(--accent-primary));
   opacity: 0;
@@ -974,14 +974,6 @@ body.light-theme .neon-sep {
 
 .live-eagle-actor.is-patrolling .eagle-svg--live {
   animation: eaglePatrolGlide 0.45s ease-in-out infinite;
-}
-
-.live-eagle-actor.is-patrolling .eagle-wing-front {
-  animation: wingAggressiveBeat 0.45s ease-in-out infinite;
-}
-
-.live-eagle-actor.is-patrolling .eagle-wing-back {
-  animation: wingAggressiveBeatBack 0.45s ease-in-out infinite;
 }
 
 .live-eagle-actor.is-diving .eagle-svg--live {
@@ -997,7 +989,7 @@ body.light-theme .neon-sep {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.15rem;
 }
 
 .action-pill {
@@ -1028,7 +1020,7 @@ body.light-theme .neon-sep {
   border: 1px solid rgba(110, 231, 183, 0.35);
   padding: 0.26rem 0.88rem;
   border-radius: 999px;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.65rem;
 }
 
 .about h2 {
@@ -1037,15 +1029,6 @@ body.light-theme .neon-sep {
   font-weight: 800;
   letter-spacing: 0.05em;
   margin-bottom: 0.55rem;
-}
-
-.connect-subtitle {
-  max-width: 480px;
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  line-height: 1.65;
-  color: var(--text-secondary);
-  margin-bottom: 1.5rem;
 }
 
 .about-links {
@@ -1117,49 +1100,29 @@ body.light-theme .neon-sep {
 
 @keyframes eagleScreenCloseUpDive {
   0% {
-    left: 44%;
     bottom: 24px;
     opacity: 0;
-    transform: scale(0.15) translateY(-18px);
+    transform: scale(0.14) translateY(-18px);
   }
-  28% {
-    left: 44%;
-    bottom: 6px;
+  32% {
+    bottom: 2px;
     opacity: 1;
     transform: scale(2.15) translateY(8px);
   }
-  52% {
-    left: 42%;
+  56% {
     bottom: -14px;
     opacity: 1;
-    transform: scale(3.4) translateY(16px);
+    transform: scale(3.25) translateY(14px);
   }
-  78% {
-    left: calc(100% - 104px);
-    bottom: 10px;
+  82% {
+    bottom: 8px;
     opacity: 1;
-    transform: scale(1.08) translateY(-6px);
+    transform: scale(1.08) translateY(-5px);
   }
   100% {
-    left: calc(100% - 96px);
     bottom: 0;
     opacity: 1;
     transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes eagleCloseUpWingPose {
-  0% {
-    transform: rotate(-12deg);
-  }
-  45% {
-    transform: rotate(14deg) scaleX(1.08);
-  }
-  78% {
-    transform: rotate(-16deg);
-  }
-  100% {
-    transform: rotate(0deg) scaleX(1);
   }
 }
 
@@ -1232,23 +1195,43 @@ body.light-theme .neon-sep {
   }
 }
 
-@keyframes wingAggressiveBeat {
+@keyframes spreadWingLeftBeat {
   0%,
   100% {
-    transform: rotate(0deg) scaleY(1);
+    transform: rotate(0deg) scaleX(1);
   }
   50% {
-    transform: rotate(-34deg) scaleY(0.76);
+    transform: rotate(22deg) scaleX(0.84);
   }
 }
 
-@keyframes wingAggressiveBeatBack {
+@keyframes spreadWingRightBeat {
   0%,
   100% {
-    transform: rotate(0deg) scaleY(1);
+    transform: rotate(0deg) scaleX(1);
   }
   50% {
-    transform: rotate(-22deg) scaleY(0.82);
+    transform: rotate(-22deg) scaleX(0.84);
+  }
+}
+
+@keyframes wingIdleBreatheLeft {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes wingIdleBreatheRight {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-5deg);
   }
 }
 
@@ -1257,13 +1240,13 @@ body.light-theme .neon-sep {
     transform: translateY(0) scale(1);
   }
   38% {
-    transform: translateY(-18px) rotate(-14deg) scale(1.18);
+    transform: translateY(-16px) scale(1.22);
   }
   70% {
-    transform: translateY(-4px) rotate(5deg) scale(1.06);
+    transform: translateY(-3px) scale(1.06);
   }
   100% {
-    transform: translateY(0) rotate(0deg) scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -1280,25 +1263,25 @@ body.light-theme .neon-sep {
 @keyframes eaglePatrolGlide {
   0%,
   100% {
-    transform: translateY(0) rotate(-3deg);
+    transform: translateY(0);
   }
   50% {
-    transform: translateY(-7px) rotate(4deg);
+    transform: translateY(-6px);
   }
 }
 
 @keyframes eagleDiveStrike {
   0% {
-    transform: translateY(-28px) rotate(-18deg) scale(1.05);
+    transform: translateY(-26px) scale(1.05);
   }
   45% {
-    transform: translateY(12px) rotate(26deg) scale(1.22);
+    transform: translateY(10px) scale(1.42);
   }
-  72% {
-    transform: translateY(-8px) rotate(-14deg) scale(1.14);
+  75% {
+    transform: translateY(-6px) scale(1.14);
   }
   100% {
-    transform: translateY(0) rotate(0deg) scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -1307,10 +1290,10 @@ body.light-theme .neon-sep {
     transform: translateY(0) scale(1);
   }
   40% {
-    transform: translateY(-14px) rotate(-22deg) scale(1.2);
+    transform: translateY(-12px) scale(1.28);
   }
   100% {
-    transform: translateY(0) rotate(0deg) scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -1370,24 +1353,49 @@ body.light-theme .neon-sep {
   }
 }
 
-@keyframes slowSilkShine {
-  0%,
-  100% {
-    background-position: 200% 0;
+/* Pure White Slow Live Effect Keyframes */
+@keyframes capsuleWhiteBreathe {
+  0% {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 0 22px rgba(255, 255, 255, 0.04);
   }
-  50% {
-    background-position: -200% 0;
+  100% {
+    border-color: rgba(255, 255, 255, 0.34);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 0 34px rgba(255, 255, 255, 0.12);
   }
 }
 
-@keyframes slowSilkPulse {
+@keyframes pureWhiteSlowWave {
+  0%,
+  100% {
+    background-position: 220% 0;
+  }
+  50% {
+    background-position: -220% 0;
+  }
+}
+
+@keyframes pureWhiteSlowGlow {
   0% {
-    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.65))
-      drop-shadow(0 0 13px rgba(110, 231, 183, 0.32));
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.55))
+      drop-shadow(0 0 14px rgba(255, 255, 255, 0.25));
   }
   100% {
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.96))
-      drop-shadow(0 0 22px rgba(110, 231, 183, 0.72));
+    filter: drop-shadow(0 0 9px rgba(255, 255, 255, 1))
+      drop-shadow(0 0 22px rgba(255, 255, 255, 0.72))
+      drop-shadow(0 0 34px rgba(255, 255, 255, 0.35));
+  }
+}
+
+@keyframes pureWhiteSlowFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
   }
 }
 
@@ -1430,17 +1438,17 @@ body.light-theme .neon-sep {
   }
 
   .hero-stage {
-    padding-top: 58px;
+    padding-top: 62px;
   }
 
   .eagle-swooper,
   .live-eagle-actor {
-    width: 82px;
-    height: 55px;
+    width: 112px;
+    height: 65px;
   }
 
   .eagle-swooper {
-    left: calc(100% - 82px);
+    margin-left: -56px;
   }
 
   .name h1 {
@@ -1448,8 +1456,12 @@ body.light-theme .neon-sep {
     letter-spacing: 0.08em;
   }
 
-  .neon-bio {
-    font-size: 0.82rem;
+  .white-live-capsule {
+    padding: 0.65rem 0.85rem;
+  }
+
+  .white-live-bio {
+    font-size: 0.8rem;
   }
 
   .social {
