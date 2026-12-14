@@ -36,6 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let sequenceTimers = [];
   let warpBoost = 1;
+  let lastScrollY = window.scrollY || 0;
 
   // Pointer & 3D Tilt State
   const pointer = {
@@ -332,34 +333,31 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 4. SLOWER BIDIRECTIONAL ORBITAL SCROLL TRANSITION FOR PHOTO BOXES
+  // 4. NORMAL-SPEED UP/DOWN SWIPE TRANSITION FOR PHOTO BOXES
   // ========================================================================
   const scrollPhotoBoxes = Array.from(document.querySelectorAll(".scroll-photo-box"));
-  let photoObserver = null;
   let scrollFrameId = null;
 
   function updatePhotoScrollTransitions() {
     if (!achievementsView || !achievementsView.classList.contains("active")) return;
+    const currentY = window.scrollY || 0;
+    const scrollingDown = currentY >= lastScrollY;
+    lastScrollY = currentY;
+
     const vh = window.innerHeight || document.documentElement.clientHeight;
 
     scrollPhotoBoxes.forEach((box, idx) => {
       const rect = box.getBoundingClientRect();
-      const isInView = rect.top < vh * 0.88 && rect.bottom > vh * 0.12;
+      const isInView = rect.top < vh * 0.9 && rect.bottom > vh * 0.1;
+
+      box.style.setProperty("--swipe-y", scrollingDown ? "26px" : "-26px");
+      box.style.transitionDelay = isInView ? `${idx * 0.05}s` : "0s";
 
       if (isInView) {
-        box.style.transitionDelay = `${idx * 0.11}s`;
         box.classList.add("is-scroll-visible");
       } else {
-        box.style.transitionDelay = "0s";
         box.classList.remove("is-scroll-visible");
       }
-
-      const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
-      const clampedOffset = Math.max(-1, Math.min(1, centerOffset));
-      box.style.setProperty(
-        "--photo-parallax",
-        `${(-clampedOffset * 7).toFixed(1)}px`
-      );
     });
   }
 
@@ -372,12 +370,20 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if ("IntersectionObserver" in window && scrollPhotoBoxes.length) {
-    photoObserver = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => {
+        const currentY = window.scrollY || 0;
+        const scrollingDown = currentY >= lastScrollY;
+        lastScrollY = currentY;
+
         entries.forEach((entry) => {
           const idx = scrollPhotoBoxes.indexOf(entry.target);
+          entry.target.style.setProperty(
+            "--swipe-y",
+            scrollingDown ? "26px" : "-26px"
+          );
           if (entry.isIntersecting) {
-            entry.target.style.transitionDelay = `${Math.max(0, idx) * 0.12}s`;
+            entry.target.style.transitionDelay = `${Math.max(0, idx) * 0.05}s`;
             entry.target.classList.add("is-scroll-visible");
           } else {
             entry.target.style.transitionDelay = "0s";
@@ -387,12 +393,12 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       {
         root: null,
-        threshold: 0.22,
-        rootMargin: "-6% 0px -6% 0px",
+        threshold: 0.16,
+        rootMargin: "-4% 0px -4% 0px",
       }
     );
 
-    scrollPhotoBoxes.forEach((box) => photoObserver.observe(box));
+    scrollPhotoBoxes.forEach((box) => observer.observe(box));
   }
 
   window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
@@ -476,7 +482,7 @@ document.addEventListener("DOMContentLoaded", () => {
       tabOverview.setAttribute("aria-selected", "false");
     }
 
-    setTimeout(updatePhotoScrollTransitions, 160);
+    setTimeout(updatePhotoScrollTransitions, 100);
   }
 
   if (tabOverview) tabOverview.addEventListener("click", () => showOverview(true));
