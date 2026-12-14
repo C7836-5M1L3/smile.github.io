@@ -1,32 +1,28 @@
 document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
   const cardContainer = document.getElementById("tilt-card");
-  const heroStage = document.getElementById("hero-stage");
-  const homeEagle = document.getElementById("home-eagle");
   const homeView = document.getElementById("home-view");
-  const connectView = document.getElementById("connect-view");
-  const openConnectBtn = document.getElementById("open-connect-btn");
-  const closeConnectBtn = document.getElementById("close-connect-btn");
-  const themeToggleBtn = document.getElementById("theme-toggle");
-  const replayIntroBtn = document.getElementById("replay-intro-btn");
-  const whiteLiveRoles = document.querySelectorAll(".white-live-role");
+  const achievementsView = document.getElementById("achievements-view");
 
-  // Page 2 Live Multi-Action Eagle Elements
-  const skyArena = document.getElementById("eagle-sky-arena");
-  const liveEagleActor = document.getElementById("live-eagle-actor");
-  const liveEagleBank = document.getElementById("live-eagle-bank");
-  const targetReticle = document.getElementById("target-reticle");
-  const impactWave = document.getElementById("arena-impact-wave");
-  const actionPills = document.querySelectorAll(
-    ".action-pill[data-eagle-action]"
-  );
+  const tabOverview = document.getElementById("tab-overview");
+  const tabAchievements = document.getElementById("tab-achievements");
+  const openAchievementsBtn = document.getElementById("open-achievements-btn");
+  const backOverviewBtn = document.getElementById("back-overview-btn");
+  const brandHomeBtn = document.getElementById("brand-home-btn");
+  const themeToggleBtn = document.getElementById("theme-toggle");
+
+  // Lightbox & Local Achievement Photo Preview
+  const lightbox = document.getElementById("photo-lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxClose = document.getElementById("lightbox-close");
+  const lightboxX = document.getElementById("lightbox-x");
 
   // Pointer & 3D Tilt State
   const pointer = {
     x: window.innerWidth * 0.5,
     y: window.innerHeight * 0.5,
     active: false,
-    inArena: false,
   };
 
   const cardTilt = {
@@ -34,44 +30,16 @@ document.addEventListener("DOMContentLoaded", () => {
     currentY: 0,
     targetX: 0,
     targetY: 0,
-    glareX: 50,
-    glareY: 18,
+    specX: 50,
+    specY: 20,
   };
-
-  let homeEagleReady = false;
-  let introTimer = null;
-  let warpSpeed = 1;
-
-  // Live Multi-Action Eagle State Machine (Page 2)
-  const liveEagle = {
-    x: 40,
-    targetX: 200,
-    direction: 1,
-    action: "patrol",
-    nextActionAt: 0,
-    speed: 2.35,
-  };
-
-  const eagleTrackers = Array.from(
-    document.querySelectorAll(".eagle-svg[data-eagle-tracker]")
-  ).map((svg) => ({
-    svg,
-    id: svg.dataset.eagleTracker,
-    headX: 0,
-    headY: 0,
-    headRot: 0,
-    eyeX: 0,
-    eyeY: 0,
-  }));
 
   // ========================================================================
-  // 1. MULTI-LAYER CANVAS: RADIAL WIND STREAKS + CONSTELLATION + RIPPLES
+  // 1. REFINED AMBIENT PARTICLE CANVAS
   // ========================================================================
   const canvas = document.getElementById("live-bg");
   const ctx = canvas ? canvas.getContext("2d") : null;
   let particles = [];
-  let warpStreaks = [];
-  let clickRipples = [];
 
   function resizeCanvas() {
     if (!canvas) return;
@@ -82,23 +50,16 @@ document.addEventListener("DOMContentLoaded", () => {
   function initParticles() {
     if (!canvas) return;
     const count = Math.min(
-      72,
-      Math.floor((canvas.width * canvas.height) / 16500)
+      55,
+      Math.floor((canvas.width * canvas.height) / 21000)
     );
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45 - 0.08,
-      radius: Math.random() * 1.9 + 0.7,
-      alpha: Math.random() * 0.55 + 0.25,
-    }));
-
-    warpStreaks = Array.from({ length: 28 }, () => ({
-      angle: Math.random() * Math.PI * 2,
-      dist: Math.random() * 240 + 40,
-      speed: Math.random() * 9 + 7,
-      len: Math.random() * 36 + 18,
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: -Math.random() * 0.25 - 0.06,
+      radius: Math.random() * 1.6 + 0.6,
+      alpha: Math.random() * 0.4 + 0.15,
     }));
   }
 
@@ -111,371 +72,137 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function spawnClickRipple(x, y) {
-    clickRipples.push({ x, y, radius: 8, alpha: 0.75 });
-  }
-
-  window.addEventListener(
-    "pointerdown",
-    (e) => {
-      spawnClickRipple(e.clientX, e.clientY);
-    },
-    { passive: true }
-  );
-
-  function renderLiveBackground() {
+  function renderBackground() {
     if (!canvas || !ctx) return;
-
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+
     const isLight = body.classList.contains("light-theme");
-    const dotColor = isLight ? "5, 150, 105" : "255, 255, 255";
-    const lineColor = isLight ? "16, 185, 129" : "110, 231, 183";
-
-    warpSpeed += (1 - warpSpeed) * 0.045;
-
-    if (warpSpeed > 1.25) {
-      const cx = canvas.width * 0.5;
-      const cy = canvas.height * 0.42;
-      const streakAlpha = Math.min(0.45, (warpSpeed - 1.25) * 0.11);
-
-      for (let i = 0; i < warpStreaks.length; i++) {
-        const s = warpStreaks[i];
-        s.dist += s.speed * (warpSpeed * 0.65);
-        if (s.dist > Math.max(canvas.width, canvas.height) * 0.75) {
-          s.dist = Math.random() * 60 + 20;
-        }
-        const x1 = cx + Math.cos(s.angle) * s.dist;
-        const y1 = cy + Math.sin(s.angle) * s.dist;
-        const x2 = cx + Math.cos(s.angle) * (s.dist + s.len * warpSpeed * 0.4);
-        const y2 = cy + Math.sin(s.angle) * (s.dist + s.len * warpSpeed * 0.4);
-
-        ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x2, y2);
-        ctx.strokeStyle = `rgba(${lineColor}, ${streakAlpha.toFixed(3)})`;
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-      }
-    }
+    const color = isLight ? "138, 109, 59" : "229, 211, 179";
 
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
-      p.x += p.vx * warpSpeed;
-      p.y += p.vy * warpSpeed;
+      p.x += p.vx;
+      p.y += p.vy;
 
       if (p.x > canvas.width) p.x = 0;
       if (p.x < 0) p.x = canvas.width;
       if (p.y < 0) p.y = canvas.height;
       if (p.y > canvas.height) p.y = 0;
 
-      if (pointer.active) {
-        const dx = pointer.x - p.x;
-        const dy = pointer.y - p.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 150 && dist > 1) {
-          p.x -= (dx / dist) * 0.24;
-          p.y -= (dy / dist) * 0.24;
-        }
-      }
-
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${dotColor}, ${p.alpha})`;
+      ctx.fillStyle = `rgba(${color}, ${p.alpha})`;
       ctx.fill();
-
-      for (let j = i + 1; j < particles.length; j++) {
-        const p2 = particles[j];
-        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-        if (dist < 118) {
-          const lineAlpha = (1 - dist / 118) * 0.16;
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(${lineColor}, ${lineAlpha.toFixed(3)})`;
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
-        }
-      }
-    }
-
-    for (let i = clickRipples.length - 1; i >= 0; i--) {
-      const r = clickRipples[i];
-      r.radius += 4.2;
-      r.alpha *= 0.93;
-      if (r.alpha < 0.02) {
-        clickRipples.splice(i, 1);
-        continue;
-      }
-      ctx.beginPath();
-      ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(${lineColor}, ${r.alpha.toFixed(3)})`;
-      ctx.lineWidth = 1.3;
-      ctx.stroke();
     }
   }
 
   // ========================================================================
-  // 2. PAGE 1: CLOSE-UP SCREEN EAGLE DIVE + EDITORIAL NAME TRANSITION
+  // 2. VIEW SWITCHING (Overview <-> Achievements & Connect)
   // ========================================================================
-  function triggerHomeEagleFlare() {
-    if (!homeEagle) return;
-    homeEagle.classList.remove("is-flaring");
-    void homeEagle.offsetWidth;
-    homeEagle.classList.add("is-flaring");
-    warpSpeed = 3.1;
-  }
-
-  function playCloseUpEagleIntro() {
-    if (!heroStage || !homeView) return;
-
-    homeEagleReady = false;
-    clearTimeout(introTimer);
-    warpSpeed = 5.4;
-
-    if (homeEagle) {
-      homeEagle.classList.remove("is-perched");
-    }
-
-    if (cardContainer) {
-      cardContainer.classList.remove("has-flash");
-      void cardContainer.offsetWidth;
-      cardContainer.classList.add("has-flash");
-    }
-
-    heroStage.classList.remove("is-closeup-striking");
-    homeView.classList.remove("is-animating");
-
-    void heroStage.offsetWidth;
-
-    heroStage.classList.add("is-closeup-striking");
-    homeView.classList.add("is-animating");
-
-    introTimer = setTimeout(() => {
-      homeEagleReady = true;
-      if (homeEagle) {
-        homeEagle.classList.add("is-perched");
-      }
-    }, 1150);
-  }
-
-  playCloseUpEagleIntro();
-
-  if (homeEagle) {
-    homeEagle.addEventListener("click", triggerHomeEagleFlare);
-  }
-
-  whiteLiveRoles.forEach((role) => {
-    role.addEventListener("mouseenter", () => {
-      if (homeEagleReady) triggerHomeEagleFlare();
-    });
-  });
-
-  if (replayIntroBtn) {
-    replayIntroBtn.addEventListener("click", () => {
-      if (!homeView.classList.contains("active")) {
-        showHomeView(true);
-      } else {
-        playCloseUpEagleIntro();
-      }
-    });
-  }
-
-  // ========================================================================
-  // 3. PAGE 2: LIVE MULTI-ACTION AGGRESSIVE EAGLE ENGINE
-  // ========================================================================
-  function triggerArenaImpact(xCenter) {
-    if (!skyArena || !impactWave) return;
-    impactWave.style.left = `${xCenter}px`;
-    skyArena.classList.remove("is-impact");
-    void impactWave.offsetWidth;
-    skyArena.classList.add("is-impact");
-    warpSpeed = 3.8;
-  }
-
-  function triggerLiveEagleAction(actionType) {
-    if (!liveEagleActor || !skyArena) return;
-
-    const arenaW = skyArena.clientWidth || 340;
-    const eagleW = liveEagleActor.offsetWidth || 112;
-    const maxX = Math.max(16, arenaW - eagleW - 12);
-
-    liveEagleActor.classList.remove(
-      "is-patrolling",
-      "is-diving",
-      "is-flaring",
-      "is-slashing"
-    );
-    void liveEagleActor.offsetWidth;
-
-    liveEagle.action = actionType;
-
-    if (actionType === "dive") {
-      const strikeX =
-        pointer.active && pointer.inArena
-          ? liveEagle.targetX
-          : 16 + Math.random() * (maxX - 16);
-      liveEagle.direction = strikeX >= liveEagle.x ? 1 : -1;
-      liveEagle.x = strikeX;
-      liveEagleActor.classList.add("is-diving");
-      liveEagle.nextActionAt = performance.now() + 950;
-
-      if (targetReticle) {
-        targetReticle.style.left = `${strikeX + eagleW * 0.5}px`;
-        skyArena.classList.add("has-target");
-      }
-
-      setTimeout(() => {
-        triggerArenaImpact(strikeX + eagleW * 0.5);
-      }, 320);
-    } else if (actionType === "flare") {
-      liveEagleActor.classList.add("is-flaring");
-      liveEagle.nextActionAt = performance.now() + 900;
-      warpSpeed = 3.2;
-    } else if (actionType === "slash") {
-      const lungeDelta = liveEagle.direction * 36;
-      liveEagle.x = Math.max(10, Math.min(maxX, liveEagle.x + lungeDelta));
-      liveEagleActor.classList.add("is-slashing");
-      liveEagle.nextActionAt = performance.now() + 750;
-      triggerArenaImpact(liveEagle.x + eagleW * 0.5);
-    } else {
-      let nextX = 14 + Math.random() * (maxX - 14);
-      if (Math.abs(nextX - liveEagle.x) < 70) {
-        nextX = liveEagle.x > maxX * 0.5 ? 18 : maxX - 18;
-      }
-      liveEagle.targetX = nextX;
-      liveEagleActor.classList.add("is-patrolling");
-    }
-  }
-
-  actionPills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      triggerLiveEagleAction(pill.dataset.eagleAction);
-    });
-  });
-
-  if (liveEagleActor) {
-    liveEagleActor.addEventListener("click", () => {
-      const combos = ["dive", "flare", "slash"];
-      const pick = combos[Math.floor(Math.random() * combos.length)];
-      triggerLiveEagleAction(pick);
-    });
-  }
-
-  function stepAboutLiveEagle(now) {
-    if (
-      !connectView.classList.contains("active") ||
-      !skyArena ||
-      !liveEagleActor
-    ) {
-      return;
-    }
-
-    const arenaW = skyArena.clientWidth || 340;
-    const eagleW = liveEagleActor.offsetWidth || 112;
-    const maxX = Math.max(16, arenaW - eagleW - 12);
-
-    if (pointer.active && pointer.inArena) {
-      const rect = skyArena.getBoundingClientRect();
-      const desiredX = Math.max(
-        10,
-        Math.min(maxX, pointer.x - rect.left - eagleW * 0.5)
-      );
-      liveEagle.targetX = desiredX;
-
-      if (targetReticle) {
-        targetReticle.style.left = `${desiredX + eagleW * 0.5}px`;
-        skyArena.classList.add("has-target");
-      }
-
-      if (Math.abs(liveEagle.targetX - liveEagle.x) > 16) {
-        liveEagle.action = "patrol";
-        liveEagleActor.classList.add("is-patrolling");
-        liveEagleActor.classList.remove("is-diving", "is-flaring", "is-slashing");
-      } else if (now > liveEagle.nextActionAt) {
-        triggerLiveEagleAction(Math.random() > 0.45 ? "slash" : "flare");
-      }
-    } else if (
-      liveEagle.action !== "patrol" &&
-      now > liveEagle.nextActionAt
-    ) {
-      const roll = Math.random();
-      if (roll < 0.45) {
-        triggerLiveEagleAction("patrol");
-      } else if (roll < 0.72) {
-        triggerLiveEagleAction("dive");
-      } else if (roll < 0.88) {
-        triggerLiveEagleAction("slash");
-      } else {
-        triggerLiveEagleAction("flare");
-      }
-    }
-
-    let bankAngle = 0;
-    if (liveEagle.action === "patrol") {
-      const diff = liveEagle.targetX - liveEagle.x;
-      if (Math.abs(diff) > 4) {
-        liveEagle.direction = diff > 0 ? 1 : -1;
-        liveEagle.x += Math.sign(diff) * Math.min(Math.abs(diff), liveEagle.speed);
-        bankAngle = liveEagle.direction * 11;
-        liveEagleActor.classList.add("is-patrolling");
-      } else {
-        liveEagle.x = liveEagle.targetX;
-        const burstActions = ["dive", "flare", "slash"];
-        const chosen =
-          burstActions[Math.floor(Math.random() * burstActions.length)];
-        triggerLiveEagleAction(chosen);
-      }
-    }
-
-    liveEagleActor.style.transform = `translateX(${liveEagle.x.toFixed(1)}px)`;
-    if (liveEagleBank) {
-      liveEagleBank.style.transform = `rotate(${bankAngle}deg)`;
-    }
-  }
-
-  // ========================================================================
-  // 4. VIEW SWITCHING (Page 1 <-> Page 2)
-  // ========================================================================
-  function showConnectView() {
-    homeView.classList.remove("active");
-    homeView.setAttribute("aria-hidden", "true");
-
-    connectView.classList.add("active");
-    connectView.setAttribute("aria-hidden", "false");
-
-    if (skyArena && liveEagleActor) {
-      const arenaW = skyArena.clientWidth || 340;
-      const eagleW = liveEagleActor.offsetWidth || 112;
-      liveEagle.x = 12;
-      liveEagle.direction = 1;
-      liveEagle.targetX = Math.max(20, (arenaW - eagleW) * 0.5);
-      triggerLiveEagleAction("dive");
-    }
-  }
-
-  function showHomeView(replay = false) {
-    connectView.classList.remove("active");
-    connectView.setAttribute("aria-hidden", "true");
-    if (skyArena) skyArena.classList.remove("has-target");
+  function showOverview(replay = false) {
+    achievementsView.classList.remove("active");
+    achievementsView.setAttribute("aria-hidden", "true");
 
     homeView.classList.add("active");
     homeView.setAttribute("aria-hidden", "false");
 
+    if (tabOverview && tabAchievements) {
+      tabOverview.classList.add("active");
+      tabOverview.setAttribute("aria-selected", "true");
+      tabAchievements.classList.remove("active");
+      tabAchievements.setAttribute("aria-selected", "false");
+    }
+
     if (replay) {
-      playCloseUpEagleIntro();
+      homeView.classList.remove("is-entering");
+      void homeView.offsetWidth;
+      homeView.classList.add("is-entering");
     }
   }
 
-  if (openConnectBtn) {
-    openConnectBtn.addEventListener("click", showConnectView);
+  function showAchievements() {
+    homeView.classList.remove("active");
+    homeView.setAttribute("aria-hidden", "true");
+
+    achievementsView.classList.add("active");
+    achievementsView.setAttribute("aria-hidden", "false");
+
+    if (tabOverview && tabAchievements) {
+      tabAchievements.classList.add("active");
+      tabAchievements.setAttribute("aria-selected", "true");
+      tabOverview.classList.remove("active");
+      tabOverview.setAttribute("aria-selected", "false");
+    }
   }
 
-  if (closeConnectBtn) {
-    closeConnectBtn.addEventListener("click", () => showHomeView(true));
+  if (tabOverview) {
+    tabOverview.addEventListener("click", () => showOverview(true));
+  }
+
+  if (brandHomeBtn) {
+    brandHomeBtn.addEventListener("click", () => showOverview(true));
+  }
+
+  if (tabAchievements) {
+    tabAchievements.addEventListener("click", showAchievements);
+  }
+
+  if (openAchievementsBtn) {
+    openAchievementsBtn.addEventListener("click", showAchievements);
+  }
+
+  if (backOverviewBtn) {
+    backOverviewBtn.addEventListener("click", () => showOverview(false));
   }
 
   // ========================================================================
-  // 5. POINTER / TOUCH TRACKING + 3D CARD TILT + PREDATOR GAZE LOOP
+  // 3. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX MODAL
+  // ========================================================================
+  document.querySelectorAll(".photo-card").forEach((card) => {
+    const fileInput = card.querySelector(".photo-file-input");
+    const imgEl = card.querySelector(".achievement-img");
+    const placeholderEl = card.querySelector(".photo-placeholder");
+    const frameEl = card.querySelector(".photo-frame");
+    const titleEl = card.querySelector("h3");
+
+    if (fileInput && imgEl) {
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          imgEl.src = ev.target.result;
+          imgEl.style.display = "block";
+          if (placeholderEl) placeholderEl.style.display = "none";
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (frameEl && imgEl && lightbox && lightboxImg) {
+      frameEl.addEventListener("click", () => {
+        if (imgEl.style.display === "none" || !imgEl.complete) return;
+        lightboxImg.src = imgEl.src;
+        if (lightboxCaption && titleEl) {
+          lightboxCaption.textContent = titleEl.textContent;
+        }
+        lightbox.hidden = false;
+      });
+    }
+  });
+
+  function closeLightbox() {
+    if (lightbox) lightbox.hidden = true;
+  }
+
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightboxX) lightboxX.addEventListener("click", closeLightbox);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLightbox();
+  });
+
+  // ========================================================================
+  // 4. POINTER / TOUCH PARALLAX & ANIMATION LOOP
   // ========================================================================
   function handlePointer(clientX, clientY) {
     pointer.x = clientX;
@@ -487,24 +214,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
       const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
 
-      cardTilt.targetY = (relX - 0.5) * 4.8;
-      cardTilt.targetX = (0.5 - relY) * 4.8;
-      cardTilt.glareX = relX * 100;
-      cardTilt.glareY = relY * 100;
-    }
-
-    if (connectView.classList.contains("active") && skyArena) {
-      const rect = skyArena.getBoundingClientRect();
-      const inside =
-        clientX >= rect.left - 30 &&
-        clientX <= rect.right + 30 &&
-        clientY >= rect.top - 50 &&
-        clientY <= rect.bottom + 90;
-
-      pointer.inArena = inside;
-      if (!inside) {
-        skyArena.classList.remove("has-target");
-      }
+      cardTilt.targetY = (relX - 0.5) * 4;
+      cardTilt.targetX = (0.5 - relY) * 4;
+      cardTilt.specX = relX * 100;
+      cardTilt.specY = relY * 100;
     }
   }
 
@@ -514,26 +227,14 @@ document.addEventListener("DOMContentLoaded", () => {
     { passive: true }
   );
 
-  window.addEventListener(
-    "touchmove",
-    (e) => {
-      if (e.touches && e.touches[0]) {
-        handlePointer(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    },
-    { passive: true }
-  );
-
   document.addEventListener("mouseleave", () => {
     pointer.active = false;
-    pointer.inArena = false;
     cardTilt.targetX = 0;
     cardTilt.targetY = 0;
-    if (skyArena) skyArena.classList.remove("has-target");
   });
 
-  function animateLoop(now) {
-    renderLiveBackground();
+  function animateLoop() {
+    renderBackground();
 
     if (cardContainer) {
       cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
@@ -547,67 +248,14 @@ document.addEventListener("DOMContentLoaded", () => {
         `${cardTilt.currentY.toFixed(2)}deg`
       );
       cardContainer.style.setProperty(
-        "--glare-x",
-        `${cardTilt.glareX.toFixed(1)}%`
+        "--spec-x",
+        `${cardTilt.specX.toFixed(1)}%`
       );
       cardContainer.style.setProperty(
-        "--glare-y",
-        `${cardTilt.glareY.toFixed(1)}%`
+        "--spec-y",
+        `${cardTilt.specY.toFixed(1)}%`
       );
     }
-
-    stepAboutLiveEagle(now);
-
-    eagleTrackers.forEach((tracker) => {
-      const isVisible =
-        (tracker.id === "home" &&
-          homeView.classList.contains("active") &&
-          homeEagleReady) ||
-        (tracker.id === "about" && connectView.classList.contains("active"));
-
-      let targetHeadX = 0;
-      let targetHeadY = 0;
-      let targetHeadRot = 0;
-      let targetEyeX = 0;
-      let targetEyeY = 0;
-
-      if (pointer.active && isVisible) {
-        const rect = tracker.svg.getBoundingClientRect();
-        const anchorX = rect.left + rect.width * 0.5;
-        const anchorY = rect.top + rect.height * 0.34;
-
-        const dx = pointer.x - anchorX;
-        const dy = pointer.y - anchorY;
-        const distance = Math.hypot(dx, dy);
-        const reach = Math.min(distance / 280, 1);
-        const angle = Math.atan2(dy, dx);
-
-        const normX = Math.cos(angle) * reach;
-        const normY = Math.sin(angle) * reach;
-
-        targetHeadX = normX * 2.8;
-        targetHeadY = normY * 2;
-        targetHeadRot = normX * 9 + normY * 3.5;
-
-        targetEyeX = normX * 2.2;
-        targetEyeY = normY * 1.6;
-      }
-
-      tracker.headX += (targetHeadX - tracker.headX) * 0.12;
-      tracker.headY += (targetHeadY - tracker.headY) * 0.12;
-      tracker.headRot += (targetHeadRot - tracker.headRot) * 0.12;
-      tracker.eyeX += (targetEyeX - tracker.eyeX) * 0.16;
-      tracker.eyeY += (targetEyeY - tracker.eyeY) * 0.16;
-
-      tracker.svg.style.setProperty("--head-x", `${tracker.headX.toFixed(2)}px`);
-      tracker.svg.style.setProperty("--head-y", `${tracker.headY.toFixed(2)}px`);
-      tracker.svg.style.setProperty(
-        "--head-rot",
-        `${tracker.headRot.toFixed(2)}deg`
-      );
-      tracker.svg.style.setProperty("--eye-x", `${tracker.eyeX.toFixed(2)}px`);
-      tracker.svg.style.setProperty("--eye-y", `${tracker.eyeY.toFixed(2)}px`);
-    });
 
     requestAnimationFrame(animateLoop);
   }
@@ -615,7 +263,7 @@ document.addEventListener("DOMContentLoaded", () => {
   requestAnimationFrame(animateLoop);
 
   // ========================================================================
-  // 6. DARK / LIGHT THEME PERSISTENCE
+  // 5. DARK / LIGHT THEME PERSISTENCE
   // ========================================================================
   const savedTheme = localStorage.getItem("ebm-theme");
   if (savedTheme === "light") {
