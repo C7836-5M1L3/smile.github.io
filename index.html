@@ -4,240 +4,124 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Emil Benz Mathew</title>
+    <title>Emil Benz Mathew — Entrepreneur &amp; Author</title>
     <link rel="icon" href="logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=14" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=15" type="text/css" />
   </head>
   <body>
-    <!-- Live Multi-Layer Atmospheric Canvas & Emerald-Platinum Aura -->
+    <!-- Subtle Live Ambient Background -->
     <canvas id="live-bg" aria-hidden="true"></canvas>
-    <div class="ambient-aurora" aria-hidden="true"></div>
-    <div class="ambient-lattice" aria-hidden="true"></div>
+    <div class="ambient-glow" aria-hidden="true"></div>
 
     <main id="main">
-      <div class="main__container" id="tilt-card">
-        <!-- Architectural Corner Accents & Specular Glare -->
-        <span class="corner-mark corner-mark--tl" aria-hidden="true"></span>
-        <span class="corner-mark corner-mark--tr" aria-hidden="true"></span>
-        <span class="corner-mark corner-mark--bl" aria-hidden="true"></span>
-        <span class="corner-mark corner-mark--br" aria-hidden="true"></span>
-        <div class="card-glare" aria-hidden="true"></div>
-        <div class="screen-flash" aria-hidden="true"></div>
+      <div class="executive-shell" id="tilt-card">
+        <div class="card-specular" aria-hidden="true"></div>
 
-        <!-- Classic Terminal Top Bar -->
-        <header class="header">
+        <!-- International Standard Executive Header -->
+        <header class="top-header">
           <nav aria-label="Primary Navigation">
             <button
               type="button"
-              class="nav-brand"
-              id="replay-intro-btn"
-              title="Replay Close-Up Eagle Entrance"
-              aria-label="Replay Close-Up Eagle Entrance"
+              class="brand-mark"
+              id="brand-home-btn"
+              title="Emil Benz Mathew"
             >
-              <span class="brand-pulse" aria-hidden="true"></span>
-              <span class="logotext">root@emil:~#</span>
+              <span class="monogram">EBM</span>
+              <span class="brand-sep" aria-hidden="true"></span>
+              <span class="brand-label">PORTFOLIO</span>
             </button>
 
-            <button
-              type="button"
-              class="theme-toggle"
-              id="theme-toggle"
-              aria-label="Switch Noir Emerald and Swiss Alabaster theme"
-              title="Switch Theme"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="18"
-                height="18"
-                fill="currentColor"
-                aria-hidden="true"
+            <div class="header-actions">
+              <div class="page-switcher" role="tablist" aria-label="Portfolio Views">
+                <button
+                  type="button"
+                  class="switch-tab active"
+                  id="tab-overview"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  Overview
+                </button>
+                <button
+                  type="button"
+                  class="switch-tab"
+                  id="tab-achievements"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  Achievements
+                </button>
+              </div>
+
+              <button
+                type="button"
+                class="theme-toggle"
+                id="theme-toggle"
+                aria-label="Switch Dark and Light Theme"
+                title="Switch Theme"
               >
-                <path
-                  d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"
-                />
-              </svg>
-            </button>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"
+                  />
+                </svg>
+              </button>
+            </div>
           </nav>
         </header>
 
-        <!-- Interactive Two-Page Experience -->
+        <!-- Two-Page View Container -->
         <section id="tabs" aria-live="polite">
           <!-- ==============================================================
-               PAGE 1: PERSONAL INTRODUCTION + CLOSE-UP APEX EAGLE TRANSITION
+               PAGE 1: EXECUTIVE PERSONAL INTRODUCTION
                ============================================================== -->
-          <div class="body home-view active is-animating" id="home-view">
-            <div class="hero-stage is-closeup-striking" id="hero-stage">
-              <div class="eagle-stage">
-                <div class="closeup-shockwave" aria-hidden="true"></div>
-                <div
-                  class="closeup-shockwave closeup-shockwave--outer"
-                  aria-hidden="true"
-                ></div>
-
-                <!-- Sculpted Spread-Wing Apex Eagle -->
-                <div
-                  class="eagle-swooper"
-                  id="home-eagle"
-                  title="Tap the Apex Eagle!"
-                >
-                  <span class="eagle-sparkle" aria-hidden="true">✦</span>
-                  <div class="eagle-bank" id="home-eagle-bank">
-                    <svg
-                      class="eagle-svg"
-                      data-eagle-tracker="home"
-                      viewBox="0 0 260 150"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <defs>
-                        <linearGradient id="wingUpperGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stop-color="#ffffff" />
-                          <stop offset="58%" stop-color="#e2e8f0" />
-                          <stop offset="100%" stop-color="#94a3b8" />
-                        </linearGradient>
-                        <linearGradient id="wingPinionGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
-                          <stop offset="0%" stop-color="#f8fafc" />
-                          <stop offset="65%" stop-color="#cbd5e1" />
-                          <stop offset="100%" stop-color="#64748b" />
-                        </linearGradient>
-                        <linearGradient id="chestShieldGrad1" x1="50%" y1="0%" x2="50%" y2="100%">
-                          <stop offset="0%" stop-color="#ffffff" />
-                          <stop offset="62%" stop-color="#e2e8f0" />
-                          <stop offset="100%" stop-color="#94a3b8" />
-                        </linearGradient>
-                        <linearGradient id="beakGoldGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stop-color="#ffffff" />
-                          <stop offset="55%" stop-color="#a7f3d0" />
-                          <stop offset="100%" stop-color="#10b981" />
-                        </linearGradient>
-                      </defs>
-
-                      <!-- Tail Fan Blades -->
-                      <g class="eagle-tail">
-                        <polygon points="130,96 106,134 118,130 130,142 142,130 154,134" fill="url(#wingPinionGrad1)" />
-                        <polygon points="130,98 119,131 130,139 141,131" fill="#ffffff" opacity="0.85" />
-                      </g>
-
-                      <!-- Left Swept-Back Razor Wing -->
-                      <g class="eagle-wing-left">
-                        <path d="M96 64 L10 22 L28 38 L86 72 Z" fill="url(#wingPinionGrad1)" />
-                        <path d="M92 68 L6 42 L26 54 L84 76 Z" fill="url(#wingPinionGrad1)" />
-                        <path d="M90 73 L14 62 L34 71 L84 80 Z" fill="url(#wingPinionGrad1)" />
-                        <path d="M90 77 L28 80 L46 86 L86 84 Z" fill="url(#wingPinionGrad1)" />
-                        <path d="M92 81 L46 95 L62 98 L92 88 Z" fill="url(#wingPinionGrad1)" />
-                        <path
-                          d="M116 62 C92 38, 52 18, 8 18 C36 34, 62 52, 96 76 L114 74 Z"
-                          fill="url(#wingUpperGrad1)"
-                        />
-                        <path
-                          d="M113 64 C90 44, 58 28, 24 26 C50 40, 74 54, 100 72 Z"
-                          fill="#ffffff"
-                          opacity="0.7"
-                        />
-                      </g>
-
-                      <!-- Right Swept-Back Razor Wing -->
-                      <g class="eagle-wing-right">
-                        <path d="M164 64 L250 22 L232 38 L174 72 Z" fill="url(#wingPinionGrad1)" />
-                        <path d="M168 68 L254 42 L234 54 L176 76 Z" fill="url(#wingPinionGrad1)" />
-                        <path d="M170 73 L246 62 L226 71 L176 80 Z" fill="url(#wingPinionGrad1)" />
-                        <path d="M170 77 L232 80 L214 86 L174 84 Z" fill="url(#wingPinionGrad1)" />
-                        <path d="M168 81 L214 95 L198 98 L168 88 Z" fill="url(#wingPinionGrad1)" />
-                        <path
-                          d="M144 62 C168 38, 208 18, 252 18 C224 34, 198 52, 164 76 L146 74 Z"
-                          fill="url(#wingUpperGrad1)"
-                        />
-                        <path
-                          d="M147 64 C170 44, 202 28, 236 26 C210 40, 186 54, 160 72 Z"
-                          fill="#ffffff"
-                          opacity="0.7"
-                        />
-                      </g>
-
-                      <!-- Armored Chest Shield & Razor Talons -->
-                      <g class="eagle-body">
-                        <path
-                          d="M112 56 L130 48 L148 56 L144 92 L130 108 L116 92 Z"
-                          fill="url(#chestShieldGrad1)"
-                        />
-                        <path d="M118 70 L130 78 L142 70" class="eagle-chevron" />
-                        <path d="M120 80 L130 88 L140 80" class="eagle-chevron" />
-                        <path d="M122 90 L130 97 L138 90" class="eagle-chevron" />
-
-                        <g class="eagle-talons">
-                          <path d="M117 95 L107 110 L100 107 M107 110 L105 117 M107 110 L113 116" class="eagle-talon-claw" />
-                          <path d="M143 95 L153 110 L160 107 M153 110 L155 117 M153 110 L147 116" class="eagle-talon-claw" />
-                        </g>
-                      </g>
-
-                      <!-- Cursor-Tracking Fierce Predator Head & Hooked Beak -->
-                      <g class="eagle-head-track">
-                        <g class="eagle-head">
-                          <polygon points="130,22 121,36 130,33 139,36" fill="#ffffff" />
-                          <polygon points="116,32 108,43 119,41" fill="#e2e8f0" />
-                          <polygon points="144,32 152,43 141,41" fill="#e2e8f0" />
-
-                          <path
-                            d="M115 44 C116 30, 144 30, 145 44 C145 55, 137 62, 130 64 C123 62, 115 55, 115 44 Z"
-                            fill="#ffffff"
-                          />
-
-                          <g class="eagle-eye-track">
-                            <polygon points="119,43 127,46 121,48" class="eagle-eye" />
-                            <polygon points="141,43 133,46 139,48" class="eagle-eye" />
-                            <circle cx="123" cy="45.5" r="1" fill="#ffffff" />
-                            <circle cx="137" cy="45.5" r="1" fill="#ffffff" />
-                          </g>
-                          <path d="M117 41 L128 45.5 M143 41 L132 45.5" class="eagle-brow" />
-
-                          <path
-                            d="M125 48 Q130 45 135 48 L133 60 Q130 66 127 60 Z"
-                            fill="url(#beakGoldGrad1)"
-                          />
-                          <path d="M127 55 L130 65 L133 55 Z" fill="#050a08" opacity="0.35" />
-                        </g>
-                      </g>
-                    </svg>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Classic Editorial Serif Heading with 3D Curtain & Sheen Transition -->
-              <div class="name">
-                <div class="name-veil-line" aria-hidden="true"></div>
-                <h1 aria-label="EMIL BENZ MATHEW">
-                  <span class="c"
-                    ><span class="char" style="--i: 0">E</span
-                    ><span class="char" style="--i: 1">M</span
-                    ><span class="char" style="--i: 2">I</span
-                    ><span class="char" style="--i: 3">L</span></span
-                  ><span class="word-space"> </span
-                  ><span class="word"
-                    ><span class="char" style="--i: 4">B</span
-                    ><span class="char" style="--i: 5">E</span
-                    ><span class="char" style="--i: 6">N</span
-                    ><span class="char" style="--i: 7">Z</span></span
-                  ><span class="word-space"> </span
-                  ><span class="word"
-                    ><span class="char" style="--i: 8">M</span
-                    ><span class="char" style="--i: 9">A</span
-                    ><span class="char" style="--i: 10">T</span
-                    ><span class="char" style="--i: 11">H</span
-                    ><span class="char" style="--i: 12">E</span
-                    ><span class="char" style="--i: 13">W</span></span
-                  >
-                </h1>
-                <div class="name-beam" aria-hidden="true"></div>
-              </div>
+          <div class="view-panel home-view active is-entering" id="home-view">
+            <div class="eyebrow-pill reveal-item" style="--delay: 0.08s">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>ENTREPRENEUR &bull; AUTHOR &bull; TECHNOLOGIST</span>
             </div>
 
-            <!-- Pure White Slow Live Effect Roles -->
-            <div class="para reveal-item" style="--delay: 1s">
+            <!-- Stylish Kinetic Executive Name Heading -->
+            <div class="hero-heading">
+              <h1 aria-label="EMIL BENZ MATHEW">
+                <span class="first-name"
+                  ><span class="char" style="--i: 0">E</span
+                  ><span class="char" style="--i: 1">M</span
+                  ><span class="char" style="--i: 2">I</span
+                  ><span class="char" style="--i: 3">L</span></span
+                ><span class="word-space"> </span
+                ><span class="last-name"
+                  ><span class="char" style="--i: 4">B</span
+                  ><span class="char" style="--i: 5">E</span
+                  ><span class="char" style="--i: 6">N</span
+                  ><span class="char" style="--i: 7">Z</span></span
+                ><span class="word-space"> </span
+                ><span class="last-name"
+                  ><span class="char" style="--i: 8">M</span
+                  ><span class="char" style="--i: 9">A</span
+                  ><span class="char" style="--i: 10">T</span
+                  ><span class="char" style="--i: 11">H</span
+                  ><span class="char" style="--i: 12">E</span
+                  ><span class="char" style="--i: 13">W</span></span
+                >
+              </h1>
+              <div class="heading-rule" aria-hidden="true"></div>
+            </div>
+
+            <!-- White Slow Live Effect Role Strip -->
+            <div class="roles-wrapper reveal-item" style="--delay: 0.62s">
               <div class="white-live-capsule">
                 <p class="white-live-bio">
                   <span class="white-live-role" style="--r: 0">Entrepreneur</span>
@@ -253,360 +137,267 @@
               </div>
             </div>
 
-            <!-- Classic Terminal Signature Pill -->
-            <div class="terminal-badge reveal-item" style="--delay: 1.15s">
-              <pre>root@emil<span class="cursor">_</span></pre>
-            </div>
+            <!-- Executive Summary Statement -->
+            <p class="executive-summary reveal-item" style="--delay: 0.76s">
+              Building scalable business ventures, authoring practical growth
+              frameworks, and engineering resilient digital ecosystems with
+              uncompromising precision.
+            </p>
 
             <!-- Social Media Connects -->
-            <div class="social reveal-item" style="--delay: 1.28s">
+            <div class="social-grid reveal-item" style="--delay: 0.9s">
               <a
                 href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn"
+                class="social-card"
                 aria-label="Instagram"
               >
-                <svg
-                  class="change insta"
-                  role="img"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <title>Instagram</title>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"
                   />
                 </svg>
-                <span class="btn-label">Instagram</span>
+                <span>Instagram</span>
               </a>
 
               <a
                 href="https://t.me/Em1777777"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn"
+                class="social-card"
                 aria-label="Telegram"
               >
-                <svg
-                  class="change telegram"
-                  role="img"
-                  viewBox="0 0 16 16"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <title>Telegram</title>
+                <svg viewBox="0 0 16 16" aria-hidden="true">
                   <path
                     d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.287 5.906c-.778.324-2.334.994-4.666 2.01-.378.15-.577.298-.595.442-.03.243.275.339.69.47l.175.055c.408.133.958.288 1.243.294.26.006.549-.1.868-.32 2.179-1.471 3.304-2.214 3.374-2.23.05-.012.12-.026.166.016.047.041.042.12.037.141-.03.129-1.227 1.241-1.846 1.817-.193.18-.33.307-.358.336a8.154 8.154 0 0 1-.188.186c-.38.366-.664.64.015 1.088.327.216.589.393.85.571.284.194.568.387.936.629.093.06.183.125.27.187.331.236.63.448.997.414.214-.02.435-.22.547-.82.265-1.417.786-4.486.906-5.751a1.426 1.426 0 0 0-.013-.315.337.337 0 0 0-.114-.217.526.526 0 0 0-.31-.093c-.3.005-.763.166-2.984 1.09z"
                   />
                 </svg>
-                <span class="btn-label">Telegram</span>
+                <span>Telegram</span>
               </a>
 
               <a
                 href="https://github.com/C7836-5M1L3"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn"
+                class="social-card"
                 aria-label="GitHub"
               >
-                <svg
-                  class="change github"
-                  role="img"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <title>GitHub</title>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
                   />
                 </svg>
-                <span class="btn-label">GitHub</span>
+                <span>GitHub</span>
               </a>
 
               <a
                 href="https://www.linkedin.com/in/emil-benz-mathew-4215a5406"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn"
+                class="social-card"
                 aria-label="LinkedIn"
               >
-                <svg
-                  class="change linkedin"
-                  role="img"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <title>LinkedIn</title>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
                   />
                 </svg>
-                <span class="btn-label">LinkedIn</span>
+                <span>LinkedIn</span>
               </a>
             </div>
 
+            <!-- Next Page CTA -->
             <button
               type="button"
-              class="button reveal-item"
-              id="open-connect-btn"
-              style="--delay: 1.42s"
-              aria-label="Open Connect Me Through page"
+              class="cta-next-btn reveal-item"
+              id="open-achievements-btn"
+              style="--delay: 1.04s"
             >
-              &gt;&gt;
+              <span>Achievements &amp; Connect</span>
+              <span class="cta-arrow" aria-hidden="true">&rarr;</span>
             </button>
           </div>
 
           <!-- ==============================================================
-               PAGE 2: LIVE MULTI-ACTION APEX EAGLE + CONNECT ME THROUGH!
+               PAGE 2: ACHIEVEMENTS GALLERY, MILESTONES & CONNECT ME THROUGH!
                ============================================================== -->
-          <div class="body about" id="connect-view" aria-hidden="true">
-            <!-- Live Multi-Action Eagle Sky Arena -->
-            <div
-              class="eagle-sky-arena"
-              id="eagle-sky-arena"
-              aria-label="Live aggressive eagle arena"
-            >
-              <div class="sky-horizon"></div>
-              <div
-                class="target-reticle"
-                id="target-reticle"
-                aria-hidden="true"
-              ></div>
-              <div
-                class="arena-impact-wave"
-                id="arena-impact-wave"
-                aria-hidden="true"
-              ></div>
+          <div class="view-panel achievements-view" id="achievements-view" aria-hidden="true">
+            <div class="section-header">
+              <span class="section-kicker">TRACK RECORD &amp; RECOGNITION</span>
+              <h2>Achievements</h2>
+              <p class="section-subtitle">
+                Key entrepreneurial milestones, leadership recognition, and live stage moments.
+              </p>
+            </div>
 
-              <div
-                class="live-eagle-actor"
-                id="live-eagle-actor"
-                title="Tap or move cursor/finger to command the Eagle!"
-              >
-                <span class="eagle-sparkle" aria-hidden="true">✦</span>
-                <!-- Razor Talon Slash Arcs -->
-                <svg
-                  class="talon-slash-fx"
-                  viewBox="0 0 80 60"
-                  aria-hidden="true"
-                >
-                  <path d="M12 10 Q48 22 68 48" />
-                  <path d="M6 22 Q42 32 62 54" />
-                  <path d="M18 4 Q54 14 74 38" />
-                </svg>
+            <!-- Achievement Photo Gallery (Ready for achievement-1.jpg, achievement-2.jpg, achievement-3.jpg) -->
+            <div class="photo-gallery-grid">
+              <figure class="photo-card" data-slot="0">
+                <div class="photo-frame">
+                  <img
+                    src="achievement-1.jpg"
+                    alt="Executive Leadership Achievement"
+                    class="achievement-img"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="photo-placeholder">
+                    <span class="placeholder-code">achievement-1.jpg</span>
+                    <span class="placeholder-title">Executive Leadership</span>
+                  </div>
+                  <span class="photo-badge">LEADERSHIP</span>
+                </div>
+                <figcaption class="photo-caption">
+                  <h3>Ruby Executive Rank</h3>
+                  <p>Achieved senior executive leadership recognition at age 20 through consistent team building and retail excellence.</p>
+                  <label class="upload-chip">
+                    <input type="file" accept="image/*" class="photo-file-input" hidden />
+                    Preview Local Photo
+                  </label>
+                </figcaption>
+              </figure>
 
-                <div class="eagle-bank" id="live-eagle-bank">
-                  <svg
-                    class="eagle-svg eagle-svg--live"
-                    data-eagle-tracker="about"
-                    viewBox="0 0 260 150"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <defs>
-                      <linearGradient id="wingUpperGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#ffffff" />
-                        <stop offset="58%" stop-color="#e2e8f0" />
-                        <stop offset="100%" stop-color="#94a3b8" />
-                      </linearGradient>
-                      <linearGradient id="wingPinionGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#f8fafc" />
-                        <stop offset="65%" stop-color="#cbd5e1" />
-                        <stop offset="100%" stop-color="#64748b" />
-                      </linearGradient>
-                      <linearGradient id="chestShieldGrad2" x1="50%" y1="0%" x2="50%" y2="100%">
-                        <stop offset="0%" stop-color="#ffffff" />
-                        <stop offset="62%" stop-color="#e2e8f0" />
-                        <stop offset="100%" stop-color="#94a3b8" />
-                      </linearGradient>
-                      <linearGradient id="beakGoldGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#ffffff" />
-                        <stop offset="55%" stop-color="#a7f3d0" />
-                        <stop offset="100%" stop-color="#10b981" />
-                      </linearGradient>
-                    </defs>
+              <figure class="photo-card" data-slot="1">
+                <div class="photo-frame">
+                  <img
+                    src="achievement-2.jpg"
+                    alt="Public Speaking and Mentorship Session"
+                    class="achievement-img"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="photo-placeholder">
+                    <span class="placeholder-code">achievement-2.jpg</span>
+                    <span class="placeholder-title">Live Stage &amp; Mentorship</span>
+                  </div>
+                  <span class="photo-badge">KEYNOTE</span>
+                </div>
+                <figcaption class="photo-caption">
+                  <h3>Live Stage &amp; Community Leadership</h3>
+                  <p>Leading business training sessions and engaging directly with industry mentors on stage before large audiences.</p>
+                  <label class="upload-chip">
+                    <input type="file" accept="image/*" class="photo-file-input" hidden />
+                    Preview Local Photo
+                  </label>
+                </figcaption>
+              </figure>
 
-                    <g class="eagle-tail">
-                      <polygon points="130,96 106,134 118,130 130,142 142,130 154,134" fill="url(#wingPinionGrad2)" />
-                      <polygon points="130,98 119,131 130,139 141,131" fill="#ffffff" opacity="0.85" />
-                    </g>
+              <figure class="photo-card" data-slot="2">
+                <div class="photo-frame">
+                  <img
+                    src="achievement-3.jpg"
+                    alt="Author and Cyber Security Architecture"
+                    class="achievement-img"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="photo-placeholder">
+                    <span class="placeholder-code">achievement-3.jpg</span>
+                    <span class="placeholder-title">Author &amp; Tech Builder</span>
+                  </div>
+                  <span class="photo-badge">INNOVATION</span>
+                </div>
+                <figcaption class="photo-caption">
+                  <h3>Author &amp; Digital Systems</h3>
+                  <p>Combining persuasive business communication with hands-on web development and cyber security research.</p>
+                  <label class="upload-chip">
+                    <input type="file" accept="image/*" class="photo-file-input" hidden />
+                    Preview Local Photo
+                  </label>
+                </figcaption>
+              </figure>
+            </div>
 
-                    <g class="eagle-wing-left">
-                      <path d="M96 64 L10 22 L28 38 L86 72 Z" fill="url(#wingPinionGrad2)" />
-                      <path d="M92 68 L6 42 L26 54 L84 76 Z" fill="url(#wingPinionGrad2)" />
-                      <path d="M90 73 L14 62 L34 71 L84 80 Z" fill="url(#wingPinionGrad2)" />
-                      <path d="M90 77 L28 80 L46 86 L86 84 Z" fill="url(#wingPinionGrad2)" />
-                      <path d="M92 81 L46 95 L62 98 L92 88 Z" fill="url(#wingPinionGrad2)" />
-                      <path
-                        d="M116 62 C92 38, 52 18, 8 18 C36 34, 62 52, 96 76 L114 74 Z"
-                        fill="url(#wingUpperGrad2)"
-                      />
-                      <path
-                        d="M113 64 C90 44, 58 28, 24 26 C50 40, 74 54, 100 72 Z"
-                        fill="#ffffff"
-                        opacity="0.7"
-                      />
-                    </g>
-
-                    <g class="eagle-wing-right">
-                      <path d="M164 64 L250 22 L232 38 L174 72 Z" fill="url(#wingPinionGrad2)" />
-                      <path d="M168 68 L254 42 L234 54 L176 76 Z" fill="url(#wingPinionGrad2)" />
-                      <path d="M170 73 L246 62 L226 71 L176 80 Z" fill="url(#wingPinionGrad2)" />
-                      <path d="M170 77 L232 80 L214 86 L174 84 Z" fill="url(#wingPinionGrad2)" />
-                      <path d="M168 81 L214 95 L198 98 L168 88 Z" fill="url(#wingPinionGrad2)" />
-                      <path
-                        d="M144 62 C168 38, 208 18, 252 18 C224 34, 198 52, 164 76 L146 74 Z"
-                        fill="url(#wingUpperGrad2)"
-                      />
-                      <path
-                        d="M147 64 C170 44, 202 28, 236 26 C210 40, 186 54, 160 72 Z"
-                        fill="#ffffff"
-                        opacity="0.7"
-                      />
-                    </g>
-
-                    <g class="eagle-body">
-                      <path
-                        d="M112 56 L130 48 L148 56 L144 92 L130 108 L116 92 Z"
-                        fill="url(#chestShieldGrad2)"
-                      />
-                      <path d="M118 70 L130 78 L142 70" class="eagle-chevron" />
-                      <path d="M120 80 L130 88 L140 80" class="eagle-chevron" />
-                      <path d="M122 90 L130 97 L138 90" class="eagle-chevron" />
-
-                      <g class="eagle-talons">
-                        <path d="M117 95 L107 110 L100 107 M107 110 L105 117 M107 110 L113 116" class="eagle-talon-claw" />
-                        <path d="M143 95 L153 110 L160 107 M153 110 L155 117 M153 110 L147 116" class="eagle-talon-claw" />
-                      </g>
-                    </g>
-
-                    <g class="eagle-head-track">
-                      <g class="eagle-head">
-                        <polygon points="130,22 121,36 130,33 139,36" fill="#ffffff" />
-                        <polygon points="116,32 108,43 119,41" fill="#e2e8f0" />
-                        <polygon points="144,32 152,43 141,41" fill="#e2e8f0" />
-
-                        <path
-                          d="M115 44 C116 30, 144 30, 145 44 C145 55, 137 62, 130 64 C123 62, 115 55, 115 44 Z"
-                          fill="#ffffff"
-                        />
-
-                        <g class="eagle-eye-track">
-                          <polygon points="119,43 127,46 121,48" class="eagle-eye" />
-                          <polygon points="141,43 133,46 139,48" class="eagle-eye" />
-                          <circle cx="123" cy="45.5" r="1" fill="#ffffff" />
-                          <circle cx="137" cy="45.5" r="1" fill="#ffffff" />
-                        </g>
-                        <path d="M117 41 L128 45.5 M143 41 L132 45.5" class="eagle-brow" />
-
-                        <path
-                          d="M125 48 Q130 45 135 48 L133 60 Q130 66 127 60 Z"
-                          fill="url(#beakGoldGrad2)"
-                        />
-                        <path d="M127 55 L130 65 L133 55 Z" fill="#050a08" opacity="0.35" />
-                      </g>
-                    </g>
-                  </svg>
+            <!-- Executive Milestones Strip -->
+            <div class="milestones-row">
+              <div class="milestone-item">
+                <span class="milestone-num">01</span>
+                <div>
+                  <h4>Venture &amp; Team Expansion</h4>
+                  <p>Built and mentored growing entrepreneurial partner networks and daily digital training sessions.</p>
+                </div>
+              </div>
+              <div class="milestone-item">
+                <span class="milestone-num">02</span>
+                <div>
+                  <h4>Author &amp; Stage Communication</h4>
+                  <p>Crafted structured frameworks on discipline, leadership, and high-impact public speaking.</p>
+                </div>
+              </div>
+              <div class="milestone-item">
+                <span class="milestone-num">03</span>
+                <div>
+                  <h4>Cyber Security &amp; Web Engineering</h4>
+                  <p>Developing modern web interfaces while advancing offensive and defensive security skills.</p>
                 </div>
               </div>
             </div>
 
-            <!-- Interactive Eagle Action Controls -->
-            <div
-              class="eagle-action-bar"
-              role="group"
-              aria-label="Command Eagle Actions"
-            >
-              <button type="button" class="action-pill" data-eagle-action="dive">
-                Dive Strike
-              </button>
-              <button
-                type="button"
-                class="action-pill"
-                data-eagle-action="flare"
-              >
-                Wing Flare
-              </button>
-              <button
-                type="button"
-                class="action-pill"
-                data-eagle-action="slash"
-              >
-                Talon Slash
-              </button>
-            </div>
-
-            <div class="about-badge">DIRECT NETWORK</div>
-            <h2>Connect Me Through!</h2>
-
-            <!-- Pure White Slow Live Effect Role Strip on Page 2 -->
-            <p class="white-live-bio white-live-bio--compact">
-              <span class="white-live-role" style="--r: 0">Entrepreneur</span>
-              <span class="white-live-sep">||</span>
-              <span class="white-live-role" style="--r: 1">Author</span>
-              <span class="white-live-sep">||</span>
-              <span class="white-live-role" style="--r: 2">Cyber security enthusiast</span>
-              <span class="white-live-sep">||</span>
-              <span class="white-live-role" style="--r: 3">Technophile</span>
-              <span class="white-live-sep">||</span>
-              <span class="white-live-role" style="--r: 4">IT Nerd</span>
-            </p>
-
-            <!-- Architectural 2x2 Social & Direct Connect Grid -->
-            <div class="about-links">
-              <a
-                href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="about-link"
-              >
-                <span class="link-title">Instagram</span>
-                <span class="link-handle">@emil_benz_mathew &#8599;</span>
-              </a>
-
-              <a
-                href="https://t.me/Em1777777"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="about-link"
-              >
-                <span class="link-title">Telegram</span>
-                <span class="link-handle">@Em1777777 &#8599;</span>
-              </a>
-
-              <a
-                href="https://github.com/C7836-5M1L3"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="about-link"
-              >
-                <span class="link-title">GitHub</span>
-                <span class="link-handle">C7836-5M1L3 &#8599;</span>
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/emil-benz-mathew-4215a5406"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="about-link"
-              >
-                <span class="link-title">LinkedIn</span>
-                <span class="link-handle">Emil Benz Mathew &#8599;</span>
-              </a>
+            <!-- Connect Me Through! Section -->
+            <div class="connect-section">
+              <div class="connect-divider" aria-hidden="true"></div>
+              <h3>Connect Me Through!</h3>
+              <div class="connect-grid">
+                <a
+                  href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="connect-link"
+                >
+                  <span class="c-platform">Instagram</span>
+                  <span class="c-handle">@emil_benz_mathew &#8599;</span>
+                </a>
+                <a
+                  href="https://t.me/Em1777777"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="connect-link"
+                >
+                  <span class="c-platform">Telegram</span>
+                  <span class="c-handle">@Em1777777 &#8599;</span>
+                </a>
+                <a
+                  href="https://github.com/C7836-5M1L3"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="connect-link"
+                >
+                  <span class="c-platform">GitHub</span>
+                  <span class="c-handle">C7836-5M1L3 &#8599;</span>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/emil-benz-mathew-4215a5406"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="connect-link"
+                >
+                  <span class="c-platform">LinkedIn</span>
+                  <span class="c-handle">Emil Benz Mathew &#8599;</span>
+                </a>
+              </div>
             </div>
 
             <button
               type="button"
-              class="button remove"
-              id="close-connect-btn"
-              aria-label="Return to introduction view"
+              class="cta-back-btn"
+              id="back-overview-btn"
             >
-              &lt;&lt;
+              <span aria-hidden="true">&larr;</span>
+              <span>Back to Overview</span>
             </button>
           </div>
         </section>
       </div>
     </main>
 
-    <script src="app.js?v=14"></script>
+    <!-- Full-Screen Photo Lightbox Modal -->
+    <div class="lightbox" id="photo-lightbox" hidden>
+      <div class="lightbox-backdrop" id="lightbox-close"></div>
+      <div class="lightbox-content" role="dialog" aria-modal="true" aria-label="Achievement Photo Preview">
+        <button type="button" class="lightbox-x" id="lightbox-x" aria-label="Close preview">&times;</button>
+        <img id="lightbox-img" src="" alt="Achievement full preview" />
+        <p id="lightbox-caption"></p>
+      </div>
+    </div>
+
+    <script src="app.js?v=15"></script>
   </body>
 </html>
