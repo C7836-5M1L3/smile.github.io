@@ -4,7 +4,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const portalSweep = document.getElementById("portal-sweep");
   const homeView = document.getElementById("home-view");
   const achievementsView = document.getElementById("achievements-view");
-  const toastBanner = document.getElementById("toast-banner");
 
   // Intro Sequence Elements ("It's me, your" -> "EMIL BENZ MATHEW")
   const preludePhrase = document.getElementById("prelude-phrase");
@@ -15,15 +14,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const profileImg = document.getElementById("profile-photo-img");
   const avatarFallback = document.getElementById("avatar-fallback");
 
-  // Navigation & Utility Controls
+  // Navigation Controls
   const tabOverview = document.getElementById("tab-overview");
   const tabAchievements = document.getElementById("tab-achievements");
   const openAchievementsBtn = document.getElementById("open-achievements-btn");
   const backOverviewBtn = document.getElementById("back-overview-btn");
   const brandHomeBtn = document.getElementById("brand-home-btn");
   const themeToggleBtn = document.getElementById("theme-toggle");
-  const saveContactBtn = document.getElementById("save-contact-btn");
-  const copyLinkBtn = document.getElementById("copy-link-btn");
 
   // Lightbox Modal
   const lightbox = document.getElementById("photo-lightbox");
@@ -32,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxClose = document.getElementById("lightbox-close");
   const lightboxX = document.getElementById("lightbox-x");
 
-  let toastTimer = null;
+  let sequenceTimers = [];
   let warpBoost = 1;
 
   // Pointer & 3D Tilt State
@@ -51,18 +48,9 @@ document.addEventListener("DOMContentLoaded", () => {
     specY: 18,
   };
 
-  function showToast(message) {
-    if (!toastBanner) return;
-    toastBanner.textContent = message;
-    toastBanner.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastBanner.hidden = true;
-    }, 2400);
-  }
-
   // ========================================================================
   // 1. COSMIC SPACE, COMETS, SHOOTING STARS & CONSTELLATION CANVAS
+  //    (Sharp & Crisp Outside Card, Soft Frosted Blur Behind Card)
   // ========================================================================
   const canvas = document.getElementById("live-bg");
   const ctx = canvas ? canvas.getContext("2d") : null;
@@ -98,6 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!canvas) return;
     const area = canvas.width * canvas.height;
 
+    // 1. Twinkling Deep-Space Starfield
     const starCount = Math.min(115, Math.floor(area / 10500));
     deepStars = Array.from({ length: starCount }, () => ({
       x: Math.random() * canvas.width,
@@ -110,6 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
       driftY: -0.05 - Math.random() * 0.08,
     }));
 
+    // 2. Interactive Cosmic Constellation Nodes
     const nodeCount = Math.min(46, Math.floor(area / 24000));
     constellationNodes = Array.from({ length: nodeCount }, () => ({
       x: Math.random() * canvas.width,
@@ -120,6 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
       alpha: Math.random() * 0.45 + 0.22,
     }));
 
+    // 3. Streaking Comets & Shooting Stars
     comets = Array.from({ length: 6 }, (_, idx) => createComet(idx < 3));
   }
 
@@ -136,6 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "pointerdown",
     (e) => {
       tapRipples.push({ x: e.clientX, y: e.clientY, radius: 6, alpha: 0.72 });
+      // Spawn an extra comet burst on tap/click
       const c = createComet(false);
       c.y = Math.max(-40, e.clientY - 160);
       comets.push(c);
@@ -155,6 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     warpBoost += (1 - warpBoost) * 0.045;
 
+    // 1. Render Twinkling Deep-Space Stars
     for (let i = 0; i < deepStars.length; i++) {
       const s = deepStars[i];
       s.x += s.driftX * warpBoost;
@@ -174,6 +167,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.fill();
     }
 
+    // 2. Render Subtle Cosmic Constellation Network
     for (let i = 0; i < constellationNodes.length; i++) {
       const p = constellationNodes[i];
       p.x += p.vx * warpBoost;
@@ -214,6 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    // 3. Render Luminous Comets & Shooting Stars (Crisp Outside, Frosted Blur Behind Card)
     for (let i = 0; i < comets.length; i++) {
       const c = comets[i];
       c.x += c.vx * warpBoost;
@@ -228,10 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const coreRgb = c.isIndigo ? indigoRgb : sapphireRgb;
       const tailGrad = ctx.createLinearGradient(c.x, c.y, tailX, tailY);
       tailGrad.addColorStop(0, `rgba(${starRgb}, ${c.alpha})`);
-      tailGrad.addColorStop(
-        0.28,
-        `rgba(${coreRgb}, ${(c.alpha * 0.72).toFixed(3)})`
-      );
+      tailGrad.addColorStop(0.28, `rgba(${coreRgb}, ${(c.alpha * 0.72).toFixed(3)})`);
       tailGrad.addColorStop(1, `rgba(${coreRgb}, 0)`);
 
       ctx.beginPath();
@@ -242,6 +234,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.lineCap = "round";
       ctx.stroke();
 
+      // Glowing Comet Head Halo
       const headHalo = ctx.createRadialGradient(
         c.x,
         c.y,
@@ -251,10 +244,7 @@ document.addEventListener("DOMContentLoaded", () => {
         c.size * 5.2
       );
       headHalo.addColorStop(0, `rgba(${starRgb}, ${c.alpha})`);
-      headHalo.addColorStop(
-        0.45,
-        `rgba(${coreRgb}, ${(c.alpha * 0.45).toFixed(3)})`
-      );
+      headHalo.addColorStop(0.45, `rgba(${coreRgb}, ${(c.alpha * 0.45).toFixed(3)})`);
       headHalo.addColorStop(1, `rgba(${coreRgb}, 0)`);
 
       ctx.beginPath();
@@ -262,11 +252,13 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.fillStyle = headHalo;
       ctx.fill();
 
+      // Respawn comet once it exits screen
       if (c.x - c.tailLen > canvas.width || c.y - c.tailLen > canvas.height) {
         comets[i] = createComet(false);
       }
     }
 
+    // 4. Touch / Click Cosmic Ripples
     for (let i = tapRipples.length - 1; i >= 0; i--) {
       const r = tapRipples[i];
       r.radius += 4;
@@ -284,26 +276,40 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. REPLAYABLE INTRO TRANSITION ("It's me, your" -> "EMIL BENZ MATHEW")
+  // 2. CINEMATIC SEQUENCE: "It's me, your" -> "EMIL BENZ MATHEW" -> STAGGERED BOXES
   // ========================================================================
-  function replayIdentitySequence() {
-    if (!homeView || !heroHeading) return;
-
-    homeView.classList.remove("is-sequence-running");
-    heroHeading.classList.remove("is-revealed");
-    void homeView.offsetWidth;
-    homeView.classList.add("is-sequence-running");
-    heroHeading.classList.add("is-revealed");
-
-    if (preludePhrase) {
-      preludePhrase.style.opacity = "0";
-      preludePhrase.style.transform = "translateY(8px)";
-      requestAnimationFrame(() => {
-        preludePhrase.style.opacity = "1";
-        preludePhrase.style.transform = "translateY(0)";
-      });
-    }
+  function clearSequenceTimers() {
+    sequenceTimers.forEach((id) => clearTimeout(id));
+    sequenceTimers = [];
   }
+
+  function playIdentitySequence() {
+    if (!preludePhrase || !heroHeading || !homeView) return;
+
+    clearSequenceTimers();
+    preludePhrase.classList.remove("is-visible");
+    heroHeading.classList.remove("is-revealed");
+    homeView.classList.remove("is-sequence-running");
+
+    void homeView.offsetWidth;
+
+    homeView.classList.add("is-sequence-running");
+
+    preludePhrase.textContent = "It's me, your";
+    sequenceTimers.push(
+      setTimeout(() => {
+        preludePhrase.classList.add("is-visible");
+      }, 280)
+    );
+
+    sequenceTimers.push(
+      setTimeout(() => {
+        heroHeading.classList.add("is-revealed");
+      }, 1050)
+    );
+  }
+
+  playIdentitySequence();
 
   // ========================================================================
   // 3. PROFILE PHOTO LOCAL PREVIEW (profile.jpg)
@@ -323,53 +329,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 4. SAVE CONTACT (.VCF) & COPY LINK ACTIONS
-  // ========================================================================
-  if (saveContactBtn) {
-    saveContactBtn.addEventListener("click", () => {
-      const vcf = [
-        "BEGIN:VCARD",
-        "VERSION:3.0",
-        "N:Mathew;Emil Benz;;;",
-        "FN:Emil Benz Mathew",
-        "TITLE:Entrepreneur & Author",
-        "TEL;TYPE=CELL,VOICE:+917012586026",
-        `URL:${window.location.href}`,
-        "END:VCARD",
-      ].join("\n");
-
-      const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "Emil_Benz_Mathew.vcf";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("Contact card downloaded");
-    });
-  }
-
-  if (copyLinkBtn) {
-    copyLinkBtn.addEventListener("click", async () => {
-      const shareUrl = window.location.href;
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-      } catch {
-        const temp = document.createElement("input");
-        temp.value = shareUrl;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        document.body.removeChild(temp);
-      }
-      showToast("Profile link copied");
-    });
-  }
-
-  // ========================================================================
-  // 5. UNIQUE 3D DIMENSIONAL PORTAL & LIGHT-SWEEP PAGE SWITCHING
+  // 4. UNIQUE 3D DIMENSIONAL PORTAL & LIGHT-SWEEP PAGE SWITCHING
   // ========================================================================
   function triggerPortalSweep(direction) {
     warpBoost = 4.4;
@@ -400,7 +360,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (replay) {
-      replayIdentitySequence();
+      playIdentitySequence();
     }
   }
 
@@ -433,7 +393,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (backOverviewBtn) backOverviewBtn.addEventListener("click", () => showOverview(false));
 
   // ========================================================================
-  // 6. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX
+  // 5. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX
   // ========================================================================
   document.querySelectorAll(".photo-card").forEach((card) => {
     const fileInput = card.querySelector(".photo-file-input");
@@ -479,7 +439,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ========================================================================
-  // 7. POINTER / TOUCH PARALLAX & ANIMATION LOOP
+  // 6. POINTER / TOUCH PARALLAX & ANIMATION LOOP
   // ========================================================================
   function handlePointer(clientX, clientY) {
     pointer.x = clientX;
@@ -550,7 +510,7 @@ document.addEventListener("DOMContentLoaded", () => {
   requestAnimationFrame(animateLoop);
 
   // ========================================================================
-  // 8. DARK / LIGHT THEME PERSISTENCE
+  // 7. DARK / LIGHT THEME PERSISTENCE
   // ========================================================================
   const savedTheme = localStorage.getItem("ebm-theme");
   if (savedTheme === "light") {
