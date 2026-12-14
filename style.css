@@ -296,7 +296,7 @@ body.light-theme .switch-tab.active {
 }
 
 /* ==========================================================================
-   VIEW PANELS
+   VIEW PANELS & SLOW STAGGERED BOX ENTRANCES
    ========================================================================== */
 #tabs {
   position: relative;
@@ -342,8 +342,30 @@ body.light-theme .switch-tab.active {
   pointer-events: auto;
 }
 
+/* Slow Graceful Staggered Reveal for Every Box & Card */
+.stagger-box {
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+  filter: blur(4px);
+}
+
+.home-view.is-sequence-running .stagger-box {
+  animation: slowBoxGlideIn 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--delay, 0.2s);
+}
+
+.ach-stagger {
+  opacity: 0;
+  transform: translateY(22px) scale(0.97);
+}
+
+.achievements-view.is-ach-entering .ach-stagger {
+  animation: slowBoxGlideIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--delay, 0.1s);
+}
+
 /* ==========================================================================
-   PAGE 1: CIRCULAR PROFILE PHOTO + VERIFIED TICK BADGE
+   PAGE 1: CIRCULAR PROFILE PHOTO + SLOW ANIMATED VERIFIED BADGE
    ========================================================================== */
 .profile-avatar-stage {
   position: relative;
@@ -366,7 +388,7 @@ body.light-theme .switch-tab.active {
     var(--accent-secondary),
     var(--accent-primary)
   );
-  animation: spinHalo 7s linear infinite;
+  animation: spinHalo 8s linear infinite;
   opacity: 0.9;
 }
 
@@ -414,32 +436,44 @@ body.light-theme .switch-tab.active {
   color: #ffffff;
 }
 
-/* Verified Checkmark Badge */
+/* Slow-Animated Verified Checkmark Badge */
 .verified-badge {
   position: absolute;
   bottom: 2px;
   right: 2px;
   z-index: 3;
-  width: 30px;
-  height: 30px;
+  width: 31px;
+  height: 31px;
   border-radius: 50%;
   background: var(--bg-page);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-  animation: verifiedPopIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+  overflow: visible;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  animation: verifiedPopIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both,
+    verifiedSlowFloat 4.6s ease-in-out 1.3s infinite alternate;
+}
+
+.verified-ripple {
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  border: 1.5px solid var(--verified-blue);
+  opacity: 0;
+  pointer-events: none;
+  animation: verifiedSlowRipple 3.8s cubic-bezier(0.16, 1, 0.3, 1) 1.2s infinite;
 }
 
 .verified-badge svg {
   width: 24px;
   height: 24px;
   fill: var(--verified-blue);
-  filter: drop-shadow(0 0 8px rgba(29, 155, 240, 0.55));
+  animation: verifiedSlowGlow 4.2s ease-in-out infinite alternate;
 }
 
 /* ==========================================================================
-   CINEMATIC INTRO SEQUENCE ("It's me..." -> "Your Emil..." -> "EMIL BENZ MATHEW")
+   CINEMATIC INTRO SEQUENCE ("It's me, your" -> "EMIL BENZ MATHEW")
    ========================================================================== */
 .identity-sequence {
   width: 100%;
@@ -450,7 +484,7 @@ body.light-theme .switch-tab.active {
 }
 
 .prelude-stage {
-  min-height: 26px;
+  min-height: 28px;
   margin-bottom: 0.35rem;
   display: flex;
   align-items: center;
@@ -459,26 +493,25 @@ body.light-theme .switch-tab.active {
 
 .prelude-phrase {
   font-family: var(--font-mono);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   color: var(--accent-primary);
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(10px) scale(0.96);
+  filter: blur(4px);
+  transition: opacity 0.75s ease,
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.75s ease;
 }
 
 .prelude-phrase.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+  filter: blur(0);
 }
 
-.prelude-phrase.is-fading-out {
-  opacity: 0;
-  transform: translateY(-8px);
-}
-
-/* Main Name Heading with Slow Unfold + Continuous Live Shimmer Loop */
+/* Main Name Heading with Slow 3D Unfold + Continuous Live Shimmer Loop */
 .hero-heading {
   position: relative;
   padding: 0.25rem 0 0.75rem;
@@ -502,7 +535,7 @@ body.light-theme .switch-tab.active {
 .hero-heading .char {
   display: inline-block;
   opacity: 0;
-  transform: translateY(22px) rotateX(-65deg) scale(0.88);
+  transform: translateY(24px) rotateX(-70deg) scale(0.86);
   filter: blur(8px);
   background: linear-gradient(
     110deg,
@@ -533,10 +566,11 @@ body.light-theme .hero-heading .char {
   -webkit-text-fill-color: transparent;
 }
 
+/* Slow, Luxurious Letter-by-Letter Reveal after "It's me, your" */
 .hero-heading.is-revealed .char {
-  animation: slowNameUnfold 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards,
-    nameLiveShimmerLoop 7.5s ease-in-out 1.4s infinite;
-  animation-delay: calc(var(--i) * 0.055s), calc(1.4s + var(--i) * 0.08s);
+  animation: slowNameUnfold 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    nameLiveShimmerLoop 8s ease-in-out 1.7s infinite;
+  animation-delay: calc(var(--i) * 0.062s), calc(1.7s + var(--i) * 0.08s);
 }
 
 .heading-beam {
@@ -559,35 +593,40 @@ body.light-theme .hero-heading .char {
 }
 
 .hero-heading.is-revealed .heading-beam {
-  animation: beamSlowSweep 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards,
-    beamLivePulse 4.5s ease-in-out 1.5s infinite alternate;
+  animation: beamSlowSweep 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards,
+    beamLivePulse 5s ease-in-out 1.7s infinite alternate;
 }
 
 /* ==========================================================================
-   SINGLE CLEAN ROLE STRIP (NO DUPLICATION)
+   THEME-SYNCED SLOW LIVE EFFECT ROLE BOX
    ========================================================================== */
-.stagger-item {
-  opacity: 0;
-  transform: translateY(16px);
-}
-
-.home-view.is-content-ready .stagger-item {
-  animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: calc(var(--stagger, 0) * 0.14s);
-}
-
 .roles-wrapper {
   width: 100%;
-  max-width: 630px;
+  max-width: 635px;
   margin-bottom: 1.35rem;
 }
 
 .role-capsule {
-  padding: 0.75rem 1.15rem;
+  padding: 0.78rem 1.18rem;
   border-radius: 16px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.07),
+    rgba(129, 140, 248, 0.06)
+  );
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 26px rgba(56, 189, 248, 0.06);
+  animation: roleCapsuleSyncBreathe 7s ease-in-out infinite alternate;
+}
+
+body.light-theme .role-capsule {
+  background: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.06),
+    rgba(79, 70, 229, 0.05)
+  );
+  border-color: rgba(37, 99, 235, 0.22);
 }
 
 .role-strip {
@@ -604,27 +643,36 @@ body.light-theme .hero-heading .char {
 
 .role-item {
   display: inline-block;
-  color: var(--text-primary);
   background: linear-gradient(
     110deg,
-    rgba(255, 255, 255, 0.78) 0%,
-    #ffffff 45%,
-    rgba(255, 255, 255, 0.78) 100%
+    #e0f2fe 0%,
+    var(--accent-primary) 28%,
+    #ffffff 50%,
+    var(--accent-secondary) 72%,
+    #e0f2fe 100%
   );
-  background-size: 250% 100%;
+  background-size: 280% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
-  animation: roleWhiteShimmer 9s ease-in-out infinite;
-  animation-delay: calc(var(--r, 0) * 0.9s);
-  transition: transform 0.25s ease;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.38));
+  animation: roleThemeWave 11s ease-in-out infinite,
+    roleThemeFloat 6.5s ease-in-out infinite;
+  animation-delay: calc(var(--r, 0) * 1.1s);
+  transition: transform 0.28s ease;
   cursor: default;
 }
 
 body.light-theme .role-item {
-  background: linear-gradient(110deg, #090d16 15%, #2563eb 50%, #090d16 85%);
-  background-size: 250% 100%;
+  background: linear-gradient(
+    110deg,
+    #1e3a8a 0%,
+    #2563eb 32%,
+    #0284c7 50%,
+    #4f46e5 68%,
+    #1e3a8a 100%
+  );
+  background-size: 280% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -677,10 +725,10 @@ body.light-theme .role-item {
   text-decoration: none;
   font-size: 0.76rem;
   font-weight: 600;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease,
-    background 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    background 0.28s ease,
+    box-shadow 0.28s ease;
 }
 
 .social-card svg {
@@ -714,7 +762,7 @@ body.light-theme .role-item {
   font-weight: 700;
   letter-spacing: 0.02em;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cta-next-btn {
@@ -1127,6 +1175,7 @@ body.light-theme .placeholder-code {
   }
 }
 
+/* Verified Badge Slow Animations */
 @keyframes verifiedPopIn {
   0% {
     opacity: 0;
@@ -1142,10 +1191,41 @@ body.light-theme .placeholder-code {
   }
 }
 
+@keyframes verifiedSlowFloat {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    transform: translateY(-2.5px) scale(1.06);
+  }
+}
+
+@keyframes verifiedSlowRipple {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.95);
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes verifiedSlowGlow {
+  0% {
+    filter: drop-shadow(0 0 4px rgba(29, 155, 240, 0.45));
+  }
+  100% {
+    filter: drop-shadow(0 0 13px rgba(56, 189, 248, 0.95));
+  }
+}
+
+/* Name & Staggered Box Animations */
 @keyframes slowNameUnfold {
   0% {
     opacity: 0;
-    transform: translateY(22px) rotateX(-65deg) scale(0.88);
+    transform: translateY(24px) rotateX(-70deg) scale(0.86);
     filter: blur(8px);
   }
   65% {
@@ -1194,24 +1274,49 @@ body.light-theme .placeholder-code {
   }
 }
 
-@keyframes roleWhiteShimmer {
-  0%,
-  100% {
-    background-position: 200% 0;
+@keyframes roleCapsuleSyncBreathe {
+  0% {
+    border-color: rgba(56, 189, 248, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 0 22px rgba(56, 189, 248, 0.04);
   }
-  50% {
-    background-position: -200% 0;
+  100% {
+    border-color: rgba(129, 140, 248, 0.42);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 0 32px rgba(56, 189, 248, 0.14);
   }
 }
 
-@keyframes fadeSlideUp {
+@keyframes roleThemeWave {
+  0%,
+  100% {
+    background-position: 220% 0;
+  }
+  50% {
+    background-position: -220% 0;
+  }
+}
+
+@keyframes roleThemeFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes slowBoxGlideIn {
   0% {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(24px) scale(0.97);
+    filter: blur(4px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 }
 
