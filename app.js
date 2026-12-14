@@ -617,7 +617,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ========================================================================
   // 6. DARK / LIGHT THEME PERSISTENCE
   // ========================================================================
-  const savedTheme = localStorage.getItem("smile-theme");
+  const savedTheme = localStorage.getItem("ebm-theme");
   if (savedTheme === "light") {
     body.classList.add("light-theme");
   }
@@ -628,7 +628,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const currentTheme = body.classList.contains("light-theme")
         ? "light"
         : "dark";
-      localStorage.setItem("smile-theme", currentTheme);
+      localStorage.setItem("ebm-theme", currentTheme);
     });
   }
 });
