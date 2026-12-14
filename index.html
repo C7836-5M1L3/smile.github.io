@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=31" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=32" type="text/css" />
   </head>
   <body>
     <!-- Crisp Deep-Space, Comets & Nebula Live Background (Sharp Outside, Frosted Blur Inside Card) -->
@@ -253,289 +253,330 @@
           </div>
 
           <!-- ==============================================================
-               PAGE 2: ACHIEVEMENTS GALLERY, THAILAND STAMP & CONNECT
+               PAGE 2: ACHIEVEMENTS GALLERY, THAILAND SOLO VIEW & CONNECT
                ============================================================== -->
           <div class="view-panel achievements-view" id="achievements-view" aria-hidden="true">
-            <div class="section-header ach-stagger" style="--delay: 0.14s">
-              <span class="section-kicker">TRACK RECORD &amp; RECOGNITION</span>
-              <h2>Achievements</h2>
-              <p class="section-subtitle">
-                Key entrepreneurial milestones, leadership recognition, and live stage moments.
-              </p>
-            </div>
+            <div id="achievements-main-content">
+              <div class="section-header ach-stagger" style="--delay: 0.14s">
+                <span class="section-kicker">TRACK RECORD &amp; RECOGNITION</span>
+                <h2>Achievements</h2>
+                <p class="section-subtitle">
+                  Key entrepreneurial milestones, leadership recognition, and live stage moments.
+                </p>
+              </div>
 
-            <!-- Ordered Thailand Card (No Repetition + Realistic Wind-Fluttering Flag) -->
-            <div class="thailand-spotlight-wrap ach-stagger" style="--delay: 0.24s">
+              <!-- Ordered Thailand Card (Realistic Wind-Waving SVG Flag) -->
+              <div class="thailand-spotlight-wrap ach-stagger" style="--delay: 0.24s">
+                <button
+                  type="button"
+                  class="thailand-trigger-card"
+                  id="open-thailand-story-btn"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                >
+                  <span class="thai-flag-stage" aria-hidden="true">
+                    <span class="thai-flag-pole"></span>
+                    <svg
+                      class="thai-flag-svg thai-flag-waving"
+                      viewBox="0 0 64 42"
+                      width="42"
+                      height="28"
+                    >
+                      <defs>
+                        <linearGradient id="thaiWindGradCard" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
+                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
+                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
+                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
+                        </linearGradient>
+                      </defs>
+                      <rect x="0" y="0" width="64" height="7" fill="#ED1C24" />
+                      <rect x="0" y="7" width="64" height="7" fill="#FFFFFF" />
+                      <rect x="0" y="14" width="64" height="14" fill="#241D4F" />
+                      <rect x="0" y="28" width="64" height="7" fill="#FFFFFF" />
+                      <rect x="0" y="35" width="64" height="7" fill="#ED1C24" />
+                      <rect class="thai-svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiWindGradCard)" />
+                    </svg>
+                  </span>
+
+                  <span class="thai-card-meta">
+                    <span class="thai-card-title">Thailand</span>
+                    <span class="thai-click-bait">At the age of 19, I sealed my first passport</span>
+                  </span>
+
+                  <span class="thai-open-pill">Open &rarr;</span>
+                </button>
+              </div>
+
+              <!-- Achievement Photo Gallery with Normal-Speed Bidirectional Swipe/Scroll Glide -->
+              <div class="photo-gallery-grid">
+                <figure class="photo-card scroll-photo-box" data-slot="0">
+                  <div class="photo-frame">
+                    <img
+                      src="achievement-1.jpg"
+                      alt="Executive Leadership Achievement"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">achievement-1.jpg</span>
+                      <span class="placeholder-title">Executive Leadership</span>
+                    </div>
+                    <span class="photo-badge">LEADERSHIP</span>
+                  </div>
+                  <figcaption class="photo-caption">
+                    <h3>Ruby Executive Rank</h3>
+                    <p>Achieved senior executive leadership recognition at age 20 through consistent team building and retail excellence.</p>
+                    <label class="upload-chip">
+                      <input type="file" accept="image/*" class="photo-file-input" hidden />
+                      Preview Photo
+                    </label>
+                  </figcaption>
+                </figure>
+
+                <figure class="photo-card scroll-photo-box" data-slot="1">
+                  <div class="photo-frame">
+                    <img
+                      src="achievement-2.jpg"
+                      alt="Public Speaking and Mentorship Session"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">achievement-2.jpg</span>
+                      <span class="placeholder-title">Live Stage &amp; Mentorship</span>
+                    </div>
+                    <span class="photo-badge">KEYNOTE</span>
+                  </div>
+                  <figcaption class="photo-caption">
+                    <h3>Live Stage &amp; Community Leadership</h3>
+                    <p>Leading business training sessions and engaging directly with industry mentors on stage before large audiences.</p>
+                    <label class="upload-chip">
+                      <input type="file" accept="image/*" class="photo-file-input" hidden />
+                      Preview Photo
+                    </label>
+                  </figcaption>
+                </figure>
+
+                <figure class="photo-card scroll-photo-box" data-slot="2">
+                  <div class="photo-frame">
+                    <img
+                      src="achievement-3.jpg"
+                      alt="Entrepreneurial Milestones and Team Growth"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">achievement-3.jpg</span>
+                      <span class="placeholder-title">Ventures &amp; Milestones</span>
+                    </div>
+                    <span class="photo-badge">MILESTONE</span>
+                  </div>
+                  <figcaption class="photo-caption">
+                    <h3>Venture Growth &amp; Mentorship</h3>
+                    <p>Building high-performing business teams and empowering young entrepreneurs through daily strategic mentorship.</p>
+                    <label class="upload-chip">
+                      <input type="file" accept="image/*" class="photo-file-input" hidden />
+                      Preview Photo
+                    </label>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Young Entrepreneur & Leadership Milestones Strip -->
+              <div class="milestones-row">
+                <div class="milestone-item ach-stagger" style="--delay: 0.76s">
+                  <span class="milestone-num">01</span>
+                  <div>
+                    <h4>Young Entrepreneurial Vision</h4>
+                    <p>Building scalable business ventures with discipline, strategic clarity, and consistent execution.</p>
+                  </div>
+                </div>
+                <div class="milestone-item ach-stagger" style="--delay: 0.92s">
+                  <span class="milestone-num">02</span>
+                  <div>
+                    <h4>Youth Leadership &amp; Mentorship</h4>
+                    <p>Empowering ambitious individuals through structured mentorship and daily morning strategy sessions.</p>
+                  </div>
+                </div>
+                <div class="milestone-item ach-stagger" style="--delay: 1.08s">
+                  <span class="milestone-num">03</span>
+                  <div>
+                    <h4>Stage Presence &amp; Influence</h4>
+                    <p>Inspiring audiences through high-impact leadership talks, live Q&amp;A sessions, and community building.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Connect Me Through! Section -->
+              <div class="connect-section ach-stagger" style="--delay: 1.24s">
+                <div class="connect-divider" aria-hidden="true"></div>
+                <h3>Connect Me Through!</h3>
+                <div class="connect-grid">
+                  <a
+                    href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="connect-link"
+                  >
+                    <span class="c-platform">Instagram</span>
+                    <span class="c-handle">@emil_benz_mathew &#8599;</span>
+                  </a>
+                  <a
+                    href="https://wa.me/917012586026"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="connect-link"
+                  >
+                    <span class="c-platform">WhatsApp</span>
+                    <span class="c-handle">+91 70125 86026 &#8599;</span>
+                  </a>
+                  <a
+                    href="https://github.com/C7836-5M1L3"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="connect-link"
+                  >
+                    <span class="c-platform">GitHub</span>
+                    <span class="c-handle">C7836-5M1L3 &#8599;</span>
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/emil-benz-mathew-4215a5406"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="connect-link"
+                  >
+                    <span class="c-platform">LinkedIn</span>
+                    <span class="c-handle">Emil Benz Mathew &#8599;</span>
+                  </a>
+                </div>
+              </div>
+
               <button
                 type="button"
-                class="thailand-trigger-card"
-                id="open-thailand-story-btn"
-                aria-haspopup="dialog"
-                aria-expanded="false"
+                class="cta-back-btn ach-stagger"
+                style="--delay: 1.38s"
+                id="back-overview-btn"
               >
-                <span class="thai-flag-stage" aria-hidden="true">
-                  <span class="thai-flag-chip thai-flag-waving">
-                    <span class="thai-stripe thai-stripe--red"></span>
-                    <span class="thai-stripe thai-stripe--white"></span>
-                    <span class="thai-stripe thai-stripe--blue"></span>
-                    <span class="thai-stripe thai-stripe--white"></span>
-                    <span class="thai-stripe thai-stripe--red"></span>
-                    <span class="thai-wind-sheen"></span>
-                  </span>
-                </span>
-
-                <span class="thai-card-meta">
-                  <span class="thai-card-title">Thailand</span>
-                  <span class="thai-click-bait">At the age of 19, I sealed my first passport</span>
-                </span>
-
-                <span class="thai-open-pill">Open &rarr;</span>
+                <span aria-hidden="true">&larr;</span>
+                <span>Back to Overview</span>
               </button>
+            </div>
 
-              <!-- Expandable Thailand 3-Photo & Inspiring Rhetoric Story Drawer -->
-              <div class="thailand-story-drawer" id="thailand-story-drawer" hidden>
-                <div class="thai-drawer-head">
-                  <div class="thai-drawer-badge">
-                    <span class="thai-flag-chip thai-flag-chip--sm thai-flag-waving" aria-hidden="true">
-                      <span class="thai-stripe thai-stripe--red"></span>
-                      <span class="thai-stripe thai-stripe--white"></span>
-                      <span class="thai-stripe thai-stripe--blue"></span>
-                      <span class="thai-stripe thai-stripe--white"></span>
-                      <span class="thai-stripe thai-stripe--red"></span>
-                      <span class="thai-wind-sheen"></span>
-                    </span>
-                    <span>THAILAND</span>
-                  </div>
-                  <button
-                    type="button"
-                    class="thai-close-btn"
-                    id="close-thailand-story-btn"
-                    aria-label="Close Thailand story"
-                  >
-                    &times;
-                  </button>
+            <!-- SOLO THAILAND VIEW (Shows ONLY Thailand Story & 3 Thailand Photos When Opened) -->
+            <div class="thailand-solo-view" id="thailand-story-drawer" hidden>
+              <div class="thai-drawer-head">
+                <div class="thai-drawer-badge">
+                  <span class="thai-flag-stage thai-flag-stage--sm" aria-hidden="true">
+                    <span class="thai-flag-pole thai-flag-pole--sm"></span>
+                    <svg
+                      class="thai-flag-svg thai-flag-waving"
+                      viewBox="0 0 64 42"
+                      width="30"
+                      height="20"
+                    >
+                      <defs>
+                        <linearGradient id="thaiWindGradDrawer" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
+                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
+                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
+                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
+                        </linearGradient>
+                      </defs>
+                      <rect x="0" y="0" width="64" height="7" fill="#ED1C24" />
+                      <rect x="0" y="7" width="64" height="7" fill="#FFFFFF" />
+                      <rect x="0" y="14" width="64" height="14" fill="#241D4F" />
+                      <rect x="0" y="28" width="64" height="7" fill="#FFFFFF" />
+                      <rect x="0" y="35" width="64" height="7" fill="#ED1C24" />
+                      <rect class="thai-svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiWindGradDrawer)" />
+                    </svg>
+                  </span>
+                  <span>THAILAND</span>
                 </div>
+                <button
+                  type="button"
+                  class="thai-close-btn"
+                  id="close-thailand-story-btn"
+                  aria-label="Close Thailand story"
+                >
+                  &times;
+                </button>
+              </div>
 
-                <h3>At the age of 19, I sealed my first passport</h3>
-                <p class="thai-story-copy">
-                  For years, my world was measured in short trips to familiar,
-                  nearby places—places within easy reach, yet worlds apart from
-                  the bigger horizon living inside my chest. I had always dreamed
-                  of real travel, of stepping past boundaries that only existed in
-                  my head. Then came <strong>19</strong>: my very first passport in
-                  hand, and the very first stamp that broke the ceiling—<strong>Thailand</strong>.
-                  One passport seal didn&rsquo;t just cross a border; it
-                  shattered an old ceiling. If a single leap at 19 can turn nearby
-                  steps into international ground, imagine what happens when you
-                  stop asking <em>&ldquo;What if?&rdquo;</em> and start owning
-                  <em>&ldquo;What&rsquo;s next?&rdquo;</em>
-                </p>
+              <h3>At the age of 19, I sealed my first passport</h3>
+              <p class="thai-story-copy">
+                For years, my world was measured in short trips to familiar,
+                nearby places—places within easy reach, yet worlds apart from
+                the bigger horizon living inside my chest. I had always dreamed
+                of real travel, of stepping past boundaries that only existed in
+                my head. Then came <strong>19</strong>: my very first passport in
+                hand, and the very first stamp that broke the ceiling—<strong>Thailand</strong>.
+                One passport seal didn&rsquo;t just cross a border; it
+                shattered an old ceiling. If a single leap at 19 can turn nearby
+                steps into international ground, imagine what happens when you
+                stop asking <em>&ldquo;What if?&rdquo;</em> and start owning
+                <em>&ldquo;What&rsquo;s next?&rdquo;</em>
+              </p>
 
-                <div class="thai-trio-grid">
-                  <figure class="thai-trio-item">
-                    <div class="thai-trio-frame">
-                      <img
-                        src="IMG-20261025-WA0009.jpg"
-                        alt="Thailand flag milestone at age 19"
-                        class="achievement-img"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                      />
-                      <div class="photo-placeholder">
-                        <span class="placeholder-code">IMG-20261025-WA0009.jpg</span>
-                        <span class="placeholder-title">Thailand Flag</span>
-                      </div>
+              <div class="thai-trio-grid">
+                <figure class="thai-trio-item">
+                  <div class="thai-trio-frame">
+                    <img
+                      src="IMG-20261025-WA0009.jpg"
+                      alt="Thailand flag milestone at age 19"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">IMG-20261025-WA0009.jpg</span>
+                      <span class="placeholder-title">Thailand Flag</span>
                     </div>
-                    <figcaption>Thailand Flag</figcaption>
-                  </figure>
+                  </div>
+                  <figcaption>Thailand Flag</figcaption>
+                </figure>
 
-                  <figure class="thai-trio-item">
-                    <div class="thai-trio-frame">
-                      <img
-                        src="IMG-20261025-WA0003.jpg"
-                        alt="Walking along the shoreline in Thailand"
-                        class="achievement-img"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                      />
-                      <div class="photo-placeholder">
-                        <span class="placeholder-code">IMG-20261025-WA0003.jpg</span>
-                        <span class="placeholder-title">Open Horizon</span>
-                      </div>
+                <figure class="thai-trio-item">
+                  <div class="thai-trio-frame">
+                    <img
+                      src="IMG-20261025-WA0003.jpg"
+                      alt="Walking along the shoreline in Thailand"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">IMG-20261025-WA0003.jpg</span>
+                      <span class="placeholder-title">Open Horizon</span>
                     </div>
-                    <figcaption>Coral island</figcaption>
-                  </figure>
+                  </div>
+                  <figcaption>Wider Horizons</figcaption>
+                </figure>
 
-                  <figure class="thai-trio-item">
-                    <div class="thai-trio-frame">
-                      <img
-                        src="IMG-20261025-WA0002.jpg"
-                        alt="Exploring vibrant streets and culture in Thailand"
-                        class="achievement-img"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                      />
-                      <div class="photo-placeholder">
-                        <span class="placeholder-code">IMG-20261025-WA0002.jpg</span>
-                        <span class="placeholder-title">New World Energy</span>
-                      </div>
+                <figure class="thai-trio-item">
+                  <div class="thai-trio-frame">
+                    <img
+                      src="IMG-20261025-WA0002.jpg"
+                      alt="Exploring vibrant streets and culture in Thailand"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">IMG-20261025-WA0002.jpg</span>
+                      <span class="placeholder-title">New World Energy</span>
                     </div>
-                    <figcaption>Floating market</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-
-            <!-- Achievement Photo Gallery with Normal-Speed Bidirectional Swipe/Scroll Glide -->
-            <div class="photo-gallery-grid">
-              <figure class="photo-card scroll-photo-box" data-slot="0">
-                <div class="photo-frame">
-                  <img
-                    src="achievement-1.jpg"
-                    alt="Executive Leadership Achievement"
-                    class="achievement-img"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <div class="photo-placeholder">
-                    <span class="placeholder-code">achievement-1.jpg</span>
-                    <span class="placeholder-title">Executive Leadership</span>
                   </div>
-                  <span class="photo-badge">LEADERSHIP</span>
-                </div>
-                <figcaption class="photo-caption">
-                  <h3>Ruby Executive Rank</h3>
-                  <p>Achieved senior executive leadership recognition at age 20 through consistent team building and retail excellence.</p>
-                  <label class="upload-chip">
-                    <input type="file" accept="image/*" class="photo-file-input" hidden />
-                    Preview Photo
-                  </label>
-                </figcaption>
-              </figure>
+                  <figcaption>Beyond Familiar Borders</figcaption>
+                </figure>
+              </div>
 
-              <figure class="photo-card scroll-photo-box" data-slot="1">
-                <div class="photo-frame">
-                  <img
-                    src="achievement-2.jpg"
-                    alt="Public Speaking and Mentorship Session"
-                    class="achievement-img"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <div class="photo-placeholder">
-                    <span class="placeholder-code">achievement-2.jpg</span>
-                    <span class="placeholder-title">Live Stage &amp; Mentorship</span>
-                  </div>
-                  <span class="photo-badge">KEYNOTE</span>
-                </div>
-                <figcaption class="photo-caption">
-                  <h3>Live Stage &amp; Community Leadership</h3>
-                  <p>Leading business training sessions and engaging directly with industry mentors on stage before large audiences.</p>
-                  <label class="upload-chip">
-                    <input type="file" accept="image/*" class="photo-file-input" hidden />
-                    Preview Photo
-                  </label>
-                </figcaption>
-              </figure>
-
-              <figure class="photo-card scroll-photo-box" data-slot="2">
-                <div class="photo-frame">
-                  <img
-                    src="achievement-3.jpg"
-                    alt="Entrepreneurial Milestones and Team Growth"
-                    class="achievement-img"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <div class="photo-placeholder">
-                    <span class="placeholder-code">achievement-3.jpg</span>
-                    <span class="placeholder-title">Ventures &amp; Milestones</span>
-                  </div>
-                  <span class="photo-badge">MILESTONE</span>
-                </div>
-                <figcaption class="photo-caption">
-                  <h3>Venture Growth &amp; Mentorship</h3>
-                  <p>Building high-performing business teams and empowering young entrepreneurs through daily strategic mentorship.</p>
-                  <label class="upload-chip">
-                    <input type="file" accept="image/*" class="photo-file-input" hidden />
-                    Preview Photo
-                  </label>
-                </figcaption>
-              </figure>
+              <button
+                type="button"
+                class="cta-back-btn thai-return-btn"
+                id="return-achievements-btn"
+              >
+                <span aria-hidden="true">&larr;</span>
+                <span>Back to Achievements</span>
+              </button>
             </div>
-
-            <!-- Young Entrepreneur & Leadership Milestones Strip -->
-            <div class="milestones-row">
-              <div class="milestone-item ach-stagger" style="--delay: 0.76s">
-                <span class="milestone-num">01</span>
-                <div>
-                  <h4>Young Entrepreneurial Vision</h4>
-                  <p>Building scalable business ventures with discipline, strategic clarity, and consistent execution.</p>
-                </div>
-              </div>
-              <div class="milestone-item ach-stagger" style="--delay: 0.92s">
-                <span class="milestone-num">02</span>
-                <div>
-                  <h4>Youth Leadership &amp; Mentorship</h4>
-                  <p>Empowering ambitious individuals through structured mentorship and daily morning strategy sessions.</p>
-                </div>
-              </div>
-              <div class="milestone-item ach-stagger" style="--delay: 1.08s">
-                <span class="milestone-num">03</span>
-                <div>
-                  <h4>Stage Presence &amp; Influence</h4>
-                  <p>Inspiring audiences through high-impact leadership talks, live Q&amp;A sessions, and community building.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Connect Me Through! Section -->
-            <div class="connect-section ach-stagger" style="--delay: 1.24s">
-              <div class="connect-divider" aria-hidden="true"></div>
-              <h3>Connect Me Through!</h3>
-              <div class="connect-grid">
-                <a
-                  href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="connect-link"
-                >
-                  <span class="c-platform">Instagram</span>
-                  <span class="c-handle">@emil_benz_mathew &#8599;</span>
-                </a>
-                <a
-                  href="https://wa.me/917012586026"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="connect-link"
-                >
-                  <span class="c-platform">WhatsApp</span>
-                  <span class="c-handle">+91 70125 86026 &#8599;</span>
-                </a>
-                <a
-                  href="https://github.com/C7836-5M1L3"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="connect-link"
-                >
-                  <span class="c-platform">GitHub</span>
-                  <span class="c-handle">C7836-5M1L3 &#8599;</span>
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/emil-benz-mathew-4215a5406"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="connect-link"
-                >
-                  <span class="c-platform">LinkedIn</span>
-                  <span class="c-handle">Emil Benz Mathew &#8599;</span>
-                </a>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              class="cta-back-btn ach-stagger"
-              style="--delay: 1.38s"
-              id="back-overview-btn"
-            >
-              <span aria-hidden="true">&larr;</span>
-              <span>Back to Overview</span>
-            </button>
           </div>
         </section>
       </div>
@@ -551,6 +592,6 @@
       </div>
     </div>
 
-    <script src="app.js?v=31"></script>
+    <script src="app.js?v=32"></script>
   </body>
 </html>
