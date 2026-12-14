@@ -12,18 +12,21 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=19" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=20" type="text/css" />
   </head>
   <body>
-    <!-- Live Interactive Particle & Aurora Background -->
+    <!-- Synced Multi-Layer Live Animated Background -->
     <canvas id="live-bg" aria-hidden="true"></canvas>
     <div class="aurora-orb aurora-orb--one" aria-hidden="true"></div>
     <div class="aurora-orb aurora-orb--two" aria-hidden="true"></div>
+    <div class="aurora-orb aurora-orb--three" aria-hidden="true"></div>
     <div class="mesh-grid" aria-hidden="true"></div>
 
     <main id="main">
       <div class="glass-card" id="tilt-card">
         <div class="card-specular" aria-hidden="true"></div>
+        <!-- Unique Light-Curtain Sweep for Page Transitions -->
+        <div class="portal-sweep" id="portal-sweep" aria-hidden="true"></div>
 
         <!-- Top Navigation Bar -->
         <header class="top-header">
@@ -83,10 +86,10 @@
           </nav>
         </header>
 
-        <!-- Two-Page View Container -->
+        <!-- Two-Page 3D Perspective Stage -->
         <section id="tabs" aria-live="polite">
           <!-- ==============================================================
-               PAGE 1: CINEMATIC IDENTITY, VERIFIED PROFILE & SOCIALS
+               PAGE 1: YOUNG ENTREPRENEUR & LEADER IDENTITY
                ============================================================== -->
           <div class="view-panel home-view active" id="home-view">
             <!-- Circular Profile Avatar with Slow-Animated Verified Badge -->
@@ -164,14 +167,14 @@
               </div>
             </div>
 
-            <!-- Inspiring & Ambitious Young Founder Writing -->
+            <!-- Pure Young Entrepreneur & Young Leader Inspiring Statement -->
             <p class="ambitious-bio stagger-box" style="--delay: 2.45s">
-              Turning bold vision into real-world impact—empowering ambitious
-              minds, authoring ideas that spark growth, and mastering modern
-              technology to build a lasting legacy.
+              Driven by bold ambition and purposeful leadership—building
+              impactful ventures, inspiring emerging leaders, and turning
+              relentless vision into lasting success.
             </p>
 
-            <!-- Social Media Connects (Each Box Animates Individually in Slow Cascade) -->
+            <!-- Social Media Connects (Slow Staggered Cascade) -->
             <div class="social-grid">
               <a
                 href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
@@ -254,7 +257,7 @@
                PAGE 2: ACHIEVEMENTS GALLERY, MILESTONES & CONNECT ME THROUGH!
                ============================================================== -->
           <div class="view-panel achievements-view" id="achievements-view" aria-hidden="true">
-            <div class="section-header ach-stagger" style="--delay: 0.08s">
+            <div class="section-header ach-stagger" style="--delay: 0.14s">
               <span class="section-kicker">TRACK RECORD &amp; RECOGNITION</span>
               <h2>Achievements</h2>
               <p class="section-subtitle">
@@ -264,7 +267,7 @@
 
             <!-- Achievement Photo Gallery -->
             <div class="photo-gallery-grid">
-              <figure class="photo-card ach-stagger" style="--delay: 0.25s" data-slot="0">
+              <figure class="photo-card ach-stagger" style="--delay: 0.28s" data-slot="0">
                 <div class="photo-frame">
                   <img
                     src="achievement-1.jpg"
@@ -288,7 +291,7 @@
                 </figcaption>
               </figure>
 
-              <figure class="photo-card ach-stagger" style="--delay: 0.45s" data-slot="1">
+              <figure class="photo-card ach-stagger" style="--delay: 0.44s" data-slot="1">
                 <div class="photo-frame">
                   <img
                     src="achievement-2.jpg"
@@ -312,23 +315,23 @@
                 </figcaption>
               </figure>
 
-              <figure class="photo-card ach-stagger" style="--delay: 0.65s" data-slot="2">
+              <figure class="photo-card ach-stagger" style="--delay: 0.6s" data-slot="2">
                 <div class="photo-frame">
                   <img
                     src="achievement-3.jpg"
-                    alt="Author and Cyber Security Architecture"
+                    alt="Entrepreneurial Milestones and Team Growth"
                     class="achievement-img"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
                   <div class="photo-placeholder">
                     <span class="placeholder-code">achievement-3.jpg</span>
-                    <span class="placeholder-title">Author &amp; Tech Builder</span>
+                    <span class="placeholder-title">Ventures &amp; Milestones</span>
                   </div>
-                  <span class="photo-badge">INNOVATION</span>
+                  <span class="photo-badge">MILESTONE</span>
                 </div>
                 <figcaption class="photo-caption">
-                  <h3>Author &amp; Digital Systems</h3>
-                  <p>Combining persuasive business communication with hands-on web development and cyber security research.</p>
+                  <h3>Venture Growth &amp; Mentorship</h3>
+                  <p>Building high-performing business teams and empowering young entrepreneurs through daily strategic mentorship.</p>
                   <label class="upload-chip">
                     <input type="file" accept="image/*" class="photo-file-input" hidden />
                     Preview Photo
@@ -337,33 +340,33 @@
               </figure>
             </div>
 
-            <!-- Milestones Strip -->
+            <!-- Young Entrepreneur & Leadership Milestones Strip -->
             <div class="milestones-row">
-              <div class="milestone-item ach-stagger" style="--delay: 0.85s">
+              <div class="milestone-item ach-stagger" style="--delay: 0.76s">
                 <span class="milestone-num">01</span>
                 <div>
-                  <h4>Leadership &amp; Growth</h4>
-                  <p>Empowering emerging builders through structured mentorship and daily morning strategy sessions.</p>
+                  <h4>Young Entrepreneurial Vision</h4>
+                  <p>Building scalable business ventures with discipline, strategic clarity, and consistent execution.</p>
                 </div>
               </div>
-              <div class="milestone-item ach-stagger" style="--delay: 1s">
+              <div class="milestone-item ach-stagger" style="--delay: 0.92s">
                 <span class="milestone-num">02</span>
                 <div>
-                  <h4>Author &amp; Stage Presence</h4>
-                  <p>Writing actionable frameworks on mindset, self-discipline, and persuasive communication.</p>
+                  <h4>Youth Leadership &amp; Mentorship</h4>
+                  <p>Empowering ambitious individuals through structured mentorship and daily morning strategy sessions.</p>
                 </div>
               </div>
-              <div class="milestone-item ach-stagger" style="--delay: 1.15s">
+              <div class="milestone-item ach-stagger" style="--delay: 1.08s">
                 <span class="milestone-num">03</span>
                 <div>
-                  <h4>Cyber Security &amp; Web Tech</h4>
-                  <p>Engineering modern digital platforms while advancing offensive and defensive security skills.</p>
+                  <h4>Stage Presence &amp; Influence</h4>
+                  <p>Inspiring audiences through high-impact leadership talks, live Q&amp;A sessions, and community building.</p>
                 </div>
               </div>
             </div>
 
             <!-- Connect Me Through! Section -->
-            <div class="connect-section ach-stagger" style="--delay: 1.3s">
+            <div class="connect-section ach-stagger" style="--delay: 1.24s">
               <div class="connect-divider" aria-hidden="true"></div>
               <h3>Connect Me Through!</h3>
               <div class="connect-grid">
@@ -409,7 +412,7 @@
             <button
               type="button"
               class="cta-back-btn ach-stagger"
-              style="--delay: 1.45s"
+              style="--delay: 1.38s"
               id="back-overview-btn"
             >
               <span aria-hidden="true">&larr;</span>
@@ -430,6 +433,6 @@
       </div>
     </div>
 
-    <script src="app.js?v=19"></script>
+    <script src="app.js?v=20"></script>
   </body>
 </html>
