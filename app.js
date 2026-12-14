@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
   const cardContainer = document.getElementById("tilt-card");
   const portalSweep = document.getElementById("portal-sweep");
+  const thailandSweep = document.getElementById("thailand-sweep");
   const homeView = document.getElementById("home-view");
   const achievementsView = document.getElementById("achievements-view");
 
@@ -14,11 +15,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const profileImg = document.getElementById("profile-photo-img");
   const avatarFallback = document.getElementById("avatar-fallback");
 
-  // Solo Thailand View Controls
+  // Solo Thailand View & Typewriter Elements
   const openThailandBtn = document.getElementById("open-thailand-story-btn");
   const closeThailandBtn = document.getElementById("close-thailand-story-btn");
   const returnAchievementsBtn = document.getElementById("return-achievements-btn");
   const thailandDrawer = document.getElementById("thailand-story-drawer");
+  const typewriterCopy = document.getElementById("thailand-typewriter-copy");
+  const thaiPhotoItems = Array.from(document.querySelectorAll(".thai-photo-reveal"));
 
   // Navigation Controls
   const tabOverview = document.getElementById("tab-overview");
@@ -36,6 +39,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxX = document.getElementById("lightbox-x");
 
   let sequenceTimers = [];
+  let typewriterInterval = null;
+  let thaiPhotoTimers = [];
   let warpBoost = 1;
   let lastScrollY = window.scrollY || 0;
 
@@ -314,14 +319,77 @@ document.addEventListener("DOMContentLoaded", () => {
   playIdentitySequence();
 
   // ========================================================================
-  // 3. SOLO THAILAND VIEW TOGGLE (Shows ONLY Thailand When Opened)
+  // 3. SOLO THAILAND VIEW, TRANSITION & BALANCED TYPEWRITER REVEAL
   // ========================================================================
+  function stopThailandTypewriter() {
+    if (typewriterInterval) {
+      clearInterval(typewriterInterval);
+      typewriterInterval = null;
+    }
+    thaiPhotoTimers.forEach((id) => clearTimeout(id));
+    thaiPhotoTimers = [];
+  }
+
+  function triggerThailandSweep() {
+    warpBoost = 4.6;
+    if (!thailandSweep) return;
+    thailandSweep.classList.remove("is-sweeping");
+    void thailandSweep.offsetWidth;
+    thailandSweep.classList.add("is-sweeping");
+  }
+
+  function startBalancedTypewriter() {
+    stopThailandTypewriter();
+    thaiPhotoItems.forEach((el) => el.classList.remove("is-shown"));
+
+    if (!typewriterCopy) return;
+    const fullText = typewriterCopy.getAttribute("data-full-text") || "";
+    typewriterCopy.textContent = "";
+
+    const textSpan = document.createElement("span");
+    const cursorSpan = document.createElement("span");
+    cursorSpan.className = "typewriter-cursor";
+    typewriterCopy.appendChild(textSpan);
+    typewriterCopy.appendChild(cursorSpan);
+
+    let index = 0;
+    // Balanced pace (~26ms per character: neither too fast nor too slow)
+    typewriterInterval = setInterval(() => {
+      textSpan.textContent += fullText.charAt(index);
+      index += 1;
+
+      if (index >= fullText.length) {
+        clearInterval(typewriterInterval);
+        typewriterInterval = null;
+        cursorSpan.style.display = "none";
+      }
+    }, 26);
+
+    thaiPhotoItems.forEach((item, idx) => {
+      thaiPhotoTimers.push(
+        setTimeout(() => {
+          item.classList.add("is-shown");
+        }, 380 + idx * 180)
+      );
+    });
+  }
+
   function setThailandSoloMode(isSolo) {
     if (!thailandDrawer || !openThailandBtn || !achievementsView) return;
-    thailandDrawer.hidden = !isSolo;
-    achievementsView.classList.toggle("is-thailand-solo", isSolo);
-    openThailandBtn.setAttribute("aria-expanded", String(isSolo));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (isSolo) {
+      triggerThailandSweep();
+      thailandDrawer.hidden = false;
+      achievementsView.classList.add("is-thailand-solo");
+      openThailandBtn.setAttribute("aria-expanded", "true");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      startBalancedTypewriter();
+    } else {
+      stopThailandTypewriter();
+      thailandDrawer.hidden = true;
+      achievementsView.classList.remove("is-thailand-solo");
+      openThailandBtn.setAttribute("aria-expanded", "false");
+    }
   }
 
   if (openThailandBtn && thailandDrawer) {
