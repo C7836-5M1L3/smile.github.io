@@ -32,7 +32,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxClose = document.getElementById("lightbox-close");
   const lightboxX = document.getElementById("lightbox-x");
 
-  let sequenceTimers = [];
   let toastTimer = null;
   let warpBoost = 1;
 
@@ -64,7 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ========================================================================
   // 1. COSMIC SPACE, COMETS, SHOOTING STARS & CONSTELLATION CANVAS
-  //    (Sharp & Crisp Outside Card, Soft Frosted Blur Behind Card)
   // ========================================================================
   const canvas = document.getElementById("live-bg");
   const ctx = canvas ? canvas.getContext("2d") : null;
@@ -286,40 +284,26 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. CINEMATIC SEQUENCE: "It's me, your" -> "EMIL BENZ MATHEW" -> STAGGERED BOXES
+  // 2. REPLAYABLE INTRO TRANSITION ("It's me, your" -> "EMIL BENZ MATHEW")
   // ========================================================================
-  function clearSequenceTimers() {
-    sequenceTimers.forEach((id) => clearTimeout(id));
-    sequenceTimers = [];
-  }
+  function replayIdentitySequence() {
+    if (!homeView || !heroHeading) return;
 
-  function playIdentitySequence() {
-    if (!preludePhrase || !heroHeading || !homeView) return;
-
-    clearSequenceTimers();
-    preludePhrase.classList.remove("is-visible");
-    heroHeading.classList.remove("is-revealed");
     homeView.classList.remove("is-sequence-running");
-
+    heroHeading.classList.remove("is-revealed");
     void homeView.offsetWidth;
-
     homeView.classList.add("is-sequence-running");
+    heroHeading.classList.add("is-revealed");
 
-    preludePhrase.textContent = "It's me, your";
-    sequenceTimers.push(
-      setTimeout(() => {
-        preludePhrase.classList.add("is-visible");
-      }, 280)
-    );
-
-    sequenceTimers.push(
-      setTimeout(() => {
-        heroHeading.classList.add("is-revealed");
-      }, 1050)
-    );
+    if (preludePhrase) {
+      preludePhrase.style.opacity = "0";
+      preludePhrase.style.transform = "translateY(8px)";
+      requestAnimationFrame(() => {
+        preludePhrase.style.opacity = "1";
+        preludePhrase.style.transform = "translateY(0)";
+      });
+    }
   }
-
-  playIdentitySequence();
 
   // ========================================================================
   // 3. PROFILE PHOTO LOCAL PREVIEW (profile.jpg)
@@ -416,7 +400,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (replay) {
-      playIdentitySequence();
+      replayIdentitySequence();
     }
   }
 
