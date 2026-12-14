@@ -826,7 +826,7 @@ body.light-theme .cta-next-btn {
 }
 
 /* ==========================================================================
-   PAGE 2: ACHIEVEMENTS GALLERY & BIDIRECTIONAL SCROLL PHOTO TRANSITION
+   PAGE 2: THAILAND STAMP CARD, STORY DRAWER & SLOW ORBITAL SCROLL TRANSITION
    ========================================================================== */
 .achievements-view {
   padding: 2.35rem 1.85rem 2.35rem;
@@ -834,7 +834,7 @@ body.light-theme .cta-next-btn {
 
 .section-header {
   max-width: 540px;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
 }
 
 .section-kicker {
@@ -860,6 +860,206 @@ body.light-theme .cta-next-btn {
   color: var(--text-secondary);
 }
 
+.thai-flag-chip {
+  display: inline-flex;
+  flex-direction: column;
+  width: 28px;
+  height: 18px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.thai-flag-chip--sm {
+  width: 22px;
+  height: 14px;
+}
+
+.thai-stripe--red {
+  flex: 1.1;
+  background: #ed1c24;
+}
+
+.thai-stripe--white {
+  flex: 1;
+  background: #ffffff;
+}
+
+.thai-stripe--blue {
+  flex: 2.2;
+  background: #241d4f;
+}
+
+.thailand-spotlight-wrap {
+  width: 100%;
+  margin-bottom: 1.45rem;
+  text-align: left;
+}
+
+.thailand-trigger-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 18px;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.12),
+    rgba(129, 140, 248, 0.09)
+  );
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.thailand-trigger-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: 0 16px 34px -12px rgba(56, 189, 248, 0.32);
+}
+
+.thai-card-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.14rem;
+  flex: 1;
+}
+
+.thai-card-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.thai-card-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-primary);
+}
+
+.thai-open-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.thailand-story-drawer {
+  margin-top: 0.85rem;
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: rgba(8, 13, 26, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  box-shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.65);
+  animation: drawerUnfold 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+body.light-theme .thailand-story-drawer {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.thailand-story-drawer[hidden] {
+  display: none;
+}
+
+.thai-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.thai-drawer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-primary);
+}
+
+.thai-close-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.thailand-story-drawer h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+  color: var(--text-primary);
+}
+
+.thai-story-copy {
+  font-size: 0.86rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  margin-bottom: 1.15rem;
+}
+
+.thai-story-copy strong {
+  color: var(--text-primary);
+}
+
+.thai-story-copy em {
+  color: var(--accent-primary);
+  font-style: italic;
+}
+
+.thai-trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.thai-trio-item {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.thai-trio-frame {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.45);
+  cursor: zoom-in;
+}
+
+.thai-trio-item figcaption {
+  padding: 0.5rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+}
+
+/* Slower, Unique Orbital Glide Scroll Transition for Photo Boxes */
 .photo-gallery-grid {
   width: 100%;
   display: grid;
@@ -867,10 +1067,9 @@ body.light-theme .cta-next-btn {
   gap: 1.05rem;
   margin-bottom: 1.75rem;
   text-align: left;
-  perspective: 1100px;
+  perspective: 1200px;
 }
 
-/* Unique Bidirectional Scroll Transition for Photo Boxes */
 .photo-card {
   --photo-parallax: 0px;
   background: var(--bg-elevated);
@@ -879,22 +1078,22 @@ body.light-theme .cta-next-btn {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  opacity: 0.12;
-  filter: blur(7px) saturate(0.7);
-  transform: translateY(38px) scale(0.92) rotateX(12deg);
-  transform-origin: center center;
+  opacity: 0.08;
+  filter: blur(10px) saturate(0.6);
+  transform: translateY(52px) scale(0.9) rotateX(16deg) rotateZ(-1.2deg);
+  transform-origin: center bottom;
   will-change: transform, opacity, filter;
-  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.72s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.28s ease,
-    box-shadow 0.28s ease;
+  transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .photo-card.is-scroll-visible {
   opacity: 1;
   filter: blur(0) saturate(1);
-  transform: translateY(0) scale(1) rotateX(0deg);
+  transform: translateY(0) scale(1) rotateX(0deg) rotateZ(0deg);
 }
 
 .photo-card.is-scroll-visible:hover {
@@ -925,11 +1124,11 @@ body.light-theme .cta-next-btn {
   background: linear-gradient(
     120deg,
     transparent 25%,
-    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0.16) 50%,
     transparent 75%
   );
   transform: translateX(-140%);
-  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .photo-card.is-scroll-visible .photo-frame::after {
@@ -942,7 +1141,7 @@ body.light-theme .cta-next-btn {
   object-fit: cover;
   display: block;
   transform: translateY(var(--photo-parallax)) scale(1.08);
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .photo-card.is-scroll-visible:hover .achievement-img {
@@ -960,7 +1159,7 @@ body.light-theme .cta-next-btn {
   padding: 1rem;
   text-align: center;
   transform: translateY(var(--photo-parallax));
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .placeholder-code {
@@ -1200,6 +1399,17 @@ body.light-theme .placeholder-code {
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
+@keyframes drawerUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @keyframes orbFloatOne {
   0% {
     transform: translate(0, 0) scale(1);
@@ -1426,7 +1636,8 @@ body.light-theme .placeholder-code {
    ========================================================================== */
 @media (max-width: 680px) {
   .photo-gallery-grid,
-  .milestones-row {
+  .milestones-row,
+  .thai-trio-grid {
     grid-template-columns: 1fr;
   }
 }
