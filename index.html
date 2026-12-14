@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=22" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=23" type="text/css" />
   </head>
   <body>
     <!-- Crisp Deep-Space, Comets & Nebula Live Background (Sharp Outside, Frosted Blur Inside Card) -->
@@ -20,6 +20,9 @@
     <div class="space-nebula space-nebula--one" aria-hidden="true"></div>
     <div class="space-nebula space-nebula--two" aria-hidden="true"></div>
     <div class="space-nebula space-nebula--three" aria-hidden="true"></div>
+
+    <!-- Subtle Feedback Toast -->
+    <div class="toast-banner" id="toast-banner" role="status" aria-live="polite" hidden></div>
 
     <main id="main">
       <div class="glass-card" id="tilt-card">
@@ -149,19 +152,19 @@
               </div>
             </div>
 
-            <!-- Theme-Synced Slow Live Effect Role Box -->
+            <!-- Subtle Opacity Role Strip -->
             <div class="roles-wrapper stagger-box" style="--delay: 2.1s">
               <div class="role-capsule">
                 <p class="role-strip">
-                  <span class="role-item" style="--r: 0">Entrepreneur</span>
+                  <span class="role-item" tabindex="0" style="--r: 0">Entrepreneur</span>
                   <span class="role-sep">||</span>
-                  <span class="role-item" style="--r: 1">Author</span>
+                  <span class="role-item" tabindex="0" style="--r: 1">Author</span>
                   <span class="role-sep">||</span>
-                  <span class="role-item" style="--r: 2">Cyber security enthusiast</span>
+                  <span class="role-item" tabindex="0" style="--r: 2">Cyber security enthusiast</span>
                   <span class="role-sep">||</span>
-                  <span class="role-item" style="--r: 3">Technophile</span>
+                  <span class="role-item" tabindex="0" style="--r: 3">Technophile</span>
                   <span class="role-sep">||</span>
-                  <span class="role-item" style="--r: 4">IT Nerd</span>
+                  <span class="role-item" tabindex="0" style="--r: 4">IT Nerd</span>
                 </p>
               </div>
             </div>
@@ -240,12 +243,22 @@
               </a>
             </div>
 
+            <!-- Utility Actions (Save Contact & Copy Link) -->
+            <div class="utility-actions stagger-box" style="--delay: 3.5s">
+              <button type="button" class="utility-btn" id="save-contact-btn">
+                Save Contact
+              </button>
+              <button type="button" class="utility-btn" id="copy-link-btn">
+                Copy Profile Link
+              </button>
+            </div>
+
             <!-- Next Page CTA -->
             <button
               type="button"
               class="cta-next-btn stagger-box"
               id="open-achievements-btn"
-              style="--delay: 3.6s"
+              style="--delay: 3.7s"
             >
               <span>Achievements &amp; Connect</span>
               <span class="cta-arrow" aria-hidden="true">&rarr;</span>
@@ -432,6 +445,6 @@
       </div>
     </div>
 
-    <script src="app.js?v=22"></script>
+    <script src="app.js?v=23"></script>
   </body>
 </html>
