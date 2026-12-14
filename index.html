@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=24" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=22" type="text/css" />
   </head>
   <body>
     <!-- Crisp Deep-Space, Comets & Nebula Live Background (Sharp Outside, Frosted Blur Inside Card) -->
@@ -20,9 +20,6 @@
     <div class="space-nebula space-nebula--one" aria-hidden="true"></div>
     <div class="space-nebula space-nebula--two" aria-hidden="true"></div>
     <div class="space-nebula space-nebula--three" aria-hidden="true"></div>
-
-    <!-- Subtle Feedback Toast -->
-    <div class="toast-banner" id="toast-banner" role="status" aria-live="polite" hidden></div>
 
     <main id="main">
       <div class="glass-card" id="tilt-card">
@@ -93,7 +90,7 @@
           <!-- ==============================================================
                PAGE 1: YOUNG ENTREPRENEUR & LEADER IDENTITY
                ============================================================== -->
-          <div class="view-panel home-view active is-sequence-running" id="home-view">
+          <div class="view-panel home-view active" id="home-view">
             <!-- Circular Profile Avatar with Slow-Animated Verified Badge -->
             <div class="profile-avatar-stage stagger-box" style="--delay: 0.08s" id="avatar-stage">
               <div class="avatar-halo" aria-hidden="true"></div>
@@ -119,13 +116,13 @@
               </span>
             </div>
 
-            <!-- "It's me, your" -> "EMIL BENZ MATHEW" Sequence -->
+            <!-- Clean "It's me, your" -> "EMIL BENZ MATHEW" Sequence -->
             <div class="identity-sequence" id="identity-sequence">
               <div class="prelude-stage" aria-live="polite">
-                <span class="prelude-phrase is-visible" id="prelude-phrase">It's me, your</span>
+                <span class="prelude-phrase" id="prelude-phrase">It's me, your</span>
               </div>
 
-              <div class="hero-heading is-revealed" id="hero-heading">
+              <div class="hero-heading" id="hero-heading">
                 <h1 aria-label="EMIL BENZ MATHEW">
                   <span class="first-name"
                     ><span class="char" style="--i: 0">E</span
@@ -152,25 +149,25 @@
               </div>
             </div>
 
-            <!-- Subtle Opacity Role Strip -->
-            <div class="roles-wrapper stagger-box" style="--delay: 0.45s">
+            <!-- Theme-Synced Slow Live Effect Role Box -->
+            <div class="roles-wrapper stagger-box" style="--delay: 2.1s">
               <div class="role-capsule">
                 <p class="role-strip">
-                  <span class="role-item" tabindex="0" style="--r: 0">Entrepreneur</span>
+                  <span class="role-item" style="--r: 0">Entrepreneur</span>
                   <span class="role-sep">||</span>
-                  <span class="role-item" tabindex="0" style="--r: 1">Author</span>
+                  <span class="role-item" style="--r: 1">Author</span>
                   <span class="role-sep">||</span>
-                  <span class="role-item" tabindex="0" style="--r: 2">Cyber security enthusiast</span>
+                  <span class="role-item" style="--r: 2">Cyber security enthusiast</span>
                   <span class="role-sep">||</span>
-                  <span class="role-item" tabindex="0" style="--r: 3">Technophile</span>
+                  <span class="role-item" style="--r: 3">Technophile</span>
                   <span class="role-sep">||</span>
-                  <span class="role-item" tabindex="0" style="--r: 4">IT Nerd</span>
+                  <span class="role-item" style="--r: 4">IT Nerd</span>
                 </p>
               </div>
             </div>
 
             <!-- Pure Young Entrepreneur & Young Leader Inspiring Statement -->
-            <p class="ambitious-bio stagger-box" style="--delay: 0.65s">
+            <p class="ambitious-bio stagger-box" style="--delay: 2.45s">
               Driven by bold ambition and purposeful leadership—building
               impactful ventures, inspiring emerging leaders, and turning
               relentless vision into lasting success.
@@ -183,7 +180,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="social-card stagger-box"
-                style="--delay: 0.85s"
+                style="--delay: 2.75s"
                 aria-label="Instagram"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -199,7 +196,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="social-card stagger-box"
-                style="--delay: 0.98s"
+                style="--delay: 2.95s"
                 aria-label="WhatsApp"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -215,7 +212,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="social-card stagger-box"
-                style="--delay: 1.11s"
+                style="--delay: 3.15s"
                 aria-label="GitHub"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -231,7 +228,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="social-card stagger-box"
-                style="--delay: 1.24s"
+                style="--delay: 3.35s"
                 aria-label="LinkedIn"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -243,22 +240,12 @@
               </a>
             </div>
 
-            <!-- Utility Actions (Save Contact & Copy Link) -->
-            <div class="utility-actions stagger-box" style="--delay: 1.38s">
-              <button type="button" class="utility-btn" id="save-contact-btn">
-                Save Contact
-              </button>
-              <button type="button" class="utility-btn" id="copy-link-btn">
-                Copy Profile Link
-              </button>
-            </div>
-
             <!-- Next Page CTA -->
             <button
               type="button"
               class="cta-next-btn stagger-box"
               id="open-achievements-btn"
-              style="--delay: 1.5s"
+              style="--delay: 3.6s"
             >
               <span>Achievements &amp; Connect</span>
               <span class="cta-arrow" aria-hidden="true">&rarr;</span>
@@ -269,7 +256,7 @@
                PAGE 2: ACHIEVEMENTS GALLERY, MILESTONES & CONNECT ME THROUGH!
                ============================================================== -->
           <div class="view-panel achievements-view" id="achievements-view" aria-hidden="true">
-            <div class="section-header ach-stagger" style="--delay: 0.1s">
+            <div class="section-header ach-stagger" style="--delay: 0.14s">
               <span class="section-kicker">TRACK RECORD &amp; RECOGNITION</span>
               <h2>Achievements</h2>
               <p class="section-subtitle">
@@ -279,7 +266,7 @@
 
             <!-- Achievement Photo Gallery -->
             <div class="photo-gallery-grid">
-              <figure class="photo-card ach-stagger" style="--delay: 0.2s" data-slot="0">
+              <figure class="photo-card ach-stagger" style="--delay: 0.28s" data-slot="0">
                 <div class="photo-frame">
                   <img
                     src="achievement-1.jpg"
@@ -303,7 +290,7 @@
                 </figcaption>
               </figure>
 
-              <figure class="photo-card ach-stagger" style="--delay: 0.32s" data-slot="1">
+              <figure class="photo-card ach-stagger" style="--delay: 0.44s" data-slot="1">
                 <div class="photo-frame">
                   <img
                     src="achievement-2.jpg"
@@ -327,7 +314,7 @@
                 </figcaption>
               </figure>
 
-              <figure class="photo-card ach-stagger" style="--delay: 0.44s" data-slot="2">
+              <figure class="photo-card ach-stagger" style="--delay: 0.6s" data-slot="2">
                 <div class="photo-frame">
                   <img
                     src="achievement-3.jpg"
@@ -354,21 +341,21 @@
 
             <!-- Young Entrepreneur & Leadership Milestones Strip -->
             <div class="milestones-row">
-              <div class="milestone-item ach-stagger" style="--delay: 0.56s">
+              <div class="milestone-item ach-stagger" style="--delay: 0.76s">
                 <span class="milestone-num">01</span>
                 <div>
                   <h4>Young Entrepreneurial Vision</h4>
                   <p>Building scalable business ventures with discipline, strategic clarity, and consistent execution.</p>
                 </div>
               </div>
-              <div class="milestone-item ach-stagger" style="--delay: 0.68s">
+              <div class="milestone-item ach-stagger" style="--delay: 0.92s">
                 <span class="milestone-num">02</span>
                 <div>
                   <h4>Youth Leadership &amp; Mentorship</h4>
                   <p>Empowering ambitious individuals through structured mentorship and daily morning strategy sessions.</p>
                 </div>
               </div>
-              <div class="milestone-item ach-stagger" style="--delay: 0.8s">
+              <div class="milestone-item ach-stagger" style="--delay: 1.08s">
                 <span class="milestone-num">03</span>
                 <div>
                   <h4>Stage Presence &amp; Influence</h4>
@@ -378,7 +365,7 @@
             </div>
 
             <!-- Connect Me Through! Section -->
-            <div class="connect-section ach-stagger" style="--delay: 0.92s">
+            <div class="connect-section ach-stagger" style="--delay: 1.24s">
               <div class="connect-divider" aria-hidden="true"></div>
               <h3>Connect Me Through!</h3>
               <div class="connect-grid">
@@ -424,7 +411,7 @@
             <button
               type="button"
               class="cta-back-btn ach-stagger"
-              style="--delay: 1.04s"
+              style="--delay: 1.38s"
               id="back-overview-btn"
             >
               <span aria-hidden="true">&larr;</span>
@@ -445,6 +432,6 @@
       </div>
     </div>
 
-    <script src="app.js?v=24"></script>
+    <script src="app.js?v=22"></script>
   </body>
 </html>
