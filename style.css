@@ -48,7 +48,7 @@ body.light-theme {
 }
 
 /* ==========================================================================
-   RESET & CRISP OUTER SPACE CANVAS (Sharp Outside, Blurred Inside Card)
+   RESET & CRISP OUTER SPACE CANVAS
    ========================================================================== */
 *,
 *::before,
@@ -124,7 +124,7 @@ body {
 }
 
 /* ==========================================================================
-   FROSTED GLASS CARD SHELL (Blurs Space & Comets Passing Behind/Inside It)
+   FROSTED GLASS CARD SHELL
    ========================================================================== */
 #main {
   position: relative;
@@ -141,7 +141,6 @@ body {
   --spec-y: 18%;
   position: relative;
   background: var(--bg-surface);
-  /* Heavy frosted glass blur so comets & stars passing inside look softly diffused */
   backdrop-filter: blur(26px) saturate(145%);
   -webkit-backdrop-filter: blur(26px) saturate(145%);
   border-radius: 26px;
@@ -827,7 +826,7 @@ body.light-theme .cta-next-btn {
 }
 
 /* ==========================================================================
-   PAGE 2: ACHIEVEMENTS GALLERY, MILESTONES & CONNECT ME THROUGH!
+   PAGE 2: ACHIEVEMENTS GALLERY & BIDIRECTIONAL SCROLL PHOTO TRANSITION
    ========================================================================== */
 .achievements-view {
   padding: 2.35rem 1.85rem 2.35rem;
@@ -865,26 +864,44 @@ body.light-theme .cta-next-btn {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.95rem;
+  gap: 1.05rem;
   margin-bottom: 1.75rem;
   text-align: left;
+  perspective: 1100px;
 }
 
+/* Unique Bidirectional Scroll Transition for Photo Boxes */
 .photo-card {
+  --photo-parallax: 0px;
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.28s ease, border-color 0.28s ease,
+  opacity: 0.12;
+  filter: blur(7px) saturate(0.7);
+  transform: translateY(38px) scale(0.92) rotateX(12deg);
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
     box-shadow 0.28s ease;
 }
 
-.photo-card:hover {
-  transform: translateY(-4px);
+.photo-card.is-scroll-visible {
+  opacity: 1;
+  filter: blur(0) saturate(1);
+  transform: translateY(0) scale(1) rotateX(0deg);
+}
+
+.photo-card.is-scroll-visible:hover {
+  transform: translateY(-6px) scale(1.015) rotateX(0deg);
   border-color: var(--border-strong);
-  box-shadow: 0 16px 32px -12px rgba(56, 189, 248, 0.25);
+  box-shadow: 0 20px 42px -12px rgba(56, 189, 248, 0.3),
+    0 0 0 1px rgba(56, 189, 248, 0.25);
 }
 
 .photo-frame {
@@ -893,11 +910,30 @@ body.light-theme .cta-next-btn {
   aspect-ratio: 4 / 3;
   background: linear-gradient(
     135deg,
-    rgba(56, 189, 248, 0.12),
-    rgba(129, 140, 248, 0.08)
+    rgba(56, 189, 248, 0.14),
+    rgba(129, 140, 248, 0.1)
   );
   overflow: hidden;
   cursor: zoom-in;
+}
+
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 75%
+  );
+  transform: translateX(-140%);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-card.is-scroll-visible .photo-frame::after {
+  transform: translateX(140%);
 }
 
 .achievement-img {
@@ -905,11 +941,12 @@ body.light-theme .cta-next-btn {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease;
+  transform: translateY(var(--photo-parallax)) scale(1.08);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.photo-card:hover .achievement-img {
-  transform: scale(1.05);
+.photo-card.is-scroll-visible:hover .achievement-img {
+  transform: translateY(var(--photo-parallax)) scale(1.13);
 }
 
 .photo-placeholder {
@@ -922,6 +959,8 @@ body.light-theme .cta-next-btn {
   gap: 0.35rem;
   padding: 1rem;
   text-align: center;
+  transform: translateY(var(--photo-parallax));
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .placeholder-code {
@@ -947,6 +986,7 @@ body.light-theme .placeholder-code {
   position: absolute;
   top: 0.65rem;
   left: 0.65rem;
+  z-index: 2;
   font-family: var(--font-mono);
   font-size: 0.62rem;
   font-weight: 600;
