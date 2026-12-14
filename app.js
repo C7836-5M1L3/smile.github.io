@@ -14,9 +14,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const profileImg = document.getElementById("profile-photo-img");
   const avatarFallback = document.getElementById("avatar-fallback");
 
-  // Thailand Stamp & Story Drawer Controls
+  // Solo Thailand View Controls
   const openThailandBtn = document.getElementById("open-thailand-story-btn");
   const closeThailandBtn = document.getElementById("close-thailand-story-btn");
+  const returnAchievementsBtn = document.getElementById("return-achievements-btn");
   const thailandDrawer = document.getElementById("thailand-story-drawer");
 
   // Navigation Controls
@@ -313,23 +314,28 @@ document.addEventListener("DOMContentLoaded", () => {
   playIdentitySequence();
 
   // ========================================================================
-  // 3. THAILAND STORY & 3-PHOTO DRAWER TOGGLE
+  // 3. SOLO THAILAND VIEW TOGGLE (Shows ONLY Thailand When Opened)
   // ========================================================================
-  function setThailandDrawerOpen(isOpen) {
-    if (!thailandDrawer || !openThailandBtn) return;
-    thailandDrawer.hidden = !isOpen;
-    openThailandBtn.setAttribute("aria-expanded", String(isOpen));
+  function setThailandSoloMode(isSolo) {
+    if (!thailandDrawer || !openThailandBtn || !achievementsView) return;
+    thailandDrawer.hidden = !isSolo;
+    achievementsView.classList.toggle("is-thailand-solo", isSolo);
+    openThailandBtn.setAttribute("aria-expanded", String(isSolo));
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   if (openThailandBtn && thailandDrawer) {
     openThailandBtn.addEventListener("click", () => {
-      const nextState = thailandDrawer.hidden;
-      setThailandDrawerOpen(nextState);
+      setThailandSoloMode(true);
     });
   }
 
   if (closeThailandBtn) {
-    closeThailandBtn.addEventListener("click", () => setThailandDrawerOpen(false));
+    closeThailandBtn.addEventListener("click", () => setThailandSoloMode(false));
+  }
+
+  if (returnAchievementsBtn) {
+    returnAchievementsBtn.addEventListener("click", () => setThailandSoloMode(false));
   }
 
   // ========================================================================
@@ -339,7 +345,14 @@ document.addEventListener("DOMContentLoaded", () => {
   let scrollFrameId = null;
 
   function updatePhotoScrollTransitions() {
-    if (!achievementsView || !achievementsView.classList.contains("active")) return;
+    if (
+      !achievementsView ||
+      !achievementsView.classList.contains("active") ||
+      achievementsView.classList.contains("is-thailand-solo")
+    ) {
+      return;
+    }
+
     const currentY = window.scrollY || 0;
     const scrollingDown = currentY >= lastScrollY;
     lastScrollY = currentY;
@@ -372,6 +385,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if ("IntersectionObserver" in window && scrollPhotoBoxes.length) {
     const observer = new IntersectionObserver(
       (entries) => {
+        if (achievementsView && achievementsView.classList.contains("is-thailand-solo")) {
+          return;
+        }
         const currentY = window.scrollY || 0;
         const scrollingDown = currentY >= lastScrollY;
         lastScrollY = currentY;
@@ -439,6 +455,7 @@ document.addEventListener("DOMContentLoaded", () => {
       triggerPortalSweep("backward");
     }
 
+    setThailandSoloMode(false);
     achievementsView.classList.remove("active", "is-ach-entering");
     achievementsView.setAttribute("aria-hidden", "true");
     scrollPhotoBoxes.forEach((box) => {
@@ -466,6 +483,7 @@ document.addEventListener("DOMContentLoaded", () => {
       triggerPortalSweep("forward");
     }
 
+    setThailandSoloMode(false);
     homeView.classList.remove("active");
     homeView.setAttribute("aria-hidden", "true");
 
@@ -536,7 +554,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeLightbox();
-      setThailandDrawerOpen(false);
+      setThailandSoloMode(false);
     }
   });
 
