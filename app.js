@@ -1,14 +1,15 @@
 document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
-  const cardContainer = document.querySelector(".main__container");
-  const heroStage = document.querySelector(".hero-stage");
+  const cardContainer = document.getElementById("tilt-card");
+  const heroStage = document.getElementById("hero-stage");
   const homeEagle = document.getElementById("home-eagle");
-  const homeView = document.querySelector(".home-view");
-  const aboutView = document.querySelector(".about");
-  const openAboutBtn = document.querySelector(".button:not(.remove)");
-  const closeAboutBtn = document.querySelector(".button.remove");
-  const themeToggleBtn = document.querySelector(".theme-toggle");
+  const homeView = document.getElementById("home-view");
+  const connectView = document.getElementById("connect-view");
+  const openConnectBtn = document.getElementById("open-connect-btn");
+  const closeConnectBtn = document.getElementById("close-connect-btn");
+  const themeToggleBtn = document.getElementById("theme-toggle");
   const replayIntroBtn = document.getElementById("replay-intro-btn");
+  const neonRoles = document.querySelectorAll(".neon-role");
 
   // Page 2 Live Multi-Action Eagle Elements
   const skyArena = document.getElementById("eagle-sky-arena");
@@ -16,7 +17,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const liveEagleFlip = document.getElementById("live-eagle-flip");
   const targetReticle = document.getElementById("target-reticle");
   const impactWave = document.getElementById("arena-impact-wave");
-  const actionPills = document.querySelectorAll(".action-pill[data-eagle-action]");
+  const actionPills = document.querySelectorAll(
+    ".action-pill[data-eagle-action]"
+  );
 
   // Pointer & 3D Tilt State
   const pointer = {
@@ -37,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let homeEagleReady = false;
   let introTimer = null;
-  let windBoost = 1;
+  let warpSpeed = 1;
 
   // Live Multi-Action Eagle State Machine (Page 2)
   const liveEagle = {
@@ -46,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
     direction: 1,
     action: "patrol",
     nextActionAt: 0,
-    speed: 2.3,
+    speed: 2.35,
   };
 
   const eagleTrackers = Array.from(
@@ -62,11 +65,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }));
 
   // ========================================================================
-  // 1. LIVE HIGH-ALTITUDE WIND & CONSTELLATION CANVAS BACKGROUND
+  // 1. MULTI-LAYER CANVAS: RADIAL WIND STREAKS + CONSTELLATION + RIPPLES
   // ========================================================================
   const canvas = document.getElementById("live-bg");
   const ctx = canvas ? canvas.getContext("2d") : null;
   let particles = [];
+  let warpStreaks = [];
+  let clickRipples = [];
 
   function resizeCanvas() {
     if (!canvas) return;
@@ -76,14 +81,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function initParticles() {
     if (!canvas) return;
-    const count = Math.min(72, Math.floor((canvas.width * canvas.height) / 16500));
+    const count = Math.min(
+      72,
+      Math.floor((canvas.width * canvas.height) / 16500)
+    );
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      vx: Math.random() * 0.55 + 0.15,
-      vy: (Math.random() - 0.5) * 0.3,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45 - 0.08,
       radius: Math.random() * 1.9 + 0.7,
       alpha: Math.random() * 0.55 + 0.25,
+    }));
+
+    warpStreaks = Array.from({ length: 28 }, () => ({
+      angle: Math.random() * Math.PI * 2,
+      dist: Math.random() * 240 + 40,
+      speed: Math.random() * 9 + 7,
+      len: Math.random() * 36 + 18,
     }));
   }
 
@@ -96,20 +111,59 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  function spawnClickRipple(x, y) {
+    clickRipples.push({ x, y, radius: 8, alpha: 0.75 });
+  }
+
+  window.addEventListener(
+    "pointerdown",
+    (e) => {
+      spawnClickRipple(e.clientX, e.clientY);
+    },
+    { passive: true }
+  );
+
   function renderLiveBackground() {
     if (!canvas || !ctx) return;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const isLight = body.classList.contains("light-theme");
-    const dotColor = isLight ? "2, 132, 199" : "255, 255, 255";
-    const lineColor = isLight ? "14, 165, 233" : "186, 230, 253";
+    const dotColor = isLight ? "5, 150, 105" : "255, 255, 255";
+    const lineColor = isLight ? "16, 185, 129" : "110, 231, 183";
 
-    windBoost += (1 - windBoost) * 0.04;
+    warpSpeed += (1 - warpSpeed) * 0.045;
 
+    // Radial wind-tunnel streaks during close-up eagle dive
+    if (warpSpeed > 1.25) {
+      const cx = canvas.width * 0.5;
+      const cy = canvas.height * 0.42;
+      const streakAlpha = Math.min(0.45, (warpSpeed - 1.25) * 0.11);
+
+      for (let i = 0; i < warpStreaks.length; i++) {
+        const s = warpStreaks[i];
+        s.dist += s.speed * (warpSpeed * 0.65);
+        if (s.dist > Math.max(canvas.width, canvas.height) * 0.75) {
+          s.dist = Math.random() * 60 + 20;
+        }
+        const x1 = cx + Math.cos(s.angle) * s.dist;
+        const y1 = cy + Math.sin(s.angle) * s.dist;
+        const x2 = cx + Math.cos(s.angle) * (s.dist + s.len * warpSpeed * 0.4);
+        const y2 = cy + Math.sin(s.angle) * (s.dist + s.len * warpSpeed * 0.4);
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.strokeStyle = `rgba(${lineColor}, ${streakAlpha.toFixed(3)})`;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+    }
+
+    // Floating Constellation Particles
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
-      p.x += p.vx * windBoost;
-      p.y += p.vy;
+      p.x += p.vx * warpSpeed;
+      p.y += p.vy * warpSpeed;
 
       if (p.x > canvas.width) p.x = 0;
       if (p.x < 0) p.x = canvas.width;
@@ -145,17 +199,41 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
     }
+
+    // Click/Tap Shockwave Ripples
+    for (let i = clickRipples.length - 1; i >= 0; i--) {
+      const r = clickRipples[i];
+      r.radius += 4.2;
+      r.alpha *= 0.93;
+      if (r.alpha < 0.02) {
+        clickRipples.splice(i, 1);
+        continue;
+      }
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(${lineColor}, ${r.alpha.toFixed(3)})`;
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+    }
   }
 
   // ========================================================================
-  // 2. PAGE 1: AGGRESSIVE EAGLE SWOOP + "EMIL BENZ MATHEW" TRANSITION
+  // 2. PAGE 1: CLOSE-UP SCREEN EAGLE DIVE + EDITORIAL NAME TRANSITION
   // ========================================================================
-  function playAggressiveEagleIntro() {
+  function triggerHomeEagleFlare() {
+    if (!homeEagle) return;
+    homeEagle.classList.remove("is-flaring");
+    void homeEagle.offsetWidth;
+    homeEagle.classList.add("is-flaring");
+    warpSpeed = 3.1;
+  }
+
+  function playCloseUpEagleIntro() {
     if (!heroStage || !homeView) return;
 
     homeEagleReady = false;
     clearTimeout(introTimer);
-    windBoost = 5.5;
+    warpSpeed = 5.4;
 
     if (homeEagle) {
       homeEagle.classList.remove("is-perched");
@@ -163,12 +241,18 @@ document.addEventListener("DOMContentLoaded", () => {
       if (svg) svg.dataset.facing = "1";
     }
 
-    heroStage.classList.remove("is-striking");
+    if (cardContainer) {
+      cardContainer.classList.remove("has-flash");
+      void cardContainer.offsetWidth;
+      cardContainer.classList.add("has-flash");
+    }
+
+    heroStage.classList.remove("is-closeup-striking");
     homeView.classList.remove("is-animating");
 
     void heroStage.offsetWidth;
 
-    heroStage.classList.add("is-striking");
+    heroStage.classList.add("is-closeup-striking");
     homeView.classList.add("is-animating");
 
     introTimer = setTimeout(() => {
@@ -178,26 +262,28 @@ document.addEventListener("DOMContentLoaded", () => {
         const svg = homeEagle.querySelector(".eagle-svg");
         if (svg) svg.dataset.facing = "-1";
       }
-    }, 1060);
+    }, 1150);
   }
 
-  playAggressiveEagleIntro();
+  playCloseUpEagleIntro();
 
   if (homeEagle) {
-    homeEagle.addEventListener("click", () => {
-      homeEagle.classList.remove("is-flaring");
-      void homeEagle.offsetWidth;
-      homeEagle.classList.add("is-flaring");
-      windBoost = 3.2;
-    });
+    homeEagle.addEventListener("click", triggerHomeEagleFlare);
   }
+
+  // Subtle wing flare when hovering over any of your roles
+  neonRoles.forEach((role) => {
+    role.addEventListener("mouseenter", () => {
+      if (homeEagleReady) triggerHomeEagleFlare();
+    });
+  });
 
   if (replayIntroBtn) {
     replayIntroBtn.addEventListener("click", () => {
       if (!homeView.classList.contains("active")) {
         showHomeView(true);
       } else {
-        playAggressiveEagleIntro();
+        playCloseUpEagleIntro();
       }
     });
   }
@@ -211,7 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
     skyArena.classList.remove("is-impact");
     void impactWave.offsetWidth;
     skyArena.classList.add("is-impact");
-    windBoost = 4.2;
+    warpSpeed = 3.8;
   }
 
   function triggerLiveEagleAction(actionType) {
@@ -252,7 +338,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (actionType === "flare") {
       liveEagleActor.classList.add("is-flaring");
       liveEagle.nextActionAt = performance.now() + 900;
-      windBoost = 3.5;
+      warpSpeed = 3.2;
     } else if (actionType === "slash") {
       const lungeDelta = liveEagle.direction * 38;
       liveEagle.x = Math.max(10, Math.min(maxX, liveEagle.x + lungeDelta));
@@ -284,7 +370,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function stepAboutLiveEagle(now) {
-    if (!aboutView.classList.contains("active") || !skyArena || !liveEagleActor) {
+    if (
+      !connectView.classList.contains("active") ||
+      !skyArena ||
+      !liveEagleActor
+    ) {
       return;
     }
 
@@ -356,12 +446,12 @@ document.addEventListener("DOMContentLoaded", () => {
   // ========================================================================
   // 4. VIEW SWITCHING (Page 1 <-> Page 2)
   // ========================================================================
-  function showAboutView() {
+  function showConnectView() {
     homeView.classList.remove("active");
     homeView.setAttribute("aria-hidden", "true");
 
-    aboutView.classList.add("active");
-    aboutView.setAttribute("aria-hidden", "false");
+    connectView.classList.add("active");
+    connectView.setAttribute("aria-hidden", "false");
 
     if (skyArena && liveEagleActor) {
       const arenaW = skyArena.clientWidth || 340;
@@ -374,24 +464,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function showHomeView(replay = false) {
-    aboutView.classList.remove("active");
-    aboutView.setAttribute("aria-hidden", "true");
+    connectView.classList.remove("active");
+    connectView.setAttribute("aria-hidden", "true");
     if (skyArena) skyArena.classList.remove("has-target");
 
     homeView.classList.add("active");
     homeView.setAttribute("aria-hidden", "false");
 
     if (replay) {
-      playAggressiveEagleIntro();
+      playCloseUpEagleIntro();
     }
   }
 
-  if (openAboutBtn) {
-    openAboutBtn.addEventListener("click", showAboutView);
+  if (openConnectBtn) {
+    openConnectBtn.addEventListener("click", showConnectView);
   }
 
-  if (closeAboutBtn) {
-    closeAboutBtn.addEventListener("click", () => showHomeView(true));
+  if (closeConnectBtn) {
+    closeConnectBtn.addEventListener("click", () => showHomeView(true));
   }
 
   // ========================================================================
@@ -413,7 +503,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cardTilt.glareY = relY * 100;
     }
 
-    if (aboutView.classList.contains("active") && skyArena) {
+    if (connectView.classList.contains("active") && skyArena) {
       const rect = skyArena.getBoundingClientRect();
       const inside =
         clientX >= rect.left - 30 &&
@@ -458,10 +548,22 @@ document.addEventListener("DOMContentLoaded", () => {
     if (cardContainer) {
       cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
       cardTilt.currentY += (cardTilt.targetY - cardTilt.currentY) * 0.08;
-      cardContainer.style.setProperty("--tilt-x", `${cardTilt.currentX.toFixed(2)}deg`);
-      cardContainer.style.setProperty("--tilt-y", `${cardTilt.currentY.toFixed(2)}deg`);
-      cardContainer.style.setProperty("--glare-x", `${cardTilt.glareX.toFixed(1)}%`);
-      cardContainer.style.setProperty("--glare-y", `${cardTilt.glareY.toFixed(1)}%`);
+      cardContainer.style.setProperty(
+        "--tilt-x",
+        `${cardTilt.currentX.toFixed(2)}deg`
+      );
+      cardContainer.style.setProperty(
+        "--tilt-y",
+        `${cardTilt.currentY.toFixed(2)}deg`
+      );
+      cardContainer.style.setProperty(
+        "--glare-x",
+        `${cardTilt.glareX.toFixed(1)}%`
+      );
+      cardContainer.style.setProperty(
+        "--glare-y",
+        `${cardTilt.glareY.toFixed(1)}%`
+      );
     }
 
     stepAboutLiveEagle(now);
@@ -471,7 +573,7 @@ document.addEventListener("DOMContentLoaded", () => {
         (tracker.id === "home" &&
           homeView.classList.contains("active") &&
           homeEagleReady) ||
-        (tracker.id === "about" && aboutView.classList.contains("active"));
+        (tracker.id === "about" && connectView.classList.contains("active"));
 
       let targetHeadX = 0;
       let targetHeadY = 0;
@@ -486,7 +588,7 @@ document.addEventListener("DOMContentLoaded", () => {
           facing === 1
             ? rect.left + rect.width * 0.68
             : rect.left + rect.width * 0.32;
-        const anchorY = rTop(rect) + rect.height * 0.4;
+        const anchorY = rect.top + rect.height * 0.4;
 
         const dx = pointer.x - anchorX;
         const dy = pointer.y - anchorY;
@@ -513,16 +615,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       tracker.svg.style.setProperty("--head-x", `${tracker.headX.toFixed(2)}px`);
       tracker.svg.style.setProperty("--head-y", `${tracker.headY.toFixed(2)}px`);
-      tracker.svg.style.setProperty("--head-rot", `${tracker.headRot.toFixed(2)}deg`);
+      tracker.svg.style.setProperty(
+        "--head-rot",
+        `${tracker.headRot.toFixed(2)}deg`
+      );
       tracker.svg.style.setProperty("--eye-x", `${tracker.eyeX.toFixed(2)}px`);
       tracker.svg.style.setProperty("--eye-y", `${tracker.eyeY.toFixed(2)}px`);
     });
 
     requestAnimationFrame(animateLoop);
-  }
-
-  function rTop(rect) {
-    return rect.top;
   }
 
   requestAnimationFrame(animateLoop);
