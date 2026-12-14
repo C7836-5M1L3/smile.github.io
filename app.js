@@ -49,14 +49,15 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // ========================================================================
-  // 1. SYNCED MULTI-LAYER LIVE CANVAS (Aurora Waves + Constellation + Bokeh)
+  // 1. COSMIC SPACE, COMETS, SHOOTING STARS & CONSTELLATION CANVAS
+  //    (Sharp & Crisp Outside Card, Soft Frosted Blur Behind Card)
   // ========================================================================
   const canvas = document.getElementById("live-bg");
   const ctx = canvas ? canvas.getContext("2d") : null;
-  let particles = [];
-  let bokehOrbs = [];
+  let deepStars = [];
+  let constellationNodes = [];
+  let comets = [];
   let tapRipples = [];
-  let wavePhase = 0;
 
   function resizeCanvas() {
     if (!canvas) return;
@@ -64,118 +65,111 @@ document.addEventListener("DOMContentLoaded", () => {
     canvas.height = window.innerHeight;
   }
 
-  function initLiveScene() {
+  function createComet(randomStart = false) {
+    const w = canvas ? canvas.width : window.innerWidth;
+    const h = canvas ? canvas.height : window.innerHeight;
+    const angle = (Math.PI / 180) * (24 + Math.random() * 14);
+    const speed = 4.2 + Math.random() * 4.5;
+    return {
+      x: randomStart ? Math.random() * w : -120 - Math.random() * 240,
+      y: randomStart ? Math.random() * h * 0.85 : Math.random() * h * 0.65 - 80,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      tailLen: 95 + Math.random() * 115,
+      size: 1.8 + Math.random() * 1.4,
+      alpha: 0.72 + Math.random() * 0.28,
+      isIndigo: Math.random() > 0.65,
+    };
+  }
+
+  function initCosmicScene() {
     if (!canvas) return;
-    const count = Math.min(
-      64,
-      Math.floor((canvas.width * canvas.height) / 17500)
-    );
-    particles = Array.from({ length: count }, () => ({
+    const area = canvas.width * canvas.height;
+
+    // 1. Twinkling Deep-Space Starfield
+    const starCount = Math.min(115, Math.floor(area / 10500));
+    deepStars = Array.from({ length: starCount }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.38,
-      vy: (Math.random() - 0.5) * 0.38 - 0.08,
-      radius: Math.random() * 1.8 + 0.6,
-      alpha: Math.random() * 0.48 + 0.2,
+      radius: Math.random() * 1.45 + 0.35,
+      baseAlpha: Math.random() * 0.65 + 0.2,
+      twinkleSpeed: 0.015 + Math.random() * 0.03,
+      twinklePhase: Math.random() * Math.PI * 2,
+      driftX: (Math.random() - 0.5) * 0.08,
+      driftY: -0.05 - Math.random() * 0.08,
     }));
 
-    bokehOrbs = Array.from({ length: 16 }, () => ({
+    // 2. Interactive Cosmic Constellation Nodes
+    const nodeCount = Math.min(46, Math.floor(area / 24000));
+    constellationNodes = Array.from({ length: nodeCount }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.2,
-      vy: -Math.random() * 0.28 - 0.08,
-      radius: Math.random() * 14 + 6,
-      alpha: Math.random() * 0.07 + 0.025,
-      isIndigo: Math.random() > 0.5,
+      vx: (Math.random() - 0.5) * 0.34,
+      vy: (Math.random() - 0.5) * 0.34 - 0.06,
+      radius: Math.random() * 1.7 + 0.7,
+      alpha: Math.random() * 0.45 + 0.22,
     }));
+
+    // 3. Streaking Comets & Shooting Stars
+    comets = Array.from({ length: 6 }, (_, idx) => createComet(idx < 3));
   }
 
   if (canvas && ctx) {
     resizeCanvas();
-    initLiveScene();
+    initCosmicScene();
     window.addEventListener("resize", () => {
       resizeCanvas();
-      initLiveScene();
+      initCosmicScene();
     });
   }
 
   window.addEventListener(
     "pointerdown",
     (e) => {
-      tapRipples.push({ x: e.clientX, y: e.clientY, radius: 6, alpha: 0.65 });
+      tapRipples.push({ x: e.clientX, y: e.clientY, radius: 6, alpha: 0.72 });
+      // Spawn an extra comet burst on tap/click
+      const c = createComet(false);
+      c.y = Math.max(-40, e.clientY - 160);
+      comets.push(c);
+      if (comets.length > 9) comets.shift();
     },
     { passive: true }
   );
 
-  function drawAuroraRibbon(isLight) {
-    if (!canvas || !ctx) return;
-    wavePhase += 0.008 * warpBoost;
-
-    const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-    if (isLight) {
-      grad.addColorStop(0, "rgba(37, 99, 235, 0.05)");
-      grad.addColorStop(0.5, "rgba(79, 70, 229, 0.06)");
-      grad.addColorStop(1, "rgba(14, 165, 233, 0.04)");
-    } else {
-      grad.addColorStop(0, "rgba(56, 189, 248, 0.08)");
-      grad.addColorStop(0.5, "rgba(129, 140, 248, 0.09)");
-      grad.addColorStop(1, "rgba(56, 189, 248, 0.05)");
-    }
-
-    ctx.beginPath();
-    const baseY = canvas.height * 0.52;
-    ctx.moveTo(0, canvas.height);
-    for (let x = 0; x <= canvas.width; x += 28) {
-      const y =
-        baseY +
-        Math.sin(x * 0.0035 + wavePhase) * 48 +
-        Math.cos(x * 0.002 - wavePhase * 0.7) * 32;
-      ctx.lineTo(x, y);
-    }
-    ctx.lineTo(canvas.width, canvas.height);
-    ctx.closePath();
-    ctx.fillStyle = grad;
-    ctx.fill();
-  }
-
-  function renderBackground() {
+  function renderCosmicBackground() {
     if (!canvas || !ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const isLight = body.classList.contains("light-theme");
-    const dotRgb = isLight ? "37, 99, 235" : "186, 230, 253";
-    const lineRgb = isLight ? "59, 130, 246" : "56, 189, 248";
+    const starRgb = isLight ? "37, 99, 235" : "255, 255, 255";
+    const sapphireRgb = isLight ? "37, 99, 235" : "56, 189, 248";
     const indigoRgb = isLight ? "79, 70, 229" : "129, 140, 248";
 
     warpBoost += (1 - warpBoost) * 0.045;
 
-    // 1. Flowing Aurora Wave
-    drawAuroraRibbon(isLight);
+    // 1. Render Twinkling Deep-Space Stars
+    for (let i = 0; i < deepStars.length; i++) {
+      const s = deepStars[i];
+      s.x += s.driftX * warpBoost;
+      s.y += s.driftY * warpBoost;
+      s.twinklePhase += s.twinkleSpeed;
 
-    // 2. Soft Luminous Bokeh Orbs
-    for (let i = 0; i < bokehOrbs.length; i++) {
-      const b = bokehOrbs[i];
-      b.x += b.vx * warpBoost;
-      b.y += b.vy * warpBoost;
+      if (s.y < 0) s.y = canvas.height;
+      if (s.x < 0) s.x = canvas.width;
+      if (s.x > canvas.width) s.x = 0;
 
-      if (b.y < -30) b.y = canvas.height + 30;
-      if (b.x < -30) b.x = canvas.width + 30;
-      if (b.x > canvas.width + 30) b.x = -30;
-
-      const rgb = b.isIndigo ? indigoRgb : lineRgb;
-      const radial = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.radius);
-      radial.addColorStop(0, `rgba(${rgb}, ${b.alpha})`);
-      radial.addColorStop(1, `rgba(${rgb}, 0)`);
+      const twinkle = 0.55 + 0.45 * Math.sin(s.twinklePhase);
+      const alpha = s.baseAlpha * twinkle;
 
       ctx.beginPath();
-      ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
-      ctx.fillStyle = radial;
+      ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${starRgb}, ${alpha.toFixed(3)})`;
       ctx.fill();
     }
 
-    // 3. Interactive Constellation Network
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
+    // 2. Render Subtle Cosmic Constellation Network
+    for (let i = 0; i < constellationNodes.length; i++) {
+      const p = constellationNodes[i];
       p.x += p.vx * warpBoost;
       p.y += p.vy * warpBoost;
 
@@ -196,28 +190,78 @@ document.addEventListener("DOMContentLoaded", () => {
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${dotRgb}, ${p.alpha})`;
+      ctx.fillStyle = `rgba(${sapphireRgb}, ${p.alpha})`;
       ctx.fill();
 
-      for (let j = i + 1; j < particles.length; j++) {
-        const p2 = particles[j];
+      for (let j = i + 1; j < constellationNodes.length; j++) {
+        const p2 = constellationNodes[j];
         const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-        if (dist < 118) {
-          const alpha = (1 - dist / 118) * 0.15;
+        if (dist < 120) {
+          const alpha = (1 - dist / 120) * 0.14;
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(${lineRgb}, ${alpha.toFixed(3)})`;
+          ctx.strokeStyle = `rgba(${sapphireRgb}, ${alpha.toFixed(3)})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
         }
       }
     }
 
-    // 4. Touch / Click Ripples
+    // 3. Render Luminous Comets & Shooting Stars (Crisp Outside, Frosted Blur Behind Card)
+    for (let i = 0; i < comets.length; i++) {
+      const c = comets[i];
+      c.x += c.vx * warpBoost;
+      c.y += c.vy * warpBoost;
+
+      const speedMag = Math.hypot(c.vx, c.vy) || 1;
+      const dirX = c.vx / speedMag;
+      const dirY = c.vy / speedMag;
+      const tailX = c.x - dirX * c.tailLen * (0.85 + warpBoost * 0.22);
+      const tailY = c.y - dirY * c.tailLen * (0.85 + warpBoost * 0.22);
+
+      const coreRgb = c.isIndigo ? indigoRgb : sapphireRgb;
+      const tailGrad = ctx.createLinearGradient(c.x, c.y, tailX, tailY);
+      tailGrad.addColorStop(0, `rgba(${starRgb}, ${c.alpha})`);
+      tailGrad.addColorStop(0.28, `rgba(${coreRgb}, ${(c.alpha * 0.72).toFixed(3)})`);
+      tailGrad.addColorStop(1, `rgba(${coreRgb}, 0)`);
+
+      ctx.beginPath();
+      ctx.moveTo(c.x, c.y);
+      ctx.lineTo(tailX, tailY);
+      ctx.strokeStyle = tailGrad;
+      ctx.lineWidth = c.size * 1.35;
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      // Glowing Comet Head Halo
+      const headHalo = ctx.createRadialGradient(
+        c.x,
+        c.y,
+        0,
+        c.x,
+        c.y,
+        c.size * 5.2
+      );
+      headHalo.addColorStop(0, `rgba(${starRgb}, ${c.alpha})`);
+      headHalo.addColorStop(0.45, `rgba(${coreRgb}, ${(c.alpha * 0.45).toFixed(3)})`);
+      headHalo.addColorStop(1, `rgba(${coreRgb}, 0)`);
+
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, c.size * 5.2, 0, Math.PI * 2);
+      ctx.fillStyle = headHalo;
+      ctx.fill();
+
+      // Respawn comet once it exits screen
+      if (c.x - c.tailLen > canvas.width || c.y - c.tailLen > canvas.height) {
+        comets[i] = createComet(false);
+      }
+    }
+
+    // 4. Touch / Click Cosmic Ripples
     for (let i = tapRipples.length - 1; i >= 0; i--) {
       const r = tapRipples[i];
-      r.radius += 3.8;
+      r.radius += 4;
       r.alpha *= 0.93;
       if (r.alpha < 0.02) {
         tapRipples.splice(i, 1);
@@ -225,8 +269,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       ctx.beginPath();
       ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(${lineRgb}, ${r.alpha.toFixed(3)})`;
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = `rgba(${sapphireRgb}, ${r.alpha.toFixed(3)})`;
+      ctx.lineWidth = 1.25;
       ctx.stroke();
     }
   }
@@ -288,7 +332,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 4. UNIQUE 3D DIMENSIONAL PORTAL & LIGHT-SWEEP PAGE SWITCHING
   // ========================================================================
   function triggerPortalSweep(direction) {
-    warpBoost = 4.2;
+    warpBoost = 4.4;
     if (!portalSweep) return;
     portalSweep.classList.remove("is-sweeping-forward", "is-sweeping-backward");
     void portalSweep.offsetWidth;
@@ -437,7 +481,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   function animateLoop() {
-    renderBackground();
+    renderCosmicBackground();
 
     if (cardContainer) {
       cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
