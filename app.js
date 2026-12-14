@@ -14,6 +14,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const profileImg = document.getElementById("profile-photo-img");
   const avatarFallback = document.getElementById("avatar-fallback");
 
+  // Thailand Stamp & Story Drawer Controls
+  const openThailandBtn = document.getElementById("open-thailand-story-btn");
+  const closeThailandBtn = document.getElementById("close-thailand-story-btn");
+  const thailandDrawer = document.getElementById("thailand-story-drawer");
+
   // Navigation Controls
   const tabOverview = document.getElementById("tab-overview");
   const tabAchievements = document.getElementById("tab-achievements");
@@ -50,7 +55,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ========================================================================
   // 1. COSMIC SPACE, COMETS, SHOOTING STARS & CONSTELLATION CANVAS
-  //    (Sharp & Crisp Outside Card, Soft Frosted Blur Behind Card)
   // ========================================================================
   const canvas = document.getElementById("live-bg");
   const ctx = canvas ? canvas.getContext("2d") : null;
@@ -308,32 +312,62 @@ document.addEventListener("DOMContentLoaded", () => {
   playIdentitySequence();
 
   // ========================================================================
-  // 3. BIDIRECTIONAL SCROLL TRANSITION FOR PHOTO BOXES (DOWN & UP)
+  // 3. THAILAND STORY & 3-PHOTO DRAWER TOGGLE
+  // ========================================================================
+  function setThailandDrawerOpen(isOpen) {
+    if (!thailandDrawer || !openThailandBtn) return;
+    thailandDrawer.hidden = !isOpen;
+    openThailandBtn.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  if (openThailandBtn && thailandDrawer) {
+    openThailandBtn.addEventListener("click", () => {
+      const nextState = thailandDrawer.hidden;
+      setThailandDrawerOpen(nextState);
+    });
+  }
+
+  if (closeThailandBtn) {
+    closeThailandBtn.addEventListener("click", () => setThailandDrawerOpen(false));
+  }
+
+  // ========================================================================
+  // 4. SLOWER BIDIRECTIONAL ORBITAL SCROLL TRANSITION FOR PHOTO BOXES
   // ========================================================================
   const scrollPhotoBoxes = Array.from(document.querySelectorAll(".scroll-photo-box"));
   let photoObserver = null;
+  let scrollFrameId = null;
 
   function updatePhotoScrollTransitions() {
     if (!achievementsView || !achievementsView.classList.contains("active")) return;
     const vh = window.innerHeight || document.documentElement.clientHeight;
 
-    scrollPhotoBoxes.forEach((box) => {
+    scrollPhotoBoxes.forEach((box, idx) => {
       const rect = box.getBoundingClientRect();
-      const isInView = rect.top < vh * 0.92 && rect.bottom > vh * 0.08;
+      const isInView = rect.top < vh * 0.88 && rect.bottom > vh * 0.12;
 
       if (isInView) {
+        box.style.transitionDelay = `${idx * 0.11}s`;
         box.classList.add("is-scroll-visible");
       } else {
+        box.style.transitionDelay = "0s";
         box.classList.remove("is-scroll-visible");
       }
 
-      // Subtle inner-photo parallax based on position in viewport
       const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
       const clampedOffset = Math.max(-1, Math.min(1, centerOffset));
       box.style.setProperty(
         "--photo-parallax",
-        `${(-clampedOffset * 8).toFixed(1)}px`
+        `${(-clampedOffset * 7).toFixed(1)}px`
       );
+    });
+  }
+
+  function scheduleScrollUpdate() {
+    if (scrollFrameId) return;
+    scrollFrameId = requestAnimationFrame(() => {
+      scrollFrameId = null;
+      updatePhotoScrollTransitions();
     });
   }
 
@@ -341,28 +375,31 @@ document.addEventListener("DOMContentLoaded", () => {
     photoObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          const idx = scrollPhotoBoxes.indexOf(entry.target);
           if (entry.isIntersecting) {
+            entry.target.style.transitionDelay = `${Math.max(0, idx) * 0.12}s`;
             entry.target.classList.add("is-scroll-visible");
           } else {
+            entry.target.style.transitionDelay = "0s";
             entry.target.classList.remove("is-scroll-visible");
           }
         });
       },
       {
         root: null,
-        threshold: 0.14,
-        rootMargin: "-4% 0px -4% 0px",
+        threshold: 0.22,
+        rootMargin: "-6% 0px -6% 0px",
       }
     );
 
     scrollPhotoBoxes.forEach((box) => photoObserver.observe(box));
   }
 
-  window.addEventListener("scroll", updatePhotoScrollTransitions, { passive: true });
-  window.addEventListener("resize", updatePhotoScrollTransitions, { passive: true });
+  window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+  window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
 
   // ========================================================================
-  // 4. PROFILE PHOTO LOCAL PREVIEW (profile.jpg)
+  // 5. PROFILE PHOTO LOCAL PREVIEW (profile.jpg)
   // ========================================================================
   if (profileInput && profileImg) {
     profileInput.addEventListener("change", (e) => {
@@ -379,7 +416,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 5. UNIQUE 3D DIMENSIONAL PORTAL & LIGHT-SWEEP PAGE SWITCHING
+  // 6. UNIQUE 3D DIMENSIONAL PORTAL & LIGHT-SWEEP PAGE SWITCHING
   // ========================================================================
   function triggerPortalSweep(direction) {
     warpBoost = 4.4;
@@ -398,7 +435,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     achievementsView.classList.remove("active", "is-ach-entering");
     achievementsView.setAttribute("aria-hidden", "true");
-    scrollPhotoBoxes.forEach((box) => box.classList.remove("is-scroll-visible"));
+    scrollPhotoBoxes.forEach((box) => {
+      box.style.transitionDelay = "0s";
+      box.classList.remove("is-scroll-visible");
+    });
 
     homeView.classList.add("active");
     homeView.setAttribute("aria-hidden", "false");
@@ -436,7 +476,7 @@ document.addEventListener("DOMContentLoaded", () => {
       tabOverview.setAttribute("aria-selected", "false");
     }
 
-    setTimeout(updatePhotoScrollTransitions, 120);
+    setTimeout(updatePhotoScrollTransitions, 160);
   }
 
   if (tabOverview) tabOverview.addEventListener("click", () => showOverview(true));
@@ -446,14 +486,14 @@ document.addEventListener("DOMContentLoaded", () => {
   if (backOverviewBtn) backOverviewBtn.addEventListener("click", () => showOverview(false));
 
   // ========================================================================
-  // 6. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX
+  // 7. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX
   // ========================================================================
-  document.querySelectorAll(".photo-card").forEach((card) => {
+  document.querySelectorAll(".photo-card, .thai-trio-item").forEach((card) => {
     const fileInput = card.querySelector(".photo-file-input");
     const imgEl = card.querySelector(".achievement-img");
     const placeholderEl = card.querySelector(".photo-placeholder");
-    const frameEl = card.querySelector(".photo-frame");
-    const titleEl = card.querySelector("h3");
+    const frameEl = card.querySelector(".photo-frame, .thai-trio-frame");
+    const titleEl = card.querySelector("h3, figcaption");
 
     if (fileInput && imgEl) {
       fileInput.addEventListener("change", (e) => {
@@ -488,11 +528,14 @@ document.addEventListener("DOMContentLoaded", () => {
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
   if (lightboxX) lightboxX.addEventListener("click", closeLightbox);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLightbox();
+    if (e.key === "Escape") {
+      closeLightbox();
+      setThailandDrawerOpen(false);
+    }
   });
 
   // ========================================================================
-  // 7. POINTER / TOUCH PARALLAX & ANIMATION LOOP
+  // 8. POINTER / TOUCH PARALLAX & ANIMATION LOOP
   // ========================================================================
   function handlePointer(clientX, clientY) {
     pointer.x = clientX;
@@ -563,7 +606,7 @@ document.addEventListener("DOMContentLoaded", () => {
   requestAnimationFrame(animateLoop);
 
   // ========================================================================
-  // 8. DARK / LIGHT THEME PERSISTENCE
+  // 9. DARK / LIGHT THEME PERSISTENCE
   // ========================================================================
   const savedTheme = localStorage.getItem("ebm-theme");
   if (savedTheme === "light") {
