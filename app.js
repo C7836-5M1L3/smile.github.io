@@ -4,6 +4,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const homeView = document.getElementById("home-view");
   const achievementsView = document.getElementById("achievements-view");
 
+  // Intro Sequence Elements ("It's me..." -> "Your Emil..." -> "EMIL BENZ MATHEW")
+  const preludePhrase = document.getElementById("prelude-phrase");
+  const heroHeading = document.getElementById("hero-heading");
+
+  // Profile Avatar Upload Preview
+  const profileInput = document.getElementById("profile-file-input");
+  const profileImg = document.getElementById("profile-photo-img");
+  const avatarFallback = document.getElementById("avatar-fallback");
+
+  // Navigation Controls
   const tabOverview = document.getElementById("tab-overview");
   const tabAchievements = document.getElementById("tab-achievements");
   const openAchievementsBtn = document.getElementById("open-achievements-btn");
@@ -11,12 +21,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const brandHomeBtn = document.getElementById("brand-home-btn");
   const themeToggleBtn = document.getElementById("theme-toggle");
 
-  // Lightbox & Local Achievement Photo Preview
+  // Lightbox Modal
   const lightbox = document.getElementById("photo-lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
   const lightboxClose = document.getElementById("lightbox-close");
   const lightboxX = document.getElementById("lightbox-x");
+
+  let sequenceTimers = [];
 
   // Pointer & 3D Tilt State
   const pointer = {
@@ -31,15 +43,16 @@ document.addEventListener("DOMContentLoaded", () => {
     targetX: 0,
     targetY: 0,
     specX: 50,
-    specY: 20,
+    specY: 18,
   };
 
   // ========================================================================
-  // 1. REFINED AMBIENT PARTICLE CANVAS
+  // 1. LIVE INTERACTIVE CONSTELLATION & STARDUST BACKGROUND
   // ========================================================================
   const canvas = document.getElementById("live-bg");
   const ctx = canvas ? canvas.getContext("2d") : null;
   let particles = [];
+  let tapRipples = [];
 
   function resizeCanvas() {
     if (!canvas) return;
@@ -50,16 +63,16 @@ document.addEventListener("DOMContentLoaded", () => {
   function initParticles() {
     if (!canvas) return;
     const count = Math.min(
-      55,
-      Math.floor((canvas.width * canvas.height) / 21000)
+      68,
+      Math.floor((canvas.width * canvas.height) / 17000)
     );
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: -Math.random() * 0.25 - 0.06,
-      radius: Math.random() * 1.6 + 0.6,
-      alpha: Math.random() * 0.4 + 0.15,
+      vx: (Math.random() - 0.5) * 0.36,
+      vy: (Math.random() - 0.5) * 0.36 - 0.08,
+      radius: Math.random() * 1.8 + 0.6,
+      alpha: Math.random() * 0.45 + 0.2,
     }));
   }
 
@@ -72,12 +85,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  window.addEventListener(
+    "pointerdown",
+    (e) => {
+      tapRipples.push({ x: e.clientX, y: e.clientY, radius: 6, alpha: 0.65 });
+    },
+    { passive: true }
+  );
+
   function renderBackground() {
     if (!canvas || !ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const isLight = body.classList.contains("light-theme");
-    const color = isLight ? "138, 109, 59" : "229, 211, 179";
+    const dotRgb = isLight ? "37, 99, 235" : "186, 230, 253";
+    const lineRgb = isLight ? "59, 130, 246" : "56, 189, 248";
 
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
@@ -89,15 +111,124 @@ document.addEventListener("DOMContentLoaded", () => {
       if (p.y < 0) p.y = canvas.height;
       if (p.y > canvas.height) p.y = 0;
 
+      if (pointer.active) {
+        const dx = pointer.x - p.x;
+        const dy = pointer.y - p.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 145 && dist > 1) {
+          p.x -= (dx / dist) * 0.22;
+          p.y -= (dy / dist) * 0.22;
+        }
+      }
+
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${color}, ${p.alpha})`;
+      ctx.fillStyle = `rgba(${dotRgb}, ${p.alpha})`;
       ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+        if (dist < 115) {
+          const alpha = (1 - dist / 115) * 0.14;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = `rgba(${lineRgb}, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+    }
+
+    for (let i = tapRipples.length - 1; i >= 0; i--) {
+      const r = tapRipples[i];
+      r.radius += 3.8;
+      r.alpha *= 0.93;
+      if (r.alpha < 0.02) {
+        tapRipples.splice(i, 1);
+        continue;
+      }
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(${lineRgb}, ${r.alpha.toFixed(3)})`;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
     }
   }
 
   // ========================================================================
-  // 2. VIEW SWITCHING (Overview <-> Achievements & Connect)
+  // 2. CINEMATIC NAME SEQUENCE: "It's me..." -> "Your Emil..." -> "EMIL BENZ MATHEW"
+  // ========================================================================
+  function clearSequenceTimers() {
+    sequenceTimers.forEach((id) => clearTimeout(id));
+    sequenceTimers = [];
+  }
+
+  function playIdentitySequence() {
+    if (!preludePhrase || !heroHeading || !homeView) return;
+
+    clearSequenceTimers();
+    preludePhrase.classList.remove("is-visible", "is-fading-out");
+    heroHeading.classList.remove("is-revealed");
+    homeView.classList.remove("is-content-ready");
+
+    void heroHeading.offsetWidth;
+
+    // Step 1: "It's me..."
+    preludePhrase.textContent = "It's me...";
+    sequenceTimers.push(
+      setTimeout(() => {
+        preludePhrase.classList.add("is-visible");
+      }, 150)
+    );
+
+    // Step 2: Fade out "It's me..." -> Fade in "Your Emil..."
+    sequenceTimers.push(
+      setTimeout(() => {
+        preludePhrase.classList.remove("is-visible");
+        preludePhrase.classList.add("is-fading-out");
+      }, 1150)
+    );
+
+    sequenceTimers.push(
+      setTimeout(() => {
+        preludePhrase.textContent = "Your Emil...";
+        preludePhrase.classList.remove("is-fading-out");
+        preludePhrase.classList.add("is-visible");
+      }, 1550)
+    );
+
+    // Step 3: Slow stylish reveal of "EMIL BENZ MATHEW" + live shimmer loop
+    sequenceTimers.push(
+      setTimeout(() => {
+        heroHeading.classList.add("is-revealed");
+        homeView.classList.add("is-content-ready");
+      }, 2250)
+    );
+  }
+
+  playIdentitySequence();
+
+  // ========================================================================
+  // 3. PROFILE PHOTO LOCAL PREVIEW (profile.jpg)
+  // ========================================================================
+  if (profileInput && profileImg) {
+    profileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        profileImg.src = ev.target.result;
+        profileImg.style.display = "block";
+        if (avatarFallback) avatarFallback.style.display = "none";
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // ========================================================================
+  // 4. VIEW SWITCHING (Overview <-> Achievements & Connect)
   // ========================================================================
   function showOverview(replay = false) {
     achievementsView.classList.remove("active");
@@ -114,9 +245,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (replay) {
-      homeView.classList.remove("is-entering");
-      void homeView.offsetWidth;
-      homeView.classList.add("is-entering");
+      playIdentitySequence();
     }
   }
 
@@ -135,28 +264,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  if (tabOverview) {
-    tabOverview.addEventListener("click", () => showOverview(true));
-  }
-
-  if (brandHomeBtn) {
-    brandHomeBtn.addEventListener("click", () => showOverview(true));
-  }
-
-  if (tabAchievements) {
-    tabAchievements.addEventListener("click", showAchievements);
-  }
-
-  if (openAchievementsBtn) {
-    openAchievementsBtn.addEventListener("click", showAchievements);
-  }
-
-  if (backOverviewBtn) {
-    backOverviewBtn.addEventListener("click", () => showOverview(false));
-  }
+  if (tabOverview) tabOverview.addEventListener("click", () => showOverview(true));
+  if (brandHomeBtn) brandHomeBtn.addEventListener("click", () => showOverview(true));
+  if (tabAchievements) tabAchievements.addEventListener("click", showAchievements);
+  if (openAchievementsBtn) openAchievementsBtn.addEventListener("click", showAchievements);
+  if (backOverviewBtn) backOverviewBtn.addEventListener("click", () => showOverview(false));
 
   // ========================================================================
-  // 3. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX MODAL
+  // 5. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX
   // ========================================================================
   document.querySelectorAll(".photo-card").forEach((card) => {
     const fileInput = card.querySelector(".photo-file-input");
@@ -202,7 +317,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ========================================================================
-  // 4. POINTER / TOUCH PARALLAX & ANIMATION LOOP
+  // 6. POINTER / TOUCH PARALLAX & ANIMATION LOOP
   // ========================================================================
   function handlePointer(clientX, clientY) {
     pointer.x = clientX;
@@ -214,8 +329,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
       const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
 
-      cardTilt.targetY = (relX - 0.5) * 4;
-      cardTilt.targetX = (0.5 - relY) * 4;
+      cardTilt.targetY = (relX - 0.5) * 4.4;
+      cardTilt.targetX = (0.5 - relY) * 4.4;
       cardTilt.specX = relX * 100;
       cardTilt.specY = relY * 100;
     }
@@ -224,6 +339,16 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener(
     "pointermove",
     (e) => handlePointer(e.clientX, e.clientY),
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "touchmove",
+    (e) => {
+      if (e.touches && e.touches[0]) {
+        handlePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    },
     { passive: true }
   );
 
@@ -263,7 +388,7 @@ document.addEventListener("DOMContentLoaded", () => {
   requestAnimationFrame(animateLoop);
 
   // ========================================================================
-  // 5. DARK / LIGHT THEME PERSISTENCE
+  // 7. DARK / LIGHT THEME PERSISTENCE
   // ========================================================================
   const savedTheme = localStorage.getItem("ebm-theme");
   if (savedTheme === "light") {
