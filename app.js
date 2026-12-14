@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const portalSweep = document.getElementById("portal-sweep");
   const homeView = document.getElementById("home-view");
   const achievementsView = document.getElementById("achievements-view");
+  const toastBanner = document.getElementById("toast-banner");
 
   // Intro Sequence Elements ("It's me, your" -> "EMIL BENZ MATHEW")
   const preludePhrase = document.getElementById("prelude-phrase");
@@ -14,13 +15,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const profileImg = document.getElementById("profile-photo-img");
   const avatarFallback = document.getElementById("avatar-fallback");
 
-  // Navigation Controls
+  // Navigation & Utility Controls
   const tabOverview = document.getElementById("tab-overview");
   const tabAchievements = document.getElementById("tab-achievements");
   const openAchievementsBtn = document.getElementById("open-achievements-btn");
   const backOverviewBtn = document.getElementById("back-overview-btn");
   const brandHomeBtn = document.getElementById("brand-home-btn");
   const themeToggleBtn = document.getElementById("theme-toggle");
+  const saveContactBtn = document.getElementById("save-contact-btn");
+  const copyLinkBtn = document.getElementById("copy-link-btn");
 
   // Lightbox Modal
   const lightbox = document.getElementById("photo-lightbox");
@@ -30,6 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxX = document.getElementById("lightbox-x");
 
   let sequenceTimers = [];
+  let toastTimer = null;
   let warpBoost = 1;
 
   // Pointer & 3D Tilt State
@@ -47,6 +51,16 @@ document.addEventListener("DOMContentLoaded", () => {
     specX: 50,
     specY: 18,
   };
+
+  function showToast(message) {
+    if (!toastBanner) return;
+    toastBanner.textContent = message;
+    toastBanner.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastBanner.hidden = true;
+    }, 2400);
+  }
 
   // ========================================================================
   // 1. COSMIC SPACE, COMETS, SHOOTING STARS & CONSTELLATION CANVAS
@@ -86,7 +100,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!canvas) return;
     const area = canvas.width * canvas.height;
 
-    // 1. Twinkling Deep-Space Starfield
     const starCount = Math.min(115, Math.floor(area / 10500));
     deepStars = Array.from({ length: starCount }, () => ({
       x: Math.random() * canvas.width,
@@ -99,7 +112,6 @@ document.addEventListener("DOMContentLoaded", () => {
       driftY: -0.05 - Math.random() * 0.08,
     }));
 
-    // 2. Interactive Cosmic Constellation Nodes
     const nodeCount = Math.min(46, Math.floor(area / 24000));
     constellationNodes = Array.from({ length: nodeCount }, () => ({
       x: Math.random() * canvas.width,
@@ -110,7 +122,6 @@ document.addEventListener("DOMContentLoaded", () => {
       alpha: Math.random() * 0.45 + 0.22,
     }));
 
-    // 3. Streaking Comets & Shooting Stars
     comets = Array.from({ length: 6 }, (_, idx) => createComet(idx < 3));
   }
 
@@ -127,7 +138,6 @@ document.addEventListener("DOMContentLoaded", () => {
     "pointerdown",
     (e) => {
       tapRipples.push({ x: e.clientX, y: e.clientY, radius: 6, alpha: 0.72 });
-      // Spawn an extra comet burst on tap/click
       const c = createComet(false);
       c.y = Math.max(-40, e.clientY - 160);
       comets.push(c);
@@ -147,7 +157,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     warpBoost += (1 - warpBoost) * 0.045;
 
-    // 1. Render Twinkling Deep-Space Stars
     for (let i = 0; i < deepStars.length; i++) {
       const s = deepStars[i];
       s.x += s.driftX * warpBoost;
@@ -167,7 +176,6 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.fill();
     }
 
-    // 2. Render Subtle Cosmic Constellation Network
     for (let i = 0; i < constellationNodes.length; i++) {
       const p = constellationNodes[i];
       p.x += p.vx * warpBoost;
@@ -208,7 +216,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // 3. Render Luminous Comets & Shooting Stars (Crisp Outside, Frosted Blur Behind Card)
     for (let i = 0; i < comets.length; i++) {
       const c = comets[i];
       c.x += c.vx * warpBoost;
@@ -223,7 +230,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const coreRgb = c.isIndigo ? indigoRgb : sapphireRgb;
       const tailGrad = ctx.createLinearGradient(c.x, c.y, tailX, tailY);
       tailGrad.addColorStop(0, `rgba(${starRgb}, ${c.alpha})`);
-      tailGrad.addColorStop(0.28, `rgba(${coreRgb}, ${(c.alpha * 0.72).toFixed(3)})`);
+      tailGrad.addColorStop(
+        0.28,
+        `rgba(${coreRgb}, ${(c.alpha * 0.72).toFixed(3)})`
+      );
       tailGrad.addColorStop(1, `rgba(${coreRgb}, 0)`);
 
       ctx.beginPath();
@@ -234,7 +244,6 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.lineCap = "round";
       ctx.stroke();
 
-      // Glowing Comet Head Halo
       const headHalo = ctx.createRadialGradient(
         c.x,
         c.y,
@@ -244,7 +253,10 @@ document.addEventListener("DOMContentLoaded", () => {
         c.size * 5.2
       );
       headHalo.addColorStop(0, `rgba(${starRgb}, ${c.alpha})`);
-      headHalo.addColorStop(0.45, `rgba(${coreRgb}, ${(c.alpha * 0.45).toFixed(3)})`);
+      headHalo.addColorStop(
+        0.45,
+        `rgba(${coreRgb}, ${(c.alpha * 0.45).toFixed(3)})`
+      );
       headHalo.addColorStop(1, `rgba(${coreRgb}, 0)`);
 
       ctx.beginPath();
@@ -252,13 +264,11 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.fillStyle = headHalo;
       ctx.fill();
 
-      // Respawn comet once it exits screen
       if (c.x - c.tailLen > canvas.width || c.y - c.tailLen > canvas.height) {
         comets[i] = createComet(false);
       }
     }
 
-    // 4. Touch / Click Cosmic Ripples
     for (let i = tapRipples.length - 1; i >= 0; i--) {
       const r = tapRipples[i];
       r.radius += 4;
@@ -315,215 +325,4 @@ document.addEventListener("DOMContentLoaded", () => {
   // 3. PROFILE PHOTO LOCAL PREVIEW (profile.jpg)
   // ========================================================================
   if (profileInput && profileImg) {
-    profileInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        profileImg.src = ev.target.result;
-        profileImg.style.display = "block";
-        if (avatarFallback) avatarFallback.style.display = "none";
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  // ========================================================================
-  // 4. UNIQUE 3D DIMENSIONAL PORTAL & LIGHT-SWEEP PAGE SWITCHING
-  // ========================================================================
-  function triggerPortalSweep(direction) {
-    warpBoost = 4.4;
-    if (!portalSweep) return;
-    portalSweep.classList.remove("is-sweeping-forward", "is-sweeping-backward");
-    void portalSweep.offsetWidth;
-    portalSweep.classList.add(
-      direction === "forward" ? "is-sweeping-forward" : "is-sweeping-backward"
-    );
-  }
-
-  function showOverview(replay = false) {
-    if (!homeView.classList.contains("active")) {
-      triggerPortalSweep("backward");
-    }
-
-    achievementsView.classList.remove("active", "is-ach-entering");
-    achievementsView.setAttribute("aria-hidden", "true");
-
-    homeView.classList.add("active");
-    homeView.setAttribute("aria-hidden", "false");
-
-    if (tabOverview && tabAchievements) {
-      tabOverview.classList.add("active");
-      tabOverview.setAttribute("aria-selected", "true");
-      tabAchievements.classList.remove("active");
-      tabAchievements.setAttribute("aria-selected", "false");
-    }
-
-    if (replay) {
-      playIdentitySequence();
-    }
-  }
-
-  function showAchievements() {
-    if (!achievementsView.classList.contains("active")) {
-      triggerPortalSweep("forward");
-    }
-
-    homeView.classList.remove("active");
-    homeView.setAttribute("aria-hidden", "true");
-
-    achievementsView.classList.remove("is-ach-entering");
-    achievementsView.classList.add("active");
-    achievementsView.setAttribute("aria-hidden", "false");
-    void achievementsView.offsetWidth;
-    achievementsView.classList.add("is-ach-entering");
-
-    if (tabOverview && tabAchievements) {
-      tabAchievements.classList.add("active");
-      tabAchievements.setAttribute("aria-selected", "true");
-      tabOverview.classList.remove("active");
-      tabOverview.setAttribute("aria-selected", "false");
-    }
-  }
-
-  if (tabOverview) tabOverview.addEventListener("click", () => showOverview(true));
-  if (brandHomeBtn) brandHomeBtn.addEventListener("click", () => showOverview(true));
-  if (tabAchievements) tabAchievements.addEventListener("click", showAchievements);
-  if (openAchievementsBtn) openAchievementsBtn.addEventListener("click", showAchievements);
-  if (backOverviewBtn) backOverviewBtn.addEventListener("click", () => showOverview(false));
-
-  // ========================================================================
-  // 5. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX
-  // ========================================================================
-  document.querySelectorAll(".photo-card").forEach((card) => {
-    const fileInput = card.querySelector(".photo-file-input");
-    const imgEl = card.querySelector(".achievement-img");
-    const placeholderEl = card.querySelector(".photo-placeholder");
-    const frameEl = card.querySelector(".photo-frame");
-    const titleEl = card.querySelector("h3");
-
-    if (fileInput && imgEl) {
-      fileInput.addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          imgEl.src = ev.target.result;
-          imgEl.style.display = "block";
-          if (placeholderEl) placeholderEl.style.display = "none";
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    if (frameEl && imgEl && lightbox && lightboxImg) {
-      frameEl.addEventListener("click", () => {
-        if (imgEl.style.display === "none" || !imgEl.complete) return;
-        lightboxImg.src = imgEl.src;
-        if (lightboxCaption && titleEl) {
-          lightboxCaption.textContent = titleEl.textContent;
-        }
-        lightbox.hidden = false;
-      });
-    }
-  });
-
-  function closeLightbox() {
-    if (lightbox) lightbox.hidden = true;
-  }
-
-  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-  if (lightboxX) lightboxX.addEventListener("click", closeLightbox);
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLightbox();
-  });
-
-  // ========================================================================
-  // 6. POINTER / TOUCH PARALLAX & ANIMATION LOOP
-  // ========================================================================
-  function handlePointer(clientX, clientY) {
-    pointer.x = clientX;
-    pointer.y = clientY;
-    pointer.active = true;
-
-    if (cardContainer && window.innerWidth > 640) {
-      const rect = cardContainer.getBoundingClientRect();
-      const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-      const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-
-      cardTilt.targetY = (relX - 0.5) * 4.4;
-      cardTilt.targetX = (0.5 - relY) * 4.4;
-      cardTilt.specX = relX * 100;
-      cardTilt.specY = relY * 100;
-    }
-  }
-
-  window.addEventListener(
-    "pointermove",
-    (e) => handlePointer(e.clientX, e.clientY),
-    { passive: true }
-  );
-
-  window.addEventListener(
-    "touchmove",
-    (e) => {
-      if (e.touches && e.touches[0]) {
-        handlePointer(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    },
-    { passive: true }
-  );
-
-  document.addEventListener("mouseleave", () => {
-    pointer.active = false;
-    cardTilt.targetX = 0;
-    cardTilt.targetY = 0;
-  });
-
-  function animateLoop() {
-    renderCosmicBackground();
-
-    if (cardContainer) {
-      cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
-      cardTilt.currentY += (cardTilt.targetY - cardTilt.currentY) * 0.08;
-      cardContainer.style.setProperty(
-        "--tilt-x",
-        `${cardTilt.currentX.toFixed(2)}deg`
-      );
-      cardContainer.style.setProperty(
-        "--tilt-y",
-        `${cardTilt.currentY.toFixed(2)}deg`
-      );
-      cardContainer.style.setProperty(
-        "--spec-x",
-        `${cardTilt.specX.toFixed(1)}%`
-      );
-      cardContainer.style.setProperty(
-        "--spec-y",
-        `${cardTilt.specY.toFixed(1)}%`
-      );
-    }
-
-    requestAnimationFrame(animateLoop);
-  }
-
-  requestAnimationFrame(animateLoop);
-
-  // ========================================================================
-  // 7. DARK / LIGHT THEME PERSISTENCE
-  // ========================================================================
-  const savedTheme = localStorage.getItem("ebm-theme");
-  if (savedTheme === "light") {
-    body.classList.add("light-theme");
-  }
-
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener("click", () => {
-      body.classList.toggle("light-theme");
-      const currentTheme = body.classList.contains("light-theme")
-        ? "light"
-        : "dark";
-      localStorage.setItem("ebm-theme", currentTheme);
-    });
-  }
-});
+    profileInput.add
