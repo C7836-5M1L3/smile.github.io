@@ -86,7 +86,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!canvas) return;
     const area = canvas.width * canvas.height;
 
-    // 1. Twinkling Deep-Space Starfield
     const starCount = Math.min(115, Math.floor(area / 10500));
     deepStars = Array.from({ length: starCount }, () => ({
       x: Math.random() * canvas.width,
@@ -99,7 +98,6 @@ document.addEventListener("DOMContentLoaded", () => {
       driftY: -0.05 - Math.random() * 0.08,
     }));
 
-    // 2. Interactive Cosmic Constellation Nodes
     const nodeCount = Math.min(46, Math.floor(area / 24000));
     constellationNodes = Array.from({ length: nodeCount }, () => ({
       x: Math.random() * canvas.width,
@@ -110,7 +108,6 @@ document.addEventListener("DOMContentLoaded", () => {
       alpha: Math.random() * 0.45 + 0.22,
     }));
 
-    // 3. Streaking Comets & Shooting Stars
     comets = Array.from({ length: 6 }, (_, idx) => createComet(idx < 3));
   }
 
@@ -127,7 +124,6 @@ document.addEventListener("DOMContentLoaded", () => {
     "pointerdown",
     (e) => {
       tapRipples.push({ x: e.clientX, y: e.clientY, radius: 6, alpha: 0.72 });
-      // Spawn an extra comet burst on tap/click
       const c = createComet(false);
       c.y = Math.max(-40, e.clientY - 160);
       comets.push(c);
@@ -147,7 +143,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     warpBoost += (1 - warpBoost) * 0.045;
 
-    // 1. Render Twinkling Deep-Space Stars
     for (let i = 0; i < deepStars.length; i++) {
       const s = deepStars[i];
       s.x += s.driftX * warpBoost;
@@ -167,7 +162,6 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.fill();
     }
 
-    // 2. Render Subtle Cosmic Constellation Network
     for (let i = 0; i < constellationNodes.length; i++) {
       const p = constellationNodes[i];
       p.x += p.vx * warpBoost;
@@ -208,7 +202,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // 3. Render Luminous Comets & Shooting Stars (Crisp Outside, Frosted Blur Behind Card)
     for (let i = 0; i < comets.length; i++) {
       const c = comets[i];
       c.x += c.vx * warpBoost;
@@ -223,7 +216,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const coreRgb = c.isIndigo ? indigoRgb : sapphireRgb;
       const tailGrad = ctx.createLinearGradient(c.x, c.y, tailX, tailY);
       tailGrad.addColorStop(0, `rgba(${starRgb}, ${c.alpha})`);
-      tailGrad.addColorStop(0.28, `rgba(${coreRgb}, ${(c.alpha * 0.72).toFixed(3)})`);
+      tailGrad.addColorStop(
+        0.28,
+        `rgba(${coreRgb}, ${(c.alpha * 0.72).toFixed(3)})`
+      );
       tailGrad.addColorStop(1, `rgba(${coreRgb}, 0)`);
 
       ctx.beginPath();
@@ -234,7 +230,6 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.lineCap = "round";
       ctx.stroke();
 
-      // Glowing Comet Head Halo
       const headHalo = ctx.createRadialGradient(
         c.x,
         c.y,
@@ -244,7 +239,10 @@ document.addEventListener("DOMContentLoaded", () => {
         c.size * 5.2
       );
       headHalo.addColorStop(0, `rgba(${starRgb}, ${c.alpha})`);
-      headHalo.addColorStop(0.45, `rgba(${coreRgb}, ${(c.alpha * 0.45).toFixed(3)})`);
+      headHalo.addColorStop(
+        0.45,
+        `rgba(${coreRgb}, ${(c.alpha * 0.45).toFixed(3)})`
+      );
       headHalo.addColorStop(1, `rgba(${coreRgb}, 0)`);
 
       ctx.beginPath();
@@ -252,13 +250,11 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.fillStyle = headHalo;
       ctx.fill();
 
-      // Respawn comet once it exits screen
       if (c.x - c.tailLen > canvas.width || c.y - c.tailLen > canvas.height) {
         comets[i] = createComet(false);
       }
     }
 
-    // 4. Touch / Click Cosmic Ripples
     for (let i = tapRipples.length - 1; i >= 0; i--) {
       const r = tapRipples[i];
       r.radius += 4;
@@ -312,7 +308,61 @@ document.addEventListener("DOMContentLoaded", () => {
   playIdentitySequence();
 
   // ========================================================================
-  // 3. PROFILE PHOTO LOCAL PREVIEW (profile.jpg)
+  // 3. BIDIRECTIONAL SCROLL TRANSITION FOR PHOTO BOXES (DOWN & UP)
+  // ========================================================================
+  const scrollPhotoBoxes = Array.from(document.querySelectorAll(".scroll-photo-box"));
+  let photoObserver = null;
+
+  function updatePhotoScrollTransitions() {
+    if (!achievementsView || !achievementsView.classList.contains("active")) return;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+
+    scrollPhotoBoxes.forEach((box) => {
+      const rect = box.getBoundingClientRect();
+      const isInView = rect.top < vh * 0.92 && rect.bottom > vh * 0.08;
+
+      if (isInView) {
+        box.classList.add("is-scroll-visible");
+      } else {
+        box.classList.remove("is-scroll-visible");
+      }
+
+      // Subtle inner-photo parallax based on position in viewport
+      const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+      const clampedOffset = Math.max(-1, Math.min(1, centerOffset));
+      box.style.setProperty(
+        "--photo-parallax",
+        `${(-clampedOffset * 8).toFixed(1)}px`
+      );
+    });
+  }
+
+  if ("IntersectionObserver" in window && scrollPhotoBoxes.length) {
+    photoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-scroll-visible");
+          } else {
+            entry.target.classList.remove("is-scroll-visible");
+          }
+        });
+      },
+      {
+        root: null,
+        threshold: 0.14,
+        rootMargin: "-4% 0px -4% 0px",
+      }
+    );
+
+    scrollPhotoBoxes.forEach((box) => photoObserver.observe(box));
+  }
+
+  window.addEventListener("scroll", updatePhotoScrollTransitions, { passive: true });
+  window.addEventListener("resize", updatePhotoScrollTransitions, { passive: true });
+
+  // ========================================================================
+  // 4. PROFILE PHOTO LOCAL PREVIEW (profile.jpg)
   // ========================================================================
   if (profileInput && profileImg) {
     profileInput.addEventListener("change", (e) => {
@@ -329,7 +379,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 4. UNIQUE 3D DIMENSIONAL PORTAL & LIGHT-SWEEP PAGE SWITCHING
+  // 5. UNIQUE 3D DIMENSIONAL PORTAL & LIGHT-SWEEP PAGE SWITCHING
   // ========================================================================
   function triggerPortalSweep(direction) {
     warpBoost = 4.4;
@@ -348,6 +398,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     achievementsView.classList.remove("active", "is-ach-entering");
     achievementsView.setAttribute("aria-hidden", "true");
+    scrollPhotoBoxes.forEach((box) => box.classList.remove("is-scroll-visible"));
 
     homeView.classList.add("active");
     homeView.setAttribute("aria-hidden", "false");
@@ -384,6 +435,8 @@ document.addEventListener("DOMContentLoaded", () => {
       tabOverview.classList.remove("active");
       tabOverview.setAttribute("aria-selected", "false");
     }
+
+    setTimeout(updatePhotoScrollTransitions, 120);
   }
 
   if (tabOverview) tabOverview.addEventListener("click", () => showOverview(true));
@@ -393,7 +446,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (backOverviewBtn) backOverviewBtn.addEventListener("click", () => showOverview(false));
 
   // ========================================================================
-  // 5. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX
+  // 6. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX
   // ========================================================================
   document.querySelectorAll(".photo-card").forEach((card) => {
     const fileInput = card.querySelector(".photo-file-input");
@@ -439,7 +492,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ========================================================================
-  // 6. POINTER / TOUCH PARALLAX & ANIMATION LOOP
+  // 7. POINTER / TOUCH PARALLAX & ANIMATION LOOP
   // ========================================================================
   function handlePointer(clientX, clientY) {
     pointer.x = clientX;
@@ -510,7 +563,7 @@ document.addEventListener("DOMContentLoaded", () => {
   requestAnimationFrame(animateLoop);
 
   // ========================================================================
-  // 7. DARK / LIGHT THEME PERSISTENCE
+  // 8. DARK / LIGHT THEME PERSISTENCE
   // ========================================================================
   const savedTheme = localStorage.getItem("ebm-theme");
   if (savedTheme === "light") {
