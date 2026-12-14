@@ -826,7 +826,7 @@ body.light-theme .cta-next-btn {
 }
 
 /* ==========================================================================
-   PAGE 2: THAILAND STAMP CARD, STORY DRAWER & SLOW ORBITAL SCROLL TRANSITION
+   PAGE 2: WAVING THAI FLAG, PREMIUM HOOK & NORMAL SWIPE TRANSITION
    ========================================================================== */
 .achievements-view {
   padding: 2.35rem 1.85rem 2.35rem;
@@ -860,21 +860,33 @@ body.light-theme .cta-next-btn {
   color: var(--text-secondary);
 }
 
-.thai-flag-chip {
+.thai-flag-stage {
   display: inline-flex;
-  flex-direction: column;
-  width: 28px;
-  height: 18px;
-  border-radius: 4px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  align-items: center;
+  justify-content: center;
+  perspective: 220px;
   flex-shrink: 0;
 }
 
+.thai-flag-chip {
+  display: inline-flex;
+  flex-direction: column;
+  width: 34px;
+  height: 22px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+  transform-origin: left center;
+}
+
 .thai-flag-chip--sm {
-  width: 22px;
-  height: 14px;
+  width: 24px;
+  height: 15px;
+}
+
+.thai-flag-waving {
+  animation: thaiFlagWindWave 1.65s ease-in-out infinite;
 }
 
 .thai-stripe--red {
@@ -903,73 +915,85 @@ body.light-theme .cta-next-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem;
-  padding: 0.95rem 1.15rem;
+  gap: 0.9rem;
+  padding: 1rem 1.2rem;
   border-radius: 18px;
-  border: 1px solid rgba(56, 189, 248, 0.32);
+  border: 1px solid rgba(56, 189, 248, 0.42);
   background: linear-gradient(
     135deg,
-    rgba(56, 189, 248, 0.12),
-    rgba(129, 140, 248, 0.09)
+    rgba(56, 189, 248, 0.15),
+    rgba(129, 140, 248, 0.12)
   );
   color: var(--text-primary);
   cursor: pointer;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.3s ease,
-    box-shadow 0.35s ease;
+  box-shadow: 0 12px 28px -10px rgba(56, 189, 248, 0.25);
+  transition: transform 0.26s ease, border-color 0.26s ease,
+    box-shadow 0.26s ease, background 0.26s ease;
 }
 
 .thailand-trigger-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-strong);
-  box-shadow: 0 16px 34px -12px rgba(56, 189, 248, 0.32);
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.22),
+    rgba(129, 140, 248, 0.16)
+  );
+  box-shadow: 0 16px 36px -10px rgba(56, 189, 248, 0.42);
 }
 
 .thai-card-meta {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.14rem;
+  gap: 0.22rem;
   flex: 1;
 }
 
 .thai-card-title {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.06rem;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
-.thai-card-sub {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+.thai-click-bait {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--accent-primary);
+  letter-spacing: 0.01em;
 }
 
 .thai-open-pill {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--border-subtle);
-  padding: 0.35rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #060913;
+  background: linear-gradient(135deg, #ffffff, #bae6fd);
+  padding: 0.42rem 0.82rem;
   border-radius: 999px;
   white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(56, 189, 248, 0.35);
+}
+
+body.light-theme .thai-open-pill {
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
 }
 
 .thailand-story-drawer {
   margin-top: 0.85rem;
   padding: 1.25rem;
   border-radius: 20px;
-  background: rgba(8, 13, 26, 0.72);
-  border: 1px solid rgba(56, 189, 248, 0.32);
+  background: rgba(8, 13, 26, 0.76);
+  border: 1px solid rgba(56, 189, 248, 0.36);
   box-shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.65);
-  animation: drawerUnfold 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: drawerUnfold 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 body.light-theme .thailand-story-drawer {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
 }
 
 .thailand-story-drawer[hidden] {
@@ -989,8 +1013,8 @@ body.light-theme .thailand-story-drawer {
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
   color: var(--accent-primary);
 }
 
@@ -1008,7 +1032,7 @@ body.light-theme .thailand-story-drawer {
 
 .thailand-story-drawer h3 {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.24rem;
   font-weight: 700;
   margin-bottom: 0.55rem;
   color: var(--text-primary);
@@ -1059,7 +1083,7 @@ body.light-theme .thailand-story-drawer {
   color: var(--text-secondary);
 }
 
-/* Slower, Unique Orbital Glide Scroll Transition for Photo Boxes */
+/* Normal-Speed Up/Down Swipe Glide Transition for Photo Boxes */
 .photo-gallery-grid {
   width: 100%;
   display: grid;
@@ -1067,40 +1091,34 @@ body.light-theme .thailand-story-drawer {
   gap: 1.05rem;
   margin-bottom: 1.75rem;
   text-align: left;
-  perspective: 1200px;
 }
 
 .photo-card {
-  --photo-parallax: 0px;
+  --swipe-y: 26px;
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: 18px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  opacity: 0.08;
-  filter: blur(10px) saturate(0.6);
-  transform: translateY(52px) scale(0.9) rotateX(16deg) rotateZ(-1.2deg);
-  transform-origin: center bottom;
-  will-change: transform, opacity, filter;
-  transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.3s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 1.15s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
+  opacity: 0.15;
+  transform: translateY(var(--swipe-y)) scale(0.96);
+  will-change: transform, opacity;
+  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .photo-card.is-scroll-visible {
   opacity: 1;
-  filter: blur(0) saturate(1);
-  transform: translateY(0) scale(1) rotateX(0deg) rotateZ(0deg);
+  transform: translateY(0) scale(1);
 }
 
 .photo-card.is-scroll-visible:hover {
-  transform: translateY(-6px) scale(1.015) rotateX(0deg);
+  transform: translateY(-4px) scale(1.01);
   border-color: var(--border-strong);
-  box-shadow: 0 20px 42px -12px rgba(56, 189, 248, 0.3),
-    0 0 0 1px rgba(56, 189, 248, 0.25);
+  box-shadow: 0 18px 36px -12px rgba(56, 189, 248, 0.28);
 }
 
 .photo-frame {
@@ -1116,36 +1134,16 @@ body.light-theme .thailand-story-drawer {
   cursor: zoom-in;
 }
 
-.photo-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    120deg,
-    transparent 25%,
-    rgba(255, 255, 255, 0.16) 50%,
-    transparent 75%
-  );
-  transform: translateX(-140%);
-  transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.photo-card.is-scroll-visible .photo-frame::after {
-  transform: translateX(140%);
-}
-
 .achievement-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transform: translateY(var(--photo-parallax)) scale(1.08);
-  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.35s ease;
 }
 
-.photo-card.is-scroll-visible:hover .achievement-img {
-  transform: translateY(var(--photo-parallax)) scale(1.13);
+.photo-card:hover .achievement-img {
+  transform: scale(1.04);
 }
 
 .photo-placeholder {
@@ -1158,8 +1156,6 @@ body.light-theme .thailand-story-drawer {
   gap: 0.35rem;
   padding: 1rem;
   text-align: center;
-  transform: translateY(var(--photo-parallax));
-  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .placeholder-code {
@@ -1399,6 +1395,22 @@ body.light-theme .placeholder-code {
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
+@keyframes thaiFlagWindWave {
+  0%,
+  100% {
+    transform: skewY(-2deg) scaleX(1) rotateY(0deg);
+  }
+  25% {
+    transform: skewY(3.5deg) scaleX(0.96) rotateY(-12deg);
+  }
+  50% {
+    transform: skewY(-3deg) scaleX(1.02) rotateY(8deg);
+  }
+  75% {
+    transform: skewY(2.5deg) scaleX(0.97) rotateY(-9deg);
+  }
+}
+
 @keyframes drawerUnfold {
   0% {
     opacity: 0;
