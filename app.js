@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
   const cardContainer = document.getElementById("tilt-card");
+  const portalSweep = document.getElementById("portal-sweep");
   const homeView = document.getElementById("home-view");
   const achievementsView = document.getElementById("achievements-view");
 
@@ -29,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxX = document.getElementById("lightbox-x");
 
   let sequenceTimers = [];
+  let warpBoost = 1;
 
   // Pointer & 3D Tilt State
   const pointer = {
@@ -47,12 +49,14 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // ========================================================================
-  // 1. LIVE INTERACTIVE CONSTELLATION & STARDUST BACKGROUND
+  // 1. SYNCED MULTI-LAYER LIVE CANVAS (Aurora Waves + Constellation + Bokeh)
   // ========================================================================
   const canvas = document.getElementById("live-bg");
   const ctx = canvas ? canvas.getContext("2d") : null;
   let particles = [];
+  let bokehOrbs = [];
   let tapRipples = [];
+  let wavePhase = 0;
 
   function resizeCanvas() {
     if (!canvas) return;
@@ -60,28 +64,38 @@ document.addEventListener("DOMContentLoaded", () => {
     canvas.height = window.innerHeight;
   }
 
-  function initParticles() {
+  function initLiveScene() {
     if (!canvas) return;
     const count = Math.min(
-      68,
-      Math.floor((canvas.width * canvas.height) / 17000)
+      64,
+      Math.floor((canvas.width * canvas.height) / 17500)
     );
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.36,
-      vy: (Math.random() - 0.5) * 0.36 - 0.08,
+      vx: (Math.random() - 0.5) * 0.38,
+      vy: (Math.random() - 0.5) * 0.38 - 0.08,
       radius: Math.random() * 1.8 + 0.6,
-      alpha: Math.random() * 0.45 + 0.2,
+      alpha: Math.random() * 0.48 + 0.2,
+    }));
+
+    bokehOrbs = Array.from({ length: 16 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.2,
+      vy: -Math.random() * 0.28 - 0.08,
+      radius: Math.random() * 14 + 6,
+      alpha: Math.random() * 0.07 + 0.025,
+      isIndigo: Math.random() > 0.5,
     }));
   }
 
   if (canvas && ctx) {
     resizeCanvas();
-    initParticles();
+    initLiveScene();
     window.addEventListener("resize", () => {
       resizeCanvas();
-      initParticles();
+      initLiveScene();
     });
   }
 
@@ -93,6 +107,37 @@ document.addEventListener("DOMContentLoaded", () => {
     { passive: true }
   );
 
+  function drawAuroraRibbon(isLight) {
+    if (!canvas || !ctx) return;
+    wavePhase += 0.008 * warpBoost;
+
+    const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    if (isLight) {
+      grad.addColorStop(0, "rgba(37, 99, 235, 0.05)");
+      grad.addColorStop(0.5, "rgba(79, 70, 229, 0.06)");
+      grad.addColorStop(1, "rgba(14, 165, 233, 0.04)");
+    } else {
+      grad.addColorStop(0, "rgba(56, 189, 248, 0.08)");
+      grad.addColorStop(0.5, "rgba(129, 140, 248, 0.09)");
+      grad.addColorStop(1, "rgba(56, 189, 248, 0.05)");
+    }
+
+    ctx.beginPath();
+    const baseY = canvas.height * 0.52;
+    ctx.moveTo(0, canvas.height);
+    for (let x = 0; x <= canvas.width; x += 28) {
+      const y =
+        baseY +
+        Math.sin(x * 0.0035 + wavePhase) * 48 +
+        Math.cos(x * 0.002 - wavePhase * 0.7) * 32;
+      ctx.lineTo(x, y);
+    }
+    ctx.lineTo(canvas.width, canvas.height);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+  }
+
   function renderBackground() {
     if (!canvas || !ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -100,11 +145,39 @@ document.addEventListener("DOMContentLoaded", () => {
     const isLight = body.classList.contains("light-theme");
     const dotRgb = isLight ? "37, 99, 235" : "186, 230, 253";
     const lineRgb = isLight ? "59, 130, 246" : "56, 189, 248";
+    const indigoRgb = isLight ? "79, 70, 229" : "129, 140, 248";
 
+    warpBoost += (1 - warpBoost) * 0.045;
+
+    // 1. Flowing Aurora Wave
+    drawAuroraRibbon(isLight);
+
+    // 2. Soft Luminous Bokeh Orbs
+    for (let i = 0; i < bokehOrbs.length; i++) {
+      const b = bokehOrbs[i];
+      b.x += b.vx * warpBoost;
+      b.y += b.vy * warpBoost;
+
+      if (b.y < -30) b.y = canvas.height + 30;
+      if (b.x < -30) b.x = canvas.width + 30;
+      if (b.x > canvas.width + 30) b.x = -30;
+
+      const rgb = b.isIndigo ? indigoRgb : lineRgb;
+      const radial = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.radius);
+      radial.addColorStop(0, `rgba(${rgb}, ${b.alpha})`);
+      radial.addColorStop(1, `rgba(${rgb}, 0)`);
+
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+      ctx.fillStyle = radial;
+      ctx.fill();
+    }
+
+    // 3. Interactive Constellation Network
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
+      p.x += p.vx * warpBoost;
+      p.y += p.vy * warpBoost;
 
       if (p.x > canvas.width) p.x = 0;
       if (p.x < 0) p.x = canvas.width;
@@ -129,8 +202,8 @@ document.addEventListener("DOMContentLoaded", () => {
       for (let j = i + 1; j < particles.length; j++) {
         const p2 = particles[j];
         const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-        if (dist < 115) {
-          const alpha = (1 - dist / 115) * 0.14;
+        if (dist < 118) {
+          const alpha = (1 - dist / 118) * 0.15;
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
@@ -141,6 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    // 4. Touch / Click Ripples
     for (let i = tapRipples.length - 1; i >= 0; i--) {
       const r = tapRipples[i];
       r.radius += 3.8;
@@ -175,10 +249,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     void homeView.offsetWidth;
 
-    // Trigger slow staggered box cascade across Page 1
     homeView.classList.add("is-sequence-running");
 
-    // Step 1: Smoothly reveal "It's me, your"
     preludePhrase.textContent = "It's me, your";
     sequenceTimers.push(
       setTimeout(() => {
@@ -186,7 +258,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 280)
     );
 
-    // Step 2: Slow, stylish 3D reveal of "EMIL BENZ MATHEW"
     sequenceTimers.push(
       setTimeout(() => {
         heroHeading.classList.add("is-revealed");
@@ -214,9 +285,23 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 4. VIEW SWITCHING (Overview <-> Achievements & Connect)
+  // 4. UNIQUE 3D DIMENSIONAL PORTAL & LIGHT-SWEEP PAGE SWITCHING
   // ========================================================================
+  function triggerPortalSweep(direction) {
+    warpBoost = 4.2;
+    if (!portalSweep) return;
+    portalSweep.classList.remove("is-sweeping-forward", "is-sweeping-backward");
+    void portalSweep.offsetWidth;
+    portalSweep.classList.add(
+      direction === "forward" ? "is-sweeping-forward" : "is-sweeping-backward"
+    );
+  }
+
   function showOverview(replay = false) {
+    if (!homeView.classList.contains("active")) {
+      triggerPortalSweep("backward");
+    }
+
     achievementsView.classList.remove("active", "is-ach-entering");
     achievementsView.setAttribute("aria-hidden", "true");
 
@@ -236,6 +321,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function showAchievements() {
+    if (!achievementsView.classList.contains("active")) {
+      triggerPortalSweep("forward");
+    }
+
     homeView.classList.remove("active");
     homeView.setAttribute("aria-hidden", "true");
 
