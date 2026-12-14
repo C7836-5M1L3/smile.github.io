@@ -1,649 +1,597 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const body = document.body;
-  const cardContainer = document.getElementById("tilt-card");
-  const portalSweep = document.getElementById("portal-sweep");
-  const homeView = document.getElementById("home-view");
-  const achievementsView = document.getElementById("achievements-view");
-
-  // Intro Sequence Elements ("It's me, your" -> "EMIL BENZ MATHEW")
-  const preludePhrase = document.getElementById("prelude-phrase");
-  const heroHeading = document.getElementById("hero-heading");
-
-  // Profile Avatar Upload Preview
-  const profileInput = document.getElementById("profile-file-input");
-  const profileImg = document.getElementById("profile-photo-img");
-  const avatarFallback = document.getElementById("avatar-fallback");
-
-  // Solo Thailand View Controls
-  const openThailandBtn = document.getElementById("open-thailand-story-btn");
-  const closeThailandBtn = document.getElementById("close-thailand-story-btn");
-  const returnAchievementsBtn = document.getElementById("return-achievements-btn");
-  const thailandDrawer = document.getElementById("thailand-story-drawer");
-
-  // Navigation Controls
-  const tabOverview = document.getElementById("tab-overview");
-  const tabAchievements = document.getElementById("tab-achievements");
-  const openAchievementsBtn = document.getElementById("open-achievements-btn");
-  const backOverviewBtn = document.getElementById("back-overview-btn");
-  const brandHomeBtn = document.getElementById("brand-home-btn");
-  const themeToggleBtn = document.getElementById("theme-toggle");
-
-  // Lightbox Modal
-  const lightbox = document.getElementById("photo-lightbox");
-  const lightboxImg = document.getElementById("lightbox-img");
-  const lightboxCaption = document.getElementById("lightbox-caption");
-  const lightboxClose = document.getElementById("lightbox-close");
-  const lightboxX = document.getElementById("lightbox-x");
-
-  let sequenceTimers = [];
-  let warpBoost = 1;
-  let lastScrollY = window.scrollY || 0;
-
-  // Pointer & 3D Tilt State
-  const pointer = {
-    x: window.innerWidth * 0.5,
-    y: window.innerHeight * 0.5,
-    active: false,
-  };
-
-  const cardTilt = {
-    currentX: 0,
-    currentY: 0,
-    targetX: 0,
-    targetY: 0,
-    specX: 50,
-    specY: 18,
-  };
-
-  // ========================================================================
-  // 1. COSMIC SPACE, COMETS, SHOOTING STARS & CONSTELLATION CANVAS
-  // ========================================================================
-  const canvas = document.getElementById("live-bg");
-  const ctx = canvas ? canvas.getContext("2d") : null;
-  let deepStars = [];
-  let constellationNodes = [];
-  let comets = [];
-  let tapRipples = [];
-
-  function resizeCanvas() {
-    if (!canvas) return;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-
-  function createComet(randomStart = false) {
-    const w = canvas ? canvas.width : window.innerWidth;
-    const h = canvas ? canvas.height : window.innerHeight;
-    const angle = (Math.PI / 180) * (24 + Math.random() * 14);
-    const speed = 4.2 + Math.random() * 4.5;
-    return {
-      x: randomStart ? Math.random() * w : -120 - Math.random() * 240,
-      y: randomStart ? Math.random() * h * 0.85 : Math.random() * h * 0.65 - 80,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      tailLen: 95 + Math.random() * 115,
-      size: 1.8 + Math.random() * 1.4,
-      alpha: 0.72 + Math.random() * 0.28,
-      isIndigo: Math.random() > 0.65,
-    };
-  }
-
-  function initCosmicScene() {
-    if (!canvas) return;
-    const area = canvas.width * canvas.height;
-
-    const starCount = Math.min(115, Math.floor(area / 10500));
-    deepStars = Array.from({ length: starCount }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      radius: Math.random() * 1.45 + 0.35,
-      baseAlpha: Math.random() * 0.65 + 0.2,
-      twinkleSpeed: 0.015 + Math.random() * 0.03,
-      twinklePhase: Math.random() * Math.PI * 2,
-      driftX: (Math.random() - 0.5) * 0.08,
-      driftY: -0.05 - Math.random() * 0.08,
-    }));
-
-    const nodeCount = Math.min(46, Math.floor(area / 24000));
-    constellationNodes = Array.from({ length: nodeCount }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.34,
-      vy: (Math.random() - 0.5) * 0.34 - 0.06,
-      radius: Math.random() * 1.7 + 0.7,
-      alpha: Math.random() * 0.45 + 0.22,
-    }));
-
-    comets = Array.from({ length: 6 }, (_, idx) => createComet(idx < 3));
-  }
-
-  if (canvas && ctx) {
-    resizeCanvas();
-    initCosmicScene();
-    window.addEventListener("resize", () => {
-      resizeCanvas();
-      initCosmicScene();
-    });
-  }
-
-  window.addEventListener(
-    "pointerdown",
-    (e) => {
-      tapRipples.push({ x: e.clientX, y: e.clientY, radius: 6, alpha: 0.72 });
-      const c = createComet(false);
-      c.y = Math.max(-40, e.clientY - 160);
-      comets.push(c);
-      if (comets.length > 9) comets.shift();
-    },
-    { passive: true }
-  );
-
-  function renderCosmicBackground() {
-    if (!canvas || !ctx) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    const isLight = body.classList.contains("light-theme");
-    const starRgb = isLight ? "37, 99, 235" : "255, 255, 255";
-    const sapphireRgb = isLight ? "37, 99, 235" : "56, 189, 248";
-    const indigoRgb = isLight ? "79, 70, 229" : "129, 140, 248";
-
-    warpBoost += (1 - warpBoost) * 0.045;
-
-    for (let i = 0; i < deepStars.length; i++) {
-      const s = deepStars[i];
-      s.x += s.driftX * warpBoost;
-      s.y += s.driftY * warpBoost;
-      s.twinklePhase += s.twinkleSpeed;
-
-      if (s.y < 0) s.y = canvas.height;
-      if (s.x < 0) s.x = canvas.width;
-      if (s.x > canvas.width) s.x = 0;
-
-      const twinkle = 0.55 + 0.45 * Math.sin(s.twinklePhase);
-      const alpha = s.baseAlpha * twinkle;
-
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${starRgb}, ${alpha.toFixed(3)})`;
-      ctx.fill();
-    }
-
-    for (let i = 0; i < constellationNodes.length; i++) {
-      const p = constellationNodes[i];
-      p.x += p.vx * warpBoost;
-      p.y += p.vy * warpBoost;
-
-      if (p.x > canvas.width) p.x = 0;
-      if (p.x < 0) p.x = canvas.width;
-      if (p.y < 0) p.y = canvas.height;
-      if (p.y > canvas.height) p.y = 0;
-
-      if (pointer.active) {
-        const dx = pointer.x - p.x;
-        const dy = pointer.y - p.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 145 && dist > 1) {
-          p.x -= (dx / dist) * 0.22;
-          p.y -= (dy / dist) * 0.22;
-        }
-      }
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${sapphireRgb}, ${p.alpha})`;
-      ctx.fill();
-
-      for (let j = i + 1; j < constellationNodes.length; j++) {
-        const p2 = constellationNodes[j];
-        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-        if (dist < 120) {
-          const alpha = (1 - dist / 120) * 0.14;
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(${sapphireRgb}, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
-        }
-      }
-    }
-
-    for (let i = 0; i < comets.length; i++) {
-      const c = comets[i];
-      c.x += c.vx * warpBoost;
-      c.y += c.vy * warpBoost;
-
-      const speedMag = Math.hypot(c.vx, c.vy) || 1;
-      const dirX = c.vx / speedMag;
-      const dirY = c.vy / speedMag;
-      const tailX = c.x - dirX * c.tailLen * (0.85 + warpBoost * 0.22);
-      const tailY = c.y - dirY * c.tailLen * (0.85 + warpBoost * 0.22);
-
-      const coreRgb = c.isIndigo ? indigoRgb : sapphireRgb;
-      const tailGrad = ctx.createLinearGradient(c.x, c.y, tailX, tailY);
-      tailGrad.addColorStop(0, `rgba(${starRgb}, ${c.alpha})`);
-      tailGrad.addColorStop(
-        0.28,
-        `rgba(${coreRgb}, ${(c.alpha * 0.72).toFixed(3)})`
-      );
-      tailGrad.addColorStop(1, `rgba(${coreRgb}, 0)`);
-
-      ctx.beginPath();
-      ctx.moveTo(c.x, c.y);
-      ctx.lineTo(tailX, tailY);
-      ctx.strokeStyle = tailGrad;
-      ctx.lineWidth = c.size * 1.35;
-      ctx.lineCap = "round";
-      ctx.stroke();
-
-      const headHalo = ctx.createRadialGradient(
-        c.x,
-        c.y,
-        0,
-        c.x,
-        c.y,
-        c.size * 5.2
-      );
-      headHalo.addColorStop(0, `rgba(${starRgb}, ${c.alpha})`);
-      headHalo.addColorStop(
-        0.45,
-        `rgba(${coreRgb}, ${(c.alpha * 0.45).toFixed(3)})`
-      );
-      headHalo.addColorStop(1, `rgba(${coreRgb}, 0)`);
-
-      ctx.beginPath();
-      ctx.arc(c.x, c.y, c.size * 5.2, 0, Math.PI * 2);
-      ctx.fillStyle = headHalo;
-      ctx.fill();
-
-      if (c.x - c.tailLen > canvas.width || c.y - c.tailLen > canvas.height) {
-        comets[i] = createComet(false);
-      }
-    }
-
-    for (let i = tapRipples.length - 1; i >= 0; i--) {
-      const r = tapRipples[i];
-      r.radius += 4;
-      r.alpha *= 0.93;
-      if (r.alpha < 0.02) {
-        tapRipples.splice(i, 1);
-        continue;
-      }
-      ctx.beginPath();
-      ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(${sapphireRgb}, ${r.alpha.toFixed(3)})`;
-      ctx.lineWidth = 1.25;
-      ctx.stroke();
-    }
-  }
-
-  // ========================================================================
-  // 2. CINEMATIC SEQUENCE: "It's me, your" -> "EMIL BENZ MATHEW" -> STAGGERED BOXES
-  // ========================================================================
-  function clearSequenceTimers() {
-    sequenceTimers.forEach((id) => clearTimeout(id));
-    sequenceTimers = [];
-  }
-
-  function playIdentitySequence() {
-    if (!preludePhrase || !heroHeading || !homeView) return;
-
-    clearSequenceTimers();
-    preludePhrase.classList.remove("is-visible");
-    heroHeading.classList.remove("is-revealed");
-    homeView.classList.remove("is-sequence-running");
-
-    void homeView.offsetWidth;
-
-    homeView.classList.add("is-sequence-running");
-
-    preludePhrase.textContent = "It's me, your";
-    sequenceTimers.push(
-      setTimeout(() => {
-        preludePhrase.classList.add("is-visible");
-      }, 280)
-    );
-
-    sequenceTimers.push(
-      setTimeout(() => {
-        heroHeading.classList.add("is-revealed");
-      }, 1050)
-    );
-  }
-
-  playIdentitySequence();
-
-  // ========================================================================
-  // 3. SOLO THAILAND VIEW TOGGLE (Shows ONLY Thailand When Opened)
-  // ========================================================================
-  function setThailandSoloMode(isSolo) {
-    if (!thailandDrawer || !openThailandBtn || !achievementsView) return;
-    thailandDrawer.hidden = !isSolo;
-    achievementsView.classList.toggle("is-thailand-solo", isSolo);
-    openThailandBtn.setAttribute("aria-expanded", String(isSolo));
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  if (openThailandBtn && thailandDrawer) {
-    openThailandBtn.addEventListener("click", () => {
-      setThailandSoloMode(true);
-    });
-  }
-
-  if (closeThailandBtn) {
-    closeThailandBtn.addEventListener("click", () => setThailandSoloMode(false));
-  }
-
-  if (returnAchievementsBtn) {
-    returnAchievementsBtn.addEventListener("click", () => setThailandSoloMode(false));
-  }
-
-  // ========================================================================
-  // 4. NORMAL-SPEED UP/DOWN SWIPE TRANSITION FOR PHOTO BOXES
-  // ========================================================================
-  const scrollPhotoBoxes = Array.from(document.querySelectorAll(".scroll-photo-box"));
-  let scrollFrameId = null;
-
-  function updatePhotoScrollTransitions() {
-    if (
-      !achievementsView ||
-      !achievementsView.classList.contains("active") ||
-      achievementsView.classList.contains("is-thailand-solo")
-    ) {
-      return;
-    }
-
-    const currentY = window.scrollY || 0;
-    const scrollingDown = currentY >= lastScrollY;
-    lastScrollY = currentY;
-
-    const vh = window.innerHeight || document.documentElement.clientHeight;
-
-    scrollPhotoBoxes.forEach((box, idx) => {
-      const rect = box.getBoundingClientRect();
-      const isInView = rect.top < vh * 0.9 && rect.bottom > vh * 0.1;
-
-      box.style.setProperty("--swipe-y", scrollingDown ? "26px" : "-26px");
-      box.style.transitionDelay = isInView ? `${idx * 0.05}s` : "0s";
-
-      if (isInView) {
-        box.classList.add("is-scroll-visible");
-      } else {
-        box.classList.remove("is-scroll-visible");
-      }
-    });
-  }
-
-  function scheduleScrollUpdate() {
-    if (scrollFrameId) return;
-    scrollFrameId = requestAnimationFrame(() => {
-      scrollFrameId = null;
-      updatePhotoScrollTransitions();
-    });
-  }
-
-  if ("IntersectionObserver" in window && scrollPhotoBoxes.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (achievementsView && achievementsView.classList.contains("is-thailand-solo")) {
-          return;
-        }
-        const currentY = window.scrollY || 0;
-        const scrollingDown = currentY >= lastScrollY;
-        lastScrollY = currentY;
-
-        entries.forEach((entry) => {
-          const idx = scrollPhotoBoxes.indexOf(entry.target);
-          entry.target.style.setProperty(
-            "--swipe-y",
-            scrollingDown ? "26px" : "-26px"
-          );
-          if (entry.isIntersecting) {
-            entry.target.style.transitionDelay = `${Math.max(0, idx) * 0.05}s`;
-            entry.target.classList.add("is-scroll-visible");
-          } else {
-            entry.target.style.transitionDelay = "0s";
-            entry.target.classList.remove("is-scroll-visible");
-          }
-        });
-      },
-      {
-        root: null,
-        threshold: 0.16,
-        rootMargin: "-4% 0px -4% 0px",
-      }
-    );
-
-    scrollPhotoBoxes.forEach((box) => observer.observe(box));
-  }
-
-  window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
-  window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
-
-  // ========================================================================
-  // 5. PROFILE PHOTO LOCAL PREVIEW (profile.jpg)
-  // ========================================================================
-  if (profileInput && profileImg) {
-    profileInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        profileImg.src = ev.target.result;
-        profileImg.style.display = "block";
-        if (avatarFallback) avatarFallback.style.display = "none";
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  // ========================================================================
-  // 6. UNIQUE 3D DIMENSIONAL PORTAL & LIGHT-SWEEP PAGE SWITCHING
-  // ========================================================================
-  function triggerPortalSweep(direction) {
-    warpBoost = 4.4;
-    if (!portalSweep) return;
-    portalSweep.classList.remove("is-sweeping-forward", "is-sweeping-backward");
-    void portalSweep.offsetWidth;
-    portalSweep.classList.add(
-      direction === "forward" ? "is-sweeping-forward" : "is-sweeping-backward"
-    );
-  }
-
-  function showOverview(replay = false) {
-    if (!homeView.classList.contains("active")) {
-      triggerPortalSweep("backward");
-    }
-
-    setThailandSoloMode(false);
-    achievementsView.classList.remove("active", "is-ach-entering");
-    achievementsView.setAttribute("aria-hidden", "true");
-    scrollPhotoBoxes.forEach((box) => {
-      box.style.transitionDelay = "0s";
-      box.classList.remove("is-scroll-visible");
-    });
-
-    homeView.classList.add("active");
-    homeView.setAttribute("aria-hidden", "false");
-
-    if (tabOverview && tabAchievements) {
-      tabOverview.classList.add("active");
-      tabOverview.setAttribute("aria-selected", "true");
-      tabAchievements.classList.remove("active");
-      tabAchievements.setAttribute("aria-selected", "false");
-    }
-
-    if (replay) {
-      playIdentitySequence();
-    }
-  }
-
-  function showAchievements() {
-    if (!achievementsView.classList.contains("active")) {
-      triggerPortalSweep("forward");
-    }
-
-    setThailandSoloMode(false);
-    homeView.classList.remove("active");
-    homeView.setAttribute("aria-hidden", "true");
-
-    achievementsView.classList.remove("is-ach-entering");
-    achievementsView.classList.add("active");
-    achievementsView.setAttribute("aria-hidden", "false");
-    void achievementsView.offsetWidth;
-    achievementsView.classList.add("is-ach-entering");
-
-    if (tabOverview && tabAchievements) {
-      tabAchievements.classList.add("active");
-      tabAchievements.setAttribute("aria-selected", "true");
-      tabOverview.classList.remove("active");
-      tabOverview.setAttribute("aria-selected", "false");
-    }
-
-    setTimeout(updatePhotoScrollTransitions, 100);
-  }
-
-  if (tabOverview) tabOverview.addEventListener("click", () => showOverview(true));
-  if (brandHomeBtn) brandHomeBtn.addEventListener("click", () => showOverview(true));
-  if (tabAchievements) tabAchievements.addEventListener("click", showAchievements);
-  if (openAchievementsBtn) openAchievementsBtn.addEventListener("click", showAchievements);
-  if (backOverviewBtn) backOverviewBtn.addEventListener("click", () => showOverview(false));
-
-  // ========================================================================
-  // 7. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX
-  // ========================================================================
-  document.querySelectorAll(".photo-card, .thai-trio-item").forEach((card) => {
-    const fileInput = card.querySelector(".photo-file-input");
-    const imgEl = card.querySelector(".achievement-img");
-    const placeholderEl = card.querySelector(".photo-placeholder");
-    const frameEl = card.querySelector(".photo-frame, .thai-trio-frame");
-    const titleEl = card.querySelector("h3, figcaption");
-
-    if (fileInput && imgEl) {
-      fileInput.addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          imgEl.src = ev.target.result;
-          imgEl.style.display = "block";
-          if (placeholderEl) placeholderEl.style.display = "none";
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    if (frameEl && imgEl && lightbox && lightboxImg) {
-      frameEl.addEventListener("click", () => {
-        if (imgEl.style.display === "none" || !imgEl.complete) return;
-        lightboxImg.src = imgEl.src;
-        if (lightboxCaption && titleEl) {
-          lightboxCaption.textContent = titleEl.textContent;
-        }
-        lightbox.hidden = false;
-      });
-    }
-  });
-
-  function closeLightbox() {
-    if (lightbox) lightbox.hidden = true;
-  }
-
-  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-  if (lightboxX) lightboxX.addEventListener("click", closeLightbox);
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      closeLightbox();
-      setThailandSoloMode(false);
-    }
-  });
-
-  // ========================================================================
-  // 8. POINTER / TOUCH PARALLAX & ANIMATION LOOP
-  // ========================================================================
-  function handlePointer(clientX, clientY) {
-    pointer.x = clientX;
-    pointer.y = clientY;
-    pointer.active = true;
-
-    if (cardContainer && window.innerWidth > 640) {
-      const rect = cardContainer.getBoundingClientRect();
-      const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-      const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-
-      cardTilt.targetY = (relX - 0.5) * 4.4;
-      cardTilt.targetX = (0.5 - relY) * 4.4;
-      cardTilt.specX = relX * 100;
-      cardTilt.specY = relY * 100;
-    }
-  }
-
-  window.addEventListener(
-    "pointermove",
-    (e) => handlePointer(e.clientX, e.clientY),
-    { passive: true }
-  );
-
-  window.addEventListener(
-    "touchmove",
-    (e) => {
-      if (e.touches && e.touches[0]) {
-        handlePointer(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    },
-    { passive: true }
-  );
-
-  document.addEventListener("mouseleave", () => {
-    pointer.active = false;
-    cardTilt.targetX = 0;
-    cardTilt.targetY = 0;
-  });
-
-  function animateLoop() {
-    renderCosmicBackground();
-
-    if (cardContainer) {
-      cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
-      cardTilt.currentY += (cardTilt.targetY - cardTilt.currentY) * 0.08;
-      cardContainer.style.setProperty(
-        "--tilt-x",
-        `${cardTilt.currentX.toFixed(2)}deg`
-      );
-      cardContainer.style.setProperty(
-        "--tilt-y",
-        `${cardTilt.currentY.toFixed(2)}deg`
-      );
-      cardContainer.style.setProperty(
-        "--spec-x",
-        `${cardTilt.specX.toFixed(1)}%`
-      );
-      cardContainer.style.setProperty(
-        "--spec-y",
-        `${cardTilt.specY.toFixed(1)}%`
-      );
-    }
-
-    requestAnimationFrame(animateLoop);
-  }
-
-  requestAnimationFrame(animateLoop);
-
-  // ========================================================================
-  // 9. DARK / LIGHT THEME PERSISTENCE
-  // ========================================================================
-  const savedTheme = localStorage.getItem("ebm-theme");
-  if (savedTheme === "light") {
-    body.classList.add("light-theme");
-  }
-
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener("click", () => {
-      body.classList.toggle("light-theme");
-      const currentTheme = body.classList.contains("light-theme")
-        ? "light"
-        : "dark";
-      localStorage.setItem("ebm-theme", currentTheme);
-    });
-  }
-});
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emil Benz Mathew</title>
+    <link rel="icon" href="logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=32" type="text/css" />
+  </head>
+  <body>
+    <!-- Crisp Deep-Space, Comets & Nebula Live Background (Sharp Outside, Frosted Blur Inside Card) -->
+    <canvas id="live-bg" aria-hidden="true"></canvas>
+    <div class="space-nebula space-nebula--one" aria-hidden="true"></div>
+    <div class="space-nebula space-nebula--two" aria-hidden="true"></div>
+    <div class="space-nebula space-nebula--three" aria-hidden="true"></div>
+
+    <main id="main">
+      <div class="glass-card" id="tilt-card">
+        <div class="card-specular" aria-hidden="true"></div>
+        <!-- Unique Light-Curtain Sweep for Page Transitions -->
+        <div class="portal-sweep" id="portal-sweep" aria-hidden="true"></div>
+
+        <!-- Top Navigation Bar -->
+        <header class="top-header">
+          <nav aria-label="Primary Navigation">
+            <button
+              type="button"
+              class="brand-mark"
+              id="brand-home-btn"
+              title="Replay Intro"
+            >
+              <span class="live-indicator" aria-hidden="true"></span>
+              <span class="monogram">EBM</span>
+            </button>
+
+            <div class="header-actions">
+              <div class="page-switcher" role="tablist" aria-label="Portfolio Views">
+                <button
+                  type="button"
+                  class="switch-tab active"
+                  id="tab-overview"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  Overview
+                </button>
+                <button
+                  type="button"
+                  class="switch-tab"
+                  id="tab-achievements"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  Achievements
+                </button>
+              </div>
+
+              <button
+                type="button"
+                class="theme-toggle"
+                id="theme-toggle"
+                aria-label="Switch Dark and Light Theme"
+                title="Switch Theme"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </nav>
+        </header>
+
+        <!-- Two-Page 3D Perspective Stage -->
+        <section id="tabs" aria-live="polite">
+          <!-- ==============================================================
+               PAGE 1: YOUNG ENTREPRENEUR & LEADER IDENTITY
+               ============================================================== -->
+          <div class="view-panel home-view active" id="home-view">
+            <!-- Circular Profile Avatar with Slow-Animated Verified Badge -->
+            <div class="profile-avatar-stage stagger-box" style="--delay: 0.08s" id="avatar-stage">
+              <div class="avatar-halo" aria-hidden="true"></div>
+              <label class="avatar-circle" title="Emil Benz Mathew">
+                <input type="file" accept="image/*" id="profile-file-input" hidden />
+                <img
+                  src="profile.jpg"
+                  alt="Emil Benz Mathew"
+                  id="profile-photo-img"
+                  onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';"
+                />
+                <span class="avatar-fallback" id="avatar-fallback">EBM</span>
+              </label>
+
+              <!-- Verified Checkmark Badge with Slow Pulse & Gleam -->
+              <span class="verified-badge" title="Verified Official Profile" aria-label="Verified">
+                <span class="verified-ripple" aria-hidden="true"></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"
+                  />
+                </svg>
+              </span>
+            </div>
+
+            <!-- Clean "It's me, your" -> "EMIL BENZ MATHEW" Sequence -->
+            <div class="identity-sequence" id="identity-sequence">
+              <div class="prelude-stage" aria-live="polite">
+                <span class="prelude-phrase" id="prelude-phrase">It's me, your</span>
+              </div>
+
+              <div class="hero-heading" id="hero-heading">
+                <h1 aria-label="EMIL BENZ MATHEW">
+                  <span class="first-name"
+                    ><span class="char" style="--i: 0">E</span
+                    ><span class="char" style="--i: 1">M</span
+                    ><span class="char" style="--i: 2">I</span
+                    ><span class="char" style="--i: 3">L</span></span
+                  ><span class="word-space"> </span
+                  ><span class="last-name"
+                    ><span class="char" style="--i: 4">B</span
+                    ><span class="char" style="--i: 5">E</span
+                    ><span class="char" style="--i: 6">N</span
+                    ><span class="char" style="--i: 7">Z</span></span
+                  ><span class="word-space"> </span
+                  ><span class="last-name"
+                    ><span class="char" style="--i: 8">M</span
+                    ><span class="char" style="--i: 9">A</span
+                    ><span class="char" style="--i: 10">T</span
+                    ><span class="char" style="--i: 11">H</span
+                    ><span class="char" style="--i: 12">E</span
+                    ><span class="char" style="--i: 13">W</span></span
+                  >
+                </h1>
+                <div class="heading-beam" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- Theme-Synced Slow Live Effect Role Box -->
+            <div class="roles-wrapper stagger-box" style="--delay: 2.1s">
+              <div class="role-capsule">
+                <p class="role-strip">
+                  <span class="role-item" style="--r: 0">Entrepreneur</span>
+                  <span class="role-sep">||</span>
+                  <span class="role-item" style="--r: 1">Author</span>
+                  <span class="role-sep">||</span>
+                  <span class="role-item" style="--r: 2">Cyber security enthusiast</span>
+                  <span class="role-sep">||</span>
+                  <span class="role-item" style="--r: 3">Technophile</span>
+                  <span class="role-sep">||</span>
+                  <span class="role-item" style="--r: 4">IT Nerd</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Pure Young Entrepreneur & Young Leader Inspiring Statement -->
+            <p class="ambitious-bio stagger-box" style="--delay: 2.45s">
+              Driven by bold ambition and purposeful leadership—building
+              impactful ventures, inspiring emerging leaders, and turning
+              relentless vision into lasting success.
+            </p>
+
+            <!-- Social Media Connects (Instagram, WhatsApp, GitHub, LinkedIn) -->
+            <div class="social-grid">
+              <a
+                href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-card stagger-box"
+                style="--delay: 2.75s"
+                aria-label="Instagram"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"
+                  />
+                </svg>
+                <span>Instagram</span>
+              </a>
+
+              <a
+                href="https://wa.me/917012586026"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-card stagger-box"
+                style="--delay: 2.95s"
+                aria-label="WhatsApp"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"
+                  />
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+
+              <a
+                href="https://github.com/C7836-5M1L3"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-card stagger-box"
+                style="--delay: 3.15s"
+                aria-label="GitHub"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                  />
+                </svg>
+                <span>GitHub</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/emil-benz-mathew-4215a5406"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-card stagger-box"
+                style="--delay: 3.35s"
+                aria-label="LinkedIn"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+                  />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+
+            <!-- Next Page CTA -->
+            <button
+              type="button"
+              class="cta-next-btn stagger-box"
+              id="open-achievements-btn"
+              style="--delay: 3.6s"
+            >
+              <span>Achievements &amp; Connect</span>
+              <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+
+          <!-- ==============================================================
+               PAGE 2: ACHIEVEMENTS GALLERY, THAILAND SOLO VIEW & CONNECT
+               ============================================================== -->
+          <div class="view-panel achievements-view" id="achievements-view" aria-hidden="true">
+            <div id="achievements-main-content">
+              <div class="section-header ach-stagger" style="--delay: 0.14s">
+                <span class="section-kicker">TRACK RECORD &amp; RECOGNITION</span>
+                <h2>Achievements</h2>
+                <p class="section-subtitle">
+                  Key entrepreneurial milestones, leadership recognition, and live stage moments.
+                </p>
+              </div>
+
+              <!-- Ordered Thailand Card (Realistic Wind-Waving SVG Flag) -->
+              <div class="thailand-spotlight-wrap ach-stagger" style="--delay: 0.24s">
+                <button
+                  type="button"
+                  class="thailand-trigger-card"
+                  id="open-thailand-story-btn"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                >
+                  <span class="thai-flag-stage" aria-hidden="true">
+                    <span class="thai-flag-pole"></span>
+                    <svg
+                      class="thai-flag-svg thai-flag-waving"
+                      viewBox="0 0 64 42"
+                      width="42"
+                      height="28"
+                    >
+                      <defs>
+                        <linearGradient id="thaiWindGradCard" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
+                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
+                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
+                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
+                        </linearGradient>
+                      </defs>
+                      <rect x="0" y="0" width="64" height="7" fill="#ED1C24" />
+                      <rect x="0" y="7" width="64" height="7" fill="#FFFFFF" />
+                      <rect x="0" y="14" width="64" height="14" fill="#241D4F" />
+                      <rect x="0" y="28" width="64" height="7" fill="#FFFFFF" />
+                      <rect x="0" y="35" width="64" height="7" fill="#ED1C24" />
+                      <rect class="thai-svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiWindGradCard)" />
+                    </svg>
+                  </span>
+
+                  <span class="thai-card-meta">
+                    <span class="thai-card-title">Thailand</span>
+                    <span class="thai-click-bait">At the age of 19, I sealed my first passport</span>
+                  </span>
+
+                  <span class="thai-open-pill">Open &rarr;</span>
+                </button>
+              </div>
+
+              <!-- Achievement Photo Gallery with Normal-Speed Bidirectional Swipe/Scroll Glide -->
+              <div class="photo-gallery-grid">
+                <figure class="photo-card scroll-photo-box" data-slot="0">
+                  <div class="photo-frame">
+                    <img
+                      src="achievement-1.jpg"
+                      alt="Executive Leadership Achievement"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">achievement-1.jpg</span>
+                      <span class="placeholder-title">Executive Leadership</span>
+                    </div>
+                    <span class="photo-badge">LEADERSHIP</span>
+                  </div>
+                  <figcaption class="photo-caption">
+                    <h3>Ruby Executive Rank</h3>
+                    <p>Achieved senior executive leadership recognition at age 20 through consistent team building and retail excellence.</p>
+                    <label class="upload-chip">
+                      <input type="file" accept="image/*" class="photo-file-input" hidden />
+                      Preview Photo
+                    </label>
+                  </figcaption>
+                </figure>
+
+                <figure class="photo-card scroll-photo-box" data-slot="1">
+                  <div class="photo-frame">
+                    <img
+                      src="achievement-2.jpg"
+                      alt="Public Speaking and Mentorship Session"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">achievement-2.jpg</span>
+                      <span class="placeholder-title">Live Stage &amp; Mentorship</span>
+                    </div>
+                    <span class="photo-badge">KEYNOTE</span>
+                  </div>
+                  <figcaption class="photo-caption">
+                    <h3>Live Stage &amp; Community Leadership</h3>
+                    <p>Leading business training sessions and engaging directly with industry mentors on stage before large audiences.</p>
+                    <label class="upload-chip">
+                      <input type="file" accept="image/*" class="photo-file-input" hidden />
+                      Preview Photo
+                    </label>
+                  </figcaption>
+                </figure>
+
+                <figure class="photo-card scroll-photo-box" data-slot="2">
+                  <div class="photo-frame">
+                    <img
+                      src="achievement-3.jpg"
+                      alt="Entrepreneurial Milestones and Team Growth"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">achievement-3.jpg</span>
+                      <span class="placeholder-title">Ventures &amp; Milestones</span>
+                    </div>
+                    <span class="photo-badge">MILESTONE</span>
+                  </div>
+                  <figcaption class="photo-caption">
+                    <h3>Venture Growth &amp; Mentorship</h3>
+                    <p>Building high-performing business teams and empowering young entrepreneurs through daily strategic mentorship.</p>
+                    <label class="upload-chip">
+                      <input type="file" accept="image/*" class="photo-file-input" hidden />
+                      Preview Photo
+                    </label>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Young Entrepreneur & Leadership Milestones Strip -->
+              <div class="milestones-row">
+                <div class="milestone-item ach-stagger" style="--delay: 0.76s">
+                  <span class="milestone-num">01</span>
+                  <div>
+                    <h4>Young Entrepreneurial Vision</h4>
+                    <p>Building scalable business ventures with discipline, strategic clarity, and consistent execution.</p>
+                  </div>
+                </div>
+                <div class="milestone-item ach-stagger" style="--delay: 0.92s">
+                  <span class="milestone-num">02</span>
+                  <div>
+                    <h4>Youth Leadership &amp; Mentorship</h4>
+                    <p>Empowering ambitious individuals through structured mentorship and daily morning strategy sessions.</p>
+                  </div>
+                </div>
+                <div class="milestone-item ach-stagger" style="--delay: 1.08s">
+                  <span class="milestone-num">03</span>
+                  <div>
+                    <h4>Stage Presence &amp; Influence</h4>
+                    <p>Inspiring audiences through high-impact leadership talks, live Q&amp;A sessions, and community building.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Connect Me Through! Section -->
+              <div class="connect-section ach-stagger" style="--delay: 1.24s">
+                <div class="connect-divider" aria-hidden="true"></div>
+                <h3>Connect Me Through!</h3>
+                <div class="connect-grid">
+                  <a
+                    href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="connect-link"
+                  >
+                    <span class="c-platform">Instagram</span>
+                    <span class="c-handle">@emil_benz_mathew &#8599;</span>
+                  </a>
+                  <a
+                    href="https://wa.me/917012586026"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="connect-link"
+                  >
+                    <span class="c-platform">WhatsApp</span>
+                    <span class="c-handle">+91 70125 86026 &#8599;</span>
+                  </a>
+                  <a
+                    href="https://github.com/C7836-5M1L3"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="connect-link"
+                  >
+                    <span class="c-platform">GitHub</span>
+                    <span class="c-handle">C7836-5M1L3 &#8599;</span>
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/emil-benz-mathew-4215a5406"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="connect-link"
+                  >
+                    <span class="c-platform">LinkedIn</span>
+                    <span class="c-handle">Emil Benz Mathew &#8599;</span>
+                  </a>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="cta-back-btn ach-stagger"
+                style="--delay: 1.38s"
+                id="back-overview-btn"
+              >
+                <span aria-hidden="true">&larr;</span>
+                <span>Back to Overview</span>
+              </button>
+            </div>
+
+            <!-- SOLO THAILAND VIEW (Shows ONLY Thailand Story & 3 Thailand Photos When Opened) -->
+            <div class="thailand-solo-view" id="thailand-story-drawer" hidden>
+              <div class="thai-drawer-head">
+                <div class="thai-drawer-badge">
+                  <span class="thai-flag-stage thai-flag-stage--sm" aria-hidden="true">
+                    <span class="thai-flag-pole thai-flag-pole--sm"></span>
+                    <svg
+                      class="thai-flag-svg thai-flag-waving"
+                      viewBox="0 0 64 42"
+                      width="30"
+                      height="20"
+                    >
+                      <defs>
+                        <linearGradient id="thaiWindGradDrawer" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
+                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
+                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
+                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
+                        </linearGradient>
+                      </defs>
+                      <rect x="0" y="0" width="64" height="7" fill="#ED1C24" />
+                      <rect x="0" y="7" width="64" height="7" fill="#FFFFFF" />
+                      <rect x="0" y="14" width="64" height="14" fill="#241D4F" />
+                      <rect x="0" y="28" width="64" height="7" fill="#FFFFFF" />
+                      <rect x="0" y="35" width="64" height="7" fill="#ED1C24" />
+                      <rect class="thai-svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiWindGradDrawer)" />
+                    </svg>
+                  </span>
+                  <span>THAILAND</span>
+                </div>
+                <button
+                  type="button"
+                  class="thai-close-btn"
+                  id="close-thailand-story-btn"
+                  aria-label="Close Thailand story"
+                >
+                  &times;
+                </button>
+              </div>
+
+              <h3>At the age of 19, I sealed my first passport</h3>
+              <p class="thai-story-copy">
+                For years, my world was measured in short trips to familiar,
+                nearby places—places within easy reach, yet worlds apart from
+                the bigger horizon living inside my chest. I had always dreamed
+                of real travel, of stepping past boundaries that only existed in
+                my head. Then came <strong>19</strong>: my very first passport in
+                hand, and the very first stamp that broke the ceiling—<strong>Thailand</strong>.
+                One passport seal didn&rsquo;t just cross a border; it
+                shattered an old ceiling. If a single leap at 19 can turn nearby
+                steps into international ground, imagine what happens when you
+                stop asking <em>&ldquo;What if?&rdquo;</em> and start owning
+                <em>&ldquo;What&rsquo;s next?&rdquo;</em>
+              </p>
+
+              <div class="thai-trio-grid">
+                <figure class="thai-trio-item">
+                  <div class="thai-trio-frame">
+                    <img
+                      src="IMG-20261025-WA0009.jpg"
+                      alt="Thailand flag milestone at age 19"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">IMG-20261025-WA0009.jpg</span>
+                      <span class="placeholder-title">Thailand Flag</span>
+                    </div>
+                  </div>
+                  <figcaption>Thailand Flag</figcaption>
+                </figure>
+
+                <figure class="thai-trio-item">
+                  <div class="thai-trio-frame">
+                    <img
+                      src="IMG-20261025-WA0003.jpg"
+                      alt="Walking along the shoreline in Thailand"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">IMG-20261025-WA0003.jpg</span>
+                      <span class="placeholder-title">Open Horizon</span>
+                    </div>
+                  </div>
+                  <figcaption>Wider Horizons</figcaption>
+                </figure>
+
+                <figure class="thai-trio-item">
+                  <div class="thai-trio-frame">
+                    <img
+                      src="IMG-20261025-WA0002.jpg"
+                      alt="Exploring vibrant streets and culture in Thailand"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">IMG-20261025-WA0002.jpg</span>
+                      <span class="placeholder-title">New World Energy</span>
+                    </div>
+                  </div>
+                  <figcaption>Beyond Familiar Borders</figcaption>
+                </figure>
+              </div>
+
+              <button
+                type="button"
+                class="cta-back-btn thai-return-btn"
+                id="return-achievements-btn"
+              >
+                <span aria-hidden="true">&larr;</span>
+                <span>Back to Achievements</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Full-Screen Photo Lightbox Modal -->
+    <div class="lightbox" id="photo-lightbox" hidden>
+      <div class="lightbox-backdrop" id="lightbox-close"></div>
+      <div class="lightbox-content" role="dialog" aria-modal="true" aria-label="Achievement Photo Preview">
+        <button type="button" class="lightbox-x" id="lightbox-x" aria-label="Close preview">&times;</button>
+        <img id="lightbox-img" src="" alt="Achievement full preview" />
+        <p id="lightbox-caption"></p>
+      </div>
+    </div>
+
+    <script src="app.js?v=32"></script>
+  </body>
+</html>
