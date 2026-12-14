@@ -4,7 +4,7 @@
    ========================================================================== */
 :root {
   --bg-page: #03050c;
-  --bg-surface: rgba(11, 17, 32, 0.58);
+  --bg-surface: rgba(11, 17, 32, 0.56);
   --bg-elevated: rgba(255, 255, 255, 0.055);
   --bg-elevated-hover: rgba(56, 189, 248, 0.14);
 
@@ -29,7 +29,7 @@
 
 body.light-theme {
   --bg-page: #eef3fb;
-  --bg-surface: rgba(255, 255, 255, 0.72);
+  --bg-surface: rgba(255, 255, 255, 0.68);
   --bg-elevated: rgba(15, 23, 42, 0.045);
   --bg-elevated-hover: rgba(37, 99, 235, 0.09);
 
@@ -48,7 +48,7 @@ body.light-theme {
 }
 
 /* ==========================================================================
-   RESET & CRISP OUTER SPACE CANVAS
+   RESET & CRISP OUTER SPACE CANVAS (Sharp Outside, Blurred Inside Card)
    ========================================================================== */
 *,
 *::before,
@@ -123,31 +123,8 @@ body {
   animation: orbPulseCenter 11s ease-in-out infinite alternate;
 }
 
-.toast-banner {
-  position: fixed;
-  bottom: 1.35rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 60;
-  background: var(--bg-surface);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  color: var(--text-primary);
-  border: 1px solid var(--border-strong);
-  padding: 0.6rem 1.2rem;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-  animation: toastRise 0.3s ease;
-}
-
-.toast-banner[hidden] {
-  display: none;
-}
-
 /* ==========================================================================
-   FROSTED GLASS CARD SHELL
+   FROSTED GLASS CARD SHELL (Blurs Space & Comets Passing Behind/Inside It)
    ========================================================================== */
 #main {
   position: relative;
@@ -164,6 +141,7 @@ body {
   --spec-y: 18%;
   position: relative;
   background: var(--bg-surface);
+  /* Heavy frosted glass blur so comets & stars passing inside look softly diffused */
   backdrop-filter: blur(26px) saturate(145%);
   -webkit-backdrop-filter: blur(26px) saturate(145%);
   border-radius: 26px;
@@ -357,10 +335,10 @@ body.light-theme .switch-tab.active {
   align-items: center;
   transform-origin: center center;
   backface-visibility: hidden;
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.62s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    visibility 0.55s;
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.65s;
 }
 
 .home-view:not(.active),
@@ -372,15 +350,15 @@ body.light-theme .switch-tab.active {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  filter: blur(6px);
+  filter: blur(8px);
 }
 
 .home-view:not(.active) {
-  transform: translateX(-36px) translateZ(-90px) rotateY(-10deg) scale(0.94);
+  transform: translateX(-42px) translateZ(-120px) rotateY(-12deg) scale(0.92);
 }
 
 .achievements-view:not(.active) {
-  transform: translateX(36px) translateZ(-90px) rotateY(10deg) scale(0.94);
+  transform: translateX(42px) translateZ(-120px) rotateY(12deg) scale(0.92);
 }
 
 .home-view.active,
@@ -393,24 +371,24 @@ body.light-theme .switch-tab.active {
   pointer-events: auto;
 }
 
-/* Visible by default so content never stays hidden; animates smoothly on entry */
 .stagger-box {
-  opacity: 1;
-  transform: translateY(0) scale(1);
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+  filter: blur(4px);
 }
 
 .home-view.is-sequence-running .stagger-box {
-  animation: slowBoxGlideIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: var(--delay, 0.15s);
+  animation: slowBoxGlideIn 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--delay, 0.2s);
 }
 
 .ach-stagger {
-  opacity: 1;
-  transform: translateY(0) scale(1);
+  opacity: 0;
+  transform: translateY(22px) scale(0.97);
 }
 
 .achievements-view.is-ach-entering .ach-stagger {
-  animation: slowBoxGlideIn 0.78s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: slowBoxGlideIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   animation-delay: var(--delay, 0.1s);
 }
 
@@ -500,8 +478,8 @@ body.light-theme .switch-tab.active {
   justify-content: center;
   overflow: visible;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
-  animation: verifiedPopIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both,
-    verifiedSlowFloat 4.6s ease-in-out 1.1s infinite alternate;
+  animation: verifiedPopIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both,
+    verifiedSlowFloat 4.6s ease-in-out 1.3s infinite alternate;
 }
 
 .verified-ripple {
@@ -511,7 +489,7 @@ body.light-theme .switch-tab.active {
   border: 1.5px solid var(--verified-blue);
   opacity: 0;
   pointer-events: none;
-  animation: verifiedSlowRipple 3.8s cubic-bezier(0.16, 1, 0.3, 1) 1s infinite;
+  animation: verifiedSlowRipple 3.8s cubic-bezier(0.16, 1, 0.3, 1) 1.2s infinite;
 }
 
 .verified-badge svg {
@@ -522,7 +500,7 @@ body.light-theme .switch-tab.active {
 }
 
 /* ==========================================================================
-   INTRO SEQUENCE ("It's me, your" -> "EMIL BENZ MATHEW")
+   CINEMATIC INTRO SEQUENCE ("It's me, your" -> "EMIL BENZ MATHEW")
    ========================================================================== */
 .identity-sequence {
   width: 100%;
@@ -546,9 +524,18 @@ body.light-theme .switch-tab.active {
   font-weight: 500;
   letter-spacing: 0.16em;
   color: var(--accent-primary);
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+  filter: blur(4px);
+  transition: opacity 0.75s ease,
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.75s ease;
+}
+
+.prelude-phrase.is-visible {
   opacity: 1;
   transform: translateY(0) scale(1);
-  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: blur(0);
 }
 
 .hero-heading {
@@ -573,6 +560,9 @@ body.light-theme .switch-tab.active {
 
 .hero-heading .char {
   display: inline-block;
+  opacity: 0;
+  transform: translateY(24px) rotateX(-70deg) scale(0.86);
+  filter: blur(8px);
   background: linear-gradient(
     110deg,
     var(--text-primary) 15%,
@@ -603,9 +593,9 @@ body.light-theme .hero-heading .char {
 }
 
 .hero-heading.is-revealed .char {
-  animation: slowNameUnfold 0.95s cubic-bezier(0.16, 1, 0.3, 1) both,
-    nameLiveShimmerLoop 8s ease-in-out 1.2s infinite;
-  animation-delay: calc(0.25s + var(--i) * 0.045s), calc(1.2s + var(--i) * 0.08s);
+  animation: slowNameUnfold 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    nameLiveShimmerLoop 8s ease-in-out 1.7s infinite;
+  animation-delay: calc(var(--i) * 0.062s), calc(1.7s + var(--i) * 0.08s);
 }
 
 .heading-beam {
@@ -623,15 +613,17 @@ body.light-theme .hero-heading .char {
     var(--accent-secondary),
     transparent
   );
+  transform: scaleX(0);
+  opacity: 0;
 }
 
 .hero-heading.is-revealed .heading-beam {
-  animation: beamSlowSweep 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both,
-    beamLivePulse 5s ease-in-out 1.3s infinite alternate;
+  animation: beamSlowSweep 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards,
+    beamLivePulse 5s ease-in-out 1.7s infinite alternate;
 }
 
 /* ==========================================================================
-   SUBTLE OPACITY ROLE STRIP
+   THEME-SYNCED SLOW LIVE EFFECT ROLE BOX
    ========================================================================== */
 .roles-wrapper {
   width: 100%;
@@ -640,16 +632,26 @@ body.light-theme .hero-heading .char {
 }
 
 .role-capsule {
-  padding: 0.75rem 1.15rem;
+  padding: 0.78rem 1.18rem;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(56, 189, 248, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.08),
+    rgba(129, 140, 248, 0.07)
+  );
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 0 26px rgba(56, 189, 248, 0.07);
+  animation: roleCapsuleSyncBreathe 7s ease-in-out infinite alternate;
 }
 
 body.light-theme .role-capsule {
-  background: rgba(15, 23, 42, 0.03);
-  border-color: rgba(37, 99, 235, 0.14);
+  background: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.06),
+    rgba(79, 70, 229, 0.05)
+  );
+  border-color: rgba(37, 99, 235, 0.22);
 }
 
 .role-strip {
@@ -659,40 +661,41 @@ body.light-theme .role-capsule {
   align-items: center;
   gap: 0.38rem 0.52rem;
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 500;
   line-height: 1.75;
 }
 
 .role-item {
   display: inline-block;
-  opacity: 0.65;
   background: linear-gradient(
     110deg,
-    rgba(224, 242, 254, 0.68) 0%,
-    rgba(56, 189, 248, 0.75) 35%,
-    rgba(255, 255, 255, 0.88) 50%,
-    rgba(129, 140, 248, 0.75) 65%,
-    rgba(224, 242, 254, 0.68) 100%
+    #e0f2fe 0%,
+    var(--accent-primary) 28%,
+    #ffffff 50%,
+    var(--accent-secondary) 72%,
+    #e0f2fe 100%
   );
   background-size: 280% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.18));
-  animation: roleSubtleWave 12s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.38));
+  animation: roleThemeWave 11s ease-in-out infinite,
+    roleThemeFloat 6.5s ease-in-out infinite;
   animation-delay: calc(var(--r, 0) * 1.1s);
-  transition: opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+  transition: transform 0.28s ease;
   cursor: default;
 }
 
 body.light-theme .role-item {
-  opacity: 0.75;
   background: linear-gradient(
     110deg,
-    #334155 0%,
-    #2563eb 50%,
-    #334155 100%
+    #1e3a8a 0%,
+    #2563eb 32%,
+    #0284c7 50%,
+    #4f46e5 68%,
+    #1e3a8a 100%
   );
   background-size: 280% 100%;
   -webkit-background-clip: text;
@@ -701,17 +704,13 @@ body.light-theme .role-item {
   filter: none;
 }
 
-.role-item:hover,
-.role-item:focus-visible {
-  opacity: 1;
-  transform: translateY(-1.5px);
-  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.45));
-  outline: none;
+.role-item:hover {
+  transform: translateY(-2px) scale(1.04);
 }
 
 .role-sep {
   color: var(--accent-primary);
-  opacity: 0.42;
+  opacity: 0.75;
   font-weight: 400;
 }
 
@@ -725,7 +724,7 @@ body.light-theme .role-item {
 }
 
 /* ==========================================================================
-   SOCIAL MEDIA CONNECTS, UTILITY ACTIONS & CTA BUTTONS
+   SOCIAL MEDIA CONNECTS & CTA BUTTONS
    ========================================================================== */
 .social-grid {
   width: 100%;
@@ -733,7 +732,7 @@ body.light-theme .role-item {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 0.75rem;
-  margin-bottom: 1.1rem;
+  margin-bottom: 2rem;
 }
 
 .social-card {
@@ -773,35 +772,6 @@ body.light-theme .role-item {
 .social-card:hover svg {
   transform: scale(1.12);
   color: var(--accent-primary);
-}
-
-.utility-actions {
-  width: 100%;
-  max-width: 540px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.65rem;
-  margin-bottom: 1.85rem;
-}
-
-.utility-btn {
-  padding: 0.58rem 0.9rem;
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.025);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.24s ease;
-}
-
-.utility-btn:hover {
-  color: var(--text-primary);
-  border-color: var(--border-strong);
-  background: var(--bg-elevated-hover);
-  transform: translateY(-1.5px);
 }
 
 .cta-next-btn,
@@ -1219,17 +1189,6 @@ body.light-theme .placeholder-code {
   }
 }
 
-@keyframes toastRise {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 10px);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-}
-
 @keyframes portalCurtainForward {
   0% {
     opacity: 0;
@@ -1282,11 +1241,11 @@ body.light-theme .placeholder-code {
 @keyframes verifiedPopIn {
   0% {
     opacity: 0;
-    transform: scale(0.4) rotate(-20deg);
+    transform: scale(0.3) rotate(-25deg);
   }
   70% {
     opacity: 1;
-    transform: scale(1.12) rotate(3deg);
+    transform: scale(1.15) rotate(4deg);
   }
   100% {
     opacity: 1;
@@ -1326,13 +1285,13 @@ body.light-theme .placeholder-code {
 
 @keyframes slowNameUnfold {
   0% {
-    opacity: 0.15;
-    transform: translateY(18px) rotateX(-55deg) scale(0.9);
-    filter: blur(5px);
+    opacity: 0;
+    transform: translateY(24px) rotateX(-70deg) scale(0.86);
+    filter: blur(8px);
   }
   65% {
     opacity: 1;
-    transform: translateY(-2px) rotateX(4deg) scale(1.02);
+    transform: translateY(-2px) rotateX(6deg) scale(1.03);
     filter: blur(0);
   }
   100% {
@@ -1357,7 +1316,7 @@ body.light-theme .placeholder-code {
 @keyframes beamSlowSweep {
   0% {
     transform: scaleX(0);
-    opacity: 0.2;
+    opacity: 0;
   }
   100% {
     transform: scaleX(1);
@@ -1376,7 +1335,20 @@ body.light-theme .placeholder-code {
   }
 }
 
-@keyframes roleSubtleWave {
+@keyframes roleCapsuleSyncBreathe {
+  0% {
+    border-color: rgba(56, 189, 248, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 0 22px rgba(56, 189, 248, 0.04);
+  }
+  100% {
+    border-color: rgba(129, 140, 248, 0.42);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 0 32px rgba(56, 189, 248, 0.14);
+  }
+}
+
+@keyframes roleThemeWave {
   0%,
   100% {
     background-position: 220% 0;
@@ -1386,14 +1358,26 @@ body.light-theme .placeholder-code {
   }
 }
 
+@keyframes roleThemeFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
 @keyframes slowBoxGlideIn {
   0% {
-    opacity: 0.2;
-    transform: translateY(18px) scale(0.98);
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+    filter: blur(4px);
   }
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 }
 
