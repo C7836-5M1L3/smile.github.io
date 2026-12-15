@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=72" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=73" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Comets & Nebula Live Background -->
@@ -184,7 +184,7 @@
         <div class="card-specular" aria-hidden="true"></div>
         <div class="portal-sweep" id="portal-sweep" aria-hidden="true"></div>
 
-        <!-- Inside-Card-Only Classic Back Transition Veil (Zero Outer BG Interference) -->
+        <!-- Inside-Card-Only Classic Back Transition Veil -->
         <div class="card-back-veil" id="card-back-veil" aria-hidden="true">
           <span class="card-back-ribbon"></span>
           <span class="card-back-edge"></span>
@@ -375,7 +375,7 @@
               </div>
             </div>
 
-            <!-- 2. Who am I? Quick Teaser (Same Classic Live Effect as Who am I Buttons) -->
+            <!-- 2. Who am I? Quick Teaser (Orbiting Border Light Button) -->
             <div class="explore-teaser-card reveal-item" style="--ri: 2">
               <div class="explore-teaser-text">
                 <span class="explore-block-kicker">THE STORY BEHIND THE NAME</span>
@@ -387,12 +387,13 @@
               </div>
               <button
                 type="button"
-                class="classic-live-btn"
+                class="orbit-light-btn"
                 data-nav-target="whoami"
               >
-                <span class="classic-btn-aura" aria-hidden="true"></span>
-                <span class="classic-btn-label">Read Full Story</span>
-                <span class="classic-btn-arrow" aria-hidden="true">&rarr;</span>
+                <span class="orbit-light-btn-inner">
+                  <span class="orbit-btn-label">Read Full Story</span>
+                  <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
+                </span>
               </button>
             </div>
 
@@ -539,7 +540,7 @@
               </div>
             </div>
 
-            <!-- 6. Quick Connect Strip (Same Classic Live Effect — No Harsh Shine) -->
+            <!-- 6. Quick Connect Strip (Orbiting Border Light Button) -->
             <div class="explore-connect-strip reveal-item" style="--ri: 6">
               <div>
                 <h4>Ready to connect or collaborate?</h4>
@@ -547,31 +548,32 @@
               </div>
               <button
                 type="button"
-                class="classic-live-btn classic-live-btn--alt"
+                class="orbit-light-btn orbit-light-btn--alt"
                 data-nav-target="connect"
               >
-                <span class="classic-btn-aura" aria-hidden="true"></span>
-                <span class="classic-btn-label">Connect Me</span>
-                <span class="classic-btn-arrow" aria-hidden="true">&rarr;</span>
+                <span class="orbit-light-btn-inner">
+                  <span class="orbit-btn-label">Connect Me</span>
+                  <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
+                </span>
               </button>
             </div>
           </div>
 
           <!-- ==============================================================
-               VIEW 3: WHO AM I? (INNER LIVE GALAXY + SINGLE B&W PORTRAIT)
+               VIEW 3: WHO AM I? (INNER LIVE GALAXY + INSPIRING B&W PORTRAIT)
                ============================================================== -->
           <div class="view-panel whoami-view" id="whoami-view" data-view="whoami" aria-hidden="true">
-            <!-- Full-Height Monochrome Portrait Backdrop (whoami-bg.jpg) -->
+            <!-- Inspiring Full Monochrome Portrait Backdrop (Upload as whoami-bg.jpg or whoami-bg.png) -->
             <div class="whoami-portrait-backdrop" aria-hidden="true">
               <img
                 src="whoami-bg.jpg"
                 alt=""
                 class="whoami-portrait-img"
-                onerror="this.style.display='none';"
+                onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='whoami-bg.png';}else{this.style.display='none';}"
               />
             </div>
 
-            <!-- Live Animated Galaxy & Space Canvas (Cyan -> White -> Indigo, NO Orbitals) -->
+            <!-- Live Animated Inner Galaxy & Space Canvas (Cyan -> White -> Indigo) -->
             <canvas id="whoami-galaxy-canvas" class="whoami-fx-canvas" aria-hidden="true"></canvas>
             <div class="whoami-nebula-veil" aria-hidden="true"></div>
 
@@ -650,17 +652,19 @@
                 <span>Build Different.</span>
               </div>
 
-              <!-- Unified Standard Classic Live Buttons (Same Effect Synced to Explore) -->
+              <!-- Orbiting Border Light Buttons (Identical to Explore Read Full Story) -->
               <div class="whoami-quick-links reveal-item" style="--ri: 4">
-                <button type="button" class="classic-live-btn" data-nav-target="achievements">
-                  <span class="classic-btn-aura" aria-hidden="true"></span>
-                  <span class="classic-btn-label">Achievements</span>
-                  <span class="classic-btn-arrow" aria-hidden="true">&rarr;</span>
+                <button type="button" class="orbit-light-btn" data-nav-target="achievements">
+                  <span class="orbit-light-btn-inner">
+                    <span class="orbit-btn-label">Achievements</span>
+                    <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
+                  </span>
                 </button>
-                <button type="button" class="classic-live-btn classic-live-btn--alt" data-nav-target="countries">
-                  <span class="classic-btn-aura" aria-hidden="true"></span>
-                  <span class="classic-btn-label">Countries Visit</span>
-                  <span class="classic-btn-arrow" aria-hidden="true">&rarr;</span>
+                <button type="button" class="orbit-light-btn orbit-light-btn--alt" data-nav-target="countries">
+                  <span class="orbit-light-btn-inner">
+                    <span class="orbit-btn-label">Countries Visit</span>
+                    <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
+                  </span>
                 </button>
               </div>
             </div>
@@ -1233,6 +1237,6 @@
       </div>
     </div>
 
-    <script src="app.js?v=72"></script>
+    <script src="app.js?v=73"></script>
   </body>
 </html>
