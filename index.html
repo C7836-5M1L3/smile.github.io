@@ -9,10 +9,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=74" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=75" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Comets & Nebula Live Background -->
@@ -20,6 +20,9 @@
     <div class="space-nebula space-nebula--one" aria-hidden="true"></div>
     <div class="space-nebula space-nebula--two" aria-hidden="true"></div>
     <div class="space-nebula space-nebula--three" aria-hidden="true"></div>
+
+    <!-- Theme Switch Smooth Morph Wave -->
+    <div class="theme-morph-wave" id="theme-morph-wave" aria-hidden="true"></div>
 
     <!-- ====================================================================
          TRANSITION OVERLAY 1: UNIQUE 3D GLASS-SHUTTER & KINETIC DEPTH
@@ -39,8 +42,7 @@
     </div>
 
     <!-- ====================================================================
-         TRANSITION OVERLAY 2: INSPIRING CYAN-WHITE-INDIGO HORIZON BLOOM
-         ("Who am I?" Page — Synced Strictly to Theme Palette)
+         TRANSITION OVERLAY 2: INSPIRING HORIZON BLOOM ("Who am I?")
          ==================================================================== -->
     <div class="whoami-unveil-stage" id="whoami-unveil-stage" aria-hidden="true">
       <div class="whoami-veil-backdrop"></div>
@@ -234,11 +236,12 @@
               <span id="active-page-label">Home</span>
             </div>
 
+            <!-- Theme Switcher: Cosmic Cyan <-> Royal Solaris Gold -->
             <button
               type="button"
               class="theme-toggle"
               id="theme-toggle"
-              aria-label="Switch Dark and Light Theme"
+              aria-label="Switch Between Cosmic and Solaris Gold Theme"
               title="Switch Theme"
             >
               <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
@@ -311,7 +314,7 @@
               </div>
             </div>
 
-            <!-- Clean Static Role Box: Entrepreneur || Author (No White Shine Sweep) -->
+            <!-- Clean Static Role Box: Entrepreneur || Author -->
             <div class="roles-wrapper reveal-item" style="--ri: 2">
               <div class="role-capsule role-capsule--duo">
                 <p class="role-strip role-strip--duo">
@@ -328,31 +331,30 @@
               relentless vision into lasting success.
             </p>
 
-            <!-- Home CTA Button (White Star + Sheen Kept Here Only) -->
+            <!-- Redesigned Creative Classy CTA Button (Syne Font + Prism-Pulse Aura) -->
             <div class="knowmore-stage reveal-item" style="--ri: 4">
               <button
                 type="button"
-                class="knowmore-unique-btn"
+                class="knowmore-creative-btn"
                 id="to-know-more-btn"
               >
-                <span class="knowmore-sheen" aria-hidden="true"></span>
-                <span class="knowmore-spark" aria-hidden="true">&#10022;</span>
-                <span class="knowmore-text">To know more?</span>
-                <span class="knowmore-arrow" aria-hidden="true">&rarr;</span>
+                <span class="km-aura" aria-hidden="true"></span>
+                <span class="km-dot" aria-hidden="true"></span>
+                <span class="km-label">To know more?</span>
+                <span class="km-arrow-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="m13 5 7 7-7 7" />
+                  </svg>
+                </span>
               </button>
             </div>
           </div>
 
           <!-- ==============================================================
-               VIEW 2: EXPLORE ("To know more?" — EXCLUSIVE KINETIC SCROLL FX)
+               VIEW 2: EXPLORE ("To know more?" — NEW HORIZON-BEAM SCROLL FX)
                ============================================================== -->
           <div class="view-panel explore-view" id="explore-view" data-view="explore" aria-hidden="true">
-            <!-- Creative Kinetic Light-Rail (Exclusive to Explore Page Scroll) -->
-            <div class="explore-scroll-rail" id="explore-scroll-rail" aria-hidden="true">
-              <span class="explore-scroll-rail-fill" id="explore-scroll-rail-fill"></span>
-              <span class="explore-scroll-rail-node" id="explore-scroll-rail-node"></span>
-            </div>
-
             <div class="section-header reveal-item" style="--ri: 0">
               <span class="section-kicker">PERSONAL BRAND &bull; FULL OVERVIEW</span>
               <h2>Explore My Journey</h2>
@@ -362,7 +364,7 @@
             </div>
 
             <!-- 1. Key Impact Snapshot -->
-            <div class="explore-stats-grid reveal-item" style="--ri: 1" data-explore-scroll>
+            <div class="explore-stats-grid explore-beam-card reveal-item" style="--ri: 1" data-explore-scroll>
               <div class="explore-stat-card">
                 <span class="explore-stat-num">19</span>
                 <span class="explore-stat-lbl">Started Early</span>
@@ -382,7 +384,7 @@
             </div>
 
             <!-- 2. Who am I? Quick Teaser (GPU-Safe Orbiting Border Light Button) -->
-            <div class="explore-teaser-card explore-kinetic-card reveal-item" style="--ri: 2" data-explore-scroll>
+            <div class="explore-teaser-card explore-beam-card reveal-item" style="--ri: 2" data-explore-scroll>
               <div class="explore-teaser-text">
                 <span class="explore-block-kicker">THE STORY BEHIND THE NAME</span>
                 <h3>From zero business experience at 19 to building real momentum at 20.</h3>
@@ -409,7 +411,7 @@
               </div>
 
               <div class="country-stack-wrap">
-                <button type="button" class="country-trigger-card explore-kinetic-card" data-open-country="thailand" data-explore-scroll>
+                <button type="button" class="country-trigger-card explore-beam-card" data-open-country="thailand" data-explore-scroll>
                   <span class="flag-stage" aria-hidden="true">
                     <span class="flag-pole"></span>
                     <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
@@ -427,7 +429,7 @@
                   <span class="country-open-pill">Fly &rarr;</span>
                 </button>
 
-                <button type="button" class="country-trigger-card explore-kinetic-card" data-open-country="malaysia" data-explore-scroll>
+                <button type="button" class="country-trigger-card explore-beam-card" data-open-country="malaysia" data-explore-scroll>
                   <span class="flag-stage" aria-hidden="true">
                     <span class="flag-pole"></span>
                     <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
@@ -471,7 +473,7 @@
               </div>
 
               <div class="explore-achievements-wrap" id="explore-achievements-container">
-                <figure class="photo-card photo-card--featured photo-card--live-shine explore-kinetic-card" data-explore-scroll>
+                <figure class="photo-card photo-card--featured photo-card--live-shine explore-beam-card" data-explore-scroll>
                   <div class="photo-frame spotlight-image-trigger" data-open-spotlight title="Open Media Spotlight">
                     <img
                       src="achievement-1.jpg"
@@ -506,7 +508,7 @@
               </div>
 
               <div class="explore-pillars-grid">
-                <div class="explore-pillar-card explore-kinetic-card" data-explore-scroll>
+                <div class="explore-pillar-card explore-beam-card" data-explore-scroll>
                   <span class="pillar-num">01</span>
                   <h4>Entrepreneurship</h4>
                   <p>
@@ -514,7 +516,7 @@
                     leaders, and turning consistent daily action into measurable growth.
                   </p>
                 </div>
-                <div class="explore-pillar-card explore-kinetic-card" data-explore-scroll>
+                <div class="explore-pillar-card explore-beam-card" data-explore-scroll>
                   <span class="pillar-num">02</span>
                   <h4>Authorship</h4>
                   <p>
@@ -527,10 +529,10 @@
             </div>
 
             <!-- 6. Quick Connect Strip (GPU-Safe Orbiting Border Light Button) -->
-            <div class="explore-connect-strip explore-kinetic-card reveal-item" style="--ri: 6" data-explore-scroll>
+            <div class="explore-connect-strip explore-beam-card reveal-item" style="--ri: 6" data-explore-scroll>
               <div>
                 <h4>Ready to connect or collaborate?</h4>
-                <p>Reach out directly on Instagram, WhatsApp, LinkedIn, or GitHub.</p>
+                <p>Reach out directly on Instagram, WhatsApp, or LinkedIn.</p>
               </div>
               <button
                 type="button"
@@ -544,10 +546,10 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 3: WHO AM I? (INNER LIVE GALAXY + INSPIRING B&W PORTRAIT)
+               VIEW 3: WHO AM I? (CRISP B&W PORTRAIT + BALANCED RISING GALAXY)
                ============================================================== -->
           <div class="view-panel whoami-view" id="whoami-view" data-view="whoami" aria-hidden="true">
-            <!-- Inspiring Full-Card B&W Portrait Backdrop (Supports whoami-bg.jpg / 408139.jpg / whoami-bg.png) -->
+            <!-- Crisp Full-Card B&W Portrait Backdrop (Zero Blur — Clearly Visible & Inspiring) -->
             <div class="whoami-portrait-backdrop" aria-hidden="true">
               <img
                 src="whoami-bg.jpg"
@@ -558,7 +560,7 @@
               <div class="whoami-portrait-vignette"></div>
             </div>
 
-            <!-- Live Animated Inner Galaxy & Space Canvas (Cyan -> White -> Indigo) -->
+            <!-- Live Animated Inner Galaxy & Rising Stardust Canvas -->
             <canvas id="whoami-galaxy-canvas" class="whoami-fx-canvas" aria-hidden="true"></canvas>
             <div class="whoami-nebula-veil" aria-hidden="true"></div>
 
@@ -588,7 +590,7 @@
                 </div>
               </div>
 
-              <!-- Full Editorial Story -->
+              <!-- Full Editorial Story (Zero Blur so Portrait Behind is Crisp & Clear) -->
               <article class="whoami-story-card reveal-item" style="--ri: 2">
                 <p class="whoami-lead">Hello, I&rsquo;m Emil Benz Mathew.</p>
                 <p>
@@ -637,7 +639,7 @@
                 <span>Build Different.</span>
               </div>
 
-              <!-- GPU-Safe Orbiting Border Light Buttons (Identical to Explore) -->
+              <!-- GPU-Safe Orbiting Border Light Buttons -->
               <div class="whoami-quick-links reveal-item" style="--ri: 4">
                 <button type="button" class="orbit-light-btn" data-nav-target="achievements">
                   <span class="orbit-btn-label">Achievements</span>
@@ -663,7 +665,6 @@
               </p>
             </div>
 
-            <!-- Featured Achievement: Same Realistic Slow Full-Card Live Shine -->
             <div class="achievements-single-stage reveal-item" style="--ri: 1" id="achievements-cards-container">
               <figure class="photo-card photo-card--featured photo-card--live-shine" data-slot="0">
                 <div class="photo-frame spotlight-image-trigger" data-open-spotlight title="Open Media Spotlight">
@@ -691,7 +692,6 @@
               </figure>
             </div>
 
-            <!-- Extensible Section: Add 1–2 New Achievements / Photos -->
             <div class="add-ach-section reveal-item" style="--ri: 2">
               <div class="add-ach-header">
                 <div>
@@ -770,7 +770,6 @@
                 </div>
               </div>
 
-              <!-- Uniform Single Display Font Across Every Character -->
               <h3 class="spotlight-uniform-title reveal-item" style="--ri: 2">A Dream That Found Its Spotlight</h3>
 
               <div class="spotlight-story-paper reveal-item" style="--ri: 3">
@@ -1082,7 +1081,7 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 9: CONNECT ME
+               VIEW 9: CONNECT ME (GITHUB REMOVED — CLEAN 3-CARD LAYOUT)
                ============================================================== -->
           <div class="view-panel connect-view" id="connect-view" data-view="connect" aria-hidden="true">
             <div class="section-header reveal-item" style="--ri: 0">
@@ -1093,7 +1092,7 @@
               </p>
             </div>
 
-            <div class="social-grid connect-buttons-grid">
+            <div class="social-grid social-grid--three connect-buttons-grid">
               <a
                 href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
                 target="_blank"
@@ -1129,28 +1128,11 @@
               </a>
 
               <a
-                href="https://github.com/C7836-5M1L3"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-card reveal-item"
-                style="--ri: 3"
-                aria-label="GitHub"
-              >
-                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-                  <path
-                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                  />
-                </svg>
-                <span>GitHub</span>
-                <small>C7836-5M1L3</small>
-              </a>
-
-              <a
                 href="https://www.linkedin.com/in/emil-benz-mathew-4215a5406"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="social-card reveal-item"
-                style="--ri: 4"
+                style="--ri: 3"
                 aria-label="LinkedIn"
               >
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
@@ -1182,6 +1164,6 @@
       </div>
     </div>
 
-    <script src="app.js?v=74"></script>
+    <script src="app.js?v=75"></script>
   </body>
 </html>
