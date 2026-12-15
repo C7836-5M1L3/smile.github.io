@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     home: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" /></svg>',
     explore: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>',
     whoami: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" /></svg>',
-    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 0 0 1-3 3" /></svg>',
+    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 3 0 0 1-3 3" /></svg>',
     spotlight: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>',
     countries: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
     thailand: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
@@ -138,6 +138,167 @@ document.addEventListener("DOMContentLoaded", () => {
     specX: 50,
     specY: 18,
   };
+
+  // ========================================================================
+  // 0. INSPIRING AUTO-PLAY PIANO ENGINE FOR "WHO AM I?" (WEB AUDIO API)
+  // ========================================================================
+  const whoamiPiano = (() => {
+    let audioCtx = null;
+    let masterGain = null;
+    let loopTimer = null;
+    let isPlaying = false;
+    let stepIndex = 0;
+
+    // Uplifting, inspiring C-Major9 -> F-Maj7 -> Am7 -> G6 progression
+    const progression = [
+      { bass: 130.81, notes: [261.63, 329.63, 392.00, 493.88, 587.33] }, // Cmaj9
+      { bass: 174.61, notes: [261.63, 349.23, 440.00, 523.25, 659.25] }, // Fmaj9
+      { bass: 110.00, notes: [220.00, 261.63, 329.63, 392.00, 493.88] }, // Am9
+      { bass: 196.00, notes: [246.94, 293.66, 392.00, 493.88, 587.33] }, // G6/9
+    ];
+
+    // Inspiring lyrical melody pattern over each chord
+    const melodyPattern = [
+      [2, 3, 4, 3, 2, 3],
+      [2, 3, 4, 2, 3, 4],
+      [1, 2, 3, 4, 3, 2],
+      [1, 2, 3, 4, 3, 2],
+    ];
+
+    function ensureContext() {
+      const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextCtor) return null;
+      if (!audioCtx) {
+        audioCtx = new AudioContextCtor();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playPianoTone(freq, duration, velocity) {
+      if (!audioCtx || !masterGain || audioCtx.state !== "running") return;
+      const now = audioCtx.currentTime;
+
+      const noteGain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(Math.min(3400, freq * 5.2), now);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 1.4), now + duration);
+
+      // Soft, warm piano attack & natural sustain decay
+      noteGain.gain.setValueAtTime(0.0001, now);
+      noteGain.gain.linearRampToValueAtTime(velocity, now + 0.022);
+      noteGain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+      // Fundamental + gentle harmonic overtone for rich piano warmth
+      const osc1 = audioCtx.createOscillator();
+      osc1.type = "triangle";
+      osc1.frequency.setValueAtTime(freq, now);
+
+      const osc2 = audioCtx.createOscillator();
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const overtoneGain = audioCtx.createGain();
+      overtoneGain.gain.setValueAtTime(0.14, now);
+      overtoneGain.gain.exponentialRampToValueAtTime(0.001, now + duration * 0.55);
+
+      osc1.connect(filter);
+      osc2.connect(overtoneGain);
+      overtoneGain.connect(filter);
+      filter.connect(noteGain);
+      noteGain.connect(masterGain);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + duration + 0.04);
+      osc2.stop(now + duration + 0.04);
+    }
+
+    function tickPhrase() {
+      if (!isPlaying || currentView !== "whoami") return;
+      if (!audioCtx || audioCtx.state !== "running") {
+        // Retry automatically once browser audio unlocks
+        loopTimer = setTimeout(tickPhrase, 220);
+        return;
+      }
+
+      const barIdx = Math.floor(stepIndex / 6) % progression.length;
+      const beatInBar = stepIndex % 6;
+      const bar = progression[barIdx];
+
+      if (beatInBar === 0) {
+        // Warm low bass & soft chord pad on bar start
+        playPianoTone(bar.bass, 2.7, 0.14);
+        playPianoTone(bar.notes[0], 2.4, 0.075);
+        playPianoTone(bar.notes[2], 2.4, 0.065);
+      }
+
+      // Expressive ascending/flowing piano melody note
+      const melNoteIndex = melodyPattern[barIdx][beatInBar];
+      const melFreq = bar.notes[melNoteIndex] || bar.notes[2];
+      const vel = beatInBar === 2 || beatInBar === 4 ? 0.125 : 0.095;
+      playPianoTone(melFreq, 1.25, vel);
+
+      stepIndex += 1;
+      loopTimer = setTimeout(tickPhrase, 520);
+    }
+
+    function start() {
+      isPlaying = true;
+      stepIndex = 0;
+      const ctxRef = ensureContext();
+      if (loopTimer) clearTimeout(loopTimer);
+
+      if (ctxRef && masterGain) {
+        const now = ctxRef.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.linearRampToValueAtTime(0.68, now + 0.9);
+      }
+
+      tickPhrase();
+    }
+
+    function stop() {
+      isPlaying = false;
+      if (loopTimer) {
+        clearTimeout(loopTimer);
+        loopTimer = null;
+      }
+      if (audioCtx && masterGain) {
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+      }
+    }
+
+    function unlockIfPending() {
+      if (isPlaying && audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().then(() => {
+          if (masterGain && audioCtx) {
+            const now = audioCtx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(0.001, now);
+            masterGain.gain.linearRampToValueAtTime(0.68, now + 0.5);
+          }
+        }).catch(() => {});
+      }
+    }
+
+    return { start, stop, unlockIfPending };
+  })();
+
+  // Seamless fallback if browser initially holds AudioContext until first interaction
+  ["pointerdown", "touchstart", "keydown"].forEach((evt) => {
+    window.addEventListener(evt, () => whoamiPiano.unlockIfPending(), { passive: true });
+  });
 
   // ========================================================================
   // 1. MAIN COSMIC SPACE, COMETS & CONSTELLATION BACKGROUND (#live-bg)
@@ -710,6 +871,12 @@ document.addEventListener("DOMContentLoaded", () => {
     stopSpotlightDotsFx();
     stopWhoamiRisingBallsFx();
     teardownExploreHorizonScroll();
+
+    if (targetId === "whoami") {
+      whoamiPiano.start();
+    } else {
+      whoamiPiano.stop();
+    }
 
     if (typewriterInterval) {
       clearInterval(typewriterInterval);
