@@ -80,9 +80,9 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   let currentPage = "home";
-  let isWarping35s = false;
+  let isWarping2s = false;
   let sequenceTimers = [];
-  let warp35sTimers = [];
+  let warp2sTimers = [];
   let typewriterInterval = null;
   let countryPhotoTimers = [];
   let overlayRevealTimer = null;
@@ -202,7 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const sapphireRgb = isLight ? "37, 99, 235" : "56, 189, 248";
     const indigoRgb = isLight ? "79, 70, 229" : "129, 140, 248";
 
-    warpBoost += (1 - warpBoost) * 0.035;
+    warpBoost += (1 - warpBoost) * 0.04;
 
     for (let i = 0; i < deepStars.length; i++) {
       const s = deepStars[i];
@@ -448,44 +448,43 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
-  // 3.5-Second Blur + Slow Space-Speed Pull + Screen Shake -> Distant Arrival of Trips & Achievements
+  // 2.0-Second Cinematic Depth Pull & Light Streak -> Distant Reveal of Trips & Achievements
   if (toKnowMoreBtn) {
     toKnowMoreBtn.addEventListener("click", () => {
-      if (isWarping35s) return;
-      isWarping35s = true;
-      warpBoost = 6.2;
+      if (isWarping2s) return;
+      isWarping2s = true;
+      warpBoost = 5.4;
 
-      warp35sTimers.forEach((id) => clearTimeout(id));
-      warp35sTimers = [];
+      warp2sTimers.forEach((id) => clearTimeout(id));
+      warp2sTimers = [];
 
       if (mainEl) {
-        mainEl.classList.remove("is-space-shaking");
+        mainEl.classList.remove("is-space-pulling-2s");
         void mainEl.offsetWidth;
-        mainEl.classList.add("is-space-shaking");
+        mainEl.classList.add("is-space-pulling-2s");
       }
 
       if (spaceWarpStage) {
-        spaceWarpStage.classList.remove("is-warping-35s");
+        spaceWarpStage.classList.remove("is-warping-2s");
         void spaceWarpStage.offsetWidth;
-        spaceWarpStage.classList.add("is-warping-35s");
+        spaceWarpStage.classList.add("is-warping-2s");
       }
 
-      // Switch to Achievements (Trips & Achievements) as the 3.5s warp completes
-      warp35sTimers.push(
+      warp2sTimers.push(
         setTimeout(() => {
           navigateToPage("achievements", {
             skipSweep: true,
             distantArrive: true,
           });
-        }, 3150)
+        }, 1650)
       );
 
-      warp35sTimers.push(
+      warp2sTimers.push(
         setTimeout(() => {
-          if (mainEl) mainEl.classList.remove("is-space-shaking");
-          if (spaceWarpStage) spaceWarpStage.classList.remove("is-warping-35s");
-          isWarping35s = false;
-        }, 3550)
+          if (mainEl) mainEl.classList.remove("is-space-pulling-2s");
+          if (spaceWarpStage) spaceWarpStage.classList.remove("is-warping-2s");
+          isWarping2s = false;
+        }, 2050)
       );
     });
   }
@@ -672,7 +671,6 @@ document.addEventListener("DOMContentLoaded", () => {
     stopSoloTimers();
     hideAllSoloDrawers();
 
-    // Ensure countriesView is active
     [homeView, achievementsView, countriesView, connectView].forEach((p) => {
       if (!p) return;
       const isC = p === countriesView;
@@ -942,7 +940,7 @@ document.addEventListener("DOMContentLoaded", () => {
     pointer.y = clientY;
     pointer.active = true;
 
-    if (cardContainer && window.innerWidth > 640 && !isWarping35s) {
+    if (cardContainer && window.innerWidth > 640 && !isWarping2s) {
       const rect = cardContainer.getBoundingClientRect();
       const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
       const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
@@ -979,7 +977,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function animateLoop() {
     renderCosmicBackground();
 
-    if (cardContainer && !isWarping35s) {
+    if (cardContainer && !isWarping2s) {
       cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
       cardTilt.currentY += (cardTilt.targetY - cardTilt.currentY) * 0.08;
       cardContainer.style.setProperty(
