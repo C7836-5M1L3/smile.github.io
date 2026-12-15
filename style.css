@@ -175,8 +175,8 @@ body.no-cosmic-comets #live-bg {
 .jump-ring--mid {
   width: 230px;
   height: 230px;
-  border: 2px solid rgba(245, 196, 81, 0.82);
-  box-shadow: 0 0 36px rgba(245, 196, 81, 0.35), inset 0 0 28px rgba(129, 140, 248, 0.4);
+  border: 2px solid rgba(129, 140, 248, 0.85);
+  box-shadow: 0 0 36px rgba(129, 140, 248, 0.42), inset 0 0 28px rgba(56, 189, 248, 0.38);
 }
 
 .jump-ring--core {
@@ -195,7 +195,7 @@ body.no-cosmic-comets #live-bg {
     transparent,
     var(--accent-primary),
     #ffffff,
-    var(--accent-gold),
+    var(--accent-secondary),
     transparent
   );
   opacity: 0;
@@ -233,8 +233,8 @@ body.no-cosmic-comets #live-bg {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent-gold);
-  box-shadow: 0 0 12px var(--accent-gold);
+  background: #ffffff;
+  box-shadow: 0 0 12px var(--accent-primary);
 }
 
 .jump-aperture-stage.is-jumping {
@@ -270,7 +270,7 @@ body.no-cosmic-comets #live-bg {
 }
 
 /* ==========================================================================
-   OVERLAY 2: "Who am I?" EXECUTIVE HORIZON UNVEIL (0.98s)
+   OVERLAY 2: "Who am I?" EXECUTIVE HORIZON UNVEIL (1.0s)
    ========================================================================== */
 .whoami-unveil-stage {
   position: fixed;
@@ -612,8 +612,8 @@ body.light-theme .nav-drawer {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(245, 196, 81, 0.24) 0%,
-    rgba(56, 189, 248, 0.18) 48%,
+    rgba(56, 189, 248, 0.26) 0%,
+    rgba(129, 140, 248, 0.18) 48%,
     transparent 72%
   );
   filter: blur(22px);
@@ -644,8 +644,8 @@ body.light-theme .nav-drawer {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent-gold), var(--accent-primary));
-  box-shadow: 0 0 14px rgba(245, 196, 81, 0.75);
+  background: linear-gradient(135deg, #ffffff, var(--accent-primary));
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
 }
 
 .nav-drawer-close {
@@ -748,7 +748,7 @@ body.light-theme .nav-drawer {
   background: linear-gradient(
     135deg,
     rgba(56, 189, 248, 0.2),
-    rgba(245, 196, 81, 0.1)
+    rgba(129, 140, 248, 0.14)
   );
   color: var(--text-primary);
   border-color: rgba(56, 189, 248, 0.55);
@@ -774,11 +774,12 @@ body.light-theme .nav-drawer {
   border-top: 1px solid var(--border-subtle);
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 0.67rem;
+  font-size: 0.7rem;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-secondary);
-  opacity: 0.75;
+  opacity: 0.85;
 }
 
 /* ==========================================================================
@@ -823,7 +824,7 @@ body.light-theme .nav-drawer {
     transparent,
     var(--accent-primary),
     #ffffff,
-    var(--accent-gold),
+    var(--accent-secondary),
     transparent
   );
 }
@@ -835,7 +836,7 @@ body.light-theme .nav-drawer {
   z-index: 2;
   background: radial-gradient(
     520px circle at var(--spec-x) var(--spec-y),
-    rgba(56, 189, 248, 0.1),
+    rgba(56, 189, 248, 0.11),
     transparent 65%
   );
 }
@@ -848,9 +849,9 @@ body.light-theme .nav-drawer {
   background: linear-gradient(
     115deg,
     transparent 18%,
-    rgba(56, 189, 248, 0.18) 44%,
-    rgba(255, 255, 255, 0.36) 50%,
-    rgba(245, 196, 81, 0.16) 56%,
+    rgba(56, 189, 248, 0.16) 44%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(129, 140, 248, 0.16) 56%,
     transparent 82%
   );
   transform: translateX(-130%);
@@ -886,7 +887,6 @@ body.light-theme .nav-drawer {
   gap: 0.5rem;
 }
 
-/* Stylish New 3-Line Hamburger Trigger */
 .hamburger-btn {
   width: 38px;
   height: 38px;
@@ -939,7 +939,7 @@ body.light-theme .nav-drawer {
   background: var(--accent-primary);
 }
 
-/* Classy, Standard Smart Previous-Page Back Button */
+/* Classy Smart Previous-Page Back Button */
 .smart-back-btn {
   display: inline-flex;
   align-items: center;
@@ -1072,7 +1072,7 @@ body.light-theme .smart-back-btn {
 }
 
 /* ==========================================================================
-   VIEW 1: HOME (CLEAN IDENTITY + DUO ROLE CAPSULE)
+   VIEW 1: HOME (PREVIOUS SUBTLE SHINING COSMIC STYLE + WHITE STAR CTA)
    ========================================================================== */
 .profile-avatar-stage {
   position: relative;
@@ -1092,12 +1092,11 @@ body.light-theme .smart-back-btn {
     from 0deg,
     var(--accent-primary),
     #ffffff,
-    var(--accent-gold),
     var(--accent-secondary),
     var(--accent-primary)
   );
   animation: spinHalo 8s linear infinite;
-  opacity: 0.92;
+  opacity: 0.9;
 }
 
 .avatar-halo::after {
@@ -1287,7 +1286,7 @@ body.light-theme .hero-heading .char {
     transparent,
     var(--accent-primary),
     #ffffff,
-    var(--accent-gold),
+    var(--accent-secondary),
     transparent
   );
   transform: scaleX(0);
@@ -1299,7 +1298,7 @@ body.light-theme .hero-heading .char {
     beamLivePulse 5s ease-in-out 1.7s infinite alternate;
 }
 
-/* Executive Duo Role Capsule: Entrepreneur ✦ Author */
+/* Previous Sleek Subtle-Shining Role Box (Entrepreneur || Author Only) */
 .roles-wrapper {
   width: 100%;
   display: flex;
@@ -1308,82 +1307,101 @@ body.light-theme .hero-heading .char {
 }
 
 .role-capsule--duo {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.72rem 1.85rem;
-  border-radius: 999px;
+  padding: 0.76rem 1.75rem;
+  border-radius: 16px;
   background: linear-gradient(
     135deg,
-    rgba(56, 189, 248, 0.12),
-    rgba(245, 196, 81, 0.08),
-    rgba(129, 140, 248, 0.11)
+    rgba(56, 189, 248, 0.08),
+    rgba(129, 140, 248, 0.07)
   );
-  border: 1px solid rgba(56, 189, 248, 0.34);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 10px 30px -12px rgba(56, 189, 248, 0.32);
-  animation: roleCapsuleSyncBreathe 6.5s ease-in-out infinite alternate;
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 26px rgba(56, 189, 248, 0.08);
+  animation: roleCapsuleSyncBreathe 7s ease-in-out infinite alternate;
 }
 
 body.light-theme .role-capsule--duo {
   background: linear-gradient(
     135deg,
-    rgba(37, 99, 235, 0.08),
-    rgba(79, 70, 229, 0.07)
+    rgba(37, 99, 235, 0.06),
+    rgba(79, 70, 229, 0.05)
   );
-  border-color: rgba(37, 99, 235, 0.28);
+  border-color: rgba(37, 99, 235, 0.22);
+}
+
+.role-subtle-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.14) 48%,
+    rgba(56, 189, 248, 0.12) 54%,
+    transparent 76%
+  );
+  transform: translateX(-135%);
+  animation: roleSubtleShineSweep 6.2s ease-in-out infinite;
 }
 
 .role-strip--duo {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.95rem;
-  font-family: var(--font-display);
-  font-size: clamp(0.98rem, 2.8vw, 1.15rem);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  gap: 0.72rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.92rem, 2.7vw, 1.04rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
 }
 
 .role-item--duo {
   display: inline-block;
   background: linear-gradient(
     110deg,
-    #f8fafc 0%,
-    var(--accent-primary) 32%,
+    #e0f2fe 0%,
+    var(--accent-primary) 28%,
     #ffffff 50%,
-    var(--accent-gold) 70%,
-    #f8fafc 100%
+    var(--accent-secondary) 72%,
+    #e0f2fe 100%
   );
-  background-size: 260% 100%;
+  background-size: 280% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.34));
-  animation: roleThemeWave 10s ease-in-out infinite;
-  animation-delay: calc(var(--r, 0) * 1.4s);
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.36));
+  animation: roleThemeWave 10s ease-in-out infinite,
+    roleThemeFloat 6.5s ease-in-out infinite;
+  animation-delay: calc(var(--r, 0) * 1.1s);
 }
 
 body.light-theme .role-item--duo {
   background: linear-gradient(
     110deg,
-    #0f172a 0%,
-    #2563eb 35%,
-    #4f46e5 65%,
-    #0f172a 100%
+    #1e3a8a 0%,
+    #2563eb 32%,
+    #0284c7 50%,
+    #4f46e5 68%,
+    #1e3a8a 100%
   );
-  background-size: 260% 100%;
+  background-size: 280% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: none;
 }
 
-.role-diamond {
-  color: var(--accent-gold);
-  font-size: 0.85rem;
-  text-shadow: 0 0 12px rgba(245, 196, 81, 0.75);
+.role-sep {
+  color: var(--accent-primary);
+  opacity: 0.75;
+  font-weight: 400;
 }
 
 .ambitious-bio {
@@ -1412,7 +1430,7 @@ body.light-theme .role-item--duo {
   border: 1px solid rgba(56, 189, 248, 0.65);
   background: linear-gradient(
     135deg,
-    rgba(56, 189, 248, 0.24),
+    rgba(56, 189, 248, 0.22),
     rgba(129, 140, 248, 0.22)
   );
   color: var(--text-primary);
@@ -1442,17 +1460,23 @@ body.light-theme .knowmore-unique-btn {
   background: linear-gradient(
     110deg,
     transparent 20%,
-    rgba(255, 255, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0.36) 50%,
     transparent 80%
   );
   transform: translateX(-130%);
   animation: knowmoreSheenSweep 4.2s ease-in-out infinite;
 }
 
+/* Crisp White Star on "To know more?" Button */
 .knowmore-spark {
-  color: var(--accent-gold);
+  color: #ffffff;
   font-size: 0.95rem;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.78);
   animation: spinHalo 6s linear infinite;
+}
+
+body.light-theme .knowmore-spark {
+  color: #ffffff;
 }
 
 .knowmore-arrow {
@@ -2156,7 +2180,6 @@ body.light-theme .add-ach-dropzone {
   border-radius: 999px;
 }
 
-/* Uniform Single Font Across Every Letter in Spotlight Heading */
 .spotlight-uniform-title {
   font-family: "Outfit", system-ui, -apple-system, sans-serif;
   font-size: clamp(1.38rem, 4.4vw, 1.82rem);
@@ -2817,6 +2840,17 @@ body.light-theme .country-open-pill {
   }
 }
 
+@keyframes roleSubtleShineSweep {
+  0%,
+  42% {
+    transform: translateX(-135%);
+  }
+  75%,
+  100% {
+    transform: translateX(135%);
+  }
+}
+
 @keyframes knowmoreFloatPulse {
   0% {
     transform: translateY(0);
@@ -3184,14 +3218,14 @@ body.light-theme .country-open-pill {
 
 @keyframes roleCapsuleSyncBreathe {
   0% {
-    border-color: rgba(56, 189, 248, 0.24);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1),
-      0 8px 26px -12px rgba(56, 189, 248, 0.18);
+    border-color: rgba(56, 189, 248, 0.2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 0 22px rgba(56, 189, 248, 0.05);
   }
   100% {
-    border-color: rgba(245, 196, 81, 0.48);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
-      0 12px 34px -10px rgba(56, 189, 248, 0.36);
+    border-color: rgba(129, 140, 248, 0.44);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 0 32px rgba(56, 189, 248, 0.16);
   }
 }
 
@@ -3202,6 +3236,16 @@ body.light-theme .country-open-pill {
   }
   50% {
     background-position: -220% 0;
+  }
+}
+
+@keyframes roleThemeFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
   }
 }
 
@@ -3256,12 +3300,12 @@ body.light-theme .country-open-pill {
   }
 
   .role-capsule--duo {
-    padding: 0.65rem 1.35rem;
+    padding: 0.68rem 1.35rem;
   }
 
   .role-strip--duo {
-    font-size: 0.92rem;
-    gap: 0.7rem;
+    font-size: 0.86rem;
+    gap: 0.58rem;
   }
 
   .ambitious-bio {
