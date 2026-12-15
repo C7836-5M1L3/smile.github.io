@@ -117,14 +117,11 @@ document.addEventListener("DOMContentLoaded", () => {
   let warpBoost = 1;
   let lastMainTimestamp = 0;
 
-  // Bi-Directional Live Scroll Reveal State
-  let lastScrollY = window.scrollY || 0;
-  let scrollDirection = "down";
-  let scrollObserver = null;
+  // Zero-Bug Continuous Focal Scroll Depth State
   let scrollTicking = false;
-  let trackedScrollCards = [];
+  let trackedFocalCards = [];
 
-  const SCROLL_CARD_SELECTOR = [
+  const FOCAL_CARD_SELECTOR = [
     ".country-trigger-card",
     ".photo-card",
     ".explore-stat-card",
@@ -134,7 +131,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ".whoami-metric-card",
     ".whoami-story-card",
     ".whoami-mantra",
-    ".whoami-quick-links",
     ".country-media-item",
     ".social-card",
     ".add-ach-section",
@@ -226,7 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
       initCosmicScene();
       if (currentView === "whoami") startWhoamiGalaxyFx();
       if (currentView === "spotlight") startSpotlightDotsFx();
-      updateScrollCardDepths();
+      updateFocalScrollDepths();
     });
   }
 
@@ -252,7 +248,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!canvas || !ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Pause outer cosmic canvas on Media Spotlight & Who am I? (inner galaxy only on Who am I?)
+    // Keep outer cosmic background clear on Media Spotlight & Who am I?
     if (
       body.classList.contains("no-cosmic-comets") ||
       body.classList.contains("whoami-clean-outer")
@@ -582,55 +578,55 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 4. REALISTIC BI-DIRECTIONAL LIVE SCROLL CARD TRANSITION (UP & DOWN)
+  // 4. ZERO-BUG CONTINUOUS FOCAL DEPTH & LIVING RIM-LIGHT SCROLL EFFECT
+  //    (Pure positional math — cards NEVER vanish even on ultra-fast swipes)
   // ========================================================================
-  function updateScrollCardDepths() {
-    if (!trackedScrollCards.length) return;
+  function updateFocalScrollDepths() {
+    if (!trackedFocalCards.length) return;
     const vh = window.innerHeight || 800;
     const centerY = vh * 0.5;
+    const maxRange = vh * 0.72;
 
-    for (let i = 0; i < trackedScrollCards.length; i++) {
-      const el = trackedScrollCards[i];
+    for (let i = 0; i < trackedFocalCards.length; i++) {
+      const el = trackedFocalCards[i];
       const rect = el.getBoundingClientRect();
       if (rect.height === 0) continue;
 
       const elemCenter = rect.top + rect.height * 0.5;
-      const norm = Math.max(-1, Math.min(1, (elemCenter - centerY) / (vh * 0.62)));
-      const focus = Math.max(0, 1 - Math.abs(norm));
-      const tilt = (-norm * 3.0).toFixed(2);
-      const shiftY = (norm * 9).toFixed(1);
-      const lightPos = Math.round(50 - norm * 40);
+      const dist = elemCenter - centerY;
+      const norm = Math.max(-1, Math.min(1, dist / maxRange));
+      const absNorm = Math.abs(norm);
+      const focus = Math.max(0, 1 - absNorm);
 
-      el.style.setProperty("--scroll-tilt", `${tilt}deg`);
-      el.style.setProperty("--scroll-shift", `${shiftY}px`);
-      el.style.setProperty("--scroll-focus", focus.toFixed(3));
-      el.style.setProperty("--scroll-light-y", `${lightPos}%`);
+      // Subtle, realistic focal float & scale (always stays clearly visible: opacity 0.86 -> 1.0)
+      const shiftY = (norm * 8.5).toFixed(1);
+      const scale = (0.976 + focus * 0.024).toFixed(4);
+      const opacity = (0.86 + focus * 0.14).toFixed(3);
+
+      el.style.setProperty("--focal-y", `${shiftY}px`);
+      el.style.setProperty("--focal-scale", scale);
+      el.style.setProperty("--focal-glow", focus.toFixed(3));
+      el.style.setProperty("--focal-op", opacity);
+
+      // Living rim highlight when card glides through the focal center
+      el.classList.toggle("is-focal-peak", focus > 0.58);
     }
   }
 
   function handleWindowScroll() {
-    const currentY = window.scrollY || window.pageYOffset || 0;
-    if (Math.abs(currentY - lastScrollY) > 1) {
-      scrollDirection = currentY > lastScrollY ? "down" : "up";
-      lastScrollY = currentY;
-    }
-
     if (!scrollTicking) {
       scrollTicking = true;
       requestAnimationFrame(() => {
-        updateScrollCardDepths();
+        updateFocalScrollDepths();
         scrollTicking = false;
       });
     }
   }
 
   window.addEventListener("scroll", handleWindowScroll, { passive: true });
+  window.addEventListener("touchmove", handleWindowScroll, { passive: true });
 
-  function initScrollTransitionsForActiveView() {
-    if (scrollObserver) {
-      scrollObserver.disconnect();
-      scrollObserver = null;
-    }
+  function initFocalScrollForActiveView() {
     if (scrollUnlockTimer) {
       clearTimeout(scrollUnlockTimer);
       scrollUnlockTimer = null;
@@ -638,83 +634,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const activePanel = VIEWS[currentView];
     if (!activePanel) {
-      trackedScrollCards = [];
+      trackedFocalCards = [];
       return;
     }
 
-    const cards = Array.from(activePanel.querySelectorAll(SCROLL_CARD_SELECTOR));
-    trackedScrollCards = cards;
-    if (!cards.length) return;
+    const cards = Array.from(activePanel.querySelectorAll(FOCAL_CARD_SELECTOR));
+    trackedFocalCards = cards;
 
-    const vh = window.innerHeight || 800;
-
-    cards.forEach((card, idx) => {
-      card.classList.add("scroll-live-card");
-      card.style.setProperty("--scroll-stagger", `${Math.min(idx * 45, 220)}ms`);
-
-      const rect = card.getBoundingClientRect();
-      const isInitiallyVisible = rect.top < vh * 0.96 && rect.bottom > 0;
-
-      card.classList.remove("is-scroll-above", "is-scroll-below", "is-scroll-visible");
-      if (isInitiallyVisible) {
-        card.classList.add("is-scroll-visible");
-      } else {
-        // Release reveal-item fill lock immediately for off-screen cards so scroll reveals smoothly
-        if (card.classList.contains("reveal-item")) {
-          card.style.animation = "none";
-        }
-        if (rect.top >= vh * 0.96) {
-          card.classList.add("is-scroll-below");
-        } else {
-          card.classList.add("is-scroll-above");
-        }
-      }
+    cards.forEach((card) => {
+      card.classList.add("scroll-focal-card");
+      card.style.setProperty("--focal-y", "0px");
+      card.style.setProperty("--focal-scale", "1");
+      card.style.setProperty("--focal-op", "1");
     });
 
-    // After initial classic reveal finishes, unlock transform/opacity on visible reveal-item cards
-    // so bi-directional scroll tilt and up/down glide stay fluid without animation-fill lock
+    body.classList.add("scroll-focal-ready");
+    updateFocalScrollDepths();
+
+    // Release initial classic reveal animation fill once complete so continuous scroll transform
+    // applies smoothly to every card on both down and up swipes
+    const viewAtInit = currentView;
     scrollUnlockTimer = setTimeout(() => {
+      if (currentView !== viewAtInit) return;
       cards.forEach((card) => {
         if (card.classList.contains("reveal-item")) {
           card.style.animation = "none";
         }
       });
-    }, 1050);
-
-    if ("IntersectionObserver" in window) {
-      scrollObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const el = entry.target;
-            if (entry.isIntersecting) {
-              el.classList.remove("is-scroll-below", "is-scroll-above");
-              el.classList.add("is-scroll-visible");
-              el.setAttribute("data-scroll-dir", scrollDirection);
-            } else {
-              el.classList.remove("is-scroll-visible");
-              if (entry.boundingClientRect.top > 0) {
-                el.classList.remove("is-scroll-above");
-                el.classList.add("is-scroll-below");
-              } else {
-                el.classList.remove("is-scroll-below");
-                el.classList.add("is-scroll-above");
-              }
-            }
-          });
-        },
-        {
-          threshold: [0.06, 0.2],
-          rootMargin: "0px 0px -3% 0px",
-        }
-      );
-
-      cards.forEach((card) => scrollObserver.observe(card));
-    } else {
-      cards.forEach((card) => card.classList.add("is-scroll-visible"));
-    }
-
-    body.classList.add("scroll-fx-ready");
-    updateScrollCardDepths();
+      updateFocalScrollDepths();
+    }, 980);
   }
 
   // ========================================================================
@@ -854,7 +802,6 @@ document.addEventListener("DOMContentLoaded", () => {
       panel.setAttribute("aria-hidden", String(!isTarget));
 
       if (isTarget) {
-        // Restore inline animation reset so classic staggered reveal plays cleanly every visit
         panel.querySelectorAll(".reveal-item").forEach((el) => {
           el.style.animation = "";
         });
@@ -869,7 +816,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
 
     requestAnimationFrame(() => {
-      initScrollTransitionsForActiveView();
+      initFocalScrollForActiveView();
     });
 
     if (targetId === "whoami") {
@@ -907,7 +854,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 1. Inside-Card-Only Classic Light-Glass Rewind — EXCLUSIVELY for Back Across All Pages
-    // (Leaves outer orbital/cosmic background completely untouched; no dark screen overlay)
     if (transition === "back") {
       if (cardBackVeil) {
         void cardBackVeil.offsetWidth;
@@ -1148,7 +1094,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    initScrollTransitionsForActiveView();
+    initFocalScrollForActiveView();
   }
 
   renderCustomAchievements();
