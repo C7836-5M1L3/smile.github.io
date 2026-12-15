@@ -4,14 +4,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const cardContainer = document.getElementById("tilt-card");
   const portalSweep = document.getElementById("portal-sweep");
 
-  // Transition Overlays
   const jumpApertureStage = document.getElementById("jump-aperture-stage");
   const whoamiUnveilStage = document.getElementById("whoami-unveil-stage");
   const flightStage = document.getElementById("flight-transition-stage");
   const flightDestTag = document.getElementById("flight-dest-tag");
   const spotlightCelebStage = document.getElementById("spotlight-celeb-stage");
 
-  // Flat View Panels (Zero Blank-Screen Architecture)
   const VIEWS = {
     home: document.getElementById("home-view"),
     whoami: document.getElementById("whoami-view"),
@@ -34,7 +32,6 @@ document.addEventListener("DOMContentLoaded", () => {
     connect: "Connect Me",
   };
 
-  // Top Header & Stylish 3-Line Menu Drawer
   const hamburgerBtn = document.getElementById("hamburger-btn");
   const smartBackBtn = document.getElementById("smart-back-btn");
   const smartBackLabel = document.getElementById("smart-back-label");
@@ -45,24 +42,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const navDrawerItems = Array.from(document.querySelectorAll(".nav-drawer-item"));
   const navTriggers = Array.from(document.querySelectorAll("[data-nav-target]"));
 
-  // Home Intro & CTA
-  const preludePhrase = document.getElementById("prelude-phrase");
-  const heroHeading = document.getElementById("hero-heading");
   const toKnowMoreBtn = document.getElementById("to-know-more-btn");
-
-  // Profile Avatar Upload Preview
   const profileInput = document.getElementById("profile-file-input");
   const profileImg = document.getElementById("profile-photo-img");
   const avatarFallback = document.getElementById("avatar-fallback");
 
-  // Sub-page Triggers
   const mediaImageTrigger = document.getElementById("media-image-trigger");
   const openMediaSpotlightBtn = document.getElementById("open-media-spotlight-btn");
   const openThailandBtn = document.getElementById("open-thailand-story-btn");
   const openMalaysiaBtn = document.getElementById("open-malaysia-story-btn");
   const spotlightFeaturePhoto = document.getElementById("spotlight-feature-photo");
 
-  // Extensible Add New Achievement Elements
   const achievementsCardsContainer = document.getElementById("achievements-cards-container");
   const toggleAddAchBtn = document.getElementById("toggle-add-ach-btn");
   const addAchForm = document.getElementById("add-ach-form");
@@ -75,7 +65,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const newAchDescInput = document.getElementById("new-ach-desc");
   let pendingNewAchImage = "";
 
-  // Local Canvases (Spotlight Dots & Who Am I Executive Background)
   const spotCanvas = document.getElementById("spotlight-fx-canvas");
   const spotCtx = spotCanvas ? spotCanvas.getContext("2d") : null;
   let spotDots = [];
@@ -87,7 +76,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let whoamiNodes = [];
   let whoamiAnimId = null;
 
-  // Theme & Lightbox
   const themeToggleBtn = document.getElementById("theme-toggle");
   const lightbox = document.getElementById("photo-lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
@@ -95,15 +83,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxClose = document.getElementById("lightbox-close");
   const lightboxX = document.getElementById("lightbox-x");
 
-  // Navigation Stack State
   let currentView = "home";
   let navStack = [];
   let transitionTimers = [];
-  let sequenceTimers = [];
   let typewriterInterval = null;
   let warpBoost = 1;
 
-  // Pointer & 3D Tilt State
   const pointer = {
     x: window.innerWidth * 0.5,
     y: window.innerHeight * 0.5,
@@ -135,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
     canvas.height = window.innerHeight;
   }
 
-  function createComet(randomStart = false) {
+  function createComet(randomStart) {
     const w = canvas ? canvas.width : window.innerWidth;
     const h = canvas ? canvas.height : window.innerHeight;
     const angle = (Math.PI / 180) * (24 + Math.random() * 14);
@@ -155,7 +140,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function initCosmicScene() {
     if (!canvas) return;
     const area = canvas.width * canvas.height;
-
     const starCount = Math.min(110, Math.floor(area / 10800));
     deepStars = Array.from({ length: starCount }, () => ({
       x: Math.random() * canvas.width,
@@ -208,10 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderCosmicBackground() {
     if (!canvas || !ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    if (body.classList.contains("no-cosmic-comets")) {
-      return;
-    }
+    if (body.classList.contains("no-cosmic-comets")) return;
 
     const isLight = body.classList.contains("light-theme");
     const starRgb = isLight ? "37, 99, 235" : "255, 255, 255";
@@ -225,14 +206,10 @@ document.addEventListener("DOMContentLoaded", () => {
       s.x += s.driftX * warpBoost;
       s.y += s.driftY * warpBoost;
       s.twinklePhase += s.twinkleSpeed;
-
       if (s.y < 0) s.y = canvas.height;
       if (s.x < 0) s.x = canvas.width;
       if (s.x > canvas.width) s.x = 0;
-
-      const twinkle = 0.55 + 0.45 * Math.sin(s.twinklePhase);
-      const alpha = s.baseAlpha * twinkle;
-
+      const alpha = s.baseAlpha * (0.55 + 0.45 * Math.sin(s.twinklePhase));
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(${starRgb}, ${alpha.toFixed(3)})`;
@@ -243,21 +220,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const p = constellationNodes[i];
       p.x += p.vx * warpBoost;
       p.y += p.vy * warpBoost;
-
       if (p.x > canvas.width) p.x = 0;
       if (p.x < 0) p.x = canvas.width;
       if (p.y < 0) p.y = canvas.height;
       if (p.y > canvas.height) p.y = 0;
-
-      if (pointer.active) {
-        const dx = pointer.x - p.x;
-        const dy = pointer.y - p.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 145 && dist > 1) {
-          p.x -= (dx / dist) * 0.22;
-          p.y -= (dy / dist) * 0.22;
-        }
-      }
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
@@ -283,14 +249,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const c = comets[i];
       c.x += c.vx * warpBoost;
       c.y += c.vy * warpBoost;
-
       const speedMag = Math.hypot(c.vx, c.vy) || 1;
-      const dirX = c.vx / speedMag;
-      const dirY = c.vy / speedMag;
-      const tailX = c.x - dirX * c.tailLen * (0.85 + warpBoost * 0.22);
-      const tailY = c.y - dirY * c.tailLen * (0.85 + warpBoost * 0.22);
-
+      const tailX = c.x - (c.vx / speedMag) * c.tailLen * (0.85 + warpBoost * 0.22);
+      const tailY = c.y - (c.vy / speedMag) * c.tailLen * (0.85 + warpBoost * 0.22);
       const coreRgb = c.isIndigo ? indigoRgb : sapphireRgb;
+
       const tailGrad = ctx.createLinearGradient(c.x, c.y, tailX, tailY);
       tailGrad.addColorStop(0, `rgba(${starRgb}, ${c.alpha})`);
       tailGrad.addColorStop(0.28, `rgba(${coreRgb}, ${(c.alpha * 0.72).toFixed(3)})`);
@@ -336,7 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. WHO AM I? ANIMATED YOUNG BUSINESSMAN BACKGROUND CANVAS
+  // 2. WHO AM I? & SPOTLIGHT LOCAL CANVASES
   // ========================================================================
   function stopWhoamiBgFx() {
     if (whoamiAnimId) {
@@ -395,7 +358,6 @@ document.addEventListener("DOMContentLoaded", () => {
         grad.addColorStop(0, `rgba(${rgb}, 0)`);
         grad.addColorStop(0.5, `rgba(${rgb}, ${s.alpha.toFixed(3)})`);
         grad.addColorStop(1, `rgba(${rgb}, 0)`);
-
         whoamiCtx.beginPath();
         whoamiCtx.moveTo(s.x, s.y);
         whoamiCtx.lineTo(s.x, s.y + s.len);
@@ -409,7 +371,6 @@ document.addEventListener("DOMContentLoaded", () => {
         n.x += n.vx;
         n.y += n.vy;
         n.phase += 0.022;
-
         if (n.y < -10) {
           n.y = h + 10;
           n.x = Math.random() * w;
@@ -419,7 +380,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const rgb = n.gold ? goldRgb : blueRgb;
         const a = 0.22 + 0.4 * (0.5 + 0.5 * Math.sin(n.phase));
-
         whoamiCtx.beginPath();
         whoamiCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         whoamiCtx.fillStyle = `rgba(${rgb}, ${a.toFixed(3)})`;
@@ -439,16 +399,11 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         }
       }
-
       whoamiAnimId = requestAnimationFrame(drawWhoamiFrame);
     }
-
     whoamiAnimId = requestAnimationFrame(drawWhoamiFrame);
   }
 
-  // ========================================================================
-  // 3. SPOTLIGHT-ONLY LIVE PARTICLE DOTS FX (NO COMETS)
-  // ========================================================================
   function stopSpotlightDotsFx() {
     if (spotAnimId) {
       cancelAnimationFrame(spotAnimId);
@@ -478,17 +433,14 @@ document.addEventListener("DOMContentLoaded", () => {
     function drawDots() {
       if (currentView !== "spotlight") return;
       spotCtx.clearRect(0, 0, spotCanvas.width, spotCanvas.height);
-
       for (let i = 0; i < spotDots.length; i++) {
         const d = spotDots[i];
         d.x += d.vx;
         d.y += d.vy;
         d.phase += d.speed;
-
         if (d.y < -10) d.y = spotCanvas.height + 10;
         if (d.x < -10) d.x = spotCanvas.width + 10;
         if (d.x > spotCanvas.width + 10) d.x = -10;
-
         const glowAlpha = 0.24 + 0.52 * (0.5 + 0.5 * Math.sin(d.phase));
         spotCtx.beginPath();
         spotCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
@@ -498,15 +450,13 @@ document.addEventListener("DOMContentLoaded", () => {
         spotCtx.fill();
       }
       spotCtx.shadowBlur = 0;
-
       spotAnimId = requestAnimationFrame(drawDots);
     }
-
     spotAnimId = requestAnimationFrame(drawDots);
   }
 
   // ========================================================================
-  // 4. STYLISH 3-LINE MENU DRAWER CONTROLS
+  // 3. MENU DRAWER & SMART STACK NAVIGATION
   // ========================================================================
   function openNavDrawer() {
     if (!navDrawer || !navDrawerBackdrop || !hamburgerBtn) return;
@@ -528,9 +478,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (navDrawerClose) navDrawerClose.addEventListener("click", closeNavDrawer);
   if (navDrawerBackdrop) navDrawerBackdrop.addEventListener("click", closeNavDrawer);
 
-  // ========================================================================
-  // 5. SMART STACK-BASED NAVIGATION & FEELABLE TRANSITION ENGINE
-  // ========================================================================
   function clearTransitionTimers() {
     transitionTimers.forEach((id) => clearTimeout(id));
     transitionTimers = [];
@@ -544,7 +491,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (mainEl) mainEl.classList.remove("is-card-jumping");
   }
 
-  function triggerPortalSweep(direction = "forward") {
+  function triggerPortalSweep(direction) {
     warpBoost = 4.2;
     if (!portalSweep) return;
     portalSweep.classList.remove("is-sweeping-forward", "is-sweeping-backward");
@@ -558,7 +505,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (activePageLabel) {
       activePageLabel.textContent = VIEW_TITLES[currentView] || "Home";
     }
-
     const drawerHighlight =
       currentView === "spotlight"
         ? "achievements"
@@ -567,10 +513,7 @@ document.addEventListener("DOMContentLoaded", () => {
         : currentView;
 
     navDrawerItems.forEach((item) => {
-      item.classList.toggle(
-        "active",
-        item.getAttribute("data-nav-target") === drawerHighlight
-      );
+      item.classList.toggle("active", item.getAttribute("data-nav-target") === drawerHighlight);
     });
 
     if (smartBackBtn && smartBackLabel) {
@@ -580,7 +523,7 @@ document.addEventListener("DOMContentLoaded", () => {
         smartBackBtn.hidden = false;
         const prevId = navStack.length ? navStack[navStack.length - 1] : "home";
         smartBackLabel.textContent = "Back";
-        smartBackBtn.title = `Back to ${VIEW_TITLES[prevId] || "Home"}`;
+        smartBackBtn.title = "Back to " + (VIEW_TITLES[prevId] || "Home");
       }
     }
   }
@@ -596,7 +539,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const fullText = copyEl.getAttribute("data-full-text") || "";
     copyEl.textContent = "";
-
     const textSpan = document.createElement("span");
     const cursorSpan = document.createElement("span");
     cursorSpan.className = "typewriter-cursor";
@@ -607,7 +549,6 @@ document.addEventListener("DOMContentLoaded", () => {
     typewriterInterval = setInterval(() => {
       textSpan.textContent += fullText.charAt(index);
       index += 1;
-
       if (index >= fullText.length) {
         clearInterval(typewriterInterval);
         typewriterInterval = null;
@@ -616,9 +557,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 13);
   }
 
-  function activateView(targetId, enterClass = "") {
+  function activateView(targetId, enterClass) {
     if (!VIEWS[targetId]) return;
-
     stopSpotlightDotsFx();
     stopWhoamiBgFx();
     if (typewriterInterval) {
@@ -626,11 +566,7 @@ document.addEventListener("DOMContentLoaded", () => {
       typewriterInterval = null;
     }
 
-    if (targetId === "spotlight") {
-      body.classList.add("no-cosmic-comets");
-    } else {
-      body.classList.remove("no-cosmic-comets");
-    }
+    body.classList.toggle("no-cosmic-comets", targetId === "spotlight");
 
     Object.entries(VIEWS).forEach(([key, panel]) => {
       if (!panel) return;
@@ -648,9 +584,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateHeaderUI();
     window.scrollTo({ top: 0, behavior: "smooth" });
 
-    if (targetId === "home") {
-      playIdentitySequence();
-    } else if (targetId === "whoami") {
+    if (targetId === "whoami") {
       setTimeout(startWhoamiBgFx, 60);
     } else if (targetId === "spotlight") {
       const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
@@ -664,12 +598,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function navigateTo(targetId, options = {}) {
-    const {
-      transition = "standard",
-      pushHistory = true,
-      flightDest = "",
-    } = options;
+  function navigateTo(targetId, options) {
+    const opts = options || {};
+    const transition = opts.transition || "standard";
+    const pushHistory = opts.pushHistory !== false;
+    const flightDest = opts.flightDest || "";
 
     closeNavDrawer();
     if (targetId === currentView) return;
@@ -680,10 +613,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (pushHistory) {
       if (targetId === "home") {
         navStack = [];
-      } else {
-        if (navStack[navStack.length - 1] !== currentView) {
-          navStack.push(currentView);
-        }
+      } else if (navStack[navStack.length - 1] !== currentView) {
+        navStack.push(currentView);
       }
     }
 
@@ -697,18 +628,8 @@ document.addEventListener("DOMContentLoaded", () => {
         void jumpApertureStage.offsetWidth;
         jumpApertureStage.classList.add("is-jumping");
       }
-
-      transitionTimers.push(
-        setTimeout(() => {
-          activateView(targetId, "enter-from-jump");
-        }, 560)
-      );
-
-      transitionTimers.push(
-        setTimeout(() => {
-          resetAllOverlays();
-        }, 1220)
-      );
+      transitionTimers.push(setTimeout(() => activateView(targetId, "enter-from-jump"), 560));
+      transitionTimers.push(setTimeout(resetAllOverlays, 1220));
       return;
     }
 
@@ -718,42 +639,22 @@ document.addEventListener("DOMContentLoaded", () => {
         void whoamiUnveilStage.offsetWidth;
         whoamiUnveilStage.classList.add("is-unveiling");
       }
-
-      transitionTimers.push(
-        setTimeout(() => {
-          activateView(targetId);
-        }, 460)
-      );
-
-      transitionTimers.push(
-        setTimeout(() => {
-          resetAllOverlays();
-        }, 1020)
-      );
+      transitionTimers.push(setTimeout(() => activateView(targetId, ""), 460));
+      transitionTimers.push(setTimeout(resetAllOverlays, 1020));
       return;
     }
 
     if (transition === "flight") {
       warpBoost = 5.4;
       if (flightDestTag && flightDest) {
-        flightDestTag.textContent = `FLYING → ${flightDest}`;
+        flightDestTag.textContent = "FLYING → " + flightDest;
       }
       if (flightStage) {
         void flightStage.offsetWidth;
         flightStage.classList.add("is-flying");
       }
-
-      transitionTimers.push(
-        setTimeout(() => {
-          activateView(targetId);
-        }, 560)
-      );
-
-      transitionTimers.push(
-        setTimeout(() => {
-          resetAllOverlays();
-        }, 1220)
-      );
+      transitionTimers.push(setTimeout(() => activateView(targetId, ""), 560));
+      transitionTimers.push(setTimeout(resetAllOverlays, 1220));
       return;
     }
 
@@ -762,18 +663,8 @@ document.addEventListener("DOMContentLoaded", () => {
         void spotlightCelebStage.offsetWidth;
         spotlightCelebStage.classList.add("is-celebrating");
       }
-
-      transitionTimers.push(
-        setTimeout(() => {
-          activateView(targetId);
-        }, 520)
-      );
-
-      transitionTimers.push(
-        setTimeout(() => {
-          resetAllOverlays();
-        }, 1120)
-      );
+      transitionTimers.push(setTimeout(() => activateView(targetId, ""), 520));
+      transitionTimers.push(setTimeout(resetAllOverlays, 1120));
       return;
     }
 
@@ -784,7 +675,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     triggerPortalSweep(targetId === "home" ? "backward" : "forward");
-    activateView(targetId);
+    activateView(targetId, "");
   }
 
   function goBack() {
@@ -797,92 +688,44 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       const target = btn.getAttribute("data-nav-target");
       if (!target) return;
-      const transType = target === "whoami" ? "whoami" : "standard";
-      navigateTo(target, { transition: transType, pushHistory: true });
+      navigateTo(target, {
+        transition: target === "whoami" ? "whoami" : "standard",
+        pushHistory: true,
+      });
     });
   });
 
-  if (smartBackBtn) {
-    smartBackBtn.addEventListener("click", goBack);
-  }
-
+  if (smartBackBtn) smartBackBtn.addEventListener("click", goBack);
   if (toKnowMoreBtn) {
-    toKnowMoreBtn.addEventListener("click", () => {
-      navigateTo("achievements", { transition: "jump", pushHistory: true });
-    });
+    toKnowMoreBtn.addEventListener("click", () =>
+      navigateTo("achievements", { transition: "jump", pushHistory: true })
+    );
   }
-
   if (mediaImageTrigger) {
-    mediaImageTrigger.addEventListener("click", () => {
-      navigateTo("spotlight", { transition: "spotlight", pushHistory: true });
-    });
+    mediaImageTrigger.addEventListener("click", () =>
+      navigateTo("spotlight", { transition: "spotlight", pushHistory: true })
+    );
   }
-
   if (openMediaSpotlightBtn) {
-    openMediaSpotlightBtn.addEventListener("click", () => {
-      navigateTo("spotlight", { transition: "spotlight", pushHistory: true });
-    });
+    openMediaSpotlightBtn.addEventListener("click", () =>
+      navigateTo("spotlight", { transition: "spotlight", pushHistory: true })
+    );
   }
-
   if (openThailandBtn) {
-    openThailandBtn.addEventListener("click", () => {
-      navigateTo("thailand", {
-        transition: "flight",
-        pushHistory: true,
-        flightDest: "THAILAND",
-      });
-    });
+    openThailandBtn.addEventListener("click", () =>
+      navigateTo("thailand", { transition: "flight", pushHistory: true, flightDest: "THAILAND" })
+    );
   }
-
   if (openMalaysiaBtn) {
-    openMalaysiaBtn.addEventListener("click", () => {
-      navigateTo("malaysia", {
-        transition: "flight",
-        pushHistory: true,
-        flightDest: "MALAYSIA",
-      });
-    });
-  }
-
-  // ========================================================================
-  // 6. HOME CINEMATIC IDENTITY SEQUENCE
-  // ========================================================================
-  function clearSequenceTimers() {
-    sequenceTimers.forEach((id) => clearTimeout(id));
-    sequenceTimers = [];
-  }
-
-  function playIdentitySequence() {
-    const homeView = VIEWS.home;
-    if (!preludePhrase || !heroHeading || !homeView) return;
-
-    clearSequenceTimers();
-    preludePhrase.classList.remove("is-visible");
-    heroHeading.classList.remove("is-revealed");
-    homeView.classList.remove("is-sequence-running");
-
-    void homeView.offsetWidth;
-    homeView.classList.add("is-sequence-running");
-
-    preludePhrase.textContent = "It's me, your";
-    sequenceTimers.push(
-      setTimeout(() => {
-        preludePhrase.classList.add("is-visible");
-      }, 260)
-    );
-
-    sequenceTimers.push(
-      setTimeout(() => {
-        heroHeading.classList.add("is-revealed");
-      }, 980)
+    openMalaysiaBtn.addEventListener("click", () =>
+      navigateTo("malaysia", { transition: "flight", pushHistory: true, flightDest: "MALAYSIA" })
     );
   }
 
-  playIdentitySequence();
   updateHeaderUI();
 
   // ========================================================================
-  // 7. EXTENSIBLE "ADD NEW ACHIEVEMENT" SECTION (LOCAL PERSISTENCE)
+  // 4. ADD NEW ACHIEVEMENT SECTION (LOCAL PERSISTENCE)
   // ========================================================================
   const CUSTOM_ACH_KEY = "ebm-custom-achievements-v1";
 
@@ -890,7 +733,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const raw = localStorage.getItem(CUSTOM_ACH_KEY);
       return raw ? JSON.parse(raw) : [];
-    } catch {
+    } catch (e) {
       return [];
     }
   }
@@ -898,9 +741,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function saveCustomAchievements(list) {
     try {
       localStorage.setItem(CUSTOM_ACH_KEY, JSON.stringify(list));
-    } catch {
-      // Ignore storage quota errors
-    }
+    } catch (e) {}
   }
 
   function bindLightboxToFrame(frameEl, imgEl, titleText) {
@@ -915,15 +756,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderCustomAchievements() {
     if (!achievementsCardsContainer) return;
-    achievementsCardsContainer
-      .querySelectorAll(".photo-card--custom")
-      .forEach((el) => el.remove());
+    achievementsCardsContainer.querySelectorAll(".photo-card--custom").forEach((el) => el.remove());
 
-    const items = loadCustomAchievements();
-    items.forEach((item) => {
+    loadCustomAchievements().forEach((item) => {
       const fig = document.createElement("figure");
       fig.className = "photo-card photo-card--featured photo-card--custom";
-
       const frame = document.createElement("div");
       frame.className = "photo-frame";
 
@@ -949,7 +786,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const cap = document.createElement("figcaption");
       cap.className = "photo-caption";
-
       const h3 = document.createElement("h3");
       h3.textContent = item.title;
       cap.appendChild(h3);
@@ -962,19 +798,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const row = document.createElement("div");
       row.className = "card-action-row";
-
       const delBtn = document.createElement("button");
       delBtn.type = "button";
       delBtn.className = "custom-ach-delete";
       delBtn.textContent = "Remove";
       delBtn.addEventListener("click", () => {
-        const updated = loadCustomAchievements().filter((x) => x.id !== item.id);
-        saveCustomAchievements(updated);
+        saveCustomAchievements(loadCustomAchievements().filter((x) => x.id !== item.id));
         renderCustomAchievements();
       });
       row.appendChild(delBtn);
       cap.appendChild(row);
-
       fig.appendChild(frame);
       fig.appendChild(cap);
       achievementsCardsContainer.appendChild(fig);
@@ -1026,23 +859,14 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       const title = newAchTitleInput ? newAchTitleInput.value.trim() : "";
       if (!title) return;
-
       const badge = newAchBadgeInput && newAchBadgeInput.value.trim()
         ? newAchBadgeInput.value.trim()
         : "Milestone";
       const desc = newAchDescInput ? newAchDescInput.value.trim() : "";
-
       const list = loadCustomAchievements();
-      list.push({
-        id: Date.now(),
-        title,
-        badge,
-        desc,
-        photo: pendingNewAchImage,
-      });
+      list.push({ id: Date.now(), title, badge, desc, photo: pendingNewAchImage });
       saveCustomAchievements(list);
       renderCustomAchievements();
-
       addAchForm.reset();
       addAchForm.hidden = true;
       pendingNewAchImage = "";
@@ -1056,7 +880,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 8. PROFILE PHOTO PREVIEW & COUNTRY PHOTO LIGHTBOX
+  // 5. PROFILE PREVIEW, LIGHTBOX, THEME & LOOP
   // ========================================================================
   if (profileInput && profileImg) {
     profileInput.addEventListener("change", (e) => {
@@ -1082,35 +906,25 @@ document.addEventListener("DOMContentLoaded", () => {
   function closeLightbox() {
     if (lightbox) lightbox.hidden = true;
   }
-
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
   if (lightboxX) lightboxX.addEventListener("click", closeLightbox);
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      if (lightbox && !lightbox.hidden) {
-        closeLightbox();
-      } else if (navDrawer && navDrawer.classList.contains("is-open")) {
-        closeNavDrawer();
-      } else if (currentView !== "home") {
-        goBack();
-      }
+      if (lightbox && !lightbox.hidden) closeLightbox();
+      else if (navDrawer && navDrawer.classList.contains("is-open")) closeNavDrawer();
+      else if (currentView !== "home") goBack();
     }
   });
 
-  // ========================================================================
-  // 9. POINTER PARALLAX & MAIN ANIMATION LOOP
-  // ========================================================================
   function handlePointer(clientX, clientY) {
     pointer.x = clientX;
     pointer.y = clientY;
     pointer.active = true;
-
-    if (cardContainer && window.innerWidth > 640) {
+    if (cardContainer && window.innerWidth > 680) {
       const rect = cardContainer.getBoundingClientRect();
       const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
       const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-
       cardTilt.targetY = (relX - 0.5) * 4.2;
       cardTilt.targetX = (0.5 - relY) * 4.2;
       cardTilt.specX = relX * 100;
@@ -1118,22 +932,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  window.addEventListener(
-    "pointermove",
-    (e) => handlePointer(e.clientX, e.clientY),
-    { passive: true }
-  );
-
-  window.addEventListener(
-    "touchmove",
-    (e) => {
-      if (e.touches && e.touches[0]) {
-        handlePointer(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    },
-    { passive: true }
-  );
-
+  window.addEventListener("pointermove", (e) => handlePointer(e.clientX, e.clientY), { passive: true });
   document.addEventListener("mouseleave", () => {
     pointer.active = false;
     cardTilt.targetX = 0;
@@ -1142,8 +941,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function animateLoop() {
     renderCosmicBackground();
-
-    if (cardContainer) {
+    if (cardContainer && window.innerWidth > 680) {
       cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
       cardTilt.currentY += (cardTilt.targetY - cardTilt.currentY) * 0.08;
       cardContainer.style.setProperty("--tilt-x", `${cardTilt.currentX.toFixed(2)}deg`);
@@ -1151,25 +949,22 @@ document.addEventListener("DOMContentLoaded", () => {
       cardContainer.style.setProperty("--spec-x", `${cardTilt.specX.toFixed(1)}%`);
       cardContainer.style.setProperty("--spec-y", `${cardTilt.specY.toFixed(1)}%`);
     }
-
     requestAnimationFrame(animateLoop);
   }
-
   requestAnimationFrame(animateLoop);
 
-  // ========================================================================
-  // 10. DARK / LIGHT THEME PERSISTENCE
-  // ========================================================================
-  const savedTheme = localStorage.getItem("ebm-theme");
-  if (savedTheme === "light") {
-    body.classList.add("light-theme");
-  }
+  try {
+    if (localStorage.getItem("ebm-theme") === "light") {
+      body.classList.add("light-theme");
+    }
+  } catch (e) {}
 
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener("click", () => {
       body.classList.toggle("light-theme");
-      const currentTheme = body.classList.contains("light-theme") ? "light" : "dark";
-      localStorage.setItem("ebm-theme", currentTheme);
+      try {
+        localStorage.setItem("ebm-theme", body.classList.contains("light-theme") ? "light" : "dark");
+      } catch (e) {}
     });
   }
 });
