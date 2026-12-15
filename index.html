@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=73" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=74" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Comets & Nebula Live Background -->
@@ -344,9 +344,15 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 2: EXPLORE ("To know more?" PERSONAL BRAND HUB)
+               VIEW 2: EXPLORE ("To know more?" — EXCLUSIVE KINETIC SCROLL FX)
                ============================================================== -->
           <div class="view-panel explore-view" id="explore-view" data-view="explore" aria-hidden="true">
+            <!-- Creative Kinetic Light-Rail (Exclusive to Explore Page Scroll) -->
+            <div class="explore-scroll-rail" id="explore-scroll-rail" aria-hidden="true">
+              <span class="explore-scroll-rail-fill" id="explore-scroll-rail-fill"></span>
+              <span class="explore-scroll-rail-node" id="explore-scroll-rail-node"></span>
+            </div>
+
             <div class="section-header reveal-item" style="--ri: 0">
               <span class="section-kicker">PERSONAL BRAND &bull; FULL OVERVIEW</span>
               <h2>Explore My Journey</h2>
@@ -356,7 +362,7 @@
             </div>
 
             <!-- 1. Key Impact Snapshot -->
-            <div class="explore-stats-grid reveal-item" style="--ri: 1">
+            <div class="explore-stats-grid reveal-item" style="--ri: 1" data-explore-scroll>
               <div class="explore-stat-card">
                 <span class="explore-stat-num">19</span>
                 <span class="explore-stat-lbl">Started Early</span>
@@ -375,8 +381,8 @@
               </div>
             </div>
 
-            <!-- 2. Who am I? Quick Teaser (Orbiting Border Light Button) -->
-            <div class="explore-teaser-card reveal-item" style="--ri: 2">
+            <!-- 2. Who am I? Quick Teaser (GPU-Safe Orbiting Border Light Button) -->
+            <div class="explore-teaser-card explore-kinetic-card reveal-item" style="--ri: 2" data-explore-scroll>
               <div class="explore-teaser-text">
                 <span class="explore-block-kicker">THE STORY BEHIND THE NAME</span>
                 <h3>From zero business experience at 19 to building real momentum at 20.</h3>
@@ -390,14 +396,12 @@
                 class="orbit-light-btn"
                 data-nav-target="whoami"
               >
-                <span class="orbit-light-btn-inner">
-                  <span class="orbit-btn-label">Read Full Story</span>
-                  <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
-                </span>
+                <span class="orbit-btn-label">Read Full Story</span>
+                <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
               </button>
             </div>
 
-            <!-- 3. International Trips (Thailand & Malaysia) -->
+            <!-- 3. International Trips (Thailand & Malaysia — Glitch-Free Clean Flags) -->
             <div class="explore-section-block reveal-item" style="--ri: 3">
               <div class="explore-block-head">
                 <span class="explore-block-kicker">GLOBAL FOOTPRINT</span>
@@ -405,24 +409,15 @@
               </div>
 
               <div class="country-stack-wrap">
-                <button type="button" class="country-trigger-card" data-open-country="thailand">
+                <button type="button" class="country-trigger-card explore-kinetic-card" data-open-country="thailand" data-explore-scroll>
                   <span class="flag-stage" aria-hidden="true">
                     <span class="flag-pole"></span>
                     <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
-                      <defs>
-                        <linearGradient id="thaiWindGradExplore" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
-                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
-                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
-                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
-                        </linearGradient>
-                      </defs>
                       <rect x="0" y="0" width="64" height="7" fill="#ED1C24" />
                       <rect x="0" y="7" width="64" height="7" fill="#FFFFFF" />
                       <rect x="0" y="14" width="64" height="14" fill="#241D4F" />
                       <rect x="0" y="28" width="64" height="7" fill="#FFFFFF" />
                       <rect x="0" y="35" width="64" height="7" fill="#ED1C24" />
-                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiWindGradExplore)" />
                     </svg>
                   </span>
                   <span class="country-card-meta">
@@ -432,18 +427,10 @@
                   <span class="country-open-pill">Fly &rarr;</span>
                 </button>
 
-                <button type="button" class="country-trigger-card" data-open-country="malaysia">
+                <button type="button" class="country-trigger-card explore-kinetic-card" data-open-country="malaysia" data-explore-scroll>
                   <span class="flag-stage" aria-hidden="true">
                     <span class="flag-pole"></span>
                     <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
-                      <defs>
-                        <linearGradient id="myWindGradExplore" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
-                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
-                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
-                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
-                        </linearGradient>
-                      </defs>
                       <rect x="0" y="0" width="64" height="3" fill="#DC2626" />
                       <rect x="0" y="3" width="64" height="3" fill="#FFFFFF" />
                       <rect x="0" y="6" width="64" height="3" fill="#DC2626" />
@@ -465,7 +452,6 @@
                         points="22.5,8.2 23.6,10.5 26.1,10.8 24.3,12.5 24.7,15 22.5,13.8 20.3,15 20.7,12.5 18.9,10.8 21.4,10.5"
                         fill="#FACC15"
                       />
-                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#myWindGradExplore)" />
                     </svg>
                   </span>
                   <span class="country-card-meta">
@@ -485,7 +471,7 @@
               </div>
 
               <div class="explore-achievements-wrap" id="explore-achievements-container">
-                <figure class="photo-card photo-card--featured photo-card--live-shine">
+                <figure class="photo-card photo-card--featured photo-card--live-shine explore-kinetic-card" data-explore-scroll>
                   <div class="photo-frame spotlight-image-trigger" data-open-spotlight title="Open Media Spotlight">
                     <img
                       src="achievement-1.jpg"
@@ -520,7 +506,7 @@
               </div>
 
               <div class="explore-pillars-grid">
-                <div class="explore-pillar-card">
+                <div class="explore-pillar-card explore-kinetic-card" data-explore-scroll>
                   <span class="pillar-num">01</span>
                   <h4>Entrepreneurship</h4>
                   <p>
@@ -528,7 +514,7 @@
                     leaders, and turning consistent daily action into measurable growth.
                   </p>
                 </div>
-                <div class="explore-pillar-card">
+                <div class="explore-pillar-card explore-kinetic-card" data-explore-scroll>
                   <span class="pillar-num">02</span>
                   <h4>Authorship</h4>
                   <p>
@@ -540,8 +526,8 @@
               </div>
             </div>
 
-            <!-- 6. Quick Connect Strip (Orbiting Border Light Button) -->
-            <div class="explore-connect-strip reveal-item" style="--ri: 6">
+            <!-- 6. Quick Connect Strip (GPU-Safe Orbiting Border Light Button) -->
+            <div class="explore-connect-strip explore-kinetic-card reveal-item" style="--ri: 6" data-explore-scroll>
               <div>
                 <h4>Ready to connect or collaborate?</h4>
                 <p>Reach out directly on Instagram, WhatsApp, LinkedIn, or GitHub.</p>
@@ -551,10 +537,8 @@
                 class="orbit-light-btn orbit-light-btn--alt"
                 data-nav-target="connect"
               >
-                <span class="orbit-light-btn-inner">
-                  <span class="orbit-btn-label">Connect Me</span>
-                  <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
-                </span>
+                <span class="orbit-btn-label">Connect Me</span>
+                <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
               </button>
             </div>
           </div>
@@ -563,14 +547,15 @@
                VIEW 3: WHO AM I? (INNER LIVE GALAXY + INSPIRING B&W PORTRAIT)
                ============================================================== -->
           <div class="view-panel whoami-view" id="whoami-view" data-view="whoami" aria-hidden="true">
-            <!-- Inspiring Full Monochrome Portrait Backdrop (Upload as whoami-bg.jpg or whoami-bg.png) -->
+            <!-- Inspiring Full-Card B&W Portrait Backdrop (Supports whoami-bg.jpg / 408139.jpg / whoami-bg.png) -->
             <div class="whoami-portrait-backdrop" aria-hidden="true">
               <img
                 src="whoami-bg.jpg"
                 alt=""
                 class="whoami-portrait-img"
-                onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='whoami-bg.png';}else{this.style.display='none';}"
+                onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='408139.jpg';}else if(!this.dataset.f2){this.dataset.f2='1';this.src='whoami-bg.png';}else if(!this.dataset.f3){this.dataset.f3='1';this.src='whoami-bg.jpeg';}else{this.style.display='none';}"
               />
+              <div class="whoami-portrait-vignette"></div>
             </div>
 
             <!-- Live Animated Inner Galaxy & Space Canvas (Cyan -> White -> Indigo) -->
@@ -652,19 +637,15 @@
                 <span>Build Different.</span>
               </div>
 
-              <!-- Orbiting Border Light Buttons (Identical to Explore Read Full Story) -->
+              <!-- GPU-Safe Orbiting Border Light Buttons (Identical to Explore) -->
               <div class="whoami-quick-links reveal-item" style="--ri: 4">
                 <button type="button" class="orbit-light-btn" data-nav-target="achievements">
-                  <span class="orbit-light-btn-inner">
-                    <span class="orbit-btn-label">Achievements</span>
-                    <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
-                  </span>
+                  <span class="orbit-btn-label">Achievements</span>
+                  <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
                 </button>
                 <button type="button" class="orbit-light-btn orbit-light-btn--alt" data-nav-target="countries">
-                  <span class="orbit-light-btn-inner">
-                    <span class="orbit-btn-label">Countries Visit</span>
-                    <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
-                  </span>
+                  <span class="orbit-btn-label">Countries Visit</span>
+                  <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
                 </button>
               </div>
             </div>
@@ -838,20 +819,11 @@
                 <span class="flag-stage" aria-hidden="true">
                   <span class="flag-pole"></span>
                   <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
-                    <defs>
-                      <linearGradient id="thaiWindGradCard" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
-                        <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
-                        <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
-                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
-                      </linearGradient>
-                    </defs>
                     <rect x="0" y="0" width="64" height="7" fill="#ED1C24" />
                     <rect x="0" y="7" width="64" height="7" fill="#FFFFFF" />
                     <rect x="0" y="14" width="64" height="14" fill="#241D4F" />
                     <rect x="0" y="28" width="64" height="7" fill="#FFFFFF" />
                     <rect x="0" y="35" width="64" height="7" fill="#ED1C24" />
-                    <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiWindGradCard)" />
                   </svg>
                 </span>
 
@@ -867,14 +839,6 @@
                 <span class="flag-stage" aria-hidden="true">
                   <span class="flag-pole"></span>
                   <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
-                    <defs>
-                      <linearGradient id="myWindGradCard" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
-                        <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
-                        <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
-                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
-                      </linearGradient>
-                    </defs>
                     <rect x="0" y="0" width="64" height="3" fill="#DC2626" />
                     <rect x="0" y="3" width="64" height="3" fill="#FFFFFF" />
                     <rect x="0" y="6" width="64" height="3" fill="#DC2626" />
@@ -896,7 +860,6 @@
                       points="22.5,8.2 23.6,10.5 26.1,10.8 24.3,12.5 24.7,15 22.5,13.8 20.3,15 20.7,12.5 18.9,10.8 21.4,10.5"
                       fill="#FACC15"
                     />
-                    <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#myWindGradCard)" />
                   </svg>
                 </span>
 
@@ -920,20 +883,11 @@
                   <span class="flag-stage flag-stage--sm" aria-hidden="true">
                     <span class="flag-pole flag-pole--sm"></span>
                     <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="30" height="20">
-                      <defs>
-                        <linearGradient id="thaiWindGradDrawer" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
-                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
-                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
-                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
-                        </linearGradient>
-                      </defs>
                       <rect x="0" y="0" width="64" height="7" fill="#ED1C24" />
                       <rect x="0" y="7" width="64" height="7" fill="#FFFFFF" />
                       <rect x="0" y="14" width="64" height="14" fill="#241D4F" />
                       <rect x="0" y="28" width="64" height="7" fill="#FFFFFF" />
                       <rect x="0" y="35" width="64" height="7" fill="#ED1C24" />
-                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiWindGradDrawer)" />
                     </svg>
                   </span>
                   <span>PASSPORT STAMP &bull; 19</span>
@@ -1009,14 +963,6 @@
                   <span class="flag-stage flag-stage--sm" aria-hidden="true">
                     <span class="flag-pole flag-pole--sm"></span>
                     <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="30" height="20">
-                      <defs>
-                        <linearGradient id="myWindGradDrawer" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
-                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
-                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
-                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
-                        </linearGradient>
-                      </defs>
                       <rect x="0" y="0" width="64" height="3" fill="#DC2626" />
                       <rect x="0" y="3" width="64" height="3" fill="#FFFFFF" />
                       <rect x="0" y="6" width="64" height="3" fill="#DC2626" />
@@ -1038,7 +984,6 @@
                         points="22.5,8.2 23.6,10.5 26.1,10.8 24.3,12.5 24.7,15 22.5,13.8 20.3,15 20.7,12.5 18.9,10.8 21.4,10.5"
                         fill="#FACC15"
                       />
-                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#myWindGradDrawer)" />
                     </svg>
                   </span>
                   <span>SECOND STAMP &bull; 20</span>
@@ -1237,6 +1182,6 @@
       </div>
     </div>
 
-    <script src="app.js?v=73"></script>
+    <script src="app.js?v=74"></script>
   </body>
 </html>
