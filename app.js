@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     home: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" /></svg>',
     explore: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>',
     whoami: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" /></svg>',
-    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 0 0 1-3 3" /></svg>',
+    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 3 0 0 1-3 3" /></svg>',
     spotlight: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>',
     countries: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
     thailand: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
@@ -89,12 +89,10 @@ document.addEventListener("DOMContentLoaded", () => {
   let pendingNewAchImage = "";
 
   // Local Canvases
-  const whoamiGalaxyCanvas = document.getElementById("whoami-galaxy-canvas");
-  const whoamiGalaxyCtx = whoamiGalaxyCanvas ? whoamiGalaxyCanvas.getContext("2d") : null;
-  let galaxyStars = [];
-  let galaxyRisingDust = [];
-  let galaxyShootingStars = [];
-  let whoamiAnimId = null;
+  const whoamiBallsCanvas = document.getElementById("whoami-galaxy-canvas");
+  const whoamiBallsCtx = whoamiBallsCanvas ? whoamiBallsCanvas.getContext("2d") : null;
+  let whoamiRisingBalls = [];
+  let whoamiBallsAnimId = null;
 
   const spotCanvas = document.getElementById("spotlight-fx-canvas");
   const spotCtx = spotCanvas ? spotCanvas.getContext("2d") : null;
@@ -143,7 +141,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ========================================================================
   // 1. MAIN COSMIC SPACE, COMETS & CONSTELLATION BACKGROUND (#live-bg)
-  //    Syncs automatically between Cosmic Cyan and Royal Solaris Gold
   // ========================================================================
   const canvas = document.getElementById("live-bg");
   const ctx = canvas ? canvas.getContext("2d") : null;
@@ -209,7 +206,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", () => {
       resizeCanvas();
       initCosmicScene();
-      if (currentView === "whoami") startWhoamiGalaxyFx();
+      if (currentView === "whoami") startWhoamiRisingBallsFx();
       if (currentView === "spotlight") startSpotlightDotsFx();
       if (currentView === "explore") updateExploreHorizonScroll(false);
     });
@@ -350,199 +347,83 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. WHO AM I? LIVE INNER GALAXY + BALANCED RISING STARDUST
-  //    (Same gentle quantity at bottom, rising up toward upper card without over-crowding)
+  // 2. WHO AM I? RISING BALLS EFFECT (EXACT MEDIA SPOTLIGHT STYLE, QTY & SPEED)
+  //    No comets; rises all the way up; softly blurred when crossing the story card
   // ========================================================================
-  function stopWhoamiGalaxyFx() {
-    if (whoamiAnimId) {
-      cancelAnimationFrame(whoamiAnimId);
-      whoamiAnimId = null;
+  function stopWhoamiRisingBallsFx() {
+    if (whoamiBallsAnimId) {
+      cancelAnimationFrame(whoamiBallsAnimId);
+      whoamiBallsAnimId = null;
     }
   }
 
-  function createGalaxyMeteor(w, h) {
-    const angle = (Math.PI / 180) * (22 + Math.random() * 18);
-    const speed = 3.2 + Math.random() * 2.8;
-    return {
-      x: -80 - Math.random() * 220,
-      y: Math.random() * h * 0.5,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      len: 65 + Math.random() * 85,
-      alpha: 0.45 + Math.random() * 0.4,
-      secondary: Math.random() > 0.5,
-      waitFrames: Math.floor(Math.random() * 150),
-    };
-  }
-
-  function spawnRisingParticle(w, h, randomHeight) {
-    // Spawns gently near the lower half and travels up to ~14% from top, fading gracefully
-    const startY = randomHeight
-      ? h * (0.16 + Math.random() * 0.84)
-      : h * (0.72 + Math.random() * 0.28);
-    const maxTravel = h * (0.56 + Math.random() * 0.26);
-
-    return {
-      x: Math.random() * w,
-      y: startY,
-      startY: startY,
-      maxTravel: maxTravel,
-      r: 1.2 + Math.random() * 1.9,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: -(0.32 + Math.random() * 0.42),
-      wobblePhase: Math.random() * Math.PI * 2,
-      wobbleSpeed: 0.02 + Math.random() * 0.02,
-      tone: Math.floor(Math.random() * 3),
-    };
-  }
-
-  function startWhoamiGalaxyFx() {
-    stopWhoamiGalaxyFx();
+  function startWhoamiRisingBallsFx() {
+    stopWhoamiRisingBallsFx();
     const whoamiPanel = VIEWS.whoami;
-    if (!whoamiGalaxyCanvas || !whoamiGalaxyCtx || !whoamiPanel) return;
+    if (!whoamiBallsCanvas || !whoamiBallsCtx || !whoamiPanel) return;
 
     const rect = whoamiPanel.getBoundingClientRect();
-    const w = Math.max(280, Math.floor(rect.width));
-    const h = Math.max(520, Math.floor(rect.height));
-    whoamiGalaxyCanvas.width = w;
-    whoamiGalaxyCanvas.height = h;
+    const w = Math.max(260, Math.floor(rect.width));
+    const h = Math.max(420, Math.floor(rect.height));
+    whoamiBallsCanvas.width = w;
+    whoamiBallsCanvas.height = h;
 
-    galaxyStars = Array.from({ length: 68 }, () => ({
+    const isSolaris = body.classList.contains("solaris-theme");
+    const ballRgb = isSolaris ? "251, 191, 36" : "56, 189, 248";
+
+    whoamiRisingBalls = Array.from({ length: 28 }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: 0.55 + Math.random() * 1.45,
-      vx: (Math.random() - 0.5) * 0.08,
-      vy: -0.05 - Math.random() * 0.1,
+      r: 1.5 + Math.random() * 2.2,
+      vx: (Math.random() - 0.5) * 0.32,
+      vy: -0.18 - Math.random() * 0.34,
       phase: Math.random() * Math.PI * 2,
-      speed: 0.018 + Math.random() * 0.028,
-      tone: Math.floor(Math.random() * 3),
-      sparkle: Math.random() > 0.86,
+      speed: 0.02 + Math.random() * 0.025,
     }));
 
-    // Light, tasteful quantity of rising live particles reaching higher up the card
-    galaxyRisingDust = Array.from({ length: 22 }, () => spawnRisingParticle(w, h, true));
-    galaxyShootingStars = Array.from({ length: 3 }, () => createGalaxyMeteor(w, h));
-    let lastGalaxyTs = 0;
-
-    function drawGalaxyFrame(ts) {
+    function drawWhoamiBalls() {
       if (currentView !== "whoami") return;
-      const dt = lastGalaxyTs ? Math.min(2.2, (ts - lastGalaxyTs) / 16.67) : 1;
-      lastGalaxyTs = ts;
+      whoamiBallsCtx.clearRect(0, 0, whoamiBallsCanvas.width, whoamiBallsCanvas.height);
 
-      const cw = whoamiGalaxyCanvas.width;
-      const ch = whoamiGalaxyCanvas.height;
-      whoamiGalaxyCtx.clearRect(0, 0, cw, ch);
-
-      const isSolaris = body.classList.contains("solaris-theme");
-      const whiteRgb = isSolaris ? "254, 243, 199" : "255, 255, 255";
-      const primaryRgb = isSolaris ? "251, 191, 36" : "56, 189, 248";
-      const secondaryRgb = isSolaris ? "251, 113, 133" : "129, 140, 248";
-
-      // 1. Twinkling galaxy stars
-      for (let i = 0; i < galaxyStars.length; i++) {
-        const s = galaxyStars[i];
-        s.x += s.vx * dt;
-        s.y += s.vy * dt;
-        s.phase += s.speed * dt;
-        if (s.y < -6) s.y = ch + 6;
-        if (s.x < -6) s.x = cw + 6;
-        if (s.x > cw + 6) s.x = -6;
-
-        const rgb = s.tone === 0 ? whiteRgb : s.tone === 1 ? primaryRgb : secondaryRgb;
-        const alpha = 0.2 + 0.6 * (0.5 + 0.5 * Math.sin(s.phase));
-
-        whoamiGalaxyCtx.beginPath();
-        whoamiGalaxyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        whoamiGalaxyCtx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-        whoamiGalaxyCtx.fill();
-
-        if (s.sparkle && alpha > 0.62) {
-          const flare = s.r * 3.2;
-          whoamiGalaxyCtx.strokeStyle = `rgba(${rgb}, ${(alpha * 0.5).toFixed(3)})`;
-          whoamiGalaxyCtx.lineWidth = 0.7;
-          whoamiGalaxyCtx.beginPath();
-          whoamiGalaxyCtx.moveTo(s.x - flare, s.y);
-          whoamiGalaxyCtx.lineTo(s.x + flare, s.y);
-          whoamiGalaxyCtx.moveTo(s.x, s.y - flare);
-          whoamiGalaxyCtx.lineTo(s.x, s.y + flare);
-          whoamiGalaxyCtx.stroke();
-        }
+      // Detect story card bounds inside whoamiPanel so balls crossing over it blur softly
+      const storyCard = whoamiPanel.querySelector(".whoami-story-card");
+      const panelRect = whoamiBallsCanvas.getBoundingClientRect();
+      let cardTop = -9999;
+      let cardBottom = -9999;
+      if (storyCard && panelRect.height > 0) {
+        const sRect = storyCard.getBoundingClientRect();
+        const scaleY = whoamiBallsCanvas.height / panelRect.height;
+        cardTop = (sRect.top - panelRect.top) * scaleY;
+        cardBottom = (sRect.bottom - panelRect.top) * scaleY;
       }
 
-      // 2. Balanced rising particles (gentle bottom volume, reaching upper card softly)
-      for (let i = 0; i < galaxyRisingDust.length; i++) {
-        const p = galaxyRisingDust[i];
-        p.wobblePhase += p.wobbleSpeed * dt;
-        p.x += (p.vx + Math.sin(p.wobblePhase) * 0.16) * dt;
-        p.y += p.vy * dt;
+      for (let i = 0; i < whoamiRisingBalls.length; i++) {
+        const d = whoamiRisingBalls[i];
+        d.x += d.vx;
+        d.y += d.vy;
+        d.phase += d.speed;
+        if (d.y < -10) d.y = whoamiBallsCanvas.height + 10;
+        if (d.x < -10) d.x = whoamiBallsCanvas.width + 10;
+        if (d.x > whoamiBallsCanvas.width + 10) d.x = -10;
 
-        const traveled = p.startY - p.y;
-        const progress = Math.max(0, Math.min(1, traveled / p.maxTravel));
+        const glowAlpha = 0.24 + 0.52 * (0.5 + 0.5 * Math.sin(d.phase));
+        const overStoryCard = d.y >= cardTop && d.y <= cardBottom;
 
-        // Fade in gently from bottom, stay luminous through mid-upper card, taper near top
-        let envelope = 1;
-        if (progress < 0.12) envelope = progress / 0.12;
-        else if (progress > 0.72) envelope = Math.max(0, (1 - progress) / 0.28);
-
-        if (progress >= 1 || p.y < ch * 0.12) {
-          galaxyRisingDust[i] = spawnRisingParticle(cw, ch, false);
-          continue;
+        whoamiBallsCtx.save();
+        if (overStoryCard) {
+          whoamiBallsCtx.filter = "blur(3.6px)";
         }
-
-        const rgb = p.tone === 0 ? whiteRgb : p.tone === 1 ? primaryRgb : secondaryRgb;
-        const alpha = 0.58 * envelope;
-        const glowR = p.r * 3.4;
-
-        const grad = whoamiGalaxyCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowR);
-        grad.addColorStop(0, `rgba(${whiteRgb}, ${alpha.toFixed(3)})`);
-        grad.addColorStop(0.45, `rgba(${rgb}, ${(alpha * 0.72).toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${rgb}, 0)`);
-
-        whoamiGalaxyCtx.beginPath();
-        whoamiGalaxyCtx.arc(p.x, p.y, glowR, 0, Math.PI * 2);
-        whoamiGalaxyCtx.fillStyle = grad;
-        whoamiGalaxyCtx.fill();
+        whoamiBallsCtx.beginPath();
+        whoamiBallsCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        whoamiBallsCtx.fillStyle = `rgba(${ballRgb}, ${glowAlpha.toFixed(3)})`;
+        whoamiBallsCtx.fill();
+        whoamiBallsCtx.restore();
       }
 
-      // 3. Shooting stars
-      for (let i = 0; i < galaxyShootingStars.length; i++) {
-        const m = galaxyShootingStars[i];
-        if (m.waitFrames > 0) {
-          m.waitFrames -= dt;
-          continue;
-        }
-
-        m.x += m.vx * dt;
-        m.y += m.vy * dt;
-
-        const mag = Math.hypot(m.vx, m.vy) || 1;
-        const tx = m.x - (m.vx / mag) * m.len;
-        const ty = m.y - (m.vy / mag) * m.len;
-        const coreRgb = m.secondary ? secondaryRgb : primaryRgb;
-
-        const grad = whoamiGalaxyCtx.createLinearGradient(m.x, m.y, tx, ty);
-        grad.addColorStop(0, `rgba(${whiteRgb}, ${m.alpha.toFixed(3)})`);
-        grad.addColorStop(0.35, `rgba(${coreRgb}, ${(m.alpha * 0.65).toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${coreRgb}, 0)`);
-
-        whoamiGalaxyCtx.beginPath();
-        whoamiGalaxyCtx.moveTo(m.x, m.y);
-        whoamiGalaxyCtx.lineTo(tx, ty);
-        whoamiGalaxyCtx.strokeStyle = grad;
-        whoamiGalaxyCtx.lineWidth = 1.6;
-        whoamiGalaxyCtx.lineCap = "round";
-        whoamiGalaxyCtx.stroke();
-
-        if (m.x - m.len > cw || m.y - m.len > ch) {
-          galaxyShootingStars[i] = createGalaxyMeteor(cw, ch);
-          galaxyShootingStars[i].waitFrames = 90 + Math.floor(Math.random() * 180);
-        }
-      }
-
-      whoamiAnimId = requestAnimationFrame(drawGalaxyFrame);
+      whoamiBallsAnimId = requestAnimationFrame(drawWhoamiBalls);
     }
 
-    whoamiAnimId = requestAnimationFrame(drawGalaxyFrame);
+    whoamiBallsAnimId = requestAnimationFrame(drawWhoamiBalls);
   }
 
   // ========================================================================
@@ -602,7 +483,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ========================================================================
   // 4. EXPLORE-ONLY HORIZON-BEAM & ELASTIC DEPTH SCROLL TRANSITION
-  //    (Exclusive to "To know more?" / Explore — Zero scroll FX elsewhere)
   // ========================================================================
   function teardownExploreHorizonScroll() {
     if (exploreRevealUnlockTimer) {
@@ -830,7 +710,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function activateView(targetId, enterClass) {
     if (!VIEWS[targetId]) return;
     stopSpotlightDotsFx();
-    stopWhoamiGalaxyFx();
+    stopWhoamiRisingBallsFx();
     teardownExploreHorizonScroll();
 
     if (typewriterInterval) {
@@ -871,7 +751,7 @@ document.addEventListener("DOMContentLoaded", () => {
         initExploreHorizonScroll();
       });
     } else if (targetId === "whoami") {
-      setTimeout(startWhoamiGalaxyFx, 70);
+      setTimeout(startWhoamiRisingBallsFx, 70);
     } else if (targetId === "spotlight") {
       const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
       if (cardOneImg && spotlightFeaturePhoto && cardOneImg.src) {
@@ -1332,7 +1212,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } catch (e) {}
 
       if (currentView === "whoami") {
-        startWhoamiGalaxyFx();
+        startWhoamiRisingBallsFx();
       } else if (currentView === "spotlight") {
         startSpotlightDotsFx();
       }
