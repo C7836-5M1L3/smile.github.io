@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Navigation Stack State
   let currentView = "home";
-  let navStack = []; // Stores previous view IDs for exact step-by-step Back
+  let navStack = [];
   let transitionTimers = [];
   let sequenceTimers = [];
   let typewriterInterval = null;
@@ -354,7 +354,6 @@ document.addEventListener("DOMContentLoaded", () => {
     whoamiCanvas.width = Math.max(280, Math.floor(rect.width));
     whoamiCanvas.height = Math.max(460, Math.floor(rect.height));
 
-    // Upward rising executive ambition streaks (gold & sapphire)
     whoamiStreaks = Array.from({ length: 16 }, () => ({
       x: Math.random() * whoamiCanvas.width,
       y: Math.random() * whoamiCanvas.height,
@@ -364,7 +363,6 @@ document.addEventListener("DOMContentLoaded", () => {
       alpha: 0.14 + Math.random() * 0.24,
     }));
 
-    // Subtle ascending data/growth nodes
     whoamiNodes = Array.from({ length: 22 }, () => ({
       x: Math.random() * whoamiCanvas.width,
       y: Math.random() * whoamiCanvas.height,
@@ -385,7 +383,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const goldRgb = isLight ? "180, 83, 9" : "245, 196, 81";
       const blueRgb = isLight ? "37, 99, 235" : "56, 189, 248";
 
-      // Rising vertical ambition light beams
       for (let i = 0; i < whoamiStreaks.length; i++) {
         const s = whoamiStreaks[i];
         s.y -= s.speed;
@@ -407,7 +404,6 @@ document.addEventListener("DOMContentLoaded", () => {
         whoamiCtx.stroke();
       }
 
-      // Floating glowing nodes & subtle growth connectors
       for (let i = 0; i < whoamiNodes.length; i++) {
         const n = whoamiNodes[i];
         n.x += n.vx;
@@ -563,7 +559,6 @@ document.addEventListener("DOMContentLoaded", () => {
       activePageLabel.textContent = VIEW_TITLES[currentView] || "Home";
     }
 
-    // Highlight active top-level drawer item
     const drawerHighlight =
       currentView === "spotlight"
         ? "achievements"
@@ -578,7 +573,6 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     });
 
-    // Smart Back Button visibility & dynamic classy label
     if (smartBackBtn && smartBackLabel) {
       if (currentView === "home") {
         smartBackBtn.hidden = true;
@@ -625,7 +619,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function activateView(targetId, enterClass = "") {
     if (!VIEWS[targetId]) return;
 
-    // Clean up local FX from previous view
     stopSpotlightDotsFx();
     stopWhoamiBgFx();
     if (typewriterInterval) {
@@ -633,7 +626,6 @@ document.addEventListener("DOMContentLoaded", () => {
       typewriterInterval = null;
     }
 
-    // Hide cosmic comets strictly when inside Media Spotlight
     if (targetId === "spotlight") {
       body.classList.add("no-cosmic-comets");
     } else {
@@ -656,7 +648,6 @@ document.addEventListener("DOMContentLoaded", () => {
     updateHeaderUI();
     window.scrollTo({ top: 0, behavior: "smooth" });
 
-    // Start view-specific effects
     if (targetId === "home") {
       playIdentitySequence();
     } else if (targetId === "whoami") {
@@ -696,7 +687,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // 1. Mind-Blowing "To know more?" Prism-Aperture Jump
     if (transition === "jump") {
       warpBoost = 6.2;
       if (mainEl) {
@@ -722,7 +712,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // 2. Classy "Who am I?" Executive Horizon Unveil
     if (transition === "whoami") {
       warpBoost = 4.6;
       if (whoamiUnveilStage) {
@@ -744,7 +733,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // 3. Flight Travel Transition (Thailand / Malaysia)
     if (transition === "flight") {
       warpBoost = 5.4;
       if (flightDestTag && flightDest) {
@@ -769,7 +757,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // 4. Spotlight Celebration Transition
     if (transition === "spotlight") {
       if (spotlightCelebStage) {
         void spotlightCelebStage.offsetWidth;
@@ -790,14 +777,12 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // 5. Feelable Back Transition
     if (transition === "back") {
       triggerPortalSweep("backward");
       activateView(targetId, "enter-from-back");
       return;
     }
 
-    // 6. Standard Feelable Portal Sweep Transition
     triggerPortalSweep(targetId === "home" ? "backward" : "forward");
     activateView(targetId);
   }
@@ -808,7 +793,6 @@ document.addEventListener("DOMContentLoaded", () => {
     navigateTo(previousView, { transition: "back", pushHistory: false });
   }
 
-  // Bind Navigation Triggers
   navTriggers.forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.getAttribute("data-nav-target");
