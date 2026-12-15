@@ -125,9 +125,9 @@ body.no-cosmic-comets #live-bg {
 }
 
 /* ==========================================================================
-   2.0s CINEMATIC DEPTH-ZOOM & LIGHT-STREAK TRANSITION ("To know more?")
+   1.0s STYLISH DIAGONAL PRISM & NEON WIPE TRANSITION ("To know more?")
    ========================================================================== */
-.knowmore-2s-stage {
+.knowmore-1s-stage {
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -140,71 +140,70 @@ body.no-cosmic-comets #live-bg {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(56, 189, 248, 0.18),
-    rgba(3, 5, 12, 0.92) 76%
-  );
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
-.knowmore-2s-streak {
+.knowmore-1s-prism-a {
   position: absolute;
-  width: 140%;
-  height: 2px;
+  inset: -35%;
   background: linear-gradient(
-    90deg,
-    transparent,
-    var(--accent-primary),
-    #ffffff,
-    var(--accent-secondary),
-    transparent
+    125deg,
+    transparent 34%,
+    rgba(56, 189, 248, 0.34) 46%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(129, 140, 248, 0.34) 54%,
+    transparent 66%
   );
-  transform: scaleX(0);
-  opacity: 0;
+  transform: translate3d(-65%, -20%, 0) skewY(-10deg);
 }
 
-.knowmore-2s-ring {
+.knowmore-1s-prism-b {
   position: absolute;
-  width: 190px;
-  height: 190px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(56, 189, 248, 0.72);
-  box-shadow: 0 0 36px rgba(56, 189, 248, 0.45);
-  transform: scale(0.45);
-  opacity: 0;
+  inset: -35%;
+  background: linear-gradient(
+    125deg,
+    transparent 38%,
+    rgba(129, 140, 248, 0.25) 50%,
+    transparent 62%
+  );
+  transform: translate3d(65%, 20%, 0) skewY(-10deg);
 }
 
-.knowmore-2s-tag {
+.knowmore-1s-badge {
   position: relative;
   z-index: 2;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   color: #ffffff;
-  background: rgba(11, 17, 32, 0.9);
-  border: 1px solid rgba(56, 189, 248, 0.68);
-  padding: 0.38rem 0.95rem;
+  background: rgba(11, 17, 32, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.85);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.6);
+  padding: 0.42rem 1.05rem;
   border-radius: 999px;
-  text-align: center;
+  transform: scale(0.8);
 }
 
-.knowmore-2s-stage.is-warping-2s {
-  animation: knowmore2sBackdrop 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.knowmore-1s-stage.is-warping-1s {
+  animation: knowmore1sStageFade 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.knowmore-2s-stage.is-warping-2s .knowmore-2s-streak {
-  animation: knowmore2sStreakSweep 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.knowmore-1s-stage.is-warping-1s .knowmore-1s-prism-a {
+  animation: knowmore1sPrismSlideA 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.knowmore-2s-stage.is-warping-2s .knowmore-2s-ring {
-  animation: knowmore2sRingGlide 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.knowmore-1s-stage.is-warping-1s .knowmore-1s-prism-b {
+  animation: knowmore1sPrismSlideB 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-#main.is-space-pulling-2s {
-  animation: mainDepthPull2s 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.knowmore-1s-stage.is-warping-1s .knowmore-1s-badge {
+  animation: knowmore1sBadgePop 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+#main.is-prism-zoom-1s {
+  animation: mainPrismZoom1s 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* ==========================================================================
@@ -789,7 +788,7 @@ body.light-theme .nav-drawer {
 }
 
 .view-panel.is-distant-arrive {
-  animation: distantApproachReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: distantApproachReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .stagger-box {
@@ -2009,14 +2008,14 @@ body.light-theme .country-open-pill {
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
-@keyframes knowmore2sBackdrop {
+@keyframes knowmore1sStageFade {
   0% {
     opacity: 0;
   }
-  15% {
+  20% {
     opacity: 1;
   }
-  82% {
+  78% {
     opacity: 1;
   }
   100% {
@@ -2024,64 +2023,75 @@ body.light-theme .country-open-pill {
   }
 }
 
-@keyframes knowmore2sStreakSweep {
+@keyframes knowmore1sPrismSlideA {
   0% {
     opacity: 0;
-    transform: scaleX(0.1) rotate(-8deg);
+    transform: translate3d(-70%, -22%, 0) skewY(-10deg);
   }
-  35% {
-    opacity: 0.95;
-    transform: scaleX(1) rotate(-8deg);
-  }
-  85% {
-    opacity: 0.55;
-    transform: scaleX(1.1) rotate(-8deg);
+  45% {
+    opacity: 1;
+    transform: translate3d(0%, 0%, 0) skewY(-10deg);
   }
   100% {
     opacity: 0;
-    transform: scaleX(0.2) rotate(-8deg);
+    transform: translate3d(70%, 22%, 0) skewY(-10deg);
   }
 }
 
-@keyframes knowmore2sRingGlide {
+@keyframes knowmore1sPrismSlideB {
   0% {
     opacity: 0;
-    transform: scale(0.35);
+    transform: translate3d(70%, 22%, 0) skewY(-10deg);
   }
-  35% {
+  45% {
     opacity: 0.9;
-    transform: scale(1.05);
+    transform: translate3d(0%, 0%, 0) skewY(-10deg);
   }
   100% {
     opacity: 0;
-    transform: scale(2.2);
+    transform: translate3d(-70%, -22%, 0) skewY(-10deg);
   }
 }
 
-@keyframes mainDepthPull2s {
+@keyframes knowmore1sBadgePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.75) translateY(8px);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.05) translateY(0);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1) translateY(-2px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.1) translateY(-6px);
+  }
+}
+
+@keyframes mainPrismZoom1s {
   0% {
     transform: scale(1);
     filter: blur(0px);
   }
-  35% {
+  45% {
     transform: scale(0.955);
-    filter: blur(5px);
-  }
-  75% {
-    transform: scale(0.91);
-    filter: blur(7px);
+    filter: blur(4px);
   }
   100% {
-    transform: scale(0.96);
-    filter: blur(2px);
+    transform: scale(0.985);
+    filter: blur(1px);
   }
 }
 
 @keyframes distantApproachReveal {
   0% {
     opacity: 0;
-    transform: scale(0.78) translateZ(-180px);
-    filter: blur(5px);
+    transform: scale(0.86) translateZ(-120px);
+    filter: blur(4px);
   }
   100% {
     opacity: 1;
