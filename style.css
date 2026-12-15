@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v62)
    ========================================================================== */
 :root {
   --bg-page: #03050c;
@@ -128,7 +128,7 @@ body.no-cosmic-comets #live-bg {
 }
 
 /* ==========================================================================
-   OVERLAY 1: MIND-BLOWING "To know more?" PRISM APERTURE JUMP (1.2s)
+   OVERLAY 1: "To know more?" PRISM APERTURE JUMP (1.2s)
    ========================================================================== */
 .jump-aperture-stage {
   position: fixed;
@@ -544,7 +544,7 @@ body.no-cosmic-comets #live-bg {
 }
 
 /* ==========================================================================
-   STYLISH NEW 3-LINE MENU THEME (AURORA GLASS EXECUTIVE DRAWER)
+   STYLISH 3-LINE MENU THEME (AURORA GLASS EXECUTIVE DRAWER)
    ========================================================================== */
 .nav-drawer-backdrop {
   position: fixed;
@@ -783,14 +783,13 @@ body.light-theme .nav-drawer {
 }
 
 /* ==========================================================================
-   FROSTED GLASS CARD SHELL & TOP BAR
+   FROSTED GLASS CARD SHELL & TOP BAR (MOBILE CHROME SAFE)
    ========================================================================== */
 #main {
   position: relative;
   z-index: 1;
   width: 100%;
   max-width: 760px;
-  perspective: 1400px;
 }
 
 .glass-card {
@@ -805,10 +804,13 @@ body.light-theme .nav-drawer {
   border-radius: 26px;
   box-shadow: var(--shadow-card);
   overflow: hidden;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-  will-change: transform;
   transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+@media (min-width: 681px) {
+  .glass-card {
+    transform: perspective(1400px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  }
 }
 
 .glass-card::before {
@@ -939,7 +941,6 @@ body.light-theme .nav-drawer {
   background: var(--accent-primary);
 }
 
-/* Classy Smart Previous-Page Back Button */
 .smart-back-btn {
   display: inline-flex;
   align-items: center;
@@ -1034,7 +1035,6 @@ body.light-theme .smart-back-btn {
 #tabs {
   position: relative;
   z-index: 3;
-  perspective: 1400px;
 }
 
 .view-panel {
@@ -1049,30 +1049,24 @@ body.light-theme .smart-back-btn {
 
 .view-panel.active {
   display: flex;
-  animation: feelablePageEnter 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: feelablePageEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .view-panel.active.enter-from-jump {
-  animation: jumpArrivalEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: jumpArrivalEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .view-panel.active.enter-from-back {
-  animation: backReturnEnter 0.68s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: backReturnEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.stagger-box {
-  opacity: 0;
-  transform: translateY(22px) scale(0.97);
-  filter: blur(4px);
-}
-
-.home-view.is-sequence-running .stagger-box {
-  animation: slowBoxGlideIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: var(--delay, 0.2s);
+/* PURE-CSS GUARANTEED HOME ANIMATIONS (NEVER STUCK BLANK) */
+.home-view.active .stagger-box {
+  animation: slowBoxGlideIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0.15s) both;
 }
 
 /* ==========================================================================
-   VIEW 1: HOME (PREVIOUS SUBTLE SHINING COSMIC STYLE + WHITE STAR CTA)
+   VIEW 1: HOME (SUBTLE SHINING COSMIC STYLE + WHITE STAR CTA)
    ========================================================================== */
 .profile-avatar-stage {
   position: relative;
@@ -1157,8 +1151,8 @@ body.light-theme .smart-back-btn {
   justify-content: center;
   overflow: visible;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
-  animation: verifiedPopIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both,
-    verifiedSlowFloat 4.6s ease-in-out 1.3s infinite alternate;
+  animation: verifiedPopIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both,
+    verifiedSlowFloat 4.6s ease-in-out 1.2s infinite alternate;
 }
 
 .verified-ripple {
@@ -1200,24 +1194,15 @@ body.light-theme .smart-back-btn {
   font-weight: 500;
   letter-spacing: 0.16em;
   color: var(--accent-primary);
-  opacity: 0;
-  transform: translateY(10px) scale(0.96);
-  filter: blur(4px);
-  transition: opacity 0.75s ease,
-    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.75s ease;
 }
 
-.prelude-phrase.is-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
+.home-view.active .prelude-phrase {
+  animation: preludeFadeIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
 }
 
 .hero-heading {
   position: relative;
   padding: 0.25rem 0 0.75rem;
-  perspective: 1000px;
 }
 
 .hero-heading h1 {
@@ -1236,9 +1221,6 @@ body.light-theme .smart-back-btn {
 
 .hero-heading .char {
   display: inline-block;
-  opacity: 0;
-  transform: translateY(24px) rotateX(-70deg) scale(0.86);
-  filter: blur(8px);
   background: linear-gradient(
     110deg,
     var(--text-primary) 15%,
@@ -1268,10 +1250,9 @@ body.light-theme .hero-heading .char {
   -webkit-text-fill-color: transparent;
 }
 
-.hero-heading.is-revealed .char {
-  animation: slowNameUnfold 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards,
-    nameLiveShimmerLoop 8s ease-in-out 1.7s infinite;
-  animation-delay: calc(var(--i) * 0.062s), calc(1.7s + var(--i) * 0.08s);
+.home-view.active .hero-heading .char {
+  animation: slowNameUnfold 0.95s cubic-bezier(0.16, 1, 0.3, 1) calc(0.55s + var(--i) * 0.055s) both,
+    nameLiveShimmerLoop 8s ease-in-out calc(1.75s + var(--i) * 0.08s) infinite;
 }
 
 .heading-beam {
@@ -1289,16 +1270,14 @@ body.light-theme .hero-heading .char {
     var(--accent-secondary),
     transparent
   );
-  transform: scaleX(0);
-  opacity: 0;
 }
 
-.hero-heading.is-revealed .heading-beam {
-  animation: beamSlowSweep 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards,
-    beamLivePulse 5s ease-in-out 1.7s infinite alternate;
+.home-view.active .heading-beam {
+  animation: beamSlowSweep 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1.05s both,
+    beamLivePulse 5s ease-in-out 2.2s infinite alternate;
 }
 
-/* Previous Sleek Subtle-Shining Role Box (Entrepreneur || Author Only) */
+/* Subtle Shining Role Box (Entrepreneur || Author Only) */
 .roles-wrapper {
   width: 100%;
   display: flex;
@@ -1467,16 +1446,11 @@ body.light-theme .knowmore-unique-btn {
   animation: knowmoreSheenSweep 4.2s ease-in-out infinite;
 }
 
-/* Crisp White Star on "To know more?" Button */
 .knowmore-spark {
   color: #ffffff;
   font-size: 0.95rem;
   text-shadow: 0 0 10px rgba(255, 255, 255, 0.78);
   animation: spinHalo 6s linear infinite;
-}
-
-body.light-theme .knowmore-spark {
-  color: #ffffff;
 }
 
 .knowmore-arrow {
@@ -1751,7 +1725,7 @@ body.light-theme .whoami-story-card {
 }
 
 /* ==========================================================================
-   SHARED HEADERS & BUTTONS
+   SHARED HEADERS & ACHIEVEMENTS
    ========================================================================== */
 .section-header {
   max-width: 540px;
@@ -1781,9 +1755,6 @@ body.light-theme .whoami-story-card {
   color: var(--text-secondary);
 }
 
-/* ==========================================================================
-   VIEW 3: ACHIEVEMENTS (MEDIA INTERVIEW + ADD NEW SECTION)
-   ========================================================================== */
 .achievements-single-stage {
   width: 100%;
   display: grid;
@@ -1959,7 +1930,6 @@ body.light-theme .story-trigger-chip {
   cursor: pointer;
 }
 
-/* Add New Achievement Extensible Panel */
 .add-ach-section {
   width: 100%;
   max-width: 520px;
@@ -2466,7 +2436,7 @@ body.light-theme .country-open-pill {
 }
 
 /* ==========================================================================
-   VIEW 8: CONNECT ME
+   VIEW 8: CONNECT ME & LIGHTBOX
    ========================================================================== */
 .social-grid {
   width: 100%;
@@ -2522,9 +2492,6 @@ body.light-theme .country-open-pill {
   color: var(--accent-primary);
 }
 
-/* ==========================================================================
-   LIGHTBOX MODAL
-   ========================================================================== */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -2589,677 +2556,290 @@ body.light-theme .country-open-pill {
    KEYFRAME ANIMATIONS
    ========================================================================== */
 @keyframes feelablePageEnter {
-  0% {
-    opacity: 0;
-    transform: translateY(20px) scale(0.975);
-    filter: blur(5px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
+  0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes jumpArrivalEnter {
-  0% {
-    opacity: 0;
-    transform: scale(0.84) translateY(18px);
-    filter: blur(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-    filter: blur(0);
-  }
+  0% { opacity: 0; transform: scale(0.86) translateY(16px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 @keyframes backReturnEnter {
-  0% {
-    opacity: 0;
-    transform: translateX(-18px) scale(0.98);
-    filter: blur(4px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-    filter: blur(0);
-  }
+  0% { opacity: 0; transform: translateX(-18px) scale(0.98); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
 }
 
-@keyframes jumpStageFade {
-  0% {
-    opacity: 0;
-  }
-  16% {
-    opacity: 1;
-  }
-  76% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes jumpRingOuter {
-  0% {
-    opacity: 0;
-    transform: scale(0.18) rotate(0deg);
-  }
-  38% {
-    opacity: 0.95;
-    transform: scale(1.02) rotate(90deg);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2.8) rotate(220deg);
-  }
-}
-
-@keyframes jumpRingMid {
-  0% {
-    opacity: 0;
-    transform: scale(0.12) rotate(0deg);
-  }
-  42% {
-    opacity: 0.95;
-    transform: scale(1.05) rotate(-110deg);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2.5) rotate(-250deg);
-  }
-}
-
-@keyframes jumpRingCore {
-  0% {
-    opacity: 0;
-    transform: scale(0.08);
-  }
-  34% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(3.1);
-  }
-}
-
-@keyframes jumpStreakA {
-  0% {
-    opacity: 0;
-    transform: rotate(-18deg) scaleX(0);
-  }
-  35% {
-    opacity: 0.9;
-    transform: rotate(-18deg) scaleX(1);
-  }
-  100% {
-    opacity: 0;
-    transform: rotate(-18deg) scaleX(1.2);
-  }
-}
-
-@keyframes jumpStreakB {
-  0% {
-    opacity: 0;
-    transform: rotate(18deg) scaleX(0);
-  }
-  35% {
-    opacity: 0.75;
-    transform: rotate(18deg) scaleX(1);
-  }
-  100% {
-    opacity: 0;
-    transform: rotate(18deg) scaleX(1.2);
-  }
-}
-
-@keyframes jumpPillReveal {
-  0% {
-    opacity: 0;
-    transform: scale(0.68);
-  }
-  32% {
-    opacity: 1;
-    transform: scale(1.04);
-  }
-  78% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.14);
-  }
-}
-
-@keyframes cardDepthJump {
-  0% {
-    transform: scale(1);
-    filter: blur(0px);
-  }
-  42% {
-    transform: scale(0.92);
-    filter: blur(6px);
-  }
-  65% {
-    transform: scale(0.95);
-    filter: blur(3px);
-  }
-  100% {
-    transform: scale(1);
-    filter: blur(0px);
-  }
-}
-
-@keyframes whoamiStageOpacity {
-  0% {
-    opacity: 0;
-  }
-  14% {
-    opacity: 1;
-  }
-  82% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes whoamiCurtainTop {
-  0% {
-    transform: translateY(-105%);
-  }
-  35%,
-  60% {
-    transform: translateY(0%);
-  }
-  100% {
-    transform: translateY(-105%);
-  }
-}
-
-@keyframes whoamiCurtainBottom {
-  0% {
-    transform: translateY(105%);
-  }
-  35%,
-  60% {
-    transform: translateY(0%);
-  }
-  100% {
-    transform: translateY(105%);
-  }
-}
-
-@keyframes whoamiGoldFlash {
-  0% {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  42% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-  75% {
-    opacity: 0.9;
-    transform: scaleX(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scaleX(0.3);
-  }
-}
-
-@keyframes whoamiLabelPop {
-  0% {
-    opacity: 0;
-    transform: scale(0.84);
-  }
-  35%,
-  72% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.08);
-  }
-}
-
-@keyframes gridSlowDrift {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 36px 36px;
-  }
-}
-
-@keyframes roleSubtleShineSweep {
-  0%,
-  42% {
-    transform: translateX(-135%);
-  }
-  75%,
-  100% {
-    transform: translateX(135%);
-  }
-}
-
-@keyframes knowmoreFloatPulse {
-  0% {
-    transform: translateY(0);
-  }
-  100% {
-    transform: translateY(-3px);
-  }
-}
-
-@keyframes knowmoreSheenSweep {
-  0%,
-  35% {
-    transform: translateX(-130%);
-  }
-  70%,
-  100% {
-    transform: translateX(130%);
-  }
-}
-
-@keyframes spotlightOrbitSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes genzFlightBackdrop {
-  0% {
-    opacity: 0;
-  }
-  16% {
-    opacity: 1;
-  }
-  82% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes genzFlightArcDraw {
-  0% {
-    opacity: 0;
-    transform: translateY(20px) rotate(-14deg) scaleX(0.05);
-  }
-  25% {
-    opacity: 0.95;
-    transform: translateY(0) rotate(-14deg) scaleX(1);
-  }
-  85% {
-    opacity: 0.55;
-    transform: translateY(-10px) rotate(-14deg) scaleX(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-16px) rotate(-14deg) scaleX(1);
-  }
-}
-
-@keyframes genzFlightTakeoffGlide {
-  0% {
-    opacity: 0;
-    transform: translate(-155%, 55%) scale(0.42) rotate(-18deg);
-  }
-  18% {
-    opacity: 1;
-  }
-  55% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.15) rotate(0deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(75%, -145%) scale(2.15) rotate(14deg);
-  }
-}
-
-@keyframes spotlightStageFade {
-  0% {
-    opacity: 0;
-  }
-  18% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes spotlightConeDrop {
-  0% {
-    opacity: 0;
-    transform: scaleY(0.15);
-  }
-  30% {
-    opacity: 1;
-    transform: scaleY(1);
-  }
-  85% {
-    opacity: 0.7;
-    transform: scaleY(1.05);
-  }
-  100% {
-    opacity: 0;
-    transform: scaleY(1.1);
-  }
-}
-
-@keyframes spotlightRingExpand {
-  0% {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-  35% {
-    opacity: 1;
-    transform: scale(1.05);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2.35);
-  }
-}
-
-@keyframes spotlightLabelPop {
-  0% {
-    opacity: 0;
-    transform: scale(0.65) translateY(10px);
-  }
-  35% {
-    opacity: 1;
-    transform: scale(1.06) translateY(0);
-  }
-  85% {
-    opacity: 1;
-    transform: scale(1) translateY(-4px);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.12) translateY(-10px);
-  }
-}
-
-@keyframes flagRealisticFlutter {
-  0%,
-  100% {
-    transform: skewY(-4deg) scaleX(1) rotateY(0deg) translateY(0);
-  }
-  18% {
-    transform: skewY(6.5deg) scaleX(0.93) rotateY(-22deg) translateY(-1.8px);
-  }
-  42% {
-    transform: skewY(-5.5deg) scaleX(1.03) rotateY(14deg) translateY(1.2px);
-  }
-  68% {
-    transform: skewY(5deg) scaleX(0.94) rotateY(-18deg) translateY(-1.2px);
-  }
-  86% {
-    transform: skewY(-2.5deg) scaleX(1.01) rotateY(8deg) translateY(0.6px);
-  }
-}
-
-@keyframes svgGradientShift {
-  0% {
-    transform: translateX(-16px);
-  }
-  50% {
-    transform: translateX(16px);
-  }
-  100% {
-    transform: translateX(-16px);
-  }
-}
-
-@keyframes cursorBlink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-
-@keyframes orbFloatOne {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(50px, 38px) scale(1.14);
-  }
-}
-
-@keyframes orbFloatTwo {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(-50px, -34px) scale(1.12);
-  }
-}
-
-@keyframes orbPulseCenter {
-  0% {
-    transform: scale(0.9) translateY(-12px);
-    opacity: 0.35;
-  }
-  100% {
-    transform: scale(1.25) translateY(12px);
-    opacity: 0.75;
-  }
-}
-
-@keyframes portalCurtainForward {
-  0% {
-    opacity: 0;
-    transform: translateX(-130%);
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(130%);
-  }
-}
-
-@keyframes portalCurtainBackward {
-  0% {
-    opacity: 0;
-    transform: translateX(130%);
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(-130%);
-  }
-}
-
-@keyframes pulseDot {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.82);
-  }
-}
-
-@keyframes spinHalo {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes verifiedPopIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.3) rotate(-25deg);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1.15) rotate(4deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-}
-
-@keyframes verifiedSlowFloat {
-  0% {
-    transform: translateY(0) scale(1);
-  }
-  100% {
-    transform: translateY(-2.5px) scale(1.06);
-  }
-}
-
-@keyframes verifiedSlowRipple {
-  0% {
-    opacity: 0.75;
-    transform: scale(0.95);
-  }
-  75%,
-  100% {
-    opacity: 0;
-    transform: scale(1.65);
-  }
-}
-
-@keyframes verifiedSlowGlow {
-  0% {
-    filter: drop-shadow(0 0 4px rgba(29, 155, 240, 0.45));
-  }
-  100% {
-    filter: drop-shadow(0 0 13px rgba(56, 189, 248, 0.95));
-  }
-}
-
-@keyframes slowNameUnfold {
-  0% {
-    opacity: 0;
-    transform: translateY(24px) rotateX(-70deg) scale(0.86);
-    filter: blur(8px);
-  }
-  65% {
-    opacity: 1;
-    transform: translateY(-2px) rotateX(6deg) scale(1.03);
-    filter: blur(0);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) rotateX(0deg) scale(1);
-    filter: blur(0);
-  }
-}
-
-@keyframes nameLiveShimmerLoop {
-  0%,
-  100% {
-    background-position: 220% 0;
-    transform: translateY(0);
-  }
-  50% {
-    background-position: -220% 0;
-    transform: translateY(-2px);
-  }
-}
-
-@keyframes beamSlowSweep {
-  0% {
-    transform: scaleX(0);
-    opacity: 0;
-  }
-  100% {
-    transform: scaleX(1);
-    opacity: 0.9;
-  }
-}
-
-@keyframes beamLivePulse {
-  0% {
-    opacity: 0.55;
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
-  }
-  100% {
-    opacity: 1;
-    box-shadow: 0 0 22px rgba(56, 189, 248, 0.65);
-  }
-}
-
-@keyframes roleCapsuleSyncBreathe {
-  0% {
-    border-color: rgba(56, 189, 248, 0.2);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08),
-      0 0 22px rgba(56, 189, 248, 0.05);
-  }
-  100% {
-    border-color: rgba(129, 140, 248, 0.44);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      0 0 32px rgba(56, 189, 248, 0.16);
-  }
-}
-
-@keyframes roleThemeWave {
-  0%,
-  100% {
-    background-position: 220% 0;
-  }
-  50% {
-    background-position: -220% 0;
-  }
-}
-
-@keyframes roleThemeFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-2px);
-  }
+@keyframes preludeFadeIn {
+  0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes slowBoxGlideIn {
-  0% {
-    opacity: 0;
-    transform: translateY(22px) scale(0.97);
-    filter: blur(4px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
+  0% { opacity: 0; transform: translateY(20px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes slowNameUnfold {
+  0% { opacity: 0; transform: translateY(20px) scale(0.88); }
+  65% { opacity: 1; transform: translateY(-2px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes jumpStageFade {
+  0% { opacity: 0; }
+  16%, 76% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes jumpRingOuter {
+  0% { opacity: 0; transform: scale(0.18) rotate(0deg); }
+  38% { opacity: 0.95; transform: scale(1.02) rotate(90deg); }
+  100% { opacity: 0; transform: scale(2.8) rotate(220deg); }
+}
+
+@keyframes jumpRingMid {
+  0% { opacity: 0; transform: scale(0.12) rotate(0deg); }
+  42% { opacity: 0.95; transform: scale(1.05) rotate(-110deg); }
+  100% { opacity: 0; transform: scale(2.5) rotate(-250deg); }
+}
+
+@keyframes jumpRingCore {
+  0% { opacity: 0; transform: scale(0.08); }
+  34% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(3.1); }
+}
+
+@keyframes jumpStreakA {
+  0% { opacity: 0; transform: rotate(-18deg) scaleX(0); }
+  35% { opacity: 0.9; transform: rotate(-18deg) scaleX(1); }
+  100% { opacity: 0; transform: rotate(-18deg) scaleX(1.2); }
+}
+
+@keyframes jumpStreakB {
+  0% { opacity: 0; transform: rotate(18deg) scaleX(0); }
+  35% { opacity: 0.75; transform: rotate(18deg) scaleX(1); }
+  100% { opacity: 0; transform: rotate(18deg) scaleX(1.2); }
+}
+
+@keyframes jumpPillReveal {
+  0% { opacity: 0; transform: scale(0.68); }
+  32% { opacity: 1; transform: scale(1.04); }
+  78% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.14); }
+}
+
+@keyframes cardDepthJump {
+  0% { transform: scale(1); }
+  42% { transform: scale(0.93); }
+  100% { transform: scale(1); }
+}
+
+@keyframes whoamiStageOpacity {
+  0% { opacity: 0; }
+  14%, 82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes whoamiCurtainTop {
+  0% { transform: translateY(-105%); }
+  35%, 60% { transform: translateY(0%); }
+  100% { transform: translateY(-105%); }
+}
+
+@keyframes whoamiCurtainBottom {
+  0% { transform: translateY(105%); }
+  35%, 60% { transform: translateY(0%); }
+  100% { transform: translateY(105%); }
+}
+
+@keyframes whoamiGoldFlash {
+  0% { opacity: 0; transform: scaleX(0); }
+  42%, 75% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(0.3); }
+}
+
+@keyframes whoamiLabelPop {
+  0% { opacity: 0; transform: scale(0.84); }
+  35%, 72% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+
+@keyframes gridSlowDrift {
+  0% { background-position: 0 0; }
+  100% { background-position: 36px 36px; }
+}
+
+@keyframes roleSubtleShineSweep {
+  0%, 42% { transform: translateX(-135%); }
+  75%, 100% { transform: translateX(135%); }
+}
+
+@keyframes knowmoreFloatPulse {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-3px); }
+}
+
+@keyframes knowmoreSheenSweep {
+  0%, 35% { transform: translateX(-130%); }
+  70%, 100% { transform: translateX(130%); }
+}
+
+@keyframes spotlightOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes genzFlightBackdrop {
+  0% { opacity: 0; }
+  16%, 82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes genzFlightArcDraw {
+  0% { opacity: 0; transform: translateY(20px) rotate(-14deg) scaleX(0.05); }
+  25% { opacity: 0.95; transform: translateY(0) rotate(-14deg) scaleX(1); }
+  85% { opacity: 0.55; transform: translateY(-10px) rotate(-14deg) scaleX(1); }
+  100% { opacity: 0; transform: translateY(-16px) rotate(-14deg) scaleX(1); }
+}
+
+@keyframes genzFlightTakeoffGlide {
+  0% { opacity: 0; transform: translate(-155%, 55%) scale(0.42) rotate(-18deg); }
+  18% { opacity: 1; }
+  55% { opacity: 1; transform: translate(-50%, -50%) scale(1.15) rotate(0deg); }
+  100% { opacity: 0; transform: translate(75%, -145%) scale(2.15) rotate(14deg); }
+}
+
+@keyframes spotlightStageFade {
+  0% { opacity: 0; }
+  18%, 80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes spotlightConeDrop {
+  0% { opacity: 0; transform: scaleY(0.15); }
+  30% { opacity: 1; transform: scaleY(1); }
+  85% { opacity: 0.7; transform: scaleY(1.05); }
+  100% { opacity: 0; transform: scaleY(1.1); }
+}
+
+@keyframes spotlightRingExpand {
+  0% { opacity: 0; transform: scale(0.3); }
+  35% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(2.35); }
+}
+
+@keyframes spotlightLabelPop {
+  0% { opacity: 0; transform: scale(0.65) translateY(10px); }
+  35% { opacity: 1; transform: scale(1.06) translateY(0); }
+  85% { opacity: 1; transform: scale(1) translateY(-4px); }
+  100% { opacity: 0; transform: scale(1.12) translateY(-10px); }
+}
+
+@keyframes flagRealisticFlutter {
+  0%, 100% { transform: skewY(-4deg) scaleX(1) rotateY(0deg) translateY(0); }
+  18% { transform: skewY(6.5deg) scaleX(0.93) rotateY(-22deg) translateY(-1.8px); }
+  42% { transform: skewY(-5.5deg) scaleX(1.03) rotateY(14deg) translateY(1.2px); }
+  68% { transform: skewY(5deg) scaleX(0.94) rotateY(-18deg) translateY(-1.2px); }
+  86% { transform: skewY(-2.5deg) scaleX(1.01) rotateY(8deg) translateY(0.6px); }
+}
+
+@keyframes svgGradientShift {
+  0%, 100% { transform: translateX(-16px); }
+  50% { transform: translateX(16px); }
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes orbFloatOne {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(50px, 38px) scale(1.14); }
+}
+
+@keyframes orbFloatTwo {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-50px, -34px) scale(1.12); }
+}
+
+@keyframes orbPulseCenter {
+  0% { transform: scale(0.9) translateY(-12px); opacity: 0.35; }
+  100% { transform: scale(1.25) translateY(12px); opacity: 0.75; }
+}
+
+@keyframes portalCurtainForward {
+  0% { opacity: 0; transform: translateX(-130%); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(130%); }
+}
+
+@keyframes portalCurtainBackward {
+  0% { opacity: 0; transform: translateX(130%); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-130%); }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+
+@keyframes spinHalo {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes verifiedPopIn {
+  0% { opacity: 0; transform: scale(0.3) rotate(-25deg); }
+  70% { opacity: 1; transform: scale(1.15) rotate(4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes verifiedSlowFloat {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-2.5px) scale(1.06); }
+}
+
+@keyframes verifiedSlowRipple {
+  0% { opacity: 0.75; transform: scale(0.95); }
+  75%, 100% { opacity: 0; transform: scale(1.65); }
+}
+
+@keyframes verifiedSlowGlow {
+  0% { filter: drop-shadow(0 0 4px rgba(29, 155, 240, 0.45)); }
+  100% { filter: drop-shadow(0 0 13px rgba(56, 189, 248, 0.95)); }
+}
+
+@keyframes nameLiveShimmerLoop {
+  0%, 100% { background-position: 220% 0; transform: translateY(0); }
+  50% { background-position: -220% 0; transform: translateY(-2px); }
+}
+
+@keyframes beamSlowSweep {
+  0% { transform: scaleX(0); opacity: 0; }
+  100% { transform: scaleX(1); opacity: 0.9; }
+}
+
+@keyframes beamLivePulse {
+  0% { opacity: 0.55; box-shadow: 0 0 10px rgba(56, 189, 248, 0.25); }
+  100% { opacity: 1; box-shadow: 0 0 22px rgba(56, 189, 248, 0.65); }
+}
+
+@keyframes roleCapsuleSyncBreathe {
+  0% { border-color: rgba(56, 189, 248, 0.2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 22px rgba(56, 189, 248, 0.05); }
+  100% { border-color: rgba(129, 140, 248, 0.44); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 32px rgba(56, 189, 248, 0.16); }
+}
+
+@keyframes roleThemeWave {
+  0%, 100% { background-position: 220% 0; }
+  50% { background-position: -220% 0; }
+}
+
+@keyframes roleThemeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
 }
 
 /* ==========================================================================
