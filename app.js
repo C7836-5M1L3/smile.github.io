@@ -326,7 +326,7 @@ document.addEventListener("DOMContentLoaded", () => {
   playIdentitySequence();
 
   // ========================================================================
-  // 3. SLOW MINI-FLIGHT ZOOM TRANSITION & FASTER TYPEWRITER REVEAL
+  // 3. GEN-Z FLIGHT TAKEOFF TRANSITION & FASTER TYPEWRITER REVEAL
   // ========================================================================
   function stopCountryTimers() {
     if (typewriterInterval) {
@@ -341,10 +341,12 @@ document.addEventListener("DOMContentLoaded", () => {
     countryPhotoTimers = [];
   }
 
-  function triggerSlowMiniFlight(labelText) {
-    warpBoost = 4.6;
+  function triggerGenzFlight(destinationName) {
+    warpBoost = 5.2;
     if (!flightStage) return;
-    if (flightDestTag) flightDestTag.textContent = labelText;
+    if (flightDestTag) {
+      flightDestTag.textContent = `FLYING → ${destinationName}`;
+    }
     flightStage.classList.remove("is-flying");
     void flightStage.offsetWidth;
     flightStage.classList.add("is-flying");
@@ -370,7 +372,6 @@ document.addEventListener("DOMContentLoaded", () => {
       copyEl.appendChild(cursorSpan);
 
       let index = 0;
-      // Faster typewriter pace (~14ms per character)
       typewriterInterval = setInterval(() => {
         textSpan.textContent += fullText.charAt(index);
         index += 1;
@@ -387,7 +388,7 @@ document.addEventListener("DOMContentLoaded", () => {
       countryPhotoTimers.push(
         setTimeout(() => {
           item.classList.add("is-shown");
-        }, 220 + idx * 110)
+        }, 200 + idx * 105)
       );
     });
   }
@@ -402,9 +403,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (openMalaysiaBtn) openMalaysiaBtn.setAttribute("aria-expanded", "false");
 
     const isMalaysia = countryKey === "malaysia";
-    triggerSlowMiniFlight(isMalaysia ? "MALAYSIA" : "THAILAND");
+    triggerGenzFlight(isMalaysia ? "MALAYSIA" : "THAILAND");
 
-    // Reveal the country page smoothly as the mini-flight approaches and expands
     flightRevealTimer = setTimeout(() => {
       achievementsView.classList.add("is-country-solo");
       const targetDrawer = isMalaysia ? malaysiaDrawer : thailandDrawer;
@@ -418,7 +418,7 @@ document.addEventListener("DOMContentLoaded", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
         runFastTypewriterForDrawer(targetDrawer);
       }
-    }, 680);
+    }, 620);
   }
 
   function closeSoloCountry() {
