@@ -4,14 +4,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const cardContainer = document.getElementById("tilt-card");
   const portalSweep = document.getElementById("portal-sweep");
 
-  const jumpApertureStage = document.getElementById("jump-aperture-stage");
+  // Transition Overlays
+  const shutterStage = document.getElementById("shutter-transition-stage");
   const whoamiUnveilStage = document.getElementById("whoami-unveil-stage");
   const flightStage = document.getElementById("flight-transition-stage");
   const flightDestTag = document.getElementById("flight-dest-tag");
   const spotlightCelebStage = document.getElementById("spotlight-celeb-stage");
 
+  // Flat View Registry
   const VIEWS = {
     home: document.getElementById("home-view"),
+    explore: document.getElementById("explore-view"),
     whoami: document.getElementById("whoami-view"),
     achievements: document.getElementById("achievements-view"),
     spotlight: document.getElementById("spotlight-view"),
@@ -23,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const VIEW_TITLES = {
     home: "Home",
+    explore: "Explore",
     whoami: "Who am I?",
     achievements: "Achievements",
     spotlight: "Media Spotlight",
@@ -32,28 +36,45 @@ document.addEventListener("DOMContentLoaded", () => {
     connect: "Connect Me",
   };
 
+  // Top Header Active Pill Icons (Matching Menu Drawer Categories)
+  const VIEW_ICONS = {
+    home: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" /></svg>',
+    explore: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>',
+    whoami: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" /></svg>',
+    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 3 0 0 1-3 3" /></svg>',
+    spotlight: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>',
+    countries: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
+    thailand: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
+    malaysia: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
+    connect: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13" /><path d="M22 2 15 22l-4-9-9-4Z" /></svg>',
+  };
+
+  // Header & Drawer Controls
   const hamburgerBtn = document.getElementById("hamburger-btn");
   const smartBackBtn = document.getElementById("smart-back-btn");
   const smartBackLabel = document.getElementById("smart-back-label");
   const navDrawer = document.getElementById("nav-drawer");
   const navDrawerBackdrop = document.getElementById("nav-drawer-backdrop");
   const navDrawerClose = document.getElementById("nav-drawer-close");
+  const activePageIcon = document.getElementById("active-page-icon");
   const activePageLabel = document.getElementById("active-page-label");
   const navDrawerItems = Array.from(document.querySelectorAll(".nav-drawer-item"));
   const navTriggers = Array.from(document.querySelectorAll("[data-nav-target]"));
 
+  // Page Action Triggers
   const toKnowMoreBtn = document.getElementById("to-know-more-btn");
+  const countryTriggers = Array.from(document.querySelectorAll("[data-open-country]"));
+  const spotlightTriggers = Array.from(document.querySelectorAll("[data-open-spotlight]"));
+  const spotlightFeaturePhoto = document.getElementById("spotlight-feature-photo");
+
+  // Profile Upload Preview
   const profileInput = document.getElementById("profile-file-input");
   const profileImg = document.getElementById("profile-photo-img");
   const avatarFallback = document.getElementById("avatar-fallback");
 
-  const mediaImageTrigger = document.getElementById("media-image-trigger");
-  const openMediaSpotlightBtn = document.getElementById("open-media-spotlight-btn");
-  const openThailandBtn = document.getElementById("open-thailand-story-btn");
-  const openMalaysiaBtn = document.getElementById("open-malaysia-story-btn");
-  const spotlightFeaturePhoto = document.getElementById("spotlight-feature-photo");
-
+  // Achievements Add-New Controls & Synced Explore Container
   const achievementsCardsContainer = document.getElementById("achievements-cards-container");
+  const exploreAchievementsContainer = document.getElementById("explore-achievements-container");
   const toggleAddAchBtn = document.getElementById("toggle-add-ach-btn");
   const addAchForm = document.getElementById("add-ach-form");
   const cancelAddAchBtn = document.getElementById("cancel-add-ach-btn");
@@ -65,17 +86,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const newAchDescInput = document.getElementById("new-ach-desc");
   let pendingNewAchImage = "";
 
+  // Local Canvases
+  const whoamiGalaxyCanvas = document.getElementById("whoami-galaxy-canvas");
+  const whoamiGalaxyCtx = whoamiGalaxyCanvas ? whoamiGalaxyCanvas.getContext("2d") : null;
+  let galaxyStars = [];
+  let galaxyDust = [];
+  let galaxyShootingStars = [];
+  let whoamiAnimId = null;
+
   const spotCanvas = document.getElementById("spotlight-fx-canvas");
   const spotCtx = spotCanvas ? spotCanvas.getContext("2d") : null;
   let spotDots = [];
   let spotAnimId = null;
 
-  const whoamiCanvas = document.getElementById("whoami-fx-canvas");
-  const whoamiCtx = whoamiCanvas ? whoamiCanvas.getContext("2d") : null;
-  let whoamiStreaks = [];
-  let whoamiNodes = [];
-  let whoamiAnimId = null;
-
+  // Theme & Lightbox
   const themeToggleBtn = document.getElementById("theme-toggle");
   const lightbox = document.getElementById("photo-lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
@@ -83,11 +107,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxClose = document.getElementById("lightbox-close");
   const lightboxX = document.getElementById("lightbox-x");
 
+  // State
   let currentView = "home";
   let navStack = [];
   let transitionTimers = [];
   let typewriterInterval = null;
   let warpBoost = 1;
+  let lastMainTimestamp = 0;
 
   const pointer = {
     x: window.innerWidth * 0.5,
@@ -105,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // ========================================================================
-  // 1. COSMIC SPACE, COMETS & CONSTELLATION CANVAS
+  // 1. MAIN COSMIC SPACE, COMETS & CONSTELLATION BACKGROUND (#live-bg)
   // ========================================================================
   const canvas = document.getElementById("live-bg");
   const ctx = canvas ? canvas.getContext("2d") : null;
@@ -171,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", () => {
       resizeCanvas();
       initCosmicScene();
-      if (currentView === "whoami") startWhoamiBgFx();
+      if (currentView === "whoami") startWhoamiGalaxyFx();
       if (currentView === "spotlight") startSpotlightDotsFx();
     });
   }
@@ -189,7 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { passive: true }
   );
 
-  function renderCosmicBackground() {
+  function renderCosmicBackground(dtScale) {
     if (!canvas || !ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (body.classList.contains("no-cosmic-comets")) return;
@@ -199,13 +225,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const sapphireRgb = isLight ? "37, 99, 235" : "56, 189, 248";
     const indigoRgb = isLight ? "79, 70, 229" : "129, 140, 248";
 
-    warpBoost += (1 - warpBoost) * 0.045;
+    warpBoost += (1 - warpBoost) * Math.min(1, 0.045 * dtScale);
+    const step = warpBoost * dtScale;
 
     for (let i = 0; i < deepStars.length; i++) {
       const s = deepStars[i];
-      s.x += s.driftX * warpBoost;
-      s.y += s.driftY * warpBoost;
-      s.twinklePhase += s.twinkleSpeed;
+      s.x += s.driftX * step;
+      s.y += s.driftY * step;
+      s.twinklePhase += s.twinkleSpeed * dtScale;
       if (s.y < 0) s.y = canvas.height;
       if (s.x < 0) s.x = canvas.width;
       if (s.x > canvas.width) s.x = 0;
@@ -218,8 +245,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     for (let i = 0; i < constellationNodes.length; i++) {
       const p = constellationNodes[i];
-      p.x += p.vx * warpBoost;
-      p.y += p.vy * warpBoost;
+      p.x += p.vx * step;
+      p.y += p.vy * step;
       if (p.x > canvas.width) p.x = 0;
       if (p.x < 0) p.x = canvas.width;
       if (p.y < 0) p.y = canvas.height;
@@ -247,8 +274,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     for (let i = 0; i < comets.length; i++) {
       const c = comets[i];
-      c.x += c.vx * warpBoost;
-      c.y += c.vy * warpBoost;
+      c.x += c.vx * step;
+      c.y += c.vy * step;
       const speedMag = Math.hypot(c.vx, c.vy) || 1;
       const tailX = c.x - (c.vx / speedMag) * c.tailLen * (0.85 + warpBoost * 0.22);
       const tailY = c.y - (c.vy / speedMag) * c.tailLen * (0.85 + warpBoost * 0.22);
@@ -284,8 +311,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     for (let i = tapRipples.length - 1; i >= 0; i--) {
       const r = tapRipples[i];
-      r.radius += 4;
-      r.alpha *= 0.93;
+      r.radius += 4 * dtScale;
+      r.alpha *= Math.pow(0.93, dtScale);
       if (r.alpha < 0.02) {
         tapRipples.splice(i, 1);
         continue;
@@ -299,111 +326,179 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. WHO AM I? & SPOTLIGHT LOCAL CANVASES
+  // 2. WHO AM I? LIVE GALAXY & SPACE CANVAS (CYAN-WHITE-INDIGO, NO ORBITALS)
   // ========================================================================
-  function stopWhoamiBgFx() {
+  function stopWhoamiGalaxyFx() {
     if (whoamiAnimId) {
       cancelAnimationFrame(whoamiAnimId);
       whoamiAnimId = null;
     }
   }
 
-  function startWhoamiBgFx() {
-    stopWhoamiBgFx();
-    const whoamiPanel = VIEWS.whoami;
-    if (!whoamiCanvas || !whoamiCtx || !whoamiPanel) return;
-
-    const rect = whoamiPanel.getBoundingClientRect();
-    whoamiCanvas.width = Math.max(280, Math.floor(rect.width));
-    whoamiCanvas.height = Math.max(460, Math.floor(rect.height));
-
-    whoamiStreaks = Array.from({ length: 16 }, () => ({
-      x: Math.random() * whoamiCanvas.width,
-      y: Math.random() * whoamiCanvas.height,
-      len: 42 + Math.random() * 75,
-      speed: 0.45 + Math.random() * 0.75,
-      gold: Math.random() > 0.42,
-      alpha: 0.14 + Math.random() * 0.24,
-    }));
-
-    whoamiNodes = Array.from({ length: 22 }, () => ({
-      x: Math.random() * whoamiCanvas.width,
-      y: Math.random() * whoamiCanvas.height,
-      r: 1.4 + Math.random() * 2.1,
-      vy: -0.22 - Math.random() * 0.35,
-      vx: (Math.random() - 0.5) * 0.2,
-      phase: Math.random() * Math.PI * 2,
-      gold: Math.random() > 0.5,
-    }));
-
-    function drawWhoamiFrame() {
-      if (currentView !== "whoami") return;
-      const w = whoamiCanvas.width;
-      const h = whoamiCanvas.height;
-      whoamiCtx.clearRect(0, 0, w, h);
-
-      const isLight = body.classList.contains("light-theme");
-      const goldRgb = isLight ? "180, 83, 9" : "245, 196, 81";
-      const blueRgb = isLight ? "37, 99, 235" : "56, 189, 248";
-
-      for (let i = 0; i < whoamiStreaks.length; i++) {
-        const s = whoamiStreaks[i];
-        s.y -= s.speed;
-        if (s.y + s.len < 0) {
-          s.y = h + 20;
-          s.x = Math.random() * w;
-        }
-        const rgb = s.gold ? goldRgb : blueRgb;
-        const grad = whoamiCtx.createLinearGradient(s.x, s.y, s.x, s.y + s.len);
-        grad.addColorStop(0, `rgba(${rgb}, 0)`);
-        grad.addColorStop(0.5, `rgba(${rgb}, ${s.alpha.toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${rgb}, 0)`);
-        whoamiCtx.beginPath();
-        whoamiCtx.moveTo(s.x, s.y);
-        whoamiCtx.lineTo(s.x, s.y + s.len);
-        whoamiCtx.strokeStyle = grad;
-        whoamiCtx.lineWidth = 1.4;
-        whoamiCtx.stroke();
-      }
-
-      for (let i = 0; i < whoamiNodes.length; i++) {
-        const n = whoamiNodes[i];
-        n.x += n.vx;
-        n.y += n.vy;
-        n.phase += 0.022;
-        if (n.y < -10) {
-          n.y = h + 10;
-          n.x = Math.random() * w;
-        }
-        if (n.x < 0) n.x = w;
-        if (n.x > w) n.x = 0;
-
-        const rgb = n.gold ? goldRgb : blueRgb;
-        const a = 0.22 + 0.4 * (0.5 + 0.5 * Math.sin(n.phase));
-        whoamiCtx.beginPath();
-        whoamiCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        whoamiCtx.fillStyle = `rgba(${rgb}, ${a.toFixed(3)})`;
-        whoamiCtx.fill();
-
-        for (let j = i + 1; j < whoamiNodes.length; j++) {
-          const n2 = whoamiNodes[j];
-          const dist = Math.hypot(n.x - n2.x, n.y - n2.y);
-          if (dist < 105) {
-            const lineA = (1 - dist / 105) * 0.11;
-            whoamiCtx.beginPath();
-            whoamiCtx.moveTo(n.x, n.y);
-            whoamiCtx.lineTo(n2.x, n2.y);
-            whoamiCtx.strokeStyle = `rgba(${goldRgb}, ${lineA.toFixed(3)})`;
-            whoamiCtx.lineWidth = 0.7;
-            whoamiCtx.stroke();
-          }
-        }
-      }
-      whoamiAnimId = requestAnimationFrame(drawWhoamiFrame);
-    }
-    whoamiAnimId = requestAnimationFrame(drawWhoamiFrame);
+  function createGalaxyMeteor(w, h) {
+    const angle = (Math.PI / 180) * (22 + Math.random() * 18);
+    const speed = 3.2 + Math.random() * 2.8;
+    return {
+      x: -80 - Math.random() * 220,
+      y: Math.random() * h * 0.55,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      len: 65 + Math.random() * 85,
+      alpha: 0.45 + Math.random() * 0.4,
+      indigo: Math.random() > 0.5,
+      waitFrames: Math.floor(Math.random() * 140),
+    };
   }
 
+  function startWhoamiGalaxyFx() {
+    stopWhoamiGalaxyFx();
+    const whoamiPanel = VIEWS.whoami;
+    if (!whoamiGalaxyCanvas || !whoamiGalaxyCtx || !whoamiPanel) return;
+
+    const rect = whoamiPanel.getBoundingClientRect();
+    const w = Math.max(280, Math.floor(rect.width));
+    const h = Math.max(520, Math.floor(rect.height));
+    whoamiGalaxyCanvas.width = w;
+    whoamiGalaxyCanvas.height = h;
+
+    // Twinkling multi-depth galaxy starfield
+    galaxyStars = Array.from({ length: 78 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 0.55 + Math.random() * 1.55,
+      vx: (Math.random() - 0.5) * 0.1,
+      vy: -0.06 - Math.random() * 0.14,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.018 + Math.random() * 0.03,
+      tone: Math.floor(Math.random() * 3), // 0 = white, 1 = cyan, 2 = indigo
+      sparkle: Math.random() > 0.84,
+    }));
+
+    // Soft drifting cosmic stardust clouds
+    galaxyDust = Array.from({ length: 14 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 22 + Math.random() * 44,
+      vx: (Math.random() - 0.5) * 0.16,
+      vy: -0.08 - Math.random() * 0.12,
+      alpha: 0.03 + Math.random() * 0.045,
+      indigo: Math.random() > 0.5,
+    }));
+
+    // Subtle deep-space shooting stars
+    galaxyShootingStars = Array.from({ length: 3 }, () => createGalaxyMeteor(w, h));
+
+    let lastGalaxyTs = 0;
+
+    function drawGalaxyFrame(ts) {
+      if (currentView !== "whoami") return;
+      const dt = lastGalaxyTs ? Math.min(2.2, (ts - lastGalaxyTs) / 16.67) : 1;
+      lastGalaxyTs = ts;
+
+      const cw = whoamiGalaxyCanvas.width;
+      const ch = whoamiGalaxyCanvas.height;
+      whoamiGalaxyCtx.clearRect(0, 0, cw, ch);
+
+      const isLight = body.classList.contains("light-theme");
+      const whiteRgb = isLight ? "37, 99, 235" : "255, 255, 255";
+      const cyanRgb = isLight ? "37, 99, 235" : "56, 189, 248";
+      const indigoRgb = isLight ? "79, 70, 229" : "129, 140, 248";
+
+      // 1. Drifting cosmic dust clouds
+      for (let i = 0; i < galaxyDust.length; i++) {
+        const d = galaxyDust[i];
+        d.x += d.vx * dt;
+        d.y += d.vy * dt;
+        if (d.y + d.r < 0) d.y = ch + d.r;
+        if (d.x < -d.r) d.x = cw + d.r;
+        if (d.x > cw + d.r) d.x = -d.r;
+
+        const rgb = d.indigo ? indigoRgb : cyanRgb;
+        const dustGrad = whoamiGalaxyCtx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r);
+        dustGrad.addColorStop(0, `rgba(${rgb}, ${d.alpha.toFixed(3)})`);
+        dustGrad.addColorStop(1, `rgba(${rgb}, 0)`);
+
+        whoamiGalaxyCtx.beginPath();
+        whoamiGalaxyCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        whoamiGalaxyCtx.fillStyle = dustGrad;
+        whoamiGalaxyCtx.fill();
+      }
+
+      // 2. Twinkling stars & cross-flare sparkles
+      for (let i = 0; i < galaxyStars.length; i++) {
+        const s = galaxyStars[i];
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.phase += s.speed * dt;
+        if (s.y < -6) s.y = ch + 6;
+        if (s.x < -6) s.x = cw + 6;
+        if (s.x > cw + 6) s.x = -6;
+
+        const rgb = s.tone === 0 ? whiteRgb : s.tone === 1 ? cyanRgb : indigoRgb;
+        const alpha = 0.22 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
+
+        whoamiGalaxyCtx.beginPath();
+        whoamiGalaxyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        whoamiGalaxyCtx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+        whoamiGalaxyCtx.fill();
+
+        if (s.sparkle && alpha > 0.65) {
+          const flare = s.r * 3.4;
+          whoamiGalaxyCtx.strokeStyle = `rgba(${rgb}, ${(alpha * 0.55).toFixed(3)})`;
+          whoamiGalaxyCtx.lineWidth = 0.7;
+          whoamiGalaxyCtx.beginPath();
+          whoamiGalaxyCtx.moveTo(s.x - flare, s.y);
+          whoamiGalaxyCtx.lineTo(s.x + flare, s.y);
+          whoamiGalaxyCtx.moveTo(s.x, s.y - flare);
+          whoamiGalaxyCtx.lineTo(s.x, s.y + flare);
+          whoamiGalaxyCtx.stroke();
+        }
+      }
+
+      // 3. Shooting stars across the galaxy
+      for (let i = 0; i < galaxyShootingStars.length; i++) {
+        const m = galaxyShootingStars[i];
+        if (m.waitFrames > 0) {
+          m.waitFrames -= dt;
+          continue;
+        }
+
+        m.x += m.vx * dt;
+        m.y += m.vy * dt;
+
+        const mag = Math.hypot(m.vx, m.vy) || 1;
+        const tx = m.x - (m.vx / mag) * m.len;
+        const ty = m.y - (m.vy / mag) * m.len;
+        const coreRgb = m.indigo ? indigoRgb : cyanRgb;
+
+        const grad = whoamiGalaxyCtx.createLinearGradient(m.x, m.y, tx, ty);
+        grad.addColorStop(0, `rgba(${whiteRgb}, ${m.alpha.toFixed(3)})`);
+        grad.addColorStop(0.35, `rgba(${coreRgb}, ${(m.alpha * 0.65).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${coreRgb}, 0)`);
+
+        whoamiGalaxyCtx.beginPath();
+        whoamiGalaxyCtx.moveTo(m.x, m.y);
+        whoamiGalaxyCtx.lineTo(tx, ty);
+        whoamiGalaxyCtx.strokeStyle = grad;
+        whoamiGalaxyCtx.lineWidth = 1.6;
+        whoamiGalaxyCtx.lineCap = "round";
+        whoamiGalaxyCtx.stroke();
+
+        if (m.x - m.len > cw || m.y - m.len > ch) {
+          galaxyShootingStars[i] = createGalaxyMeteor(cw, ch);
+          galaxyShootingStars[i].waitFrames = 90 + Math.floor(Math.random() * 180);
+        }
+      }
+
+      whoamiAnimId = requestAnimationFrame(drawGalaxyFrame);
+    }
+
+    whoamiAnimId = requestAnimationFrame(drawGalaxyFrame);
+  }
+
+  // ========================================================================
+  // 3. SPOTLIGHT-ONLY LOCAL DOTS CANVAS (NO MAIN COMETS)
+  // ========================================================================
   function stopSpotlightDotsFx() {
     if (spotAnimId) {
       cancelAnimationFrame(spotAnimId);
@@ -445,18 +540,16 @@ document.addEventListener("DOMContentLoaded", () => {
         spotCtx.beginPath();
         spotCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
         spotCtx.fillStyle = `rgba(56, 189, 248, ${glowAlpha.toFixed(3)})`;
-        spotCtx.shadowColor = "rgba(56, 189, 248, 0.85)";
-        spotCtx.shadowBlur = 8;
         spotCtx.fill();
       }
-      spotCtx.shadowBlur = 0;
       spotAnimId = requestAnimationFrame(drawDots);
     }
+
     spotAnimId = requestAnimationFrame(drawDots);
   }
 
   // ========================================================================
-  // 3. MENU DRAWER & SMART STACK NAVIGATION
+  // 4. MENU DRAWER & SMART STACK-BASED NAVIGATION
   // ========================================================================
   function openNavDrawer() {
     if (!navDrawer || !navDrawerBackdrop || !hamburgerBtn) return;
@@ -484,11 +577,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function resetAllOverlays() {
-    if (jumpApertureStage) jumpApertureStage.classList.remove("is-jumping");
+    if (shutterStage) shutterStage.classList.remove("is-shuttering");
     if (whoamiUnveilStage) whoamiUnveilStage.classList.remove("is-unveiling");
     if (flightStage) flightStage.classList.remove("is-flying");
     if (spotlightCelebStage) spotlightCelebStage.classList.remove("is-celebrating");
-    if (mainEl) mainEl.classList.remove("is-card-jumping");
+    if (mainEl) mainEl.classList.remove("is-card-shuttering");
   }
 
   function triggerPortalSweep(direction) {
@@ -505,6 +598,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (activePageLabel) {
       activePageLabel.textContent = VIEW_TITLES[currentView] || "Home";
     }
+    if (activePageIcon) {
+      activePageIcon.innerHTML = VIEW_ICONS[currentView] || VIEW_ICONS.home;
+    }
+
+    // Highlight matching top-level menu item in drawer
     const drawerHighlight =
       currentView === "spotlight"
         ? "achievements"
@@ -513,9 +611,13 @@ document.addEventListener("DOMContentLoaded", () => {
         : currentView;
 
     navDrawerItems.forEach((item) => {
-      item.classList.toggle("active", item.getAttribute("data-nav-target") === drawerHighlight);
+      item.classList.toggle(
+        "active",
+        item.getAttribute("data-nav-target") === drawerHighlight
+      );
     });
 
+    // Smart Previous-Page Back Button
     if (smartBackBtn && smartBackLabel) {
       if (currentView === "home") {
         smartBackBtn.hidden = true;
@@ -560,18 +662,24 @@ document.addEventListener("DOMContentLoaded", () => {
   function activateView(targetId, enterClass) {
     if (!VIEWS[targetId]) return;
     stopSpotlightDotsFx();
-    stopWhoamiBgFx();
+    stopWhoamiGalaxyFx();
     if (typewriterInterval) {
       clearInterval(typewriterInterval);
       typewriterInterval = null;
     }
 
+    // Hide main cosmic comets strictly on Media Spotlight
     body.classList.toggle("no-cosmic-comets", targetId === "spotlight");
 
     Object.entries(VIEWS).forEach(([key, panel]) => {
       if (!panel) return;
       const isTarget = key === targetId;
-      panel.classList.remove("active", "enter-from-jump", "enter-from-back");
+      panel.classList.remove(
+        "active",
+        "enter-from-shutter",
+        "enter-from-whoami",
+        "enter-from-back"
+      );
       panel.setAttribute("aria-hidden", String(!isTarget));
       if (isTarget) {
         void panel.offsetWidth;
@@ -585,14 +693,14 @@ document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
 
     if (targetId === "whoami") {
-      setTimeout(startWhoamiBgFx, 60);
+      setTimeout(startWhoamiGalaxyFx, 70);
     } else if (targetId === "spotlight") {
       const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
       if (cardOneImg && spotlightFeaturePhoto && cardOneImg.src) {
         spotlightFeaturePhoto.src = cardOneImg.src;
         spotlightFeaturePhoto.style.display = "block";
       }
-      setTimeout(startSpotlightDotsFx, 60);
+      setTimeout(startSpotlightDotsFx, 70);
     } else if (targetId === "thailand" || targetId === "malaysia") {
       runFastTypewriterForPanel(VIEWS[targetId]);
     }
@@ -618,32 +726,39 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    if (transition === "jump") {
-      warpBoost = 6.2;
+    // 1. Unique 3D Glass-Shutter & Kinetic Depth ("To know more?" -> Explore)
+    if (transition === "shutter") {
+      warpBoost = 6.0;
       if (mainEl) {
         void mainEl.offsetWidth;
-        mainEl.classList.add("is-card-jumping");
+        mainEl.classList.add("is-card-shuttering");
       }
-      if (jumpApertureStage) {
-        void jumpApertureStage.offsetWidth;
-        jumpApertureStage.classList.add("is-jumping");
+      if (shutterStage) {
+        void shutterStage.offsetWidth;
+        shutterStage.classList.add("is-shuttering");
       }
-      transitionTimers.push(setTimeout(() => activateView(targetId, "enter-from-jump"), 560));
-      transitionTimers.push(setTimeout(resetAllOverlays, 1220));
+      transitionTimers.push(
+        setTimeout(() => activateView(targetId, "enter-from-shutter"), 580)
+      );
+      transitionTimers.push(setTimeout(resetAllOverlays, 1270));
       return;
     }
 
+    // 2. Inspiring Cyan-White-Indigo Horizon Bloom ("Who am I?")
     if (transition === "whoami") {
-      warpBoost = 4.6;
+      warpBoost = 4.8;
       if (whoamiUnveilStage) {
         void whoamiUnveilStage.offsetWidth;
         whoamiUnveilStage.classList.add("is-unveiling");
       }
-      transitionTimers.push(setTimeout(() => activateView(targetId, ""), 460));
-      transitionTimers.push(setTimeout(resetAllOverlays, 1020));
+      transitionTimers.push(
+        setTimeout(() => activateView(targetId, "enter-from-whoami"), 560)
+      );
+      transitionTimers.push(setTimeout(resetAllOverlays, 1270));
       return;
     }
 
+    // 3. Flight Transition (Thailand / Malaysia)
     if (transition === "flight") {
       warpBoost = 5.4;
       if (flightDestTag && flightDest) {
@@ -658,6 +773,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    // 4. Spotlight Celebration Transition
     if (transition === "spotlight") {
       if (spotlightCelebStage) {
         void spotlightCelebStage.offsetWidth;
@@ -668,12 +784,14 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    // 5. Smart Step-Back Transition
     if (transition === "back") {
       triggerPortalSweep("backward");
       activateView(targetId, "enter-from-back");
       return;
     }
 
+    // 6. Standard Portal Sweep Transition
     triggerPortalSweep(targetId === "home" ? "backward" : "forward");
     activateView(targetId, "");
   }
@@ -684,6 +802,7 @@ document.addEventListener("DOMContentLoaded", () => {
     navigateTo(previousView, { transition: "back", pushHistory: false });
   }
 
+  // Bind Navigation Events
   navTriggers.forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.getAttribute("data-nav-target");
@@ -696,36 +815,35 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   if (smartBackBtn) smartBackBtn.addEventListener("click", goBack);
+
   if (toKnowMoreBtn) {
     toKnowMoreBtn.addEventListener("click", () =>
-      navigateTo("achievements", { transition: "jump", pushHistory: true })
+      navigateTo("explore", { transition: "shutter", pushHistory: true })
     );
   }
-  if (mediaImageTrigger) {
-    mediaImageTrigger.addEventListener("click", () =>
+
+  countryTriggers.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const country = btn.getAttribute("data-open-country");
+      if (!country) return;
+      navigateTo(country, {
+        transition: "flight",
+        pushHistory: true,
+        flightDest: country.toUpperCase(),
+      });
+    });
+  });
+
+  spotlightTriggers.forEach((el) => {
+    el.addEventListener("click", () =>
       navigateTo("spotlight", { transition: "spotlight", pushHistory: true })
     );
-  }
-  if (openMediaSpotlightBtn) {
-    openMediaSpotlightBtn.addEventListener("click", () =>
-      navigateTo("spotlight", { transition: "spotlight", pushHistory: true })
-    );
-  }
-  if (openThailandBtn) {
-    openThailandBtn.addEventListener("click", () =>
-      navigateTo("thailand", { transition: "flight", pushHistory: true, flightDest: "THAILAND" })
-    );
-  }
-  if (openMalaysiaBtn) {
-    openMalaysiaBtn.addEventListener("click", () =>
-      navigateTo("malaysia", { transition: "flight", pushHistory: true, flightDest: "MALAYSIA" })
-    );
-  }
+  });
 
   updateHeaderUI();
 
   // ========================================================================
-  // 4. ADD NEW ACHIEVEMENT SECTION (LOCAL PERSISTENCE)
+  // 5. ADD NEW ACHIEVEMENT SECTION (SYNCED WITH BOTH ACHIEVEMENTS & EXPLORE)
   // ========================================================================
   const CUSTOM_ACH_KEY = "ebm-custom-achievements-v1";
 
@@ -754,48 +872,50 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function renderCustomAchievements() {
-    if (!achievementsCardsContainer) return;
-    achievementsCardsContainer.querySelectorAll(".photo-card--custom").forEach((el) => el.remove());
+  function buildCustomAchievementCard(item, allowDelete) {
+    const fig = document.createElement("figure");
+    fig.className = "photo-card photo-card--featured photo-card--custom";
 
-    loadCustomAchievements().forEach((item) => {
-      const fig = document.createElement("figure");
-      fig.className = "photo-card photo-card--featured photo-card--custom";
-      const frame = document.createElement("div");
-      frame.className = "photo-frame";
+    const frame = document.createElement("div");
+    frame.className = "photo-frame";
 
-      if (item.photo) {
-        const img = document.createElement("img");
-        img.src = item.photo;
-        img.alt = item.title;
-        img.className = "achievement-img";
-        frame.appendChild(img);
-        bindLightboxToFrame(frame, img, item.title);
-      } else {
-        const ph = document.createElement("div");
-        ph.className = "photo-placeholder";
-        ph.style.display = "flex";
-        ph.innerHTML = `<span class="placeholder-title">${item.badge || "MILESTONE"}</span>`;
-        frame.appendChild(ph);
-      }
+    if (item.photo) {
+      const img = document.createElement("img");
+      img.src = item.photo;
+      img.alt = item.title;
+      img.className = "achievement-img";
+      frame.appendChild(img);
+      bindLightboxToFrame(frame, img, item.title);
+    } else {
+      const ph = document.createElement("div");
+      ph.className = "photo-placeholder";
+      ph.style.display = "flex";
+      const phTitle = document.createElement("span");
+      phTitle.className = "placeholder-title";
+      phTitle.textContent = item.badge || "MILESTONE";
+      ph.appendChild(phTitle);
+      frame.appendChild(ph);
+    }
 
-      const badge = document.createElement("span");
-      badge.className = "photo-badge";
-      badge.textContent = item.badge || "Milestone";
-      frame.appendChild(badge);
+    const badge = document.createElement("span");
+    badge.className = "photo-badge";
+    badge.textContent = item.badge || "Milestone";
+    frame.appendChild(badge);
 
-      const cap = document.createElement("figcaption");
-      cap.className = "photo-caption";
-      const h3 = document.createElement("h3");
-      h3.textContent = item.title;
-      cap.appendChild(h3);
+    const cap = document.createElement("figcaption");
+    cap.className = "photo-caption";
 
-      if (item.desc) {
-        const p = document.createElement("p");
-        p.textContent = item.desc;
-        cap.appendChild(p);
-      }
+    const h3 = document.createElement("h3");
+    h3.textContent = item.title;
+    cap.appendChild(h3);
 
+    if (item.desc) {
+      const p = document.createElement("p");
+      p.textContent = item.desc;
+      cap.appendChild(p);
+    }
+
+    if (allowDelete) {
       const row = document.createElement("div");
       row.className = "card-action-row";
       const delBtn = document.createElement("button");
@@ -808,10 +928,33 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       row.appendChild(delBtn);
       cap.appendChild(row);
-      fig.appendChild(frame);
-      fig.appendChild(cap);
-      achievementsCardsContainer.appendChild(fig);
-    });
+    }
+
+    fig.appendChild(frame);
+    fig.appendChild(cap);
+    return fig;
+  }
+
+  function renderCustomAchievements() {
+    const items = loadCustomAchievements();
+
+    if (achievementsCardsContainer) {
+      achievementsCardsContainer
+        .querySelectorAll(".photo-card--custom")
+        .forEach((el) => el.remove());
+      items.forEach((item) => {
+        achievementsCardsContainer.appendChild(buildCustomAchievementCard(item, true));
+      });
+    }
+
+    if (exploreAchievementsContainer) {
+      exploreAchievementsContainer
+        .querySelectorAll(".photo-card--custom")
+        .forEach((el) => el.remove());
+      items.forEach((item) => {
+        exploreAchievementsContainer.appendChild(buildCustomAchievementCard(item, false));
+      });
+    }
   }
 
   renderCustomAchievements();
@@ -859,9 +1002,10 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       const title = newAchTitleInput ? newAchTitleInput.value.trim() : "";
       if (!title) return;
-      const badge = newAchBadgeInput && newAchBadgeInput.value.trim()
-        ? newAchBadgeInput.value.trim()
-        : "Milestone";
+      const badge =
+        newAchBadgeInput && newAchBadgeInput.value.trim()
+          ? newAchBadgeInput.value.trim()
+          : "Milestone";
       const desc = newAchDescInput ? newAchDescInput.value.trim() : "";
       const list = loadCustomAchievements();
       list.push({ id: Date.now(), title, badge, desc, photo: pendingNewAchImage });
@@ -880,7 +1024,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 5. PROFILE PREVIEW, LIGHTBOX, THEME & LOOP
+  // 6. PROFILE PREVIEW, LIGHTBOX, DESKTOP TILT, THEME & MAIN LOOP
   // ========================================================================
   if (profileInput && profileImg) {
     profileInput.addEventListener("change", (e) => {
@@ -932,25 +1076,39 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  window.addEventListener("pointermove", (e) => handlePointer(e.clientX, e.clientY), { passive: true });
+  window.addEventListener(
+    "pointermove",
+    (e) => handlePointer(e.clientX, e.clientY),
+    { passive: true }
+  );
+
   document.addEventListener("mouseleave", () => {
     pointer.active = false;
     cardTilt.targetX = 0;
     cardTilt.targetY = 0;
   });
 
-  function animateLoop() {
-    renderCosmicBackground();
+  function animateLoop(timestamp) {
+    const dtScale = lastMainTimestamp
+      ? Math.min(2.2, (timestamp - lastMainTimestamp) / 16.67)
+      : 1;
+    lastMainTimestamp = timestamp;
+
+    renderCosmicBackground(dtScale);
+
     if (cardContainer && window.innerWidth > 680) {
-      cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
-      cardTilt.currentY += (cardTilt.targetY - cardTilt.currentY) * 0.08;
+      const ease = Math.min(1, 0.08 * dtScale);
+      cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * ease;
+      cardTilt.currentY += (cardTilt.targetY - cardTilt.currentY) * ease;
       cardContainer.style.setProperty("--tilt-x", `${cardTilt.currentX.toFixed(2)}deg`);
       cardContainer.style.setProperty("--tilt-y", `${cardTilt.currentY.toFixed(2)}deg`);
       cardContainer.style.setProperty("--spec-x", `${cardTilt.specX.toFixed(1)}%`);
       cardContainer.style.setProperty("--spec-y", `${cardTilt.specY.toFixed(1)}%`);
     }
+
     requestAnimationFrame(animateLoop);
   }
+
   requestAnimationFrame(animateLoop);
 
   try {
@@ -963,7 +1121,10 @@ document.addEventListener("DOMContentLoaded", () => {
     themeToggleBtn.addEventListener("click", () => {
       body.classList.toggle("light-theme");
       try {
-        localStorage.setItem("ebm-theme", body.classList.contains("light-theme") ? "light" : "dark");
+        localStorage.setItem(
+          "ebm-theme",
+          body.classList.contains("light-theme") ? "light" : "dark"
+        );
       } catch (e) {}
     });
   }
