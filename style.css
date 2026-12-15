@@ -1,6 +1,5 @@
 /* ==========================================================================
    GEN-Z COSMIC FOUNDER THEME: DEEP SPACE, COMETS & FROSTED GLASS BLUR
-   (Crisp Stars & Comets Outside Card, Soft Frosted Blur Inside Card)
    ========================================================================== */
 :root {
   --bg-page: #03050c;
@@ -47,9 +46,6 @@ body.light-theme {
     0 0 0 1px var(--border-subtle);
 }
 
-/* ==========================================================================
-   RESET & CRISP OUTER SPACE CANVAS
-   ========================================================================== */
 *,
 *::before,
 *::after {
@@ -129,9 +125,9 @@ body.no-cosmic-comets #live-bg {
 }
 
 /* ==========================================================================
-   AWESOME 3D WORMHOLE / ENERGY-BURST TRANSITION ("To know more?")
+   3.5s SLOW SPACE-SPEED PULL + SCREEN SHAKE TRANSITION ("To know more?")
    ========================================================================== */
-.knowmore-wormhole-stage {
+.space-warp-35s-stage {
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -146,48 +142,29 @@ body.no-cosmic-comets #live-bg {
   overflow: hidden;
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(56, 189, 248, 0.26),
-    rgba(129, 140, 248, 0.18) 38%,
+    rgba(56, 189, 248, 0.16),
     rgba(3, 5, 12, 0.94) 76%
   );
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
-.wormhole-ring {
+.space-warp-tunnel {
   position: absolute;
+  width: 220px;
+  height: 220px;
   border-radius: 50%;
-  border: 2px solid var(--accent-primary);
+  border: 2px solid rgba(56, 189, 248, 0.75);
+  box-shadow: 0 0 55px rgba(56, 189, 248, 0.55),
+    inset 0 0 40px rgba(129, 140, 248, 0.45);
+  transform: scale(0.3);
   opacity: 0;
-  transform: scale(0.18) rotate(0deg);
 }
 
-.wormhole-ring--outer {
-  width: 320px;
-  height: 320px;
-  border-style: dashed;
-  border-color: rgba(56, 189, 248, 0.85);
-  box-shadow: 0 0 42px rgba(56, 189, 248, 0.55);
-}
-
-.wormhole-ring--mid {
-  width: 210px;
-  height: 210px;
-  border-color: rgba(129, 140, 248, 0.9);
-  box-shadow: inset 0 0 28px rgba(129, 140, 248, 0.6);
-}
-
-.wormhole-ring--inner {
-  width: 110px;
-  height: 110px;
-  border-color: #ffffff;
-  box-shadow: 0 0 36px #ffffff;
-}
-
-.wormhole-beam {
+.space-warp-horizon {
   position: absolute;
-  width: 150%;
-  height: 3px;
+  width: 100%;
+  height: 2px;
   background: linear-gradient(
     90deg,
     transparent,
@@ -200,48 +177,39 @@ body.no-cosmic-comets #live-bg {
   opacity: 0;
 }
 
-.wormhole-tag {
+.space-warp-status {
   position: relative;
-  z-index: 3;
+  z-index: 2;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.2em;
   color: #ffffff;
-  background: rgba(11, 17, 32, 0.92);
-  border: 1px solid rgba(56, 189, 248, 0.85);
-  box-shadow: 0 0 34px rgba(56, 189, 248, 0.7);
-  padding: 0.48rem 1.15rem;
+  background: rgba(11, 17, 32, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.72);
+  padding: 0.4rem 1rem;
   border-radius: 999px;
-  transform: scale(0.6);
+  text-align: center;
 }
 
-.knowmore-wormhole-stage.is-warping {
-  animation: wormholeBackdropFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.space-warp-35s-stage.is-warping-35s {
+  animation: warp35sBackdrop 3.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.knowmore-wormhole-stage.is-warping .wormhole-ring--outer {
-  animation: wormholeRingBurstOuter 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.space-warp-35s-stage.is-warping-35s .space-warp-tunnel {
+  animation: warp35sTunnelPull 3.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.knowmore-wormhole-stage.is-warping .wormhole-ring--mid {
-  animation: wormholeRingBurstMid 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.space-warp-35s-stage.is-warping-35s .space-warp-horizon {
+  animation: warp35sHorizonLine 3.5s ease-in-out forwards;
 }
 
-.knowmore-wormhole-stage.is-warping .wormhole-ring--inner {
-  animation: wormholeRingBurstInner 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.knowmore-wormhole-stage.is-warping .wormhole-beam {
-  animation: wormholeBeamFlash 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.knowmore-wormhole-stage.is-warping .wormhole-tag {
-  animation: wormholeTagPop 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+#main.is-space-shaking {
+  animation: mainScreenShake35s 3.5s ease-in-out forwards;
 }
 
 /* ==========================================================================
-   FIXED FULL-SCREEN FLIGHT & GEN-Z SPOTLIGHT CELEBRATION OVERLAYS
+   FLIGHT & GEN-Z SPOTLIGHT CELEBRATION OVERLAYS
    ========================================================================== */
 .flight-transition-stage {
   position: fixed;
@@ -482,9 +450,9 @@ body.light-theme .nav-drawer {
   align-items: center;
   gap: 0.55rem;
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
 }
 
 .nav-drawer-close {
@@ -638,12 +606,12 @@ body.light-theme .nav-drawer {
 }
 
 /* ==========================================================================
-   TOP NAVIGATION BAR (3-Line Menu + Active Page Indicator)
+   TOP NAVIGATION BAR (3-Line Menu + Small Top-Left "← Home" + Active Indicator)
    ========================================================================== */
 .top-header {
   position: relative;
   z-index: 5;
-  padding: 1rem 1.5rem;
+  padding: 0.95rem 1.4rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -651,19 +619,19 @@ body.light-theme .nav-drawer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .header-left-group {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.5rem;
 }
 
 .hamburger-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   display: inline-flex;
@@ -672,16 +640,16 @@ body.light-theme .nav-drawer {
   justify-content: center;
   gap: 4px;
   cursor: pointer;
-  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  transition: border-color 0.25s ease, background 0.25s ease;
 }
 
 .hamburger-btn span {
   display: block;
-  width: 16px;
+  width: 15px;
   height: 2px;
   border-radius: 999px;
   background: var(--text-primary);
-  transition: transform 0.25s ease, background 0.25s ease;
+  transition: background 0.25s ease;
 }
 
 .hamburger-btn:hover {
@@ -693,20 +661,30 @@ body.light-theme .nav-drawer {
   background: var(--accent-primary);
 }
 
-.brand-mark {
-  background: none;
-  border: none;
-  color: var(--text-primary);
+.top-home-chip {
   display: inline-flex;
   align-items: center;
+  gap: 0.25rem;
+  padding: 0.34rem 0.68rem;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
   cursor: pointer;
-  padding: 0.2rem 0.35rem;
-  border-radius: 8px;
-  transition: opacity 0.25s ease;
+  transition: all 0.22s ease;
 }
 
-.brand-mark:hover {
-  opacity: 0.85;
+.top-home-chip[hidden] {
+  display: none;
+}
+
+.top-home-chip:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background: var(--bg-elevated-hover);
 }
 
 .live-indicator {
@@ -718,19 +696,11 @@ body.light-theme .nav-drawer {
   animation: pulseDot 2s ease-in-out infinite;
 }
 
-.monogram {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-
-/* Active Page Indicator Pill in Header */
 .active-page-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.34rem 0.9rem;
+  padding: 0.32rem 0.85rem;
   border-radius: 999px;
   background: linear-gradient(
     135deg,
@@ -739,11 +709,10 @@ body.light-theme .nav-drawer {
   );
   border: 1px solid rgba(56, 189, 248, 0.36);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.73rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--text-primary);
-  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.16);
 }
 
 .active-page-dot {
@@ -756,9 +725,9 @@ body.light-theme .nav-drawer {
 }
 
 .theme-toggle {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   color: var(--text-primary);
@@ -776,7 +745,7 @@ body.light-theme .nav-drawer {
 }
 
 /* ==========================================================================
-   MULTI-PAGE 3D PORTAL TRANSITIONS & STAGGERED BOXES
+   MULTI-PAGE TRANSITIONS & DISTANT REVEAL
    ========================================================================== */
 #tabs {
   position: relative;
@@ -793,10 +762,10 @@ body.light-theme .nav-drawer {
   align-items: center;
   transform-origin: center center;
   backface-visibility: hidden;
-  transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.68s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.62s cubic-bezier(0.16, 1, 0.3, 1),
-    visibility 0.62s;
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.65s;
 }
 
 .view-panel:not(.active) {
@@ -818,6 +787,10 @@ body.light-theme .nav-drawer {
   filter: blur(0);
   visibility: visible;
   pointer-events: auto;
+}
+
+.view-panel.is-distant-arrive {
+  animation: distantApproachReveal 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .stagger-box {
@@ -842,7 +815,7 @@ body.light-theme .nav-drawer {
 }
 
 /* ==========================================================================
-   PAGE 1: CIRCULAR PROFILE PHOTO + VERIFIED BADGE + "To know more?" CTA
+   PAGE 1: HOME IDENTITY + "To know more?" CTA
    ========================================================================== */
 .profile-avatar-stage {
   position: relative;
@@ -1166,7 +1139,6 @@ body.light-theme .role-item {
   margin-bottom: 2rem;
 }
 
-/* Creative Unique CTA Button: "To know more?" */
 .knowmore-stage {
   position: relative;
   display: inline-flex;
@@ -1300,7 +1272,7 @@ body.light-theme .knowmore-spark {
 }
 
 /* ==========================================================================
-   PAGE 2: ACHIEVEMENTS & SOLO SPOTLIGHT VIEW
+   PAGE 2: TRIPS & ACHIEVEMENTS + SOLO SPOTLIGHT VIEW
    ========================================================================== */
 .achievements-view.is-country-solo #achievements-main-content,
 .countries-view.is-country-solo #countries-main-content {
@@ -1496,7 +1468,7 @@ body.light-theme .story-trigger-chip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.85rem;
-  margin-bottom: 1.85rem;
+  margin-bottom: 0.5rem;
   text-align: left;
 }
 
@@ -1578,7 +1550,7 @@ body.light-theme .story-trigger-chip {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
   text-align: left;
 }
 
@@ -1923,7 +1895,7 @@ body.light-theme .country-open-pill {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.85rem;
-  margin-bottom: 1.85rem;
+  margin-bottom: 0.75rem;
 }
 
 .social-card {
@@ -2038,14 +2010,14 @@ body.light-theme .country-open-pill {
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
-@keyframes wormholeBackdropFade {
+@keyframes warp35sBackdrop {
   0% {
     opacity: 0;
   }
-  18% {
+  12% {
     opacity: 1;
   }
-  82% {
+  84% {
     opacity: 1;
   }
   100% {
@@ -2053,82 +2025,86 @@ body.light-theme .country-open-pill {
   }
 }
 
-@keyframes wormholeRingBurstOuter {
+@keyframes warp35sTunnelPull {
   0% {
     opacity: 0;
-    transform: scale(0.15) rotate(0deg);
+    transform: scale(0.25) rotate(0deg);
   }
-  35% {
-    opacity: 1;
-    transform: scale(1) rotate(90deg);
+  20% {
+    opacity: 0.9;
+    transform: scale(0.75) rotate(45deg);
+  }
+  75% {
+    opacity: 0.75;
+    transform: scale(1.95) rotate(165deg);
   }
   100% {
     opacity: 0;
-    transform: scale(2.6) rotate(220deg);
+    transform: scale(2.8) rotate(220deg);
   }
 }
 
-@keyframes wormholeRingBurstMid {
+@keyframes warp35sHorizonLine {
   0% {
     opacity: 0;
-    transform: scale(0.1) rotate(0deg);
-  }
-  40% {
-    opacity: 1;
-    transform: scale(1.05) rotate(-110deg);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2.4) rotate(-240deg);
-  }
-}
-
-@keyframes wormholeRingBurstInner {
-  0% {
-    opacity: 0;
-    transform: scale(0.05);
+    transform: scaleX(0.1);
   }
   30% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(3.2);
-  }
-}
-
-@keyframes wormholeBeamFlash {
-  0% {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  35% {
-    opacity: 1;
+    opacity: 0.95;
     transform: scaleX(1);
   }
+  85% {
+    opacity: 0.6;
+    transform: scaleX(1.1);
+  }
   100% {
     opacity: 0;
-    transform: scaleX(1.2);
+    transform: scaleX(0.2);
   }
 }
 
-@keyframes wormholeTagPop {
+@keyframes mainScreenShake35s {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    filter: blur(0px);
+  }
+  10% {
+    transform: translate(-3px, 2px) scale(0.985);
+    filter: blur(2px);
+  }
+  22% {
+    transform: translate(3px, -2px) scale(0.965);
+    filter: blur(5px);
+  }
+  36% {
+    transform: translate(-2px, -2px) scale(0.94);
+    filter: blur(7px);
+  }
+  52% {
+    transform: translate(2px, 2px) scale(0.91);
+    filter: blur(8px);
+  }
+  70% {
+    transform: translate(-1px, 1px) scale(0.88);
+    filter: blur(6px);
+  }
+  86% {
+    transform: translate(1px, -1px) scale(0.93);
+    filter: blur(2px);
+  }
+}
+
+@keyframes distantApproachReveal {
   0% {
     opacity: 0;
-    transform: scale(0.55);
-  }
-  35% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-  85% {
-    opacity: 1;
-    transform: scale(1);
+    transform: scale(0.74) translateZ(-220px);
+    filter: blur(6px);
   }
   100% {
-    opacity: 0;
-    transform: scale(1.15);
+    opacity: 1;
+    transform: scale(1) translateZ(0);
+    filter: blur(0);
   }
 }
 
@@ -2572,7 +2548,7 @@ body.light-theme .country-open-pill {
   }
 
   .top-header {
-    padding: 0.9rem 1.05rem;
+    padding: 0.85rem 1rem;
   }
 
   .view-panel {
