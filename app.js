@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const portalSweep = document.getElementById("portal-sweep");
   const flightStage = document.getElementById("flight-transition-stage");
   const flightDestTag = document.getElementById("flight-dest-tag");
+  const spotlightCelebStage = document.getElementById("spotlight-celeb-stage");
   const homeView = document.getElementById("home-view");
   const achievementsView = document.getElementById("achievements-view");
 
@@ -16,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const profileImg = document.getElementById("profile-photo-img");
   const avatarFallback = document.getElementById("avatar-fallback");
 
-  // Solo Country Views (Thailand & Malaysia)
+  // Solo Country & Spotlight Views
   const openThailandBtn = document.getElementById("open-thailand-story-btn");
   const closeThailandBtn = document.getElementById("close-thailand-story-btn");
   const thailandDrawer = document.getElementById("thailand-story-drawer");
@@ -24,6 +25,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const openMalaysiaBtn = document.getElementById("open-malaysia-story-btn");
   const closeMalaysiaBtn = document.getElementById("close-malaysia-story-btn");
   const malaysiaDrawer = document.getElementById("malaysia-story-drawer");
+
+  const openMediaSpotlightBtn = document.getElementById("open-media-spotlight-btn");
+  const closeMediaSpotlightBtn = document.getElementById("close-media-spotlight-btn");
+  const mediaSpotlightDrawer = document.getElementById("media-spotlight-drawer");
 
   const returnAchievementsBtns = Array.from(
     document.querySelectorAll("[data-return-achievements]")
@@ -47,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let sequenceTimers = [];
   let typewriterInterval = null;
   let countryPhotoTimers = [];
-  let flightRevealTimer = null;
+  let overlayRevealTimer = null;
   let warpBoost = 1;
   let lastScrollY = window.scrollY || 0;
 
@@ -326,16 +331,16 @@ document.addEventListener("DOMContentLoaded", () => {
   playIdentitySequence();
 
   // ========================================================================
-  // 3. GEN-Z FLIGHT TAKEOFF TRANSITION & FASTER TYPEWRITER REVEAL
+  // 3. SOLO COUNTRY & SPOTLIGHT VIEWS + TRANSITIONS
   // ========================================================================
-  function stopCountryTimers() {
+  function stopSoloTimers() {
     if (typewriterInterval) {
       clearInterval(typewriterInterval);
       typewriterInterval = null;
     }
-    if (flightRevealTimer) {
-      clearTimeout(flightRevealTimer);
-      flightRevealTimer = null;
+    if (overlayRevealTimer) {
+      clearTimeout(overlayRevealTimer);
+      overlayRevealTimer = null;
     }
     countryPhotoTimers.forEach((id) => clearTimeout(id));
     countryPhotoTimers = [];
@@ -350,6 +355,14 @@ document.addEventListener("DOMContentLoaded", () => {
     flightStage.classList.remove("is-flying");
     void flightStage.offsetWidth;
     flightStage.classList.add("is-flying");
+  }
+
+  function triggerSpotlightCelebration() {
+    warpBoost = 5.4;
+    if (!spotlightCelebStage) return;
+    spotlightCelebStage.classList.remove("is-celebrating");
+    void spotlightCelebStage.offsetWidth;
+    spotlightCelebStage.classList.add("is-celebrating");
   }
 
   function runFastTypewriterForDrawer(drawerEl) {
@@ -388,24 +401,28 @@ document.addEventListener("DOMContentLoaded", () => {
       countryPhotoTimers.push(
         setTimeout(() => {
           item.classList.add("is-shown");
-        }, 200 + idx * 105)
+        }, 180 + idx * 95)
       );
     });
   }
 
-  function openSoloCountry(countryKey) {
-    if (!achievementsView) return;
-    stopCountryTimers();
-
+  function hideAllSoloDrawers() {
     if (thailandDrawer) thailandDrawer.hidden = true;
     if (malaysiaDrawer) malaysiaDrawer.hidden = true;
+    if (mediaSpotlightDrawer) mediaSpotlightDrawer.hidden = true;
     if (openThailandBtn) openThailandBtn.setAttribute("aria-expanded", "false");
     if (openMalaysiaBtn) openMalaysiaBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function openSoloCountry(countryKey) {
+    if (!achievementsView) return;
+    stopSoloTimers();
+    hideAllSoloDrawers();
 
     const isMalaysia = countryKey === "malaysia";
     triggerGenzFlight(isMalaysia ? "MALAYSIA" : "THAILAND");
 
-    flightRevealTimer = setTimeout(() => {
+    overlayRevealTimer = setTimeout(() => {
       achievementsView.classList.add("is-country-solo");
       const targetDrawer = isMalaysia ? malaysiaDrawer : thailandDrawer;
       if (targetDrawer) {
@@ -418,16 +435,30 @@ document.addEventListener("DOMContentLoaded", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
         runFastTypewriterForDrawer(targetDrawer);
       }
-    }, 620);
+    }, 580);
   }
 
-  function closeSoloCountry() {
-    stopCountryTimers();
+  function openMediaSpotlight() {
+    if (!achievementsView) return;
+    stopSoloTimers();
+    hideAllSoloDrawers();
+
+    triggerSpotlightCelebration();
+
+    overlayRevealTimer = setTimeout(() => {
+      achievementsView.classList.add("is-country-solo");
+      if (mediaSpotlightDrawer) {
+        mediaSpotlightDrawer.hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }, 540);
+  }
+
+  function closeSoloViews() {
+    stopSoloTimers();
     if (flightStage) flightStage.classList.remove("is-flying");
-    if (thailandDrawer) thailandDrawer.hidden = true;
-    if (malaysiaDrawer) malaysiaDrawer.hidden = true;
-    if (openThailandBtn) openThailandBtn.setAttribute("aria-expanded", "false");
-    if (openMalaysiaBtn) openMalaysiaBtn.setAttribute("aria-expanded", "false");
+    if (spotlightCelebStage) spotlightCelebStage.classList.remove("is-celebrating");
+    hideAllSoloDrawers();
     if (achievementsView) {
       achievementsView.classList.remove("is-country-solo");
     }
@@ -440,14 +471,20 @@ document.addEventListener("DOMContentLoaded", () => {
   if (openMalaysiaBtn) {
     openMalaysiaBtn.addEventListener("click", () => openSoloCountry("malaysia"));
   }
+  if (openMediaSpotlightBtn) {
+    openMediaSpotlightBtn.addEventListener("click", openMediaSpotlight);
+  }
   if (closeThailandBtn) {
-    closeThailandBtn.addEventListener("click", closeSoloCountry);
+    closeThailandBtn.addEventListener("click", closeSoloViews);
   }
   if (closeMalaysiaBtn) {
-    closeMalaysiaBtn.addEventListener("click", closeSoloCountry);
+    closeMalaysiaBtn.addEventListener("click", closeSoloViews);
+  }
+  if (closeMediaSpotlightBtn) {
+    closeMediaSpotlightBtn.addEventListener("click", closeSoloViews);
   }
   returnAchievementsBtns.forEach((btn) => {
-    btn.addEventListener("click", closeSoloCountry);
+    btn.addEventListener("click", closeSoloViews);
   });
 
   // ========================================================================
@@ -567,7 +604,7 @@ document.addEventListener("DOMContentLoaded", () => {
       triggerPortalSweep("backward");
     }
 
-    closeSoloCountry();
+    closeSoloViews();
     achievementsView.classList.remove("active", "is-ach-entering");
     achievementsView.setAttribute("aria-hidden", "true");
     scrollPhotoBoxes.forEach((box) => {
@@ -595,7 +632,7 @@ document.addEventListener("DOMContentLoaded", () => {
       triggerPortalSweep("forward");
     }
 
-    closeSoloCountry();
+    closeSoloViews();
     homeView.classList.remove("active");
     homeView.setAttribute("aria-hidden", "true");
 
@@ -666,7 +703,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeLightbox();
-      closeSoloCountry();
+      closeSoloViews();
     }
   });
 
