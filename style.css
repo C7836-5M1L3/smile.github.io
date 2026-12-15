@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v76)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v77)
    Theme 1: Cosmic Cyan (Default — Untouched)
    Theme 2: Royal Solaris Gold & Deep Velvet (Moon Toggle)
    ========================================================================== */
@@ -41,7 +41,7 @@
 
   --font-display: "Outfit", "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-grotesk: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-creative: "Syne", "Outfit", system-ui, sans-serif;
+  --font-cta: "Plus Jakarta Sans", "Outfit", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -165,7 +165,6 @@ body.whoami-clean-outer #live-bg {
   transition: opacity 0.5s ease, background 0.6s ease;
 }
 
-/* Remove Outer Orbital/Nebula Background Strictly on Who am I? (Inner Rising Balls Only) */
 body.whoami-clean-outer .space-nebula {
   opacity: 0;
 }
@@ -1043,7 +1042,7 @@ body.solaris-theme .portal-sweep {
   animation: portalCurtainBackward 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Inside-Card-Only Classic Back Transition (Zero Dark Screen / Zero Outer FX) */
+/* Inside-Card-Only Classic Back Transition */
 .card-back-veil {
   position: absolute;
   inset: 0;
@@ -1280,7 +1279,7 @@ body.solaris-theme .theme-toggle {
 }
 
 /* ==========================================================================
-   UNIFORM CLASSIC CONTENT REVEAL (NO SCROLL FX ON OTHER PAGES)
+   UNIFORM CLASSIC CONTENT REVEAL
    ========================================================================== */
 #tabs {
   position: relative;
@@ -1320,8 +1319,7 @@ body.solaris-theme .theme-toggle {
 }
 
 /* ==========================================================================
-   GPU-SAFE ORBITING BORDER LIGHT BUTTONS (ZERO MOBILE TEXT-HIDING BUG)
-   Used identically on "Who am I?" & "Explore"
+   GPU-SAFE ORBITING BORDER LIGHT BUTTONS ("Who am I?" & "Explore")
    ========================================================================== */
 .orbit-light-btn {
   --orbit-angle: 0deg;
@@ -1419,7 +1417,7 @@ body.solaris-theme .orbit-light-btn:hover {
 }
 
 /* ==========================================================================
-   VIEW 1: HOME — REDESIGNED CREATIVE "To know more?" BUTTON (SYNE FONT)
+   VIEW 1: HOME — STYLISH AURORA-GLASS "To know more?" + RIGHT-GLIDING ARROW
    ========================================================================== */
 .profile-avatar-stage {
   position: relative;
@@ -1677,7 +1675,7 @@ body.solaris-theme .role-item--duo {
   margin-bottom: 2.1rem;
 }
 
-/* Creative Classy "To know more?" Button (Syne Font + Tasteful Prism Aura) */
+/* Stylish Aurora-Glass "To know more?" CTA + Continuous Right-Gliding Arrow */
 .knowmore-stage {
   position: relative;
   display: inline-flex;
@@ -1685,139 +1683,137 @@ body.solaris-theme .role-item--duo {
   justify-content: center;
 }
 
-.knowmore-creative-btn {
+.knowmore-aurora-btn {
   --orbit-angle: 0deg;
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.78rem;
-  padding: 0.94rem 1.85rem 0.94rem 1.55rem;
-  border-radius: 18px;
+  gap: 0.75rem;
+  padding: 0.96rem 1.95rem;
+  border-radius: 999px;
   border: 1.6px solid transparent;
   background:
-    linear-gradient(135deg, rgba(11, 20, 42, 0.95) 0%, rgba(16, 28, 56, 0.92) 100%) padding-box,
+    linear-gradient(125deg, rgba(14, 24, 48, 0.94) 0%, rgba(22, 18, 46, 0.92) 55%, rgba(12, 26, 48, 0.95) 100%) padding-box,
     conic-gradient(
       from var(--orbit-angle),
       rgba(56, 189, 248, 0.25) 0deg,
-      rgba(56, 189, 248, 0.28) 200deg,
-      rgba(129, 140, 248, 0.85) 265deg,
-      #38bdf8 318deg,
-      #ffffff 345deg,
+      rgba(129, 140, 248, 0.78) 150deg,
+      #38bdf8 240deg,
+      #ffffff 310deg,
       rgba(56, 189, 248, 0.25) 360deg
     ) border-box;
   color: var(--text-primary);
-  font-family: var(--font-creative);
+  font-family: var(--font-cta);
   font-size: 1.02rem;
   font-weight: 700;
-  letter-spacing: 0.045em;
+  letter-spacing: 0.03em;
   cursor: pointer;
   overflow: hidden;
-  box-shadow: 0 14px 36px -10px rgba(56, 189, 248, 0.45),
-    0 0 22px -8px rgba(129, 140, 248, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  animation: orbitBorderRotate 4.6s linear infinite,
-    kmGentleLift 4.2s ease-in-out infinite alternate;
+  box-shadow: 0 16px 40px -10px rgba(56, 189, 248, 0.45),
+    0 0 24px -8px rgba(129, 140, 248, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  animation: orbitBorderRotate 5.2s linear infinite,
+    kmFirstImpressionFloat 3.8s ease-in-out infinite alternate;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.28s ease;
 }
 
-body.solaris-theme .knowmore-creative-btn {
+body.solaris-theme .knowmore-aurora-btn {
   background:
-    linear-gradient(135deg, rgba(28, 18, 9, 0.96) 0%, rgba(44, 26, 12, 0.94) 100%) padding-box,
+    linear-gradient(125deg, rgba(34, 20, 9, 0.95) 0%, rgba(46, 22, 18, 0.93) 55%, rgba(30, 18, 8, 0.96) 100%) padding-box,
     conic-gradient(
       from var(--orbit-angle),
       rgba(251, 191, 36, 0.25) 0deg,
-      rgba(251, 191, 36, 0.28) 200deg,
-      rgba(251, 113, 133, 0.85) 265deg,
-      #f59e0b 318deg,
-      #fef3c7 345deg,
+      rgba(251, 113, 133, 0.8) 150deg,
+      #f59e0b 240deg,
+      #fef3c7 310deg,
       rgba(251, 191, 36, 0.25) 360deg
     ) border-box;
-  box-shadow: 0 14px 36px -10px rgba(245, 158, 11, 0.48),
-    0 0 22px -8px rgba(251, 113, 133, 0.35),
-    inset 0 1px 0 rgba(254, 243, 199, 0.22);
+  box-shadow: 0 16px 40px -10px rgba(245, 158, 11, 0.48),
+    0 0 24px -8px rgba(251, 113, 133, 0.36),
+    inset 0 1px 0 rgba(254, 243, 199, 0.24);
 }
 
-.km-aura {
+.km-aurora-sweep {
   position: absolute;
-  inset: -40%;
+  inset: 0;
   pointer-events: none;
-  background: radial-gradient(
-    circle at 28% 50%,
-    rgba(56, 189, 248, 0.2) 0%,
-    rgba(129, 140, 248, 0.12) 44%,
-    transparent 70%
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(56, 189, 248, 0.14) 38%,
+    rgba(255, 255, 255, 0.26) 50%,
+    rgba(129, 140, 248, 0.14) 62%,
+    transparent 82%
   );
-  animation: kmAuraDrift 5.5s ease-in-out infinite alternate;
+  transform: translateX(-140%);
+  animation: kmAuroraSweepLoop 4.6s ease-in-out infinite;
 }
 
-body.solaris-theme .km-aura {
-  background: radial-gradient(
-    circle at 28% 50%,
-    rgba(251, 191, 36, 0.24) 0%,
-    rgba(251, 113, 133, 0.14) 44%,
-    transparent 70%
+body.solaris-theme .km-aurora-sweep {
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(251, 191, 36, 0.16) 38%,
+    rgba(254, 243, 199, 0.28) 50%,
+    rgba(251, 113, 133, 0.16) 62%,
+    transparent 82%
   );
 }
 
-.km-dot {
+.km-pulse-beacon {
   position: relative;
   z-index: 2;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--accent-primary);
-  box-shadow: 0 0 10px var(--accent-primary);
-  animation: pulseDot 2.4s ease-in-out infinite;
+  box-shadow: 0 0 12px var(--accent-primary);
+  animation: pulseDot 2.2s ease-in-out infinite;
 }
 
-.km-label {
+.km-btn-text {
   position: relative;
   z-index: 2;
-  background: linear-gradient(95deg, #ffffff 10%, var(--accent-ice) 60%, var(--accent-primary) 100%);
+  background: linear-gradient(95deg, #ffffff 15%, var(--accent-ice) 65%, var(--accent-primary) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.km-arrow-wrap {
+.km-glide-arrow {
   position: relative;
   z-index: 2;
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: var(--accent-primary);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.25s ease,
-    color 0.25s ease;
+  filter: drop-shadow(0 0 6px var(--accent-primary));
+  animation: knowmoreArrowGlide 1.55s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
 }
 
-.knowmore-creative-btn:hover {
+.km-glide-arrow svg {
+  display: block;
+}
+
+.knowmore-aurora-btn:hover {
   transform: translateY(-3px) scale(1.025);
-  box-shadow: 0 20px 44px -10px rgba(56, 189, 248, 0.65),
-    0 0 28px -6px rgba(129, 140, 248, 0.45);
+  box-shadow: 0 22px 48px -10px rgba(56, 189, 248, 0.68),
+    0 0 30px -6px rgba(129, 140, 248, 0.48);
 }
 
-body.solaris-theme .knowmore-creative-btn:hover {
-  box-shadow: 0 20px 44px -10px rgba(245, 158, 11, 0.68),
-    0 0 28px -6px rgba(251, 113, 133, 0.45);
+body.solaris-theme .knowmore-aurora-btn:hover {
+  box-shadow: 0 22px 48px -10px rgba(245, 158, 11, 0.7),
+    0 0 30px -6px rgba(251, 113, 133, 0.48);
 }
 
-.knowmore-creative-btn:hover .km-arrow-wrap {
-  transform: translateX(4px);
-  background: var(--accent-primary);
-  color: #050a16;
-  border-color: transparent;
+.knowmore-aurora-btn:hover .km-glide-arrow {
+  color: #ffffff;
+  animation: knowmoreArrowGlideHover 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
 }
 
 /* ==========================================================================
-   VIEW 2: EXPLORE PAGE — NEW HORIZON-BEAM & ELASTIC DEPTH SCROLL TRANSITION
-   (Exclusive to Explore Page — Zero Side-Rail, Zero GPU Bugs)
+   VIEW 2: EXPLORE PAGE — HORIZON-BEAM & ELASTIC DEPTH SCROLL TRANSITION
    ========================================================================== */
 .explore-view { gap: 1.55rem; }
 .explore-view .section-header { margin-bottom: 0; }
@@ -2130,7 +2126,6 @@ body.solaris-theme .whoami-portrait-vignette {
     );
 }
 
-/* Rising Balls Canvas (Above Portrait, Below Content — Softly Blurred Through Card) */
 .whoami-fx-canvas {
   position: absolute;
   inset: 0;
@@ -2261,7 +2256,6 @@ body.solaris-theme .whoami-metric-card--accent {
   color: var(--text-secondary);
 }
 
-/* Crisp Zero-Blur Translucent Story Card — Portrait Visible + Rising Balls Softly Blurred Behind */
 .whoami-story-card {
   padding: 1.4rem 1.45rem;
   border-radius: 20px;
@@ -2353,7 +2347,7 @@ body.solaris-theme .whoami-mantra {
 }
 
 /* ==========================================================================
-   SHARED HEADERS & ACHIEVEMENTS (SAME REALISTIC SLOW LIVE SHINE ON BOTH PAGES)
+   SHARED HEADERS & ACHIEVEMENTS
    ========================================================================== */
 .section-header {
   max-width: 540px;
@@ -2718,7 +2712,7 @@ body.solaris-theme .photo-card--live-shine::after {
 }
 
 /* ==========================================================================
-   VIEW 5: MEDIA SPOTLIGHT (UNIFORM FONT HEADING + NO COMETS)
+   VIEW 5: MEDIA SPOTLIGHT
    ========================================================================== */
 .spotlight-view {
   text-align: left;
@@ -2850,7 +2844,7 @@ body.solaris-theme .photo-card--live-shine::after {
 }
 
 /* ==========================================================================
-   VIEWS 6, 7, 8: COUNTRIES VISIT & DETAIL VIEWS (GLITCH-FREE 2D FLAGS)
+   VIEWS 6, 7, 8: COUNTRIES VISIT & DETAIL VIEWS
    ========================================================================== */
 .flag-stage {
   position: relative;
@@ -3059,7 +3053,7 @@ body.solaris-theme .country-trigger-card {
 }
 
 /* ==========================================================================
-   VIEW 9: CONNECT ME (CLEAN 3-CARD LAYOUT — GITHUB REMOVED) & LIGHTBOX
+   VIEW 9: CONNECT ME & LIGHTBOX
    ========================================================================== */
 .social-grid {
   width: 100%;
@@ -3177,6 +3171,36 @@ body.solaris-theme .social-card:hover {
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
+@keyframes knowmoreArrowGlide {
+  0%, 100% {
+    transform: translateX(0px);
+    opacity: 0.9;
+  }
+  55% {
+    transform: translateX(6px);
+    opacity: 1;
+  }
+}
+
+@keyframes knowmoreArrowGlideHover {
+  0%, 100% {
+    transform: translateX(2px);
+  }
+  55% {
+    transform: translateX(9px);
+  }
+}
+
+@keyframes kmFirstImpressionFloat {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-2.5px); }
+}
+
+@keyframes kmAuroraSweepLoop {
+  0%, 32% { transform: translateX(-140%); }
+  68%, 100% { transform: translateX(140%); }
+}
+
 @keyframes themeMorphRipple {
   0% { opacity: 0.9; transform: scale(0.4); }
   55% { opacity: 0.45; transform: scale(45); }
@@ -3186,16 +3210,6 @@ body.solaris-theme .social-card:hover {
 @keyframes orbitBorderRotate {
   0% { --orbit-angle: 0deg; }
   100% { --orbit-angle: 360deg; }
-}
-
-@keyframes kmGentleLift {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-2.5px); }
-}
-
-@keyframes kmAuraDrift {
-  0% { transform: translateX(-14%) scale(0.95); opacity: 0.55; }
-  100% { transform: translateX(18%) scale(1.08); opacity: 0.95; }
 }
 
 @keyframes horizonElasticDown {
@@ -3560,12 +3574,4 @@ body.solaris-theme .social-card:hover {
   .profile-avatar-stage { width: 98px; height: 98px; }
 
   .hero-heading h1 {
-    font-size: clamp(1.24rem, 5.4vw, 1.85rem);
-    letter-spacing: 0.06em;
-  }
-
-  .role-capsule--duo { padding: 0.68rem 1.35rem; }
-  .role-strip--duo { font-size: 0.86rem; gap: 0.58rem; }
-  .ambitious-bio { font-size: 0.89rem; }
-  .whoami-story-card { padding: 1.15rem 1.08rem; }
-}
+    font-size: clamp(1.24rem,
