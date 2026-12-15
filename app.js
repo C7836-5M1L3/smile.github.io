@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const mainEl = document.getElementById("main");
   const cardContainer = document.getElementById("tilt-card");
   const portalSweep = document.getElementById("portal-sweep");
+  const cardBackVeil = document.getElementById("card-back-veil");
 
   // Transition Overlays
   const shutterStage = document.getElementById("shutter-transition-stage");
@@ -10,20 +11,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const flightStage = document.getElementById("flight-transition-stage");
   const flightDestTag = document.getElementById("flight-dest-tag");
   const spotlightCelebStage = document.getElementById("spotlight-celeb-stage");
-
-  // Dedicated Blue Shining Back-Transition Overlay (Auto-created if not in HTML yet)
-  let backBlueShineStage = document.getElementById("back-blue-shine-stage");
-  if (!backBlueShineStage) {
-    backBlueShineStage = document.createElement("div");
-    backBlueShineStage.id = "back-blue-shine-stage";
-    backBlueShineStage.className = "back-blue-shine-stage";
-    backBlueShineStage.setAttribute("aria-hidden", "true");
-    backBlueShineStage.innerHTML =
-      '<div class="back-blue-veil"></div>' +
-      '<div class="back-blue-beam"></div>' +
-      '<div class="back-blue-glint"></div>';
-    body.appendChild(backBlueShineStage);
-  }
 
   // Flat View Registry
   const VIEWS = {
@@ -125,6 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentView = "home";
   let navStack = [];
   let transitionTimers = [];
+  let scrollUnlockTimer = null;
   let typewriterInterval = null;
   let warpBoost = 1;
   let lastMainTimestamp = 0;
@@ -607,12 +595,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (rect.height === 0) continue;
 
       const elemCenter = rect.top + rect.height * 0.5;
-      // Normalized position from -1 (top edge) to 0 (viewport center) to +1 (bottom edge)
       const norm = Math.max(-1, Math.min(1, (elemCenter - centerY) / (vh * 0.62)));
       const focus = Math.max(0, 1 - Math.abs(norm));
-      const tilt = (-norm * 3.2).toFixed(2);
-      const shiftY = (norm * 10).toFixed(1);
-      const lightPos = Math.round(50 - norm * 42);
+      const tilt = (-norm * 3.0).toFixed(2);
+      const shiftY = (norm * 9).toFixed(1);
+      const lightPos = Math.round(50 - norm * 40);
 
       el.style.setProperty("--scroll-tilt", `${tilt}deg`);
       el.style.setProperty("--scroll-shift", `${shiftY}px`);
@@ -644,6 +631,10 @@ document.addEventListener("DOMContentLoaded", () => {
       scrollObserver.disconnect();
       scrollObserver = null;
     }
+    if (scrollUnlockTimer) {
+      clearTimeout(scrollUnlockTimer);
+      scrollUnlockTimer = null;
+    }
 
     const activePanel = VIEWS[currentView];
     if (!activePanel) {
@@ -667,12 +658,28 @@ document.addEventListener("DOMContentLoaded", () => {
       card.classList.remove("is-scroll-above", "is-scroll-below", "is-scroll-visible");
       if (isInitiallyVisible) {
         card.classList.add("is-scroll-visible");
-      } else if (rect.top >= vh * 0.96) {
-        card.classList.add("is-scroll-below");
       } else {
-        card.classList.add("is-scroll-above");
+        // Release reveal-item fill lock immediately for off-screen cards so scroll reveals smoothly
+        if (card.classList.contains("reveal-item")) {
+          card.style.animation = "none";
+        }
+        if (rect.top >= vh * 0.96) {
+          card.classList.add("is-scroll-below");
+        } else {
+          card.classList.add("is-scroll-above");
+        }
       }
     });
+
+    // After initial classic reveal finishes, unlock transform/opacity on visible reveal-item cards
+    // so bi-directional scroll tilt and up/down glide stay fluid without animation-fill lock
+    scrollUnlockTimer = setTimeout(() => {
+      cards.forEach((card) => {
+        if (card.classList.contains("reveal-item")) {
+          card.style.animation = "none";
+        }
+      });
+    }, 1050);
 
     if ("IntersectionObserver" in window) {
       scrollObserver = new IntersectionObserver(
@@ -686,11 +693,9 @@ document.addEventListener("DOMContentLoaded", () => {
             } else {
               el.classList.remove("is-scroll-visible");
               if (entry.boundingClientRect.top > 0) {
-                // Exited off the bottom -> will glide up when scrolling down
                 el.classList.remove("is-scroll-above");
                 el.classList.add("is-scroll-below");
               } else {
-                // Exited off the top -> will glide down realistically when scrolling back up
                 el.classList.remove("is-scroll-below");
                 el.classList.add("is-scroll-above");
               }
@@ -745,26 +750,19 @@ document.addEventListener("DOMContentLoaded", () => {
     if (whoamiUnveilStage) whoamiUnveilStage.classList.remove("is-unveiling");
     if (flightStage) flightStage.classList.remove("is-flying");
     if (spotlightCelebStage) spotlightCelebStage.classList.remove("is-celebrating");
-    if (backBlueShineStage) backBlueShineStage.classList.remove("is-back-shining");
-    if (mainEl) mainEl.classList.remove("is-card-shuttering", "is-card-back-shining");
+    if (cardBackVeil) cardBackVeil.classList.remove("is-back-rewinding");
+    if (cardContainer) cardContainer.classList.remove("is-card-rewinding");
+    if (mainEl) mainEl.classList.remove("is-card-shuttering");
   }
 
   function triggerPortalSweep(direction) {
     warpBoost = 4.2;
     if (!portalSweep) return;
-    portalSweep.classList.remove(
-      "is-sweeping-forward",
-      "is-sweeping-backward",
-      "is-sweeping-back-blue"
-    );
+    portalSweep.classList.remove("is-sweeping-forward", "is-sweeping-backward");
     void portalSweep.offsetWidth;
-    if (direction === "back-blue") {
-      portalSweep.classList.add("is-sweeping-back-blue");
-    } else {
-      portalSweep.classList.add(
-        direction === "forward" ? "is-sweeping-forward" : "is-sweeping-backward"
-      );
-    }
+    portalSweep.classList.add(
+      direction === "forward" ? "is-sweeping-forward" : "is-sweeping-backward"
+    );
   }
 
   function updateHeaderUI() {
@@ -839,7 +837,7 @@ document.addEventListener("DOMContentLoaded", () => {
       typewriterInterval = null;
     }
 
-    // Hide outer orbital/nebula/comet background on Who am I? (inner live galaxy only)
+    // Hide outer orbital/nebula/comet background strictly on Who am I? (inner live galaxy only)
     // and hide outer comets on Media Spotlight
     body.classList.toggle("no-cosmic-comets", targetId === "spotlight" || targetId === "whoami");
     body.classList.toggle("whoami-clean-outer", targetId === "whoami");
@@ -854,7 +852,12 @@ document.addEventListener("DOMContentLoaded", () => {
         "enter-from-back"
       );
       panel.setAttribute("aria-hidden", String(!isTarget));
+
       if (isTarget) {
+        // Restore inline animation reset so classic staggered reveal plays cleanly every visit
+        panel.querySelectorAll(".reveal-item").forEach((el) => {
+          el.style.animation = "";
+        });
         void panel.offsetWidth;
         panel.classList.add("active");
         if (enterClass) panel.classList.add(enterClass);
@@ -865,7 +868,6 @@ document.addEventListener("DOMContentLoaded", () => {
     updateHeaderUI();
     window.scrollTo({ top: 0, behavior: "smooth" });
 
-    // Initialize realistic bi-directional scroll transitions on the active view
     requestAnimationFrame(() => {
       initScrollTransitionsForActiveView();
     });
@@ -904,24 +906,22 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // 1. Dedicated Blue Shining Transition — EXCLUSIVELY for Back Navigation Across All Pages
+    // 1. Inside-Card-Only Classic Light-Glass Rewind — EXCLUSIVELY for Back Across All Pages
+    // (Leaves outer orbital/cosmic background completely untouched; no dark screen overlay)
     if (transition === "back") {
-      warpBoost = 3.8;
-      triggerPortalSweep("back-blue");
-
-      if (mainEl) {
-        void mainEl.offsetWidth;
-        mainEl.classList.add("is-card-back-shining");
+      if (cardBackVeil) {
+        void cardBackVeil.offsetWidth;
+        cardBackVeil.classList.add("is-back-rewinding");
       }
-      if (backBlueShineStage) {
-        void backBlueShineStage.offsetWidth;
-        backBlueShineStage.classList.add("is-back-shining");
+      if (cardContainer) {
+        void cardContainer.offsetWidth;
+        cardContainer.classList.add("is-card-rewinding");
       }
 
       transitionTimers.push(
-        setTimeout(() => activateView(targetId, "enter-from-back"), 260)
+        setTimeout(() => activateView(targetId, "enter-from-back"), 190)
       );
-      transitionTimers.push(setTimeout(resetAllOverlays, 780));
+      transitionTimers.push(setTimeout(resetAllOverlays, 700));
       return;
     }
 
@@ -1066,7 +1066,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function buildCustomAchievementCard(item, allowDelete) {
     const fig = document.createElement("figure");
-    fig.className = "photo-card photo-card--featured photo-card--custom";
+    fig.className = "photo-card photo-card--featured photo-card--live-shine photo-card--custom";
 
     const frame = document.createElement("div");
     frame.className = "photo-frame";
