@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=71" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=72" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Comets & Nebula Live Background -->
@@ -20,6 +20,15 @@
     <div class="space-nebula space-nebula--one" aria-hidden="true"></div>
     <div class="space-nebula space-nebula--two" aria-hidden="true"></div>
     <div class="space-nebula space-nebula--three" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         UNIVERSAL BACK TRANSITION: BLUE SHINING WAVE (ONLY ON BACK)
+         ==================================================================== -->
+    <div class="back-blue-shine-stage" id="back-blue-shine-stage" aria-hidden="true">
+      <div class="back-blue-veil"></div>
+      <div class="back-blue-beam back-blue-beam--wide"></div>
+      <div class="back-blue-beam back-blue-beam--sharp"></div>
+    </div>
 
     <!-- ====================================================================
          TRANSITION OVERLAY 1: UNIQUE 3D GLASS-SHUTTER & KINETIC DEPTH
@@ -40,7 +49,7 @@
 
     <!-- ====================================================================
          TRANSITION OVERLAY 2: INSPIRING CYAN-WHITE-INDIGO HORIZON BLOOM
-         ("Who am I?" Page — Synced Strictly to Theme Palette)
+         ("Who am I?" Page)
          ==================================================================== -->
     <div class="whoami-unveil-stage" id="whoami-unveil-stage" aria-hidden="true">
       <div class="whoami-veil-backdrop"></div>
@@ -201,7 +210,6 @@
                 <span class="ham-line ham-line--3"></span>
               </button>
 
-              <!-- Smart Previous-Page Classy Back Button -->
               <button
                 type="button"
                 class="smart-back-btn"
@@ -305,7 +313,6 @@
               </div>
             </div>
 
-            <!-- Clean Static Role Box: Entrepreneur || Author (No White Shine Sweep) -->
             <div class="roles-wrapper stagger-box" style="--delay: 1.5s">
               <div class="role-capsule role-capsule--duo">
                 <p class="role-strip role-strip--duo">
@@ -322,7 +329,6 @@
               relentless vision into lasting success.
             </p>
 
-            <!-- CTA Button (White Star + Sheen Kept Here Only) -->
             <div class="knowmore-stage stagger-box" style="--delay: 2.1s">
               <button
                 type="button"
@@ -351,26 +357,26 @@
 
             <!-- 1. Key Impact Snapshot -->
             <div class="explore-stats-grid">
-              <div class="explore-stat-card">
+              <div class="explore-stat-card live-scroll-card">
                 <span class="explore-stat-num">19</span>
                 <span class="explore-stat-lbl">Started Early</span>
               </div>
-              <div class="explore-stat-card">
+              <div class="explore-stat-card live-scroll-card">
                 <span class="explore-stat-num">&#8377;8L+</span>
                 <span class="explore-stat-lbl">Business Profit</span>
               </div>
-              <div class="explore-stat-card">
+              <div class="explore-stat-card live-scroll-card">
                 <span class="explore-stat-num">2</span>
                 <span class="explore-stat-lbl">Countries Visited</span>
               </div>
-              <div class="explore-stat-card">
+              <div class="explore-stat-card live-scroll-card">
                 <span class="explore-stat-num">Age 20</span>
                 <span class="explore-stat-lbl">Media Spotlight</span>
               </div>
             </div>
 
-            <!-- 2. Who am I? Quick Teaser (Live Highlighted Read Full Story Button) -->
-            <div class="explore-teaser-card">
+            <!-- 2. Who am I? Quick Teaser (Light Glow Only — No Shine Sweep) -->
+            <div class="explore-teaser-card live-scroll-card">
               <div class="explore-teaser-text">
                 <span class="explore-block-kicker">THE STORY BEHIND THE NAME</span>
                 <h3>From zero business experience at 19 to building real momentum at 20.</h3>
@@ -381,11 +387,9 @@
               </div>
               <button
                 type="button"
-                class="explore-action-btn explore-action-btn--live"
+                class="explore-action-btn explore-action-btn--glow"
                 data-nav-target="whoami"
               >
-                <span class="btn-live-sheen" aria-hidden="true"></span>
-                <span class="btn-live-spark" aria-hidden="true">&#10022;</span>
                 <span class="btn-live-text">Read Full Story</span>
                 <span class="btn-live-arrow" aria-hidden="true">&rarr;</span>
               </button>
@@ -399,7 +403,7 @@
               </div>
 
               <div class="country-stack-wrap">
-                <button type="button" class="country-trigger-card" data-open-country="thailand">
+                <button type="button" class="country-trigger-card live-scroll-card" data-open-country="thailand">
                   <span class="flag-stage" aria-hidden="true">
                     <span class="flag-pole"></span>
                     <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
@@ -426,7 +430,7 @@
                   <span class="country-open-pill">Fly &rarr;</span>
                 </button>
 
-                <button type="button" class="country-trigger-card" data-open-country="malaysia">
+                <button type="button" class="country-trigger-card live-scroll-card" data-open-country="malaysia">
                   <span class="flag-stage" aria-hidden="true">
                     <span class="flag-pole"></span>
                     <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
@@ -479,7 +483,7 @@
               </div>
 
               <div class="explore-achievements-wrap" id="explore-achievements-container">
-                <figure class="photo-card photo-card--featured photo-card--live-shine">
+                <figure class="photo-card photo-card--featured photo-card--live-shine live-scroll-card">
                   <div class="photo-frame spotlight-image-trigger" data-open-spotlight title="Open Media Spotlight">
                     <img
                       src="achievement-1.jpg"
@@ -514,7 +518,7 @@
               </div>
 
               <div class="explore-pillars-grid">
-                <div class="explore-pillar-card">
+                <div class="explore-pillar-card live-scroll-card">
                   <span class="pillar-num">01</span>
                   <h4>Entrepreneurship</h4>
                   <p>
@@ -522,7 +526,7 @@
                     leaders, and turning consistent daily action into measurable growth.
                   </p>
                 </div>
-                <div class="explore-pillar-card">
+                <div class="explore-pillar-card live-scroll-card">
                   <span class="pillar-num">02</span>
                   <h4>Authorship</h4>
                   <p>
@@ -534,19 +538,17 @@
               </div>
             </div>
 
-            <!-- 6. Quick Connect Strip (Live Highlighted Connect Me Button) -->
-            <div class="explore-connect-strip">
+            <!-- 6. Quick Connect Strip (Light Glow Only — No Shine Sweep) -->
+            <div class="explore-connect-strip live-scroll-card">
               <div>
                 <h4>Ready to connect or collaborate?</h4>
                 <p>Reach out directly on Instagram, WhatsApp, LinkedIn, or GitHub.</p>
               </div>
               <button
                 type="button"
-                class="explore-action-btn explore-action-btn--live explore-action-btn--connect"
+                class="explore-action-btn explore-action-btn--glow explore-action-btn--connect"
                 data-nav-target="connect"
               >
-                <span class="btn-live-sheen" aria-hidden="true"></span>
-                <span class="btn-live-spark" aria-hidden="true">&#10022;</span>
                 <span class="btn-live-text">Connect Me</span>
                 <span class="btn-live-arrow" aria-hidden="true">&rarr;</span>
               </button>
@@ -554,10 +556,9 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 3: WHO AM I? (GALAXY THEME + SINGLE B&W PORTRAIT BACKDROP)
+               VIEW 3: WHO AM I? (ISOLATED INNER GALAXY + B&W PORTRAIT)
                ============================================================== -->
           <div class="view-panel whoami-view" id="whoami-view" data-view="whoami" aria-hidden="true">
-            <!-- Full-Height Monochrome Portrait Backdrop (Upload as whoami-bg.jpg) -->
             <div class="whoami-portrait-backdrop" aria-hidden="true">
               <img
                 src="whoami-bg.jpg"
@@ -567,7 +568,6 @@
               />
             </div>
 
-            <!-- Live Animated Galaxy & Space Canvas (Cyan -> White -> Indigo, NO Orbital FX) -->
             <canvas id="whoami-galaxy-canvas" class="whoami-fx-canvas" aria-hidden="true"></canvas>
             <div class="whoami-nebula-veil" aria-hidden="true"></div>
 
@@ -581,24 +581,22 @@
                 <div class="whoami-title-accent" aria-hidden="true"></div>
               </div>
 
-              <!-- Key Highlights Strip -->
               <div class="whoami-metrics">
-                <div class="whoami-metric-card">
+                <div class="whoami-metric-card live-scroll-card">
                   <span class="metric-val">19 &rarr; 20</span>
                   <span class="metric-lbl">Started Early</span>
                 </div>
-                <div class="whoami-metric-card whoami-metric-card--accent">
+                <div class="whoami-metric-card whoami-metric-card--accent live-scroll-card">
                   <span class="metric-val">&#8377;8L+</span>
                   <span class="metric-lbl">Business Profit</span>
                 </div>
-                <div class="whoami-metric-card">
+                <div class="whoami-metric-card live-scroll-card">
                   <span class="metric-val">2 Countries</span>
                   <span class="metric-lbl">Thailand &amp; Malaysia</span>
                 </div>
               </div>
 
-              <!-- Full Editorial Story -->
-              <article class="whoami-story-card">
+              <article class="whoami-story-card live-scroll-card">
                 <p class="whoami-lead">Hello, I&rsquo;m Emil Benz Mathew.</p>
                 <p>
                   I&rsquo;m a young entrepreneur who believes that age is just a
@@ -638,7 +636,7 @@
                 </p>
               </article>
 
-              <div class="whoami-mantra">
+              <div class="whoami-mantra live-scroll-card">
                 <span>Dream Big.</span>
                 <span class="mantra-dot">&bull;</span>
                 <span>Start Early.</span>
@@ -646,12 +644,29 @@
                 <span>Build Different.</span>
               </div>
 
+              <!-- Unique Classic Precision Border-Trace Live Buttons -->
               <div class="whoami-quick-links">
-                <button type="button" class="whoami-next-btn" data-nav-target="achievements">
-                  Achievements &rarr;
+                <button
+                  type="button"
+                  class="whoami-classic-btn whoami-classic-btn--primary"
+                  data-nav-target="achievements"
+                >
+                  <span class="classic-trace-ring" aria-hidden="true"></span>
+                  <span class="classic-btn-inner">
+                    <span>Achievements</span>
+                    <span class="classic-btn-arrow" aria-hidden="true">&rarr;</span>
+                  </span>
                 </button>
-                <button type="button" class="whoami-next-btn whoami-next-btn--ghost" data-nav-target="countries">
-                  Countries Visit &rarr;
+                <button
+                  type="button"
+                  class="whoami-classic-btn whoami-classic-btn--secondary"
+                  data-nav-target="countries"
+                >
+                  <span class="classic-trace-ring" aria-hidden="true"></span>
+                  <span class="classic-btn-inner">
+                    <span>Countries Visit</span>
+                    <span class="classic-btn-arrow" aria-hidden="true">&rarr;</span>
+                  </span>
                 </button>
               </div>
             </div>
@@ -669,9 +684,8 @@
               </p>
             </div>
 
-            <!-- Featured Achievement: Media Interview Only -->
             <div class="achievements-single-stage" id="achievements-cards-container">
-              <figure class="photo-card photo-card--featured" data-slot="0">
+              <figure class="photo-card photo-card--featured live-scroll-card" data-slot="0">
                 <div class="photo-frame spotlight-image-trigger" data-open-spotlight title="Open Media Spotlight">
                   <img
                     src="achievement-1.jpg"
@@ -697,8 +711,7 @@
               </figure>
             </div>
 
-            <!-- Extensible Section: Add 1–2 New Achievements / Photos -->
-            <div class="add-ach-section">
+            <div class="add-ach-section live-scroll-card">
               <div class="add-ach-header">
                 <div>
                   <span class="add-ach-kicker">NEXT MILESTONES</span>
@@ -750,7 +763,7 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 5: MEDIA SPOTLIGHT (NO COMETS + UNIFORM FONT HEADING)
+               VIEW 5: MEDIA SPOTLIGHT
                ============================================================== -->
           <div class="view-panel spotlight-view" id="spotlight-view" data-view="spotlight" aria-hidden="true">
             <canvas id="spotlight-fx-canvas" class="spotlight-fx-canvas" aria-hidden="true"></canvas>
@@ -763,7 +776,7 @@
                 </div>
               </div>
 
-              <div class="spotlight-hero-stage">
+              <div class="spotlight-hero-stage live-scroll-card">
                 <div class="spotlight-orbit-halo" aria-hidden="true"></div>
                 <div class="spotlight-hero-photo-box">
                   <img
@@ -776,10 +789,9 @@
                 </div>
               </div>
 
-              <!-- Uniform Single Display Font Across Every Character -->
               <h3 class="spotlight-uniform-title">A Dream That Found Its Spotlight</h3>
 
-              <div class="spotlight-story-paper">
+              <div class="spotlight-story-paper live-scroll-card">
                 <p>Some dreams begin quietly, but their impact speaks loudly.</p>
                 <p>
                   At an age when many are still searching for direction, I chose to
@@ -821,7 +833,7 @@
             </div>
 
             <div class="country-stack-wrap">
-              <button type="button" class="country-trigger-card" data-open-country="thailand">
+              <button type="button" class="country-trigger-card live-scroll-card" data-open-country="thailand">
                 <span class="flag-stage" aria-hidden="true">
                   <span class="flag-pole"></span>
                   <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
@@ -850,7 +862,7 @@
                 <span class="country-open-pill">Fly &rarr;</span>
               </button>
 
-              <button type="button" class="country-trigger-card" data-open-country="malaysia">
+              <button type="button" class="country-trigger-card live-scroll-card" data-open-country="malaysia">
                 <span class="flag-stage" aria-hidden="true">
                   <span class="flag-pole"></span>
                   <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
@@ -929,12 +941,12 @@
 
               <h3 class="country-uniform-title">Thailand &mdash; At the age of 19, I sealed my first passport</h3>
               <p
-                class="country-story-copy typewriter-copy"
+                class="country-story-copy typewriter-copy live-scroll-card"
                 data-full-text="For years, my world was measured in short trips to familiar, nearby places—places within easy reach, yet worlds apart from the bigger horizon living inside my chest. I had always dreamed of real travel, of stepping past boundaries that only existed in my head. Then came 19: my very first passport in hand, and the very first stamp that broke the ceiling—Thailand. One passport seal didn't just cross a border; it shattered an old ceiling. If a single leap at 19 can turn nearby steps into international ground, imagine what happens when you stop asking “What if?” and start owning “What's next?”"
               ></p>
 
               <div class="country-media-grid country-media-grid--three">
-                <figure class="country-media-item">
+                <figure class="country-media-item live-scroll-card">
                   <div class="country-media-frame">
                     <img
                       src="IMG-20261025-WA0009.jpg"
@@ -950,7 +962,7 @@
                   <figcaption>Thailand Flag</figcaption>
                 </figure>
 
-                <figure class="country-media-item">
+                <figure class="country-media-item live-scroll-card">
                   <div class="country-media-frame">
                     <img
                       src="IMG-20261025-WA0003.jpg"
@@ -966,7 +978,7 @@
                   <figcaption>Wider Horizons</figcaption>
                 </figure>
 
-                <figure class="country-media-item">
+                <figure class="country-media-item live-scroll-card">
                   <div class="country-media-frame">
                     <img
                       src="IMG-20261025-WA0002.jpg"
@@ -1033,12 +1045,12 @@
 
               <h3 class="country-uniform-title">Malaysia &mdash; At the age of 20, I sealed my second passport seal in Malaysia</h3>
               <p
-                class="country-story-copy typewriter-copy"
+                class="country-story-copy typewriter-copy live-scroll-card"
                 data-full-text="One stamp proves a beginning; a second stamp proves momentum. At the age of 20, I sealed my second passport seal in Malaysia—carrying the fire of a young entrepreneur who refuses to treat a milestone as a finish line. Standing before historic landmarks, mist-wrapped highways, city skylines, and grand horizons reminded me of one undeniable truth: when ambition stays hungry and disciplined, every new border isn't luck—it's earned proof of how far a relentless mind can go."
               ></p>
 
               <div class="country-media-grid country-media-grid--five">
-                <figure class="country-media-item">
+                <figure class="country-media-item live-scroll-card">
                   <div class="country-media-frame">
                     <img
                       src="malaysia-1.jpg"
@@ -1054,7 +1066,7 @@
                   <figcaption>Heritage &amp; Flag</figcaption>
                 </figure>
 
-                <figure class="country-media-item">
+                <figure class="country-media-item live-scroll-card">
                   <div class="country-media-frame">
                     <img
                       src="malaysia-2.jpg"
@@ -1070,7 +1082,7 @@
                   <figcaption>Ambition in Motion</figcaption>
                 </figure>
 
-                <figure class="country-media-item">
+                <figure class="country-media-item live-scroll-card">
                   <div class="country-media-frame">
                     <img
                       src="malaysia-3.jpg"
@@ -1086,7 +1098,7 @@
                   <figcaption>Above the Mist</figcaption>
                 </figure>
 
-                <figure class="country-media-item">
+                <figure class="country-media-item live-scroll-card">
                   <div class="country-media-frame">
                     <img
                       src="malaysia-4.jpg"
@@ -1102,7 +1114,7 @@
                   <figcaption>Thinking Bigger</figcaption>
                 </figure>
 
-                <figure class="country-media-item">
+                <figure class="country-media-item live-scroll-card">
                   <div class="country-media-frame">
                     <img
                       src="malaysia-5.jpg"
@@ -1138,7 +1150,7 @@
                 href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="social-card"
+                class="social-card live-scroll-card"
                 aria-label="Instagram"
               >
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
@@ -1154,7 +1166,7 @@
                 href="https://wa.me/917012586026"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="social-card"
+                class="social-card live-scroll-card"
                 aria-label="WhatsApp"
               >
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
@@ -1170,7 +1182,7 @@
                 href="https://github.com/C7836-5M1L3"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="social-card"
+                class="social-card live-scroll-card"
                 aria-label="GitHub"
               >
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
@@ -1186,7 +1198,7 @@
                 href="https://www.linkedin.com/in/emil-benz-mathew-4215a5406"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="social-card"
+                class="social-card live-scroll-card"
                 aria-label="LinkedIn"
               >
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
@@ -1201,7 +1213,7 @@
           </div>
         </section>
 
-        <!-- Light Subtle Copyright Footer Visible Across All Pages -->
+        <!-- Light Subtle Copyright Footer Across All Pages -->
         <footer class="site-copyright-footer">
           <span>Copyright &copy; Emil Benz Mathew</span>
         </footer>
@@ -1218,6 +1230,6 @@
       </div>
     </div>
 
-    <script src="app.js?v=70"></script>
+    <script src="app.js?v=72"></script>
   </body>
 </html>
