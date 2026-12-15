@@ -149,15 +149,14 @@ document.addEventListener("DOMContentLoaded", () => {
     let isPlaying = false;
     let stepIndex = 0;
 
-    // Uplifting, inspiring C-Major9 -> F-Maj7 -> Am7 -> G6 progression
+    // Uplifting, inspiring Cmaj9 -> Fmaj9 -> Am9 -> G6/9 progression
     const progression = [
-      { bass: 130.81, notes: [261.63, 329.63, 392.00, 493.88, 587.33] }, // Cmaj9
-      { bass: 174.61, notes: [261.63, 349.23, 440.00, 523.25, 659.25] }, // Fmaj9
-      { bass: 110.00, notes: [220.00, 261.63, 329.63, 392.00, 493.88] }, // Am9
-      { bass: 196.00, notes: [246.94, 293.66, 392.00, 493.88, 587.33] }, // G6/9
+      { bass: 130.81, notes: [261.63, 329.63, 392.00, 493.88, 587.33] },
+      { bass: 174.61, notes: [261.63, 349.23, 440.00, 523.25, 659.25] },
+      { bass: 110.00, notes: [220.00, 261.63, 329.63, 392.00, 493.88] },
+      { bass: 196.00, notes: [246.94, 293.66, 392.00, 493.88, 587.33] },
     ];
 
-    // Inspiring lyrical melody pattern over each chord
     const melodyPattern = [
       [2, 3, 4, 3, 2, 3],
       [2, 3, 4, 2, 3, 4],
@@ -171,7 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!audioCtx) {
         audioCtx = new AudioContextCtor();
         masterGain = audioCtx.createGain();
-        masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        masterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
         masterGain.connect(audioCtx.destination);
       }
       if (audioCtx.state === "suspended") {
@@ -187,15 +186,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const noteGain = audioCtx.createGain();
       const filter = audioCtx.createBiquadFilter();
       filter.type = "lowpass";
-      filter.frequency.setValueAtTime(Math.min(3400, freq * 5.2), now);
-      filter.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 1.4), now + duration);
+      filter.frequency.setValueAtTime(Math.min(3600, freq * 5.5), now);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(480, freq * 1.5), now + duration);
 
-      // Soft, warm piano attack & natural sustain decay
-      noteGain.gain.setValueAtTime(0.0001, now);
-      noteGain.gain.linearRampToValueAtTime(velocity, now + 0.022);
+      noteGain.gain.setValueAtTime(0.0008, now);
+      noteGain.gain.linearRampToValueAtTime(velocity, now + 0.02);
       noteGain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
 
-      // Fundamental + gentle harmonic overtone for rich piano warmth
       const osc1 = audioCtx.createOscillator();
       osc1.type = "triangle";
       osc1.frequency.setValueAtTime(freq, now);
@@ -205,7 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
       osc2.frequency.setValueAtTime(freq * 2, now);
 
       const overtoneGain = audioCtx.createGain();
-      overtoneGain.gain.setValueAtTime(0.14, now);
+      overtoneGain.gain.setValueAtTime(0.18, now);
       overtoneGain.gain.exponentialRampToValueAtTime(0.001, now + duration * 0.55);
 
       osc1.connect(filter);
@@ -223,8 +220,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function tickPhrase() {
       if (!isPlaying || currentView !== "whoami") return;
       if (!audioCtx || audioCtx.state !== "running") {
-        // Retry automatically once browser audio unlocks
-        loopTimer = setTimeout(tickPhrase, 220);
+        loopTimer = setTimeout(tickPhrase, 120);
         return;
       }
 
@@ -233,20 +229,18 @@ document.addEventListener("DOMContentLoaded", () => {
       const bar = progression[barIdx];
 
       if (beatInBar === 0) {
-        // Warm low bass & soft chord pad on bar start
-        playPianoTone(bar.bass, 2.7, 0.14);
-        playPianoTone(bar.notes[0], 2.4, 0.075);
-        playPianoTone(bar.notes[2], 2.4, 0.065);
+        playPianoTone(bar.bass, 2.7, 0.2);
+        playPianoTone(bar.notes[0], 2.4, 0.11);
+        playPianoTone(bar.notes[2], 2.4, 0.095);
       }
 
-      // Expressive ascending/flowing piano melody note
       const melNoteIndex = melodyPattern[barIdx][beatInBar];
       const melFreq = bar.notes[melNoteIndex] || bar.notes[2];
-      const vel = beatInBar === 2 || beatInBar === 4 ? 0.125 : 0.095;
+      const vel = beatInBar === 2 || beatInBar === 4 ? 0.17 : 0.135;
       playPianoTone(melFreq, 1.25, vel);
 
       stepIndex += 1;
-      loopTimer = setTimeout(tickPhrase, 520);
+      loopTimer = setTimeout(tickPhrase, 500);
     }
 
     function start() {
@@ -258,8 +252,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (ctxRef && masterGain) {
         const now = ctxRef.currentTime;
         masterGain.gain.cancelScheduledValues(now);
-        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-        masterGain.gain.linearRampToValueAtTime(0.68, now + 0.9);
+        masterGain.gain.setValueAtTime(0.85, now);
       }
 
       tickPhrase();
@@ -274,20 +267,22 @@ document.addEventListener("DOMContentLoaded", () => {
       if (audioCtx && masterGain) {
         const now = audioCtx.currentTime;
         masterGain.gain.cancelScheduledValues(now);
-        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+        masterGain.gain.setValueAtTime(Math.max(0.001, masterGain.gain.value), now);
+        masterGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.25);
       }
     }
 
     function unlockIfPending() {
-      if (isPlaying && audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume().then(() => {
+      const ctxRef = ensureContext();
+      if (isPlaying && ctxRef) {
+        ctxRef.resume().then(() => {
           if (masterGain && audioCtx) {
             const now = audioCtx.currentTime;
             masterGain.gain.cancelScheduledValues(now);
-            masterGain.gain.setValueAtTime(0.001, now);
-            masterGain.gain.linearRampToValueAtTime(0.68, now + 0.5);
+            masterGain.gain.setValueAtTime(0.85, now);
           }
+          if (loopTimer) clearTimeout(loopTimer);
+          tickPhrase();
         }).catch(() => {});
       }
     }
@@ -295,8 +290,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return { start, stop, unlockIfPending };
   })();
 
-  // Seamless fallback if browser initially holds AudioContext until first interaction
-  ["pointerdown", "touchstart", "keydown"].forEach((evt) => {
+  ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) => {
     window.addEventListener(evt, () => whoamiPiano.unlockIfPending(), { passive: true });
   });
 
@@ -937,6 +931,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     closeNavDrawer();
     if (targetId === currentView) return;
+
+    if (targetId === "whoami") {
+      whoamiPiano.unlockIfPending();
+    }
 
     clearTransitionTimers();
     resetAllOverlays();
