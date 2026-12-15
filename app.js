@@ -2,15 +2,30 @@ document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
   const cardContainer = document.getElementById("tilt-card");
   const portalSweep = document.getElementById("portal-sweep");
+  const wormholeStage = document.getElementById("knowmore-wormhole-stage");
   const flightStage = document.getElementById("flight-transition-stage");
   const flightDestTag = document.getElementById("flight-dest-tag");
   const spotlightCelebStage = document.getElementById("spotlight-celeb-stage");
+
+  // Views
   const homeView = document.getElementById("home-view");
   const achievementsView = document.getElementById("achievements-view");
+  const countriesView = document.getElementById("countries-view");
+  const connectView = document.getElementById("connect-view");
+
+  // Top-Left 3-Line Navigation Drawer & Active Page Indicator
+  const hamburgerBtn = document.getElementById("hamburger-btn");
+  const navDrawer = document.getElementById("nav-drawer");
+  const navDrawerBackdrop = document.getElementById("nav-drawer-backdrop");
+  const navDrawerClose = document.getElementById("nav-drawer-close");
+  const activePageLabel = document.getElementById("active-page-label");
+  const navDrawerItems = Array.from(document.querySelectorAll(".nav-drawer-item"));
+  const navTriggers = Array.from(document.querySelectorAll("[data-nav-target]"));
 
   // Intro Sequence Elements ("It's me, your" -> "EMIL BENZ MATHEW")
   const preludePhrase = document.getElementById("prelude-phrase");
   const heroHeading = document.getElementById("hero-heading");
+  const toKnowMoreBtn = document.getElementById("to-know-more-btn");
 
   // Profile Avatar Upload Preview
   const profileInput = document.getElementById("profile-file-input");
@@ -29,6 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const mediaImageTrigger = document.getElementById("media-image-trigger");
   const openMediaSpotlightBtn = document.getElementById("open-media-spotlight-btn");
   const closeMediaSpotlightBtn = document.getElementById("close-media-spotlight-btn");
+  const returnFromSpotlightBtn = document.getElementById("return-from-spotlight-btn");
   const mediaSpotlightDrawer = document.getElementById("media-spotlight-drawer");
   const spotlightFeaturePhoto = document.getElementById("spotlight-feature-photo");
 
@@ -38,15 +54,11 @@ document.addEventListener("DOMContentLoaded", () => {
   let spotDots = [];
   let spotAnimId = null;
 
-  const returnAchievementsBtns = Array.from(
-    document.querySelectorAll("[data-return-achievements]")
+  const returnCountriesBtns = Array.from(
+    document.querySelectorAll("[data-return-countries]")
   );
 
-  // Navigation Controls
-  const tabOverview = document.getElementById("tab-overview");
-  const tabAchievements = document.getElementById("tab-achievements");
-  const openAchievementsBtn = document.getElementById("open-achievements-btn");
-  const backOverviewBtn = document.getElementById("back-overview-btn");
+  // Header Controls
   const brandHomeBtn = document.getElementById("brand-home-btn");
   const themeToggleBtn = document.getElementById("theme-toggle");
 
@@ -57,6 +69,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxClose = document.getElementById("lightbox-close");
   const lightboxX = document.getElementById("lightbox-x");
 
+  const PAGE_TITLES = {
+    home: "Home",
+    achievements: "Achievements",
+    countries: "Countries Visit",
+    connect: "Connect Me",
+  };
+
+  let currentPage = "home";
   let sequenceTimers = [];
   let typewriterInterval = null;
   let countryPhotoTimers = [];
@@ -154,6 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener(
     "pointerdown",
     (e) => {
+      if (body.classList.contains("no-cosmic-comets")) return;
       tapRipples.push({ x: e.clientX, y: e.clientY, radius: 6, alpha: 0.72 });
       const c = createComet(false);
       c.y = Math.max(-40, e.clientY - 160);
@@ -166,6 +187,11 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderCosmicBackground() {
     if (!canvas || !ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Disable cosmic comets when inside Media Spotlight solo page
+    if (body.classList.contains("no-cosmic-comets")) {
+      return;
+    }
 
     const isLight = body.classList.contains("light-theme");
     const starRgb = isLight ? "37, 99, 235" : "255, 255, 255";
@@ -303,7 +329,124 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. CINEMATIC SEQUENCE: "It's me, your" -> "EMIL BENZ MATHEW" -> STAGGERED BOXES
+  // 2. TOP-LEFT 3-LINE MENU DRAWER & MULTI-PAGE NAVIGATION
+  // ========================================================================
+  function openNavDrawer() {
+    if (!navDrawer || !navDrawerBackdrop || !hamburgerBtn) return;
+    navDrawerBackdrop.hidden = false;
+    navDrawer.classList.add("is-open");
+    navDrawer.setAttribute("aria-hidden", "false");
+    hamburgerBtn.setAttribute("aria-expanded", "true");
+  }
+
+  function closeNavDrawer() {
+    if (!navDrawer || !navDrawerBackdrop || !hamburgerBtn) return;
+    navDrawer.classList.remove("is-open");
+    navDrawer.setAttribute("aria-hidden", "true");
+    hamburgerBtn.setAttribute("aria-expanded", "false");
+    navDrawerBackdrop.hidden = true;
+  }
+
+  if (hamburgerBtn) hamburgerBtn.addEventListener("click", openNavDrawer);
+  if (navDrawerClose) navDrawerClose.addEventListener("click", closeNavDrawer);
+  if (navDrawerBackdrop) navDrawerBackdrop.addEventListener("click", closeNavDrawer);
+
+  function setHeaderPageLabel(label) {
+    if (activePageLabel) {
+      activePageLabel.textContent = label;
+    }
+  }
+
+  function triggerPortalSweep(direction = "forward") {
+    warpBoost = 4.4;
+    if (!portalSweep) return;
+    portalSweep.classList.remove("is-sweeping-forward", "is-sweeping-backward");
+    void portalSweep.offsetWidth;
+    portalSweep.classList.add(
+      direction === "forward" ? "is-sweeping-forward" : "is-sweeping-backward"
+    );
+  }
+
+  function navigateToPage(targetPage, options = {}) {
+    const { skipSweep = false, replayIntro = false } = options;
+    closeNavDrawer();
+    closeSoloViews();
+
+    const panels = {
+      home: homeView,
+      achievements: achievementsView,
+      countries: countriesView,
+      connect: connectView,
+    };
+
+    const nextPanel = panels[targetPage] || homeView;
+    if (!skipSweep && targetPage !== currentPage) {
+      triggerPortalSweep(targetPage === "home" ? "backward" : "forward");
+    }
+
+    Object.entries(panels).forEach(([key, panel]) => {
+      if (!panel) return;
+      const isTarget = key === targetPage;
+      panel.classList.toggle("active", isTarget);
+      panel.classList.remove("is-view-entering");
+      panel.setAttribute("aria-hidden", String(!isTarget));
+      if (isTarget) {
+        void panel.offsetWidth;
+        panel.classList.add("is-view-entering");
+      }
+    });
+
+    navDrawerItems.forEach((item) => {
+      item.classList.toggle(
+        "active",
+        item.getAttribute("data-nav-target") === targetPage
+      );
+    });
+
+    currentPage = targetPage;
+    setHeaderPageLabel(PAGE_TITLES[targetPage] || "Home");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (targetPage === "home" && replayIntro) {
+      playIdentitySequence();
+    }
+    if (targetPage === "achievements") {
+      setTimeout(updatePhotoScrollTransitions, 100);
+    }
+  }
+
+  navTriggers.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-nav-target");
+      if (target) {
+        navigateToPage(target, { replayIntro: target === "home" });
+      }
+    });
+  });
+
+  if (brandHomeBtn) {
+    brandHomeBtn.addEventListener("click", () =>
+      navigateToPage("home", { replayIntro: true })
+    );
+  }
+
+  // Creative "To know more?" 3D Wormhole Transition -> Achievements Page
+  if (toKnowMoreBtn) {
+    toKnowMoreBtn.addEventListener("click", () => {
+      warpBoost = 5.6;
+      if (wormholeStage) {
+        wormholeStage.classList.remove("is-warping");
+        void wormholeStage.offsetWidth;
+        wormholeStage.classList.add("is-warping");
+      }
+      setTimeout(() => {
+        navigateToPage("achievements", { skipSweep: true });
+      }, 580);
+    });
+  }
+
+  // ========================================================================
+  // 3. CINEMATIC SEQUENCE: "It's me, your" -> "EMIL BENZ MATHEW" -> STAGGERED BOXES
   // ========================================================================
   function clearSequenceTimers() {
     sequenceTimers.forEach((id) => clearTimeout(id));
@@ -319,7 +462,6 @@ document.addEventListener("DOMContentLoaded", () => {
     homeView.classList.remove("is-sequence-running");
 
     void homeView.offsetWidth;
-
     homeView.classList.add("is-sequence-running");
 
     preludePhrase.textContent = "It's me, your";
@@ -339,7 +481,7 @@ document.addEventListener("DOMContentLoaded", () => {
   playIdentitySequence();
 
   // ========================================================================
-  // 3. SPOTLIGHT-ONLY LIVE PARTICLE DOTS FX
+  // 4. SPOTLIGHT-ONLY LIVE PARTICLE DOTS FX (Comets Hidden on Spotlight Page)
   // ========================================================================
   function stopSpotlightDotsFx() {
     if (spotAnimId) {
@@ -397,7 +539,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 4. SOLO COUNTRY & SPOTLIGHT VIEWS + TRANSITIONS
+  // 5. SOLO COUNTRY & SPOTLIGHT VIEWS + TRANSITIONS
   // ========================================================================
   function stopSoloTimers() {
     if (typewriterInterval) {
@@ -424,7 +566,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function triggerSpotlightCelebration() {
-    warpBoost = 5.4;
     if (!spotlightCelebStage) return;
     spotlightCelebStage.classList.remove("is-celebrating");
     void spotlightCelebStage.offsetWidth;
@@ -474,6 +615,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function hideAllSoloDrawers() {
     stopSpotlightDotsFx();
+    body.classList.remove("no-cosmic-comets");
     if (thailandDrawer) thailandDrawer.hidden = true;
     if (malaysiaDrawer) malaysiaDrawer.hidden = true;
     if (mediaSpotlightDrawer) mediaSpotlightDrawer.hidden = true;
@@ -482,7 +624,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function openSoloCountry(countryKey) {
-    if (!achievementsView) return;
+    if (!countriesView) return;
     stopSoloTimers();
     hideAllSoloDrawers();
 
@@ -490,10 +632,11 @@ document.addEventListener("DOMContentLoaded", () => {
     triggerGenzFlight(isMalaysia ? "MALAYSIA" : "THAILAND");
 
     overlayRevealTimer = setTimeout(() => {
-      achievementsView.classList.add("is-country-solo");
+      countriesView.classList.add("is-country-solo");
       const targetDrawer = isMalaysia ? malaysiaDrawer : thailandDrawer;
       if (targetDrawer) {
         targetDrawer.hidden = false;
+        setHeaderPageLabel(isMalaysia ? "Malaysia" : "Thailand");
         if (isMalaysia && openMalaysiaBtn) {
           openMalaysiaBtn.setAttribute("aria-expanded", "true");
         } else if (!isMalaysia && openThailandBtn) {
@@ -519,9 +662,12 @@ document.addEventListener("DOMContentLoaded", () => {
     triggerSpotlightCelebration();
 
     overlayRevealTimer = setTimeout(() => {
+      // Remove cosmic comets on this solo page
+      body.classList.add("no-cosmic-comets");
       achievementsView.classList.add("is-country-solo");
       if (mediaSpotlightDrawer) {
         mediaSpotlightDrawer.hidden = false;
+        setHeaderPageLabel("Media Spotlight");
         window.scrollTo({ top: 0, behavior: "smooth" });
         setTimeout(startSpotlightDotsFx, 60);
       }
@@ -531,12 +677,13 @@ document.addEventListener("DOMContentLoaded", () => {
   function closeSoloViews() {
     stopSoloTimers();
     stopSpotlightDotsFx();
+    body.classList.remove("no-cosmic-comets");
     if (flightStage) flightStage.classList.remove("is-flying");
     if (spotlightCelebStage) spotlightCelebStage.classList.remove("is-celebrating");
     hideAllSoloDrawers();
-    if (achievementsView) {
-      achievementsView.classList.remove("is-country-solo");
-    }
+    if (achievementsView) achievementsView.classList.remove("is-country-solo");
+    if (countriesView) countriesView.classList.remove("is-country-solo");
+    setHeaderPageLabel(PAGE_TITLES[currentPage] || "Home");
     setTimeout(updatePhotoScrollTransitions, 80);
   }
 
@@ -561,12 +708,15 @@ document.addEventListener("DOMContentLoaded", () => {
   if (closeMediaSpotlightBtn) {
     closeMediaSpotlightBtn.addEventListener("click", closeSoloViews);
   }
-  returnAchievementsBtns.forEach((btn) => {
+  if (returnFromSpotlightBtn) {
+    returnFromSpotlightBtn.addEventListener("click", closeSoloViews);
+  }
+  returnCountriesBtns.forEach((btn) => {
     btn.addEventListener("click", closeSoloViews);
   });
 
   // ========================================================================
-  // 5. NORMAL-SPEED UP/DOWN SWIPE TRANSITION FOR PHOTO BOXES
+  // 6. NORMAL-SPEED UP/DOWN SWIPE TRANSITION FOR PHOTO BOXES
   // ========================================================================
   const scrollPhotoBoxes = Array.from(document.querySelectorAll(".scroll-photo-box"));
   let scrollFrameId = null;
@@ -648,7 +798,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
 
   // ========================================================================
-  // 6. PROFILE PHOTO LOCAL PREVIEW (profile.jpg)
+  // 7. PROFILE PHOTO LOCAL PREVIEW (profile.jpg)
   // ========================================================================
   if (profileInput && profileImg) {
     profileInput.addEventListener("change", (e) => {
@@ -665,79 +815,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 7. UNIQUE 3D DIMENSIONAL PORTAL & LIGHT-SWEEP PAGE SWITCHING
-  // ========================================================================
-  function triggerPortalSweep(direction) {
-    warpBoost = 4.4;
-    if (!portalSweep) return;
-    portalSweep.classList.remove("is-sweeping-forward", "is-sweeping-backward");
-    void portalSweep.offsetWidth;
-    portalSweep.classList.add(
-      direction === "forward" ? "is-sweeping-forward" : "is-sweeping-backward"
-    );
-  }
-
-  function showOverview(replay = false) {
-    if (!homeView.classList.contains("active")) {
-      triggerPortalSweep("backward");
-    }
-
-    closeSoloViews();
-    achievementsView.classList.remove("active", "is-ach-entering");
-    achievementsView.setAttribute("aria-hidden", "true");
-    scrollPhotoBoxes.forEach((box) => {
-      box.style.transitionDelay = "0s";
-      box.classList.remove("is-scroll-visible");
-    });
-
-    homeView.classList.add("active");
-    homeView.setAttribute("aria-hidden", "false");
-
-    if (tabOverview && tabAchievements) {
-      tabOverview.classList.add("active");
-      tabOverview.setAttribute("aria-selected", "true");
-      tabAchievements.classList.remove("active");
-      tabAchievements.setAttribute("aria-selected", "false");
-    }
-
-    if (replay) {
-      playIdentitySequence();
-    }
-  }
-
-  function showAchievements() {
-    if (!achievementsView.classList.contains("active")) {
-      triggerPortalSweep("forward");
-    }
-
-    closeSoloViews();
-    homeView.classList.remove("active");
-    homeView.setAttribute("aria-hidden", "true");
-
-    achievementsView.classList.remove("is-ach-entering");
-    achievementsView.classList.add("active");
-    achievementsView.setAttribute("aria-hidden", "false");
-    void achievementsView.offsetWidth;
-    achievementsView.classList.add("is-ach-entering");
-
-    if (tabOverview && tabAchievements) {
-      tabAchievements.classList.add("active");
-      tabAchievements.setAttribute("aria-selected", "true");
-      tabOverview.classList.remove("active");
-      tabOverview.setAttribute("aria-selected", "false");
-    }
-
-    setTimeout(updatePhotoScrollTransitions, 100);
-  }
-
-  if (tabOverview) tabOverview.addEventListener("click", () => showOverview(true));
-  if (brandHomeBtn) brandHomeBtn.addEventListener("click", () => showOverview(true));
-  if (tabAchievements) tabAchievements.addEventListener("click", showAchievements);
-  if (openAchievementsBtn) openAchievementsBtn.addEventListener("click", showAchievements);
-  if (backOverviewBtn) backOverviewBtn.addEventListener("click", () => showOverview(false));
-
-  // ========================================================================
-  // 8. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX (Excluding Spotlight Trigger Card)
+  // 8. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX
   // ========================================================================
   document
     .querySelectorAll('.photo-card:not([data-slot="0"]), .country-media-item')
@@ -783,6 +861,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeLightbox();
+      closeNavDrawer();
       closeSoloViews();
     }
   });
