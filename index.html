@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=70" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=71" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Comets & Nebula Live Background -->
@@ -217,7 +217,7 @@
               </button>
             </div>
 
-            <!-- Active Page Indicator Pill (Icon Matching Menu Drawer — No Blue Dot) -->
+            <!-- Active Page Indicator Pill (Icon Matching Menu Drawer) -->
             <div class="active-page-pill" aria-live="polite">
               <span class="active-page-icon" id="active-page-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -244,7 +244,7 @@
           </nav>
         </header>
 
-        <!-- Multi-Page Stage (Flat Architecture — Zero Blank-Screen Conflicts) -->
+        <!-- Multi-Page Stage -->
         <section id="tabs" aria-live="polite">
           <!-- ==============================================================
                VIEW 1: HOME
@@ -338,7 +338,7 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 2: EXPLORE (NEW DEDICATED "To know more?" PERSONAL BRAND HUB)
+               VIEW 2: EXPLORE ("To know more?" PERSONAL BRAND HUB)
                ============================================================== -->
           <div class="view-panel explore-view" id="explore-view" data-view="explore" aria-hidden="true">
             <div class="section-header">
@@ -369,7 +369,7 @@
               </div>
             </div>
 
-            <!-- 2. Who am I? Quick Teaser -->
+            <!-- 2. Who am I? Quick Teaser (Live Highlighted Read Full Story Button) -->
             <div class="explore-teaser-card">
               <div class="explore-teaser-text">
                 <span class="explore-block-kicker">THE STORY BEHIND THE NAME</span>
@@ -379,8 +379,15 @@
                   leadership, and bold action shaped my path.
                 </p>
               </div>
-              <button type="button" class="explore-action-btn" data-nav-target="whoami">
-                Read Full Story &rarr;
+              <button
+                type="button"
+                class="explore-action-btn explore-action-btn--live"
+                data-nav-target="whoami"
+              >
+                <span class="btn-live-sheen" aria-hidden="true"></span>
+                <span class="btn-live-spark" aria-hidden="true">&#10022;</span>
+                <span class="btn-live-text">Read Full Story</span>
+                <span class="btn-live-arrow" aria-hidden="true">&rarr;</span>
               </button>
             </div>
 
@@ -464,7 +471,7 @@
               </div>
             </div>
 
-            <!-- 4. Featured Achievements (Synced with Media Spotlight) -->
+            <!-- 4. Featured Achievements (Slow Realistic Full-Card Live Shine) -->
             <div class="explore-section-block">
               <div class="explore-block-head">
                 <span class="explore-block-kicker">RECOGNITION</span>
@@ -472,7 +479,7 @@
               </div>
 
               <div class="explore-achievements-wrap" id="explore-achievements-container">
-                <figure class="photo-card photo-card--featured">
+                <figure class="photo-card photo-card--featured photo-card--live-shine">
                   <div class="photo-frame spotlight-image-trigger" data-open-spotlight title="Open Media Spotlight">
                     <img
                       src="achievement-1.jpg"
@@ -499,7 +506,7 @@
               </div>
             </div>
 
-            <!-- 5. Core Focus (Entrepreneurship & Authorship) -->
+            <!-- 5. Core Focus (Entrepreneurship & Authorship — 3 Children's Books) -->
             <div class="explore-section-block">
               <div class="explore-block-head">
                 <span class="explore-block-kicker">CORE FOCUS</span>
@@ -519,21 +526,29 @@
                   <span class="pillar-num">02</span>
                   <h4>Authorship</h4>
                   <p>
-                    Documenting real experiences, mindset principles, and stories designed
-                    to inspire young minds to start early and build differently.
+                    Author of three children&rsquo;s books&mdash;crafting imaginative
+                    stories that spark curiosity, nurture young minds, and inspire bold
+                    thinking from an early age.
                   </p>
                 </div>
               </div>
             </div>
 
-            <!-- 6. Quick Connect Strip -->
+            <!-- 6. Quick Connect Strip (Live Highlighted Connect Me Button) -->
             <div class="explore-connect-strip">
               <div>
                 <h4>Ready to connect or collaborate?</h4>
                 <p>Reach out directly on Instagram, WhatsApp, LinkedIn, or GitHub.</p>
               </div>
-              <button type="button" class="explore-action-btn" data-nav-target="connect">
-                Connect Me &rarr;
+              <button
+                type="button"
+                class="explore-action-btn explore-action-btn--live explore-action-btn--connect"
+                data-nav-target="connect"
+              >
+                <span class="btn-live-sheen" aria-hidden="true"></span>
+                <span class="btn-live-spark" aria-hidden="true">&#10022;</span>
+                <span class="btn-live-text">Connect Me</span>
+                <span class="btn-live-arrow" aria-hidden="true">&rarr;</span>
               </button>
             </div>
           </div>
@@ -566,7 +581,7 @@
                 <div class="whoami-title-accent" aria-hidden="true"></div>
               </div>
 
-              <!-- Key Highlights Strip (Synced Strictly to Cyan-White-Indigo Palette) -->
+              <!-- Key Highlights Strip -->
               <div class="whoami-metrics">
                 <div class="whoami-metric-card">
                   <span class="metric-val">19 &rarr; 20</span>
@@ -1185,6 +1200,11 @@
             </div>
           </div>
         </section>
+
+        <!-- Light Subtle Copyright Footer Visible Across All Pages -->
+        <footer class="site-copyright-footer">
+          <span>Copyright &copy; Emil Benz Mathew</span>
+        </footer>
       </div>
     </main>
 
