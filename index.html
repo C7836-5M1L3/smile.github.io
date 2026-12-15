@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=39" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=40" type="text/css" />
   </head>
   <body>
     <!-- Crisp Deep-Space, Comets & Nebula Live Background (Sharp Outside, Frosted Blur Inside Card) -->
@@ -813,9 +813,9 @@
               </button>
             </div>
 
-            <!-- SOLO SPOTLIGHT STORY VIEW ("A Dream That Found Its Spotlight") -->
+            <!-- SOLO SPOTLIGHT STORY VIEW WITH UNIQUE LIVE PARTICLE & ORBIT EFFECT -->
             <div class="country-solo-view spotlight-solo-view" id="media-spotlight-drawer" hidden>
-              <div class="spotlight-live-sweep" aria-hidden="true"></div>
+              <canvas id="spotlight-fx-canvas" class="spotlight-fx-canvas" aria-hidden="true"></canvas>
 
               <div class="country-drawer-head">
                 <div class="country-drawer-badge">
@@ -832,14 +832,17 @@
                 </button>
               </div>
 
-              <div class="spotlight-hero-photo-box">
-                <img
-                  src="achievement-1.jpg"
-                  alt="At 20, I Made My First Mark in the Media"
-                  id="spotlight-feature-photo"
-                  onerror="this.style.display='none';"
-                />
-                <span class="spotlight-photo-tag">FIRST MEDIA INTERVIEW</span>
+              <div class="spotlight-hero-stage">
+                <div class="spotlight-orbit-halo" aria-hidden="true"></div>
+                <div class="spotlight-hero-photo-box">
+                  <img
+                    src="achievement-1.jpg"
+                    alt="At 20, I Made My First Mark in the Media"
+                    id="spotlight-feature-photo"
+                    onerror="this.style.display='none';"
+                  />
+                  <span class="spotlight-photo-tag">FIRST MEDIA INTERVIEW</span>
+                </div>
               </div>
 
               <h3>A Dream That Found Its Spotlight</h3>
@@ -894,6 +897,6 @@
       </div>
     </div>
 
-    <script src="app.js?v=39"></script>
+    <script src="app.js?v=40"></script>
   </body>
 </html>
