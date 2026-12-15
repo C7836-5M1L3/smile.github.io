@@ -22,15 +22,6 @@
     <div class="space-nebula space-nebula--three" aria-hidden="true"></div>
 
     <!-- ====================================================================
-         UNIVERSAL BACK TRANSITION: BLUE SHINING WAVE (ONLY ON BACK)
-         ==================================================================== -->
-    <div class="back-blue-shine-stage" id="back-blue-shine-stage" aria-hidden="true">
-      <div class="back-blue-veil"></div>
-      <div class="back-blue-beam back-blue-beam--wide"></div>
-      <div class="back-blue-beam back-blue-beam--sharp"></div>
-    </div>
-
-    <!-- ====================================================================
          TRANSITION OVERLAY 1: UNIQUE 3D GLASS-SHUTTER & KINETIC DEPTH
          ("To know more?" -> Explore Page)
          ==================================================================== -->
@@ -49,7 +40,7 @@
 
     <!-- ====================================================================
          TRANSITION OVERLAY 2: INSPIRING CYAN-WHITE-INDIGO HORIZON BLOOM
-         ("Who am I?" Page)
+         ("Who am I?" Page — Synced Strictly to Theme Palette)
          ==================================================================== -->
     <div class="whoami-unveil-stage" id="whoami-unveil-stage" aria-hidden="true">
       <div class="whoami-veil-backdrop"></div>
@@ -193,6 +184,12 @@
         <div class="card-specular" aria-hidden="true"></div>
         <div class="portal-sweep" id="portal-sweep" aria-hidden="true"></div>
 
+        <!-- Inside-Card-Only Classic Back Transition Veil (Zero Outer BG Interference) -->
+        <div class="card-back-veil" id="card-back-veil" aria-hidden="true">
+          <span class="card-back-ribbon"></span>
+          <span class="card-back-edge"></span>
+        </div>
+
         <!-- Top Navigation Bar -->
         <header class="top-header">
           <nav aria-label="Primary Navigation">
@@ -210,6 +207,7 @@
                 <span class="ham-line ham-line--3"></span>
               </button>
 
+              <!-- Smart Previous-Page Classy Back Button -->
               <button
                 type="button"
                 class="smart-back-btn"
@@ -258,7 +256,7 @@
                VIEW 1: HOME
                ============================================================== -->
           <div class="view-panel home-view active" id="home-view" data-view="home">
-            <div class="profile-avatar-stage stagger-box" style="--delay: 0.08s" id="avatar-stage">
+            <div class="profile-avatar-stage reveal-item" style="--ri: 0" id="avatar-stage">
               <div class="avatar-halo" aria-hidden="true"></div>
               <label class="avatar-circle" title="Emil Benz Mathew">
                 <input type="file" accept="image/*" id="profile-file-input" hidden />
@@ -281,7 +279,7 @@
               </span>
             </div>
 
-            <div class="identity-sequence" id="identity-sequence">
+            <div class="identity-sequence reveal-item" style="--ri: 1" id="identity-sequence">
               <div class="prelude-stage" aria-live="polite">
                 <span class="prelude-phrase" id="prelude-phrase">It's me, your</span>
               </div>
@@ -313,7 +311,8 @@
               </div>
             </div>
 
-            <div class="roles-wrapper stagger-box" style="--delay: 1.5s">
+            <!-- Clean Static Role Box: Entrepreneur || Author (No White Shine Sweep) -->
+            <div class="roles-wrapper reveal-item" style="--ri: 2">
               <div class="role-capsule role-capsule--duo">
                 <p class="role-strip role-strip--duo">
                   <span class="role-item role-item--duo" style="--r: 0">Entrepreneur</span>
@@ -323,13 +322,14 @@
               </div>
             </div>
 
-            <p class="ambitious-bio stagger-box" style="--delay: 1.8s">
+            <p class="ambitious-bio reveal-item" style="--ri: 3">
               Driven by bold ambition and purposeful leadership—building
               impactful ventures, inspiring emerging leaders, and turning
               relentless vision into lasting success.
             </p>
 
-            <div class="knowmore-stage stagger-box" style="--delay: 2.1s">
+            <!-- Home CTA Button (White Star + Sheen Kept Here Only) -->
+            <div class="knowmore-stage reveal-item" style="--ri: 4">
               <button
                 type="button"
                 class="knowmore-unique-btn"
@@ -347,7 +347,7 @@
                VIEW 2: EXPLORE ("To know more?" PERSONAL BRAND HUB)
                ============================================================== -->
           <div class="view-panel explore-view" id="explore-view" data-view="explore" aria-hidden="true">
-            <div class="section-header">
+            <div class="section-header reveal-item" style="--ri: 0">
               <span class="section-kicker">PERSONAL BRAND &bull; FULL OVERVIEW</span>
               <h2>Explore My Journey</h2>
               <p class="section-subtitle">
@@ -356,27 +356,27 @@
             </div>
 
             <!-- 1. Key Impact Snapshot -->
-            <div class="explore-stats-grid">
-              <div class="explore-stat-card live-scroll-card">
+            <div class="explore-stats-grid reveal-item" style="--ri: 1">
+              <div class="explore-stat-card">
                 <span class="explore-stat-num">19</span>
                 <span class="explore-stat-lbl">Started Early</span>
               </div>
-              <div class="explore-stat-card live-scroll-card">
+              <div class="explore-stat-card">
                 <span class="explore-stat-num">&#8377;8L+</span>
                 <span class="explore-stat-lbl">Business Profit</span>
               </div>
-              <div class="explore-stat-card live-scroll-card">
+              <div class="explore-stat-card">
                 <span class="explore-stat-num">2</span>
                 <span class="explore-stat-lbl">Countries Visited</span>
               </div>
-              <div class="explore-stat-card live-scroll-card">
+              <div class="explore-stat-card">
                 <span class="explore-stat-num">Age 20</span>
                 <span class="explore-stat-lbl">Media Spotlight</span>
               </div>
             </div>
 
-            <!-- 2. Who am I? Quick Teaser (Light Glow Only — No Shine Sweep) -->
-            <div class="explore-teaser-card live-scroll-card">
+            <!-- 2. Who am I? Quick Teaser (Same Classic Live Effect as Who am I Buttons) -->
+            <div class="explore-teaser-card reveal-item" style="--ri: 2">
               <div class="explore-teaser-text">
                 <span class="explore-block-kicker">THE STORY BEHIND THE NAME</span>
                 <h3>From zero business experience at 19 to building real momentum at 20.</h3>
@@ -387,23 +387,24 @@
               </div>
               <button
                 type="button"
-                class="explore-action-btn explore-action-btn--glow"
+                class="classic-live-btn"
                 data-nav-target="whoami"
               >
-                <span class="btn-live-text">Read Full Story</span>
-                <span class="btn-live-arrow" aria-hidden="true">&rarr;</span>
+                <span class="classic-btn-aura" aria-hidden="true"></span>
+                <span class="classic-btn-label">Read Full Story</span>
+                <span class="classic-btn-arrow" aria-hidden="true">&rarr;</span>
               </button>
             </div>
 
             <!-- 3. International Trips (Thailand & Malaysia) -->
-            <div class="explore-section-block">
+            <div class="explore-section-block reveal-item" style="--ri: 3">
               <div class="explore-block-head">
                 <span class="explore-block-kicker">GLOBAL FOOTPRINT</span>
                 <h3>International Trips</h3>
               </div>
 
               <div class="country-stack-wrap">
-                <button type="button" class="country-trigger-card live-scroll-card" data-open-country="thailand">
+                <button type="button" class="country-trigger-card" data-open-country="thailand">
                   <span class="flag-stage" aria-hidden="true">
                     <span class="flag-pole"></span>
                     <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
@@ -430,7 +431,7 @@
                   <span class="country-open-pill">Fly &rarr;</span>
                 </button>
 
-                <button type="button" class="country-trigger-card live-scroll-card" data-open-country="malaysia">
+                <button type="button" class="country-trigger-card" data-open-country="malaysia">
                   <span class="flag-stage" aria-hidden="true">
                     <span class="flag-pole"></span>
                     <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
@@ -475,15 +476,15 @@
               </div>
             </div>
 
-            <!-- 4. Featured Achievements (Slow Realistic Full-Card Live Shine) -->
-            <div class="explore-section-block">
+            <!-- 4. Featured Achievements (Realistic Slow Full-Card Live Shine) -->
+            <div class="explore-section-block reveal-item" style="--ri: 4">
               <div class="explore-block-head">
                 <span class="explore-block-kicker">RECOGNITION</span>
                 <h3>Achievements</h3>
               </div>
 
               <div class="explore-achievements-wrap" id="explore-achievements-container">
-                <figure class="photo-card photo-card--featured photo-card--live-shine live-scroll-card">
+                <figure class="photo-card photo-card--featured photo-card--live-shine">
                   <div class="photo-frame spotlight-image-trigger" data-open-spotlight title="Open Media Spotlight">
                     <img
                       src="achievement-1.jpg"
@@ -511,14 +512,14 @@
             </div>
 
             <!-- 5. Core Focus (Entrepreneurship & Authorship — 3 Children's Books) -->
-            <div class="explore-section-block">
+            <div class="explore-section-block reveal-item" style="--ri: 5">
               <div class="explore-block-head">
                 <span class="explore-block-kicker">CORE FOCUS</span>
                 <h3>What Drives Me</h3>
               </div>
 
               <div class="explore-pillars-grid">
-                <div class="explore-pillar-card live-scroll-card">
+                <div class="explore-pillar-card">
                   <span class="pillar-num">01</span>
                   <h4>Entrepreneurship</h4>
                   <p>
@@ -526,7 +527,7 @@
                     leaders, and turning consistent daily action into measurable growth.
                   </p>
                 </div>
-                <div class="explore-pillar-card live-scroll-card">
+                <div class="explore-pillar-card">
                   <span class="pillar-num">02</span>
                   <h4>Authorship</h4>
                   <p>
@@ -538,27 +539,29 @@
               </div>
             </div>
 
-            <!-- 6. Quick Connect Strip (Light Glow Only — No Shine Sweep) -->
-            <div class="explore-connect-strip live-scroll-card">
+            <!-- 6. Quick Connect Strip (Same Classic Live Effect — No Harsh Shine) -->
+            <div class="explore-connect-strip reveal-item" style="--ri: 6">
               <div>
                 <h4>Ready to connect or collaborate?</h4>
                 <p>Reach out directly on Instagram, WhatsApp, LinkedIn, or GitHub.</p>
               </div>
               <button
                 type="button"
-                class="explore-action-btn explore-action-btn--glow explore-action-btn--connect"
+                class="classic-live-btn classic-live-btn--alt"
                 data-nav-target="connect"
               >
-                <span class="btn-live-text">Connect Me</span>
-                <span class="btn-live-arrow" aria-hidden="true">&rarr;</span>
+                <span class="classic-btn-aura" aria-hidden="true"></span>
+                <span class="classic-btn-label">Connect Me</span>
+                <span class="classic-btn-arrow" aria-hidden="true">&rarr;</span>
               </button>
             </div>
           </div>
 
           <!-- ==============================================================
-               VIEW 3: WHO AM I? (ISOLATED INNER GALAXY + B&W PORTRAIT)
+               VIEW 3: WHO AM I? (INNER LIVE GALAXY + SINGLE B&W PORTRAIT)
                ============================================================== -->
           <div class="view-panel whoami-view" id="whoami-view" data-view="whoami" aria-hidden="true">
+            <!-- Full-Height Monochrome Portrait Backdrop (whoami-bg.jpg) -->
             <div class="whoami-portrait-backdrop" aria-hidden="true">
               <img
                 src="whoami-bg.jpg"
@@ -568,11 +571,12 @@
               />
             </div>
 
+            <!-- Live Animated Galaxy & Space Canvas (Cyan -> White -> Indigo, NO Orbitals) -->
             <canvas id="whoami-galaxy-canvas" class="whoami-fx-canvas" aria-hidden="true"></canvas>
             <div class="whoami-nebula-veil" aria-hidden="true"></div>
 
             <div class="whoami-content">
-              <div class="whoami-head">
+              <div class="whoami-head reveal-item" style="--ri: 0">
                 <span class="whoami-kicker">
                   <span class="whoami-theme-dot" aria-hidden="true"></span>
                   WHO AM I?
@@ -581,22 +585,24 @@
                 <div class="whoami-title-accent" aria-hidden="true"></div>
               </div>
 
-              <div class="whoami-metrics">
-                <div class="whoami-metric-card live-scroll-card">
+              <!-- Key Highlights Strip -->
+              <div class="whoami-metrics reveal-item" style="--ri: 1">
+                <div class="whoami-metric-card">
                   <span class="metric-val">19 &rarr; 20</span>
                   <span class="metric-lbl">Started Early</span>
                 </div>
-                <div class="whoami-metric-card whoami-metric-card--accent live-scroll-card">
+                <div class="whoami-metric-card whoami-metric-card--accent">
                   <span class="metric-val">&#8377;8L+</span>
                   <span class="metric-lbl">Business Profit</span>
                 </div>
-                <div class="whoami-metric-card live-scroll-card">
+                <div class="whoami-metric-card">
                   <span class="metric-val">2 Countries</span>
                   <span class="metric-lbl">Thailand &amp; Malaysia</span>
                 </div>
               </div>
 
-              <article class="whoami-story-card live-scroll-card">
+              <!-- Full Editorial Story -->
+              <article class="whoami-story-card reveal-item" style="--ri: 2">
                 <p class="whoami-lead">Hello, I&rsquo;m Emil Benz Mathew.</p>
                 <p>
                   I&rsquo;m a young entrepreneur who believes that age is just a
@@ -636,7 +642,7 @@
                 </p>
               </article>
 
-              <div class="whoami-mantra live-scroll-card">
+              <div class="whoami-mantra reveal-item" style="--ri: 3">
                 <span>Dream Big.</span>
                 <span class="mantra-dot">&bull;</span>
                 <span>Start Early.</span>
@@ -644,39 +650,27 @@
                 <span>Build Different.</span>
               </div>
 
-              <!-- Unique Classic Precision Border-Trace Live Buttons -->
-              <div class="whoami-quick-links">
-                <button
-                  type="button"
-                  class="whoami-classic-btn whoami-classic-btn--primary"
-                  data-nav-target="achievements"
-                >
-                  <span class="classic-trace-ring" aria-hidden="true"></span>
-                  <span class="classic-btn-inner">
-                    <span>Achievements</span>
-                    <span class="classic-btn-arrow" aria-hidden="true">&rarr;</span>
-                  </span>
+              <!-- Unified Standard Classic Live Buttons (Same Effect Synced to Explore) -->
+              <div class="whoami-quick-links reveal-item" style="--ri: 4">
+                <button type="button" class="classic-live-btn" data-nav-target="achievements">
+                  <span class="classic-btn-aura" aria-hidden="true"></span>
+                  <span class="classic-btn-label">Achievements</span>
+                  <span class="classic-btn-arrow" aria-hidden="true">&rarr;</span>
                 </button>
-                <button
-                  type="button"
-                  class="whoami-classic-btn whoami-classic-btn--secondary"
-                  data-nav-target="countries"
-                >
-                  <span class="classic-trace-ring" aria-hidden="true"></span>
-                  <span class="classic-btn-inner">
-                    <span>Countries Visit</span>
-                    <span class="classic-btn-arrow" aria-hidden="true">&rarr;</span>
-                  </span>
+                <button type="button" class="classic-live-btn classic-live-btn--alt" data-nav-target="countries">
+                  <span class="classic-btn-aura" aria-hidden="true"></span>
+                  <span class="classic-btn-label">Countries Visit</span>
+                  <span class="classic-btn-arrow" aria-hidden="true">&rarr;</span>
                 </button>
               </div>
             </div>
           </div>
 
           <!-- ==============================================================
-               VIEW 4: ACHIEVEMENTS (MENU -> ACHIEVEMENTS ONLY + ADD NEW)
+               VIEW 4: ACHIEVEMENTS (SAME REALISTIC SLOW LIVE SHINE ON CARD)
                ============================================================== -->
           <div class="view-panel achievements-view" id="achievements-view" data-view="achievements" aria-hidden="true">
-            <div class="section-header">
+            <div class="section-header reveal-item" style="--ri: 0">
               <span class="section-kicker">RECOGNITION &amp; MILESTONES</span>
               <h2>Achievements</h2>
               <p class="section-subtitle">
@@ -684,8 +678,9 @@
               </p>
             </div>
 
-            <div class="achievements-single-stage" id="achievements-cards-container">
-              <figure class="photo-card photo-card--featured live-scroll-card" data-slot="0">
+            <!-- Featured Achievement: Same Realistic Slow Full-Card Live Shine -->
+            <div class="achievements-single-stage reveal-item" style="--ri: 1" id="achievements-cards-container">
+              <figure class="photo-card photo-card--featured photo-card--live-shine" data-slot="0">
                 <div class="photo-frame spotlight-image-trigger" data-open-spotlight title="Open Media Spotlight">
                   <img
                     src="achievement-1.jpg"
@@ -711,7 +706,8 @@
               </figure>
             </div>
 
-            <div class="add-ach-section live-scroll-card">
+            <!-- Extensible Section: Add 1–2 New Achievements / Photos -->
+            <div class="add-ach-section reveal-item" style="--ri: 2">
               <div class="add-ach-header">
                 <div>
                   <span class="add-ach-kicker">NEXT MILESTONES</span>
@@ -763,20 +759,20 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 5: MEDIA SPOTLIGHT
+               VIEW 5: MEDIA SPOTLIGHT (NO COMETS + UNIFORM FONT HEADING)
                ============================================================== -->
           <div class="view-panel spotlight-view" id="spotlight-view" data-view="spotlight" aria-hidden="true">
             <canvas id="spotlight-fx-canvas" class="spotlight-fx-canvas" aria-hidden="true"></canvas>
 
             <div class="spotlight-inner">
-              <div class="country-drawer-head">
+              <div class="country-drawer-head reveal-item" style="--ri: 0">
                 <div class="country-drawer-badge">
                   <span class="spotlight-live-dot" aria-hidden="true"></span>
                   <span>MEDIA INTERVIEW &bull; AGE 20</span>
                 </div>
               </div>
 
-              <div class="spotlight-hero-stage live-scroll-card">
+              <div class="spotlight-hero-stage reveal-item" style="--ri: 1">
                 <div class="spotlight-orbit-halo" aria-hidden="true"></div>
                 <div class="spotlight-hero-photo-box">
                   <img
@@ -789,9 +785,10 @@
                 </div>
               </div>
 
-              <h3 class="spotlight-uniform-title">A Dream That Found Its Spotlight</h3>
+              <!-- Uniform Single Display Font Across Every Character -->
+              <h3 class="spotlight-uniform-title reveal-item" style="--ri: 2">A Dream That Found Its Spotlight</h3>
 
-              <div class="spotlight-story-paper live-scroll-card">
+              <div class="spotlight-story-paper reveal-item" style="--ri: 3">
                 <p>Some dreams begin quietly, but their impact speaks loudly.</p>
                 <p>
                   At an age when many are still searching for direction, I chose to
@@ -824,7 +821,7 @@
                VIEW 6: COUNTRIES VISIT (MENU -> COUNTRIES ONLY)
                ============================================================== -->
           <div class="view-panel countries-view" id="countries-view" data-view="countries" aria-hidden="true">
-            <div class="section-header">
+            <div class="section-header reveal-item" style="--ri: 0">
               <span class="section-kicker">GLOBAL FOOTPRINT &amp; PASSPORT SEALS</span>
               <h2>Countries Visit</h2>
               <p class="section-subtitle">
@@ -833,7 +830,7 @@
             </div>
 
             <div class="country-stack-wrap">
-              <button type="button" class="country-trigger-card live-scroll-card" data-open-country="thailand">
+              <button type="button" class="country-trigger-card reveal-item" style="--ri: 1" data-open-country="thailand">
                 <span class="flag-stage" aria-hidden="true">
                   <span class="flag-pole"></span>
                   <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
@@ -862,7 +859,7 @@
                 <span class="country-open-pill">Fly &rarr;</span>
               </button>
 
-              <button type="button" class="country-trigger-card live-scroll-card" data-open-country="malaysia">
+              <button type="button" class="country-trigger-card reveal-item" style="--ri: 2" data-open-country="malaysia">
                 <span class="flag-stage" aria-hidden="true">
                   <span class="flag-pole"></span>
                   <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
@@ -914,7 +911,7 @@
                ============================================================== -->
           <div class="view-panel country-detail-view" id="thailand-view" data-view="thailand" aria-hidden="true">
             <div class="country-solo-inner">
-              <div class="country-drawer-head">
+              <div class="country-drawer-head reveal-item" style="--ri: 0">
                 <div class="country-drawer-badge">
                   <span class="flag-stage flag-stage--sm" aria-hidden="true">
                     <span class="flag-pole flag-pole--sm"></span>
@@ -939,14 +936,15 @@
                 </div>
               </div>
 
-              <h3 class="country-uniform-title">Thailand &mdash; At the age of 19, I sealed my first passport</h3>
+              <h3 class="country-uniform-title reveal-item" style="--ri: 1">Thailand &mdash; At the age of 19, I sealed my first passport</h3>
               <p
-                class="country-story-copy typewriter-copy live-scroll-card"
+                class="country-story-copy typewriter-copy reveal-item"
+                style="--ri: 2"
                 data-full-text="For years, my world was measured in short trips to familiar, nearby places—places within easy reach, yet worlds apart from the bigger horizon living inside my chest. I had always dreamed of real travel, of stepping past boundaries that only existed in my head. Then came 19: my very first passport in hand, and the very first stamp that broke the ceiling—Thailand. One passport seal didn't just cross a border; it shattered an old ceiling. If a single leap at 19 can turn nearby steps into international ground, imagine what happens when you stop asking “What if?” and start owning “What's next?”"
               ></p>
 
-              <div class="country-media-grid country-media-grid--three">
-                <figure class="country-media-item live-scroll-card">
+              <div class="country-media-grid country-media-grid--three reveal-item" style="--ri: 3">
+                <figure class="country-media-item">
                   <div class="country-media-frame">
                     <img
                       src="IMG-20261025-WA0009.jpg"
@@ -962,7 +960,7 @@
                   <figcaption>Thailand Flag</figcaption>
                 </figure>
 
-                <figure class="country-media-item live-scroll-card">
+                <figure class="country-media-item">
                   <div class="country-media-frame">
                     <img
                       src="IMG-20261025-WA0003.jpg"
@@ -978,7 +976,7 @@
                   <figcaption>Wider Horizons</figcaption>
                 </figure>
 
-                <figure class="country-media-item live-scroll-card">
+                <figure class="country-media-item">
                   <div class="country-media-frame">
                     <img
                       src="IMG-20261025-WA0002.jpg"
@@ -1002,7 +1000,7 @@
                ============================================================== -->
           <div class="view-panel country-detail-view" id="malaysia-view" data-view="malaysia" aria-hidden="true">
             <div class="country-solo-inner">
-              <div class="country-drawer-head">
+              <div class="country-drawer-head reveal-item" style="--ri: 0">
                 <div class="country-drawer-badge">
                   <span class="flag-stage flag-stage--sm" aria-hidden="true">
                     <span class="flag-pole flag-pole--sm"></span>
@@ -1043,14 +1041,15 @@
                 </div>
               </div>
 
-              <h3 class="country-uniform-title">Malaysia &mdash; At the age of 20, I sealed my second passport seal in Malaysia</h3>
+              <h3 class="country-uniform-title reveal-item" style="--ri: 1">Malaysia &mdash; At the age of 20, I sealed my second passport seal in Malaysia</h3>
               <p
-                class="country-story-copy typewriter-copy live-scroll-card"
+                class="country-story-copy typewriter-copy reveal-item"
+                style="--ri: 2"
                 data-full-text="One stamp proves a beginning; a second stamp proves momentum. At the age of 20, I sealed my second passport seal in Malaysia—carrying the fire of a young entrepreneur who refuses to treat a milestone as a finish line. Standing before historic landmarks, mist-wrapped highways, city skylines, and grand horizons reminded me of one undeniable truth: when ambition stays hungry and disciplined, every new border isn't luck—it's earned proof of how far a relentless mind can go."
               ></p>
 
-              <div class="country-media-grid country-media-grid--five">
-                <figure class="country-media-item live-scroll-card">
+              <div class="country-media-grid country-media-grid--five reveal-item" style="--ri: 3">
+                <figure class="country-media-item">
                   <div class="country-media-frame">
                     <img
                       src="malaysia-1.jpg"
@@ -1066,7 +1065,7 @@
                   <figcaption>Heritage &amp; Flag</figcaption>
                 </figure>
 
-                <figure class="country-media-item live-scroll-card">
+                <figure class="country-media-item">
                   <div class="country-media-frame">
                     <img
                       src="malaysia-2.jpg"
@@ -1082,7 +1081,7 @@
                   <figcaption>Ambition in Motion</figcaption>
                 </figure>
 
-                <figure class="country-media-item live-scroll-card">
+                <figure class="country-media-item">
                   <div class="country-media-frame">
                     <img
                       src="malaysia-3.jpg"
@@ -1098,7 +1097,7 @@
                   <figcaption>Above the Mist</figcaption>
                 </figure>
 
-                <figure class="country-media-item live-scroll-card">
+                <figure class="country-media-item">
                   <div class="country-media-frame">
                     <img
                       src="malaysia-4.jpg"
@@ -1114,7 +1113,7 @@
                   <figcaption>Thinking Bigger</figcaption>
                 </figure>
 
-                <figure class="country-media-item live-scroll-card">
+                <figure class="country-media-item">
                   <div class="country-media-frame">
                     <img
                       src="malaysia-5.jpg"
@@ -1137,7 +1136,7 @@
                VIEW 9: CONNECT ME
                ============================================================== -->
           <div class="view-panel connect-view" id="connect-view" data-view="connect" aria-hidden="true">
-            <div class="section-header">
+            <div class="section-header reveal-item" style="--ri: 0">
               <span class="section-kicker">DIRECT CHANNELS &amp; NETWORK</span>
               <h2>Connect Me</h2>
               <p class="section-subtitle">
@@ -1150,7 +1149,8 @@
                 href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="social-card live-scroll-card"
+                class="social-card reveal-item"
+                style="--ri: 1"
                 aria-label="Instagram"
               >
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
@@ -1166,7 +1166,8 @@
                 href="https://wa.me/917012586026"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="social-card live-scroll-card"
+                class="social-card reveal-item"
+                style="--ri: 2"
                 aria-label="WhatsApp"
               >
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
@@ -1182,7 +1183,8 @@
                 href="https://github.com/C7836-5M1L3"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="social-card live-scroll-card"
+                class="social-card reveal-item"
+                style="--ri: 3"
                 aria-label="GitHub"
               >
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
@@ -1198,7 +1200,8 @@
                 href="https://www.linkedin.com/in/emil-benz-mathew-4215a5406"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="social-card live-scroll-card"
+                class="social-card reveal-item"
+                style="--ri: 4"
                 aria-label="LinkedIn"
               >
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
@@ -1213,7 +1216,7 @@
           </div>
         </section>
 
-        <!-- Light Subtle Copyright Footer Across All Pages -->
+        <!-- Light Subtle Copyright Footer Visible Across All Pages -->
         <footer class="site-copyright-footer">
           <span>Copyright &copy; Emil Benz Mathew</span>
         </footer>
