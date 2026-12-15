@@ -124,7 +124,7 @@ body {
 }
 
 /* ==========================================================================
-   FROSTED GLASS CARD SHELL & SLOW MINI-FLIGHT TRANSITION
+   FROSTED GLASS CARD SHELL & GEN-Z FLIGHT TRAVEL TRANSITION
    ========================================================================== */
 #main {
   position: relative;
@@ -207,35 +207,30 @@ body {
   animation: portalCurtainBackward 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Slow Mini-Flight Approach & Zoom-Expand Overlay */
+/* Gen-Z Flight Travel Takeoff & Glide Transition */
 .flight-transition-stage {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 8;
+  z-index: 20;
   opacity: 0;
   overflow: hidden;
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(56, 189, 248, 0.18),
-    rgba(3, 5, 12, 0.78) 75%
+    rgba(56, 189, 248, 0.24),
+    rgba(6, 9, 19, 0.92) 72%
   );
 }
 
-.flight-contrail {
+.flight-route-arc {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 240px;
-  height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(56, 189, 248, 0.55),
-    #ffffff
-  );
-  transform: translate(-110%, -50%) rotate(-12deg) scaleX(0.2);
+  top: 52%;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  border-top: 2px dashed rgba(56, 189, 248, 0.75);
+  transform: translateY(-50%) rotate(-12deg) scaleX(0);
+  transform-origin: left center;
   opacity: 0;
 }
 
@@ -246,37 +241,64 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.45rem;
-  transform: translate(-180%, 40%) scale(0.22);
+  gap: 0.55rem;
+  transform: translate(-165%, 55%) scale(0.35) rotate(-16deg);
   opacity: 0;
 }
 
+.flight-plane-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .mini-flight-craft svg {
-  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.95));
+  filter: drop-shadow(0 0 22px rgba(56, 189, 248, 1))
+    drop-shadow(0 0 38px rgba(129, 140, 248, 0.75));
+}
+
+.flight-smoke-trail {
+  position: absolute;
+  right: 92%;
+  top: 55%;
+  width: 120px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(129, 140, 248, 0.5),
+    rgba(56, 189, 248, 0.9),
+    #ffffff
+  );
+  transform: rotate(24deg);
 }
 
 .flight-dest-tag {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
   color: #ffffff;
-  background: rgba(6, 9, 19, 0.85);
-  border: 1px solid rgba(56, 189, 248, 0.65);
-  padding: 0.22rem 0.65rem;
+  background: rgba(11, 17, 32, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.75);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+  padding: 0.28rem 0.8rem;
   border-radius: 999px;
+  white-space: nowrap;
 }
 
 .flight-transition-stage.is-flying {
-  animation: flightBackdropFade 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: genzFlightBackdrop 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.flight-transition-stage.is-flying .flight-contrail {
-  animation: flightContrailStreak 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.flight-transition-stage.is-flying .flight-route-arc {
+  animation: genzFlightArcDraw 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .flight-transition-stage.is-flying .mini-flight-craft {
-  animation: miniFlightSlowApproachExpand 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: genzFlightTakeoffGlide 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* ==========================================================================
@@ -1504,55 +1526,55 @@ body.light-theme .placeholder-code {
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
-@keyframes flightBackdropFade {
+@keyframes genzFlightBackdrop {
   0% {
     opacity: 0;
   }
-  20% {
+  15% {
     opacity: 1;
-  }
-  78% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes flightContrailStreak {
-  0% {
-    opacity: 0;
-    transform: translate(-150%, 35%) rotate(-14deg) scaleX(0.2);
-  }
-  35% {
-    opacity: 0.85;
-    transform: translate(-65%, 5%) rotate(-14deg) scaleX(1.1);
   }
   80% {
-    opacity: 0.4;
-    transform: translate(10%, -15%) rotate(-14deg) scaleX(1.5);
+    opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translate(60%, -30%) rotate(-14deg) scaleX(1.8);
   }
 }
 
-@keyframes miniFlightSlowApproachExpand {
+@keyframes genzFlightArcDraw {
   0% {
     opacity: 0;
-    transform: translate(-155%, 45%) scale(0.24) rotate(-14deg);
+    transform: translateY(18px) rotate(-14deg) scaleX(0.1);
   }
-  22% {
-    opacity: 1;
+  25% {
+    opacity: 0.9;
+    transform: translateY(0) rotate(-14deg) scaleX(1);
   }
-  65% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.08) rotate(0deg);
+  85% {
+    opacity: 0.5;
+    transform: translateY(-10px) rotate(-14deg) scaleX(1);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(2.85) rotate(2deg);
+    transform: translateY(-14px) rotate(-14deg) scaleX(1);
+  }
+}
+
+@keyframes genzFlightTakeoffGlide {
+  0% {
+    opacity: 0;
+    transform: translate(-155%, 52%) scale(0.38) rotate(-18deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(65%, -135%) scale(2.1) rotate(12deg);
   }
 }
 
