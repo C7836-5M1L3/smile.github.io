@@ -1,6 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
-  const mainEl = document.getElementById("main");
   const cardContainer = document.getElementById("tilt-card");
   const portalSweep = document.getElementById("portal-sweep");
   const spaceWarpStage = document.getElementById("space-warp-stage");
@@ -24,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const navDrawerItems = Array.from(document.querySelectorAll(".nav-drawer-item"));
   const navTriggers = Array.from(document.querySelectorAll("[data-nav-target]"));
 
-  // Intro Sequence Elements ("It's me, your" -> "EMIL BENZ MATHEW")
+  // Intro Sequence Elements
   const preludePhrase = document.getElementById("prelude-phrase");
   const heroHeading = document.getElementById("hero-heading");
   const toKnowMoreBtn = document.getElementById("to-know-more-btn");
@@ -80,14 +79,11 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   let currentPage = "home";
-  let isWarping1s = false;
   let sequenceTimers = [];
-  let warp1sTimers = [];
+  let snapCleanupTimer = null;
   let typewriterInterval = null;
-  let countryPhotoTimers = [];
   let overlayRevealTimer = null;
   let warpBoost = 1;
-  let lastScrollY = window.scrollY || 0;
 
   // Pointer & 3D Tilt State
   const pointer = {
@@ -377,6 +373,28 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
+  function resetSoloDrawerStatesOnly() {
+    stopSpotlightDotsFx();
+    if (typewriterInterval) {
+      clearInterval(typewriterInterval);
+      typewriterInterval = null;
+    }
+    if (overlayRevealTimer) {
+      clearTimeout(overlayRevealTimer);
+      overlayRevealTimer = null;
+    }
+    body.classList.remove("no-cosmic-comets");
+    if (flightStage) flightStage.classList.remove("is-flying");
+    if (spotlightCelebStage) spotlightCelebStage.classList.remove("is-celebrating");
+    if (thailandDrawer) thailandDrawer.hidden = true;
+    if (malaysiaDrawer) malaysiaDrawer.hidden = true;
+    if (mediaSpotlightDrawer) mediaSpotlightDrawer.hidden = true;
+    if (openThailandBtn) openThailandBtn.setAttribute("aria-expanded", "false");
+    if (openMalaysiaBtn) openMalaysiaBtn.setAttribute("aria-expanded", "false");
+    if (achievementsView) achievementsView.classList.remove("is-country-solo");
+    if (countriesView) countriesView.classList.remove("is-country-solo");
+  }
+
   function navigateToPage(targetPage, options = {}) {
     const {
       skipSweep = false,
@@ -385,7 +403,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } = options;
 
     closeNavDrawer();
-    closeSoloViews();
+    resetSoloDrawerStatesOnly();
 
     const panels = {
       home: homeView,
@@ -402,15 +420,17 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!panel) return;
       const isTarget = key === targetPage;
       panel.classList.toggle("active", isTarget);
-      panel.classList.remove("is-view-entering", "is-distant-arrive");
+      panel.classList.remove("is-distant-arrive");
       panel.setAttribute("aria-hidden", String(!isTarget));
-      if (isTarget) {
+      if (isTarget && distantArrive) {
         void panel.offsetWidth;
-        panel.classList.add("is-view-entering");
-        if (distantArrive) {
-          panel.classList.add("is-distant-arrive");
-        }
+        panel.classList.add("is-distant-arrive");
       }
+    });
+
+    // Ensure all photo cards inside achievementsView stay visible
+    document.querySelectorAll(".scroll-photo-box").forEach((box) => {
+      box.classList.add("is-scroll-visible");
     });
 
     navDrawerItems.forEach((item) => {
@@ -427,9 +447,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (targetPage === "home" && replayIntro) {
       playIdentitySequence();
-    }
-    if (targetPage === "achievements") {
-      setTimeout(updatePhotoScrollTransitions, 100);
     }
   }
 
@@ -448,44 +465,30 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
-  // 1.0-Second Stylish Diagonal Prism Transition -> Trips & Achievements
+  // Instant Hyper-Glide Snap to Trips & Achievements
   if (toKnowMoreBtn) {
     toKnowMoreBtn.addEventListener("click", () => {
-      if (isWarping1s) return;
-      isWarping1s = true;
-      warpBoost = 5.5;
-
-      warp1sTimers.forEach((id) => clearTimeout(id));
-      warp1sTimers = [];
-
-      if (mainEl) {
-        mainEl.classList.remove("is-prism-zoom-1s");
-        void mainEl.offsetWidth;
-        mainEl.classList.add("is-prism-zoom-1s");
+      warpBoost = 6.0;
+      if (snapCleanupTimer) {
+        clearTimeout(snapCleanupTimer);
+        snapCleanupTimer = null;
       }
 
       if (spaceWarpStage) {
-        spaceWarpStage.classList.remove("is-warping-1s");
+        spaceWarpStage.classList.remove("is-snapping");
         void spaceWarpStage.offsetWidth;
-        spaceWarpStage.classList.add("is-warping-1s");
+        spaceWarpStage.classList.add("is-snapping");
       }
 
-      warp1sTimers.push(
-        setTimeout(() => {
-          navigateToPage("achievements", {
-            skipSweep: true,
-            distantArrive: true,
-          });
-        }, 480)
-      );
+      navigateToPage("achievements", {
+        skipSweep: true,
+        distantArrive: true,
+      });
 
-      warp1sTimers.push(
-        setTimeout(() => {
-          if (mainEl) mainEl.classList.remove("is-prism-zoom-1s");
-          if (spaceWarpStage) spaceWarpStage.classList.remove("is-warping-1s");
-          isWarping1s = false;
-        }, 1020)
-      );
+      snapCleanupTimer = setTimeout(() => {
+        if (spaceWarpStage) spaceWarpStage.classList.remove("is-snapping");
+        snapCleanupTimer = null;
+      }, 560);
     });
   }
 
@@ -583,21 +586,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 5. SOLO COUNTRY & SPOTLIGHT VIEWS + TRANSITIONS
+  // 5. SOLO COUNTRY & SPOTLIGHT VIEWS + SAFE BACK RETURN
   // ========================================================================
-  function stopSoloTimers() {
-    if (typewriterInterval) {
-      clearInterval(typewriterInterval);
-      typewriterInterval = null;
-    }
-    if (overlayRevealTimer) {
-      clearTimeout(overlayRevealTimer);
-      overlayRevealTimer = null;
-    }
-    countryPhotoTimers.forEach((id) => clearTimeout(id));
-    countryPhotoTimers = [];
-  }
-
   function triggerGenzFlight(destinationName) {
     warpBoost = 5.2;
     if (!flightStage) return;
@@ -617,59 +607,38 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function runFastTypewriterForDrawer(drawerEl) {
-    document
-      .querySelectorAll(".country-photo-reveal")
-      .forEach((el) => el.classList.remove("is-shown"));
-
+    if (typewriterInterval) {
+      clearInterval(typewriterInterval);
+      typewriterInterval = null;
+    }
     if (!drawerEl) return;
     const copyEl = drawerEl.querySelector(".typewriter-copy");
-    const photoEls = Array.from(drawerEl.querySelectorAll(".country-photo-reveal"));
+    if (!copyEl) return;
 
-    if (copyEl) {
-      const fullText = copyEl.getAttribute("data-full-text") || "";
-      copyEl.textContent = "";
+    const fullText = copyEl.getAttribute("data-full-text") || "";
+    copyEl.textContent = "";
 
-      const textSpan = document.createElement("span");
-      const cursorSpan = document.createElement("span");
-      cursorSpan.className = "typewriter-cursor";
-      copyEl.appendChild(textSpan);
-      copyEl.appendChild(cursorSpan);
+    const textSpan = document.createElement("span");
+    const cursorSpan = document.createElement("span");
+    cursorSpan.className = "typewriter-cursor";
+    copyEl.appendChild(textSpan);
+    copyEl.appendChild(cursorSpan);
 
-      let index = 0;
-      typewriterInterval = setInterval(() => {
-        textSpan.textContent += fullText.charAt(index);
-        index += 1;
+    let index = 0;
+    typewriterInterval = setInterval(() => {
+      textSpan.textContent += fullText.charAt(index);
+      index += 1;
 
-        if (index >= fullText.length) {
-          clearInterval(typewriterInterval);
-          typewriterInterval = null;
-          cursorSpan.style.display = "none";
-        }
-      }, 14);
-    }
-
-    photoEls.forEach((item, idx) => {
-      countryPhotoTimers.push(
-        setTimeout(() => {
-          item.classList.add("is-shown");
-        }, 180 + idx * 95)
-      );
-    });
-  }
-
-  function hideAllSoloDrawers() {
-    stopSpotlightDotsFx();
-    body.classList.remove("no-cosmic-comets");
-    if (thailandDrawer) thailandDrawer.hidden = true;
-    if (malaysiaDrawer) malaysiaDrawer.hidden = true;
-    if (mediaSpotlightDrawer) mediaSpotlightDrawer.hidden = true;
-    if (openThailandBtn) openThailandBtn.setAttribute("aria-expanded", "false");
-    if (openMalaysiaBtn) openMalaysiaBtn.setAttribute("aria-expanded", "false");
+      if (index >= fullText.length) {
+        clearInterval(typewriterInterval);
+        typewriterInterval = null;
+        cursorSpan.style.display = "none";
+      }
+    }, 12);
   }
 
   function openSoloCountry(countryKey) {
-    stopSoloTimers();
-    hideAllSoloDrawers();
+    resetSoloDrawerStatesOnly();
 
     [homeView, achievementsView, countriesView, connectView].forEach((p) => {
       if (!p) return;
@@ -697,12 +666,11 @@ document.addEventListener("DOMContentLoaded", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
         runFastTypewriterForDrawer(targetDrawer);
       }
-    }, 580);
+    }, 560);
   }
 
   function openMediaSpotlight() {
-    stopSoloTimers();
-    hideAllSoloDrawers();
+    resetSoloDrawerStatesOnly();
 
     [homeView, achievementsView, countriesView, connectView].forEach((p) => {
       if (!p) return;
@@ -730,21 +698,29 @@ document.addEventListener("DOMContentLoaded", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
         setTimeout(startSpotlightDotsFx, 60);
       }
-    }, 540);
+    }, 520);
   }
 
-  function closeSoloViews() {
-    stopSoloTimers();
-    stopSpotlightDotsFx();
-    body.classList.remove("no-cosmic-comets");
-    if (flightStage) flightStage.classList.remove("is-flying");
-    if (spotlightCelebStage) spotlightCelebStage.classList.remove("is-celebrating");
-    hideAllSoloDrawers();
-    if (achievementsView) achievementsView.classList.remove("is-country-solo");
-    if (countriesView) countriesView.classList.remove("is-country-solo");
-    setHeaderPageLabel(PAGE_TITLES[currentPage] || "Home");
-    updateTopHomeButtonVisibility(currentPage, false);
-    setTimeout(updatePhotoScrollTransitions, 80);
+  function returnFromSoloToParent() {
+    const parentPage = currentPage === "countries" ? "countries" : "achievements";
+    resetSoloDrawerStatesOnly();
+
+    [homeView, achievementsView, countriesView, connectView].forEach((p) => {
+      if (!p) return;
+      const isTarget =
+        (parentPage === "countries" && p === countriesView) ||
+        (parentPage === "achievements" && p === achievementsView);
+      p.classList.toggle("active", isTarget);
+      p.setAttribute("aria-hidden", String(!isTarget));
+    });
+
+    document.querySelectorAll(".scroll-photo-box").forEach((box) => {
+      box.classList.add("is-scroll-visible");
+    });
+
+    setHeaderPageLabel(PAGE_TITLES[parentPage] || "Achievements");
+    updateTopHomeButtonVisibility(parentPage, false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   if (openThailandBtn) {
@@ -766,105 +742,29 @@ document.addEventListener("DOMContentLoaded", () => {
     openMediaSpotlightBtn.addEventListener("click", openMediaSpotlight);
   }
   if (closeThailandBtn) {
-    closeThailandBtn.addEventListener("click", closeSoloViews);
+    closeThailandBtn.addEventListener("click", returnFromSoloToParent);
   }
   if (closeMalaysiaBtn) {
-    closeMalaysiaBtn.addEventListener("click", closeSoloViews);
+    closeMalaysiaBtn.addEventListener("click", returnFromSoloToParent);
   }
   if (closeMediaSpotlightBtn) {
-    closeMediaSpotlightBtn.addEventListener("click", closeSoloViews);
+    closeMediaSpotlightBtn.addEventListener("click", returnFromSoloToParent);
   }
   if (returnFromSpotlightBtn) {
-    returnFromSpotlightBtn.addEventListener("click", closeSoloViews);
+    returnFromSpotlightBtn.addEventListener("click", returnFromSoloToParent);
   }
   returnCountriesBtns.forEach((btn) => {
-    btn.addEventListener("click", closeSoloViews);
+    btn.addEventListener("click", returnFromSoloToParent);
   });
 
-  // ========================================================================
-  // 6. NORMAL-SPEED UP/DOWN SWIPE TRANSITION FOR PHOTO BOXES
-  // ========================================================================
-  const scrollPhotoBoxes = Array.from(document.querySelectorAll(".scroll-photo-box"));
-  let scrollFrameId = null;
-
   function updatePhotoScrollTransitions() {
-    if (
-      !achievementsView ||
-      !achievementsView.classList.contains("active") ||
-      achievementsView.classList.contains("is-country-solo")
-    ) {
-      return;
-    }
-
-    const currentY = window.scrollY || 0;
-    const scrollingDown = currentY >= lastScrollY;
-    lastScrollY = currentY;
-
-    const vh = window.innerHeight || document.documentElement.clientHeight;
-
-    scrollPhotoBoxes.forEach((box, idx) => {
-      const rect = box.getBoundingClientRect();
-      const isInView = rect.top < vh * 0.9 && rect.bottom > vh * 0.1;
-
-      box.style.setProperty("--swipe-y", scrollingDown ? "26px" : "-26px");
-      box.style.transitionDelay = isInView ? `${idx * 0.05}s` : "0s";
-
-      if (isInView) {
-        box.classList.add("is-scroll-visible");
-      } else {
-        box.classList.remove("is-scroll-visible");
-      }
+    document.querySelectorAll(".scroll-photo-box").forEach((box) => {
+      box.classList.add("is-scroll-visible");
     });
   }
-
-  function scheduleScrollUpdate() {
-    if (scrollFrameId) return;
-    scrollFrameId = requestAnimationFrame(() => {
-      scrollFrameId = null;
-      updatePhotoScrollTransitions();
-    });
-  }
-
-  if ("IntersectionObserver" in window && scrollPhotoBoxes.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (achievementsView && achievementsView.classList.contains("is-country-solo")) {
-          return;
-        }
-        const currentY = window.scrollY || 0;
-        const scrollingDown = currentY >= lastScrollY;
-        lastScrollY = currentY;
-
-        entries.forEach((entry) => {
-          const idx = scrollPhotoBoxes.indexOf(entry.target);
-          entry.target.style.setProperty(
-            "--swipe-y",
-            scrollingDown ? "26px" : "-26px"
-          );
-          if (entry.isIntersecting) {
-            entry.target.style.transitionDelay = `${Math.max(0, idx) * 0.05}s`;
-            entry.target.classList.add("is-scroll-visible");
-          } else {
-            entry.target.style.transitionDelay = "0s";
-            entry.target.classList.remove("is-scroll-visible");
-          }
-        });
-      },
-      {
-        root: null,
-        threshold: 0.16,
-        rootMargin: "-4% 0px -4% 0px",
-      }
-    );
-
-    scrollPhotoBoxes.forEach((box) => observer.observe(box));
-  }
-
-  window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
-  window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
 
   // ========================================================================
-  // 7. PROFILE PHOTO LOCAL PREVIEW (profile.jpg)
+  // 6. PROFILE PHOTO LOCAL PREVIEW (profile.jpg)
   // ========================================================================
   if (profileInput && profileImg) {
     profileInput.addEventListener("change", (e) => {
@@ -881,7 +781,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 8. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX
+  // 7. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX
   // ========================================================================
   document
     .querySelectorAll('.photo-card:not([data-slot="0"]), .country-media-item')
@@ -928,19 +828,19 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape") {
       closeLightbox();
       closeNavDrawer();
-      closeSoloViews();
+      returnFromSoloToParent();
     }
   });
 
   // ========================================================================
-  // 9. POINTER / TOUCH PARALLAX & ANIMATION LOOP
+  // 8. POINTER / TOUCH PARALLAX & ANIMATION LOOP
   // ========================================================================
   function handlePointer(clientX, clientY) {
     pointer.x = clientX;
     pointer.y = clientY;
     pointer.active = true;
 
-    if (cardContainer && window.innerWidth > 640 && !isWarping1s) {
+    if (cardContainer && window.innerWidth > 640) {
       const rect = cardContainer.getBoundingClientRect();
       const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
       const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
@@ -977,7 +877,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function animateLoop() {
     renderCosmicBackground();
 
-    if (cardContainer && !isWarping1s) {
+    if (cardContainer) {
       cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
       cardTilt.currentY += (cardTilt.targetY - cardTilt.currentY) * 0.08;
       cardContainer.style.setProperty(
@@ -1004,7 +904,7 @@ document.addEventListener("DOMContentLoaded", () => {
   requestAnimationFrame(animateLoop);
 
   // ========================================================================
-  // 10. DARK / LIGHT THEME PERSISTENCE
+  // 9. DARK / LIGHT THEME PERSISTENCE
   // ========================================================================
   const savedTheme = localStorage.getItem("ebm-theme");
   if (savedTheme === "light") {
