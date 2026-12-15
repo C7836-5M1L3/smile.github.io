@@ -26,9 +26,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeMalaysiaBtn = document.getElementById("close-malaysia-story-btn");
   const malaysiaDrawer = document.getElementById("malaysia-story-drawer");
 
+  const mediaImageTrigger = document.getElementById("media-image-trigger");
   const openMediaSpotlightBtn = document.getElementById("open-media-spotlight-btn");
   const closeMediaSpotlightBtn = document.getElementById("close-media-spotlight-btn");
   const mediaSpotlightDrawer = document.getElementById("media-spotlight-drawer");
+  const spotlightFeaturePhoto = document.getElementById("spotlight-feature-photo");
 
   const returnAchievementsBtns = Array.from(
     document.querySelectorAll("[data-return-achievements]")
@@ -443,6 +445,13 @@ document.addEventListener("DOMContentLoaded", () => {
     stopSoloTimers();
     hideAllSoloDrawers();
 
+    // Sync spotlight image source if user uploaded a local preview
+    const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
+    if (cardOneImg && spotlightFeaturePhoto && cardOneImg.src) {
+      spotlightFeaturePhoto.src = cardOneImg.src;
+      spotlightFeaturePhoto.style.display = "block";
+    }
+
     triggerSpotlightCelebration();
 
     overlayRevealTimer = setTimeout(() => {
@@ -470,6 +479,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   if (openMalaysiaBtn) {
     openMalaysiaBtn.addEventListener("click", () => openSoloCountry("malaysia"));
+  }
+  if (mediaImageTrigger) {
+    mediaImageTrigger.addEventListener("click", openMediaSpotlight);
   }
   if (openMediaSpotlightBtn) {
     openMediaSpotlightBtn.addEventListener("click", openMediaSpotlight);
@@ -659,40 +671,42 @@ document.addEventListener("DOMContentLoaded", () => {
   if (backOverviewBtn) backOverviewBtn.addEventListener("click", () => showOverview(false));
 
   // ========================================================================
-  // 7. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX
+  // 7. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX (Excluding Spotlight Trigger Card)
   // ========================================================================
-  document.querySelectorAll(".photo-card, .country-media-item").forEach((card) => {
-    const fileInput = card.querySelector(".photo-file-input");
-    const imgEl = card.querySelector(".achievement-img");
-    const placeholderEl = card.querySelector(".photo-placeholder");
-    const frameEl = card.querySelector(".photo-frame, .country-media-frame");
-    const titleEl = card.querySelector("h3, figcaption");
+  document
+    .querySelectorAll('.photo-card:not([data-slot="0"]), .country-media-item')
+    .forEach((card) => {
+      const fileInput = card.querySelector(".photo-file-input");
+      const imgEl = card.querySelector(".achievement-img");
+      const placeholderEl = card.querySelector(".photo-placeholder");
+      const frameEl = card.querySelector(".photo-frame, .country-media-frame");
+      const titleEl = card.querySelector("h3, figcaption");
 
-    if (fileInput && imgEl) {
-      fileInput.addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          imgEl.src = ev.target.result;
-          imgEl.style.display = "block";
-          if (placeholderEl) placeholderEl.style.display = "none";
-        };
-        reader.readAsDataURL(file);
-      });
-    }
+      if (fileInput && imgEl) {
+        fileInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            imgEl.src = ev.target.result;
+            imgEl.style.display = "block";
+            if (placeholderEl) placeholderEl.style.display = "none";
+          };
+          reader.readAsDataURL(file);
+        });
+      }
 
-    if (frameEl && imgEl && lightbox && lightboxImg) {
-      frameEl.addEventListener("click", () => {
-        if (imgEl.style.display === "none" || !imgEl.complete) return;
-        lightboxImg.src = imgEl.src;
-        if (lightboxCaption && titleEl) {
-          lightboxCaption.textContent = titleEl.textContent;
-        }
-        lightbox.hidden = false;
-      });
-    }
-  });
+      if (frameEl && imgEl && lightbox && lightboxImg) {
+        frameEl.addEventListener("click", () => {
+          if (imgEl.style.display === "none" || !imgEl.complete) return;
+          lightboxImg.src = imgEl.src;
+          if (lightboxCaption && titleEl) {
+            lightboxCaption.textContent = titleEl.textContent;
+          }
+          lightbox.hidden = false;
+        });
+      }
+    });
 
   function closeLightbox() {
     if (lightbox) lightbox.hidden = true;
