@@ -1010,7 +1010,7 @@ body.light-theme .cta-next-btn {
 }
 
 /* ==========================================================================
-   PAGE 2: COUNTRY STACK, SPOTLIGHT STORY & SWIPE TRANSITION
+   PAGE 2: COUNTRY STACK, SPOTLIGHT VIEW & SWIPE TRANSITION
    ========================================================================== */
 .achievements-view {
   padding: 2.35rem 1.85rem 2.35rem;
@@ -1172,32 +1172,98 @@ body.light-theme .country-open-pill {
 
 /* Solo Country & Spotlight Story Views */
 .country-solo-view {
+  position: relative;
   width: 100%;
   text-align: left;
-  padding: 0.45rem 0.2rem 0.3rem;
+  padding: 0.55rem 0.25rem 0.35rem;
   animation: countryPageEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  overflow: hidden;
 }
 
 .country-solo-view[hidden] {
   display: none;
 }
 
+/* Synced Live Achievement Sweep & Beacon Inside Spotlight Page */
+.spotlight-live-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(56, 189, 248, 0.14) 45%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(129, 140, 248, 0.14) 55%,
+    transparent 80%
+  );
+  animation: spotlightCardLiveSweep 5.5s ease-in-out infinite;
+}
+
+.spotlight-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  box-shadow: 0 0 12px var(--accent-primary);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+.spotlight-hero-photo-box {
+  position: relative;
+  width: 100%;
+  max-height: 360px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 18px 42px -14px rgba(56, 189, 248, 0.32);
+  margin-bottom: 1.15rem;
+  background: rgba(15, 23, 42, 0.55);
+  animation: spotlightPhotoFloat 6s ease-in-out infinite alternate;
+}
+
+.spotlight-hero-photo-box img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  display: block;
+}
+
+.spotlight-photo-tag {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  background: rgba(6, 9, 19, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
 .country-drawer-head {
+  position: relative;
+  z-index: 4;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.85rem;
 }
 
 .country-drawer-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.32rem 0.7rem;
+  padding: 0.32rem 0.72rem;
   border-radius: 999px;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.32);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
@@ -1218,10 +1284,12 @@ body.light-theme .country-open-pill {
 }
 
 .country-solo-view h3 {
+  position: relative;
+  z-index: 4;
   font-family: var(--font-display);
-  font-size: clamp(1.16rem, 3.9vw, 1.38rem);
+  font-size: clamp(1.18rem, 4vw, 1.42rem);
   font-weight: 700;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.85rem;
   color: var(--text-primary);
   line-height: 1.32;
 }
@@ -1239,15 +1307,18 @@ body.light-theme .country-open-pill {
 }
 
 .spotlight-story-paper {
-  padding: 1.2rem 1.25rem;
+  position: relative;
+  z-index: 4;
+  padding: 1.25rem 1.3rem;
   border-radius: 18px;
   background: linear-gradient(
     145deg,
-    rgba(56, 189, 248, 0.08),
-    rgba(129, 140, 248, 0.06)
+    rgba(56, 189, 248, 0.1),
+    rgba(129, 140, 248, 0.07)
   );
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 14px 34px -14px rgba(56, 189, 248, 0.25);
   margin-bottom: 1.45rem;
 }
 
@@ -1255,7 +1326,7 @@ body.light-theme .country-open-pill {
   font-size: 0.9rem;
   line-height: 1.78;
   color: var(--text-secondary);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.92rem;
 }
 
 .spotlight-story-paper p:first-child {
@@ -1269,7 +1340,7 @@ body.light-theme .country-open-pill {
 
 .spotlight-signature {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--accent-primary) !important;
   font-weight: 600;
 }
@@ -1337,6 +1408,8 @@ body.light-theme .country-open-pill {
 }
 
 .country-return-btn {
+  position: relative;
+  z-index: 4;
   margin: 0 auto;
 }
 
@@ -1389,6 +1462,10 @@ body.light-theme .country-open-pill {
   );
   overflow: hidden;
   cursor: zoom-in;
+}
+
+.spotlight-image-trigger {
+  cursor: pointer;
 }
 
 .achievement-img {
@@ -1483,12 +1560,12 @@ body.light-theme .placeholder-code {
 
 .story-trigger-chip {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: #060913;
   background: linear-gradient(135deg, #ffffff, #bae6fd);
   border: none;
-  padding: 0.3rem 0.68rem;
+  padding: 0.34rem 0.74rem;
   border-radius: 8px;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -1799,6 +1876,27 @@ body.light-theme .story-trigger-chip {
   100% {
     opacity: 0;
     transform: scale(1.12) translateY(-10px);
+  }
+}
+
+@keyframes spotlightCardLiveSweep {
+  0% {
+    transform: translateX(-130%);
+  }
+  50% {
+    transform: translateX(130%);
+  }
+  100% {
+    transform: translateX(-130%);
+  }
+}
+
+@keyframes spotlightPhotoFloat {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    transform: translateY(-3px) scale(1.01);
   }
 }
 
