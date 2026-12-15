@@ -125,9 +125,9 @@ body.no-cosmic-comets #live-bg {
 }
 
 /* ==========================================================================
-   3.5s SLOW SPACE-SPEED PULL + SCREEN SHAKE TRANSITION ("To know more?")
+   2.0s CINEMATIC DEPTH-ZOOM & LIGHT-STREAK TRANSITION ("To know more?")
    ========================================================================== */
-.space-warp-35s-stage {
+.knowmore-2s-stage {
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -142,28 +142,16 @@ body.no-cosmic-comets #live-bg {
   overflow: hidden;
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(56, 189, 248, 0.16),
-    rgba(3, 5, 12, 0.94) 76%
+    rgba(56, 189, 248, 0.18),
+    rgba(3, 5, 12, 0.92) 76%
   );
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
-.space-warp-tunnel {
+.knowmore-2s-streak {
   position: absolute;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  border: 2px solid rgba(56, 189, 248, 0.75);
-  box-shadow: 0 0 55px rgba(56, 189, 248, 0.55),
-    inset 0 0 40px rgba(129, 140, 248, 0.45);
-  transform: scale(0.3);
-  opacity: 0;
-}
-
-.space-warp-horizon {
-  position: absolute;
-  width: 100%;
+  width: 140%;
   height: 2px;
   background: linear-gradient(
     90deg,
@@ -177,35 +165,46 @@ body.no-cosmic-comets #live-bg {
   opacity: 0;
 }
 
-.space-warp-status {
+.knowmore-2s-ring {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 189, 248, 0.72);
+  box-shadow: 0 0 36px rgba(56, 189, 248, 0.45);
+  transform: scale(0.45);
+  opacity: 0;
+}
+
+.knowmore-2s-tag {
   position: relative;
   z-index: 2;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   color: #ffffff;
   background: rgba(11, 17, 32, 0.9);
-  border: 1px solid rgba(56, 189, 248, 0.72);
-  padding: 0.4rem 1rem;
+  border: 1px solid rgba(56, 189, 248, 0.68);
+  padding: 0.38rem 0.95rem;
   border-radius: 999px;
   text-align: center;
 }
 
-.space-warp-35s-stage.is-warping-35s {
-  animation: warp35sBackdrop 3.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.knowmore-2s-stage.is-warping-2s {
+  animation: knowmore2sBackdrop 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.space-warp-35s-stage.is-warping-35s .space-warp-tunnel {
-  animation: warp35sTunnelPull 3.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.knowmore-2s-stage.is-warping-2s .knowmore-2s-streak {
+  animation: knowmore2sStreakSweep 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.space-warp-35s-stage.is-warping-35s .space-warp-horizon {
-  animation: warp35sHorizonLine 3.5s ease-in-out forwards;
+.knowmore-2s-stage.is-warping-2s .knowmore-2s-ring {
+  animation: knowmore2sRingGlide 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-#main.is-space-shaking {
-  animation: mainScreenShake35s 3.5s ease-in-out forwards;
+#main.is-space-pulling-2s {
+  animation: mainDepthPull2s 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* ==========================================================================
@@ -790,7 +789,7 @@ body.light-theme .nav-drawer {
 }
 
 .view-panel.is-distant-arrive {
-  animation: distantApproachReveal 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: distantApproachReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .stagger-box {
@@ -2010,14 +2009,14 @@ body.light-theme .country-open-pill {
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
-@keyframes warp35sBackdrop {
+@keyframes knowmore2sBackdrop {
   0% {
     opacity: 0;
   }
-  12% {
+  15% {
     opacity: 1;
   }
-  84% {
+  82% {
     opacity: 1;
   }
   100% {
@@ -2025,72 +2024,55 @@ body.light-theme .country-open-pill {
   }
 }
 
-@keyframes warp35sTunnelPull {
+@keyframes knowmore2sStreakSweep {
   0% {
     opacity: 0;
-    transform: scale(0.25) rotate(0deg);
+    transform: scaleX(0.1) rotate(-8deg);
   }
-  20% {
-    opacity: 0.9;
-    transform: scale(0.75) rotate(45deg);
-  }
-  75% {
-    opacity: 0.75;
-    transform: scale(1.95) rotate(165deg);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2.8) rotate(220deg);
-  }
-}
-
-@keyframes warp35sHorizonLine {
-  0% {
-    opacity: 0;
-    transform: scaleX(0.1);
-  }
-  30% {
+  35% {
     opacity: 0.95;
-    transform: scaleX(1);
+    transform: scaleX(1) rotate(-8deg);
   }
   85% {
-    opacity: 0.6;
-    transform: scaleX(1.1);
+    opacity: 0.55;
+    transform: scaleX(1.1) rotate(-8deg);
   }
   100% {
     opacity: 0;
-    transform: scaleX(0.2);
+    transform: scaleX(0.2) rotate(-8deg);
   }
 }
 
-@keyframes mainScreenShake35s {
-  0%,
+@keyframes knowmore2sRingGlide {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  35% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
   100% {
-    transform: translate(0, 0) scale(1);
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes mainDepthPull2s {
+  0% {
+    transform: scale(1);
     filter: blur(0px);
   }
-  10% {
-    transform: translate(-3px, 2px) scale(0.985);
-    filter: blur(2px);
-  }
-  22% {
-    transform: translate(3px, -2px) scale(0.965);
+  35% {
+    transform: scale(0.955);
     filter: blur(5px);
   }
-  36% {
-    transform: translate(-2px, -2px) scale(0.94);
+  75% {
+    transform: scale(0.91);
     filter: blur(7px);
   }
-  52% {
-    transform: translate(2px, 2px) scale(0.91);
-    filter: blur(8px);
-  }
-  70% {
-    transform: translate(-1px, 1px) scale(0.88);
-    filter: blur(6px);
-  }
-  86% {
-    transform: translate(1px, -1px) scale(0.93);
+  100% {
+    transform: scale(0.96);
     filter: blur(2px);
   }
 }
@@ -2098,8 +2080,8 @@ body.light-theme .country-open-pill {
 @keyframes distantApproachReveal {
   0% {
     opacity: 0;
-    transform: scale(0.74) translateZ(-220px);
-    filter: blur(6px);
+    transform: scale(0.78) translateZ(-180px);
+    filter: blur(5px);
   }
   100% {
     opacity: 1;
