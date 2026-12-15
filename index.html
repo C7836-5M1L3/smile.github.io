@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=41" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=42" type="text/css" />
   </head>
   <body>
     <!-- Crisp Deep-Space, Comets & Nebula Live Background -->
@@ -21,13 +21,11 @@
     <div class="space-nebula space-nebula--two" aria-hidden="true"></div>
     <div class="space-nebula space-nebula--three" aria-hidden="true"></div>
 
-    <!-- Awesome 3D Wormhole / Energy-Burst Transition for "To know more?" -->
-    <div class="knowmore-wormhole-stage" id="knowmore-wormhole-stage" aria-hidden="true">
-      <div class="wormhole-ring wormhole-ring--outer"></div>
-      <div class="wormhole-ring wormhole-ring--mid"></div>
-      <div class="wormhole-ring wormhole-ring--inner"></div>
-      <div class="wormhole-beam"></div>
-      <span class="wormhole-tag">UNLOCKING ACHIEVEMENTS</span>
+    <!-- 3.5s Slow Space-Speed Pull + Shake + Distant Reveal Transition for "To know more?" -->
+    <div class="space-warp-35s-stage" id="space-warp-stage" aria-hidden="true">
+      <div class="space-warp-tunnel"></div>
+      <div class="space-warp-horizon"></div>
+      <span class="space-warp-status">WARPING THROUGH SPACE &bull; TRIPS &amp; ACHIEVEMENTS</span>
     </div>
 
     <!-- Fixed Full-Screen Gen-Z Flight Travel Transition Overlay -->
@@ -67,7 +65,7 @@
       <div class="nav-drawer-header">
         <div class="nav-drawer-brand">
           <span class="live-indicator" aria-hidden="true"></span>
-          <span>EBM MENU</span>
+          <span>Menu</span>
         </div>
         <button type="button" class="nav-drawer-close" id="nav-drawer-close" aria-label="Close Menu">
           &times;
@@ -100,7 +98,7 @@
         <!-- Unique Light-Curtain Sweep for Page Transitions -->
         <div class="portal-sweep" id="portal-sweep" aria-hidden="true"></div>
 
-        <!-- Top Navigation Bar with Top-Left 3-Line Menu & Active Page Indicator -->
+        <!-- Top Navigation Bar with 3-Line Menu, Compact Top-Left Home Back & Active Page Indicator -->
         <header class="top-header">
           <nav aria-label="Primary Navigation">
             <div class="header-left-group">
@@ -119,11 +117,12 @@
 
               <button
                 type="button"
-                class="brand-mark"
-                id="brand-home-btn"
-                title="Go to Home"
+                class="top-home-chip"
+                id="top-home-back-btn"
+                title="Back to Home"
+                hidden
               >
-                <span class="monogram">EBM</span>
+                &larr; Home
               </button>
             </div>
 
@@ -158,7 +157,7 @@
         <!-- Multi-Page Stage -->
         <section id="tabs" aria-live="polite">
           <!-- ==============================================================
-               PAGE 1: HOME (CLEAN IDENTITY + CREATIVE "To know more?" CTA)
+               PAGE 1: HOME (CLEAN IDENTITY + "To know more?" CTA)
                ============================================================== -->
           <div class="view-panel home-view active" id="home-view" data-page="home">
             <!-- Circular Profile Avatar with Slow-Animated Verified Badge -->
@@ -243,14 +242,13 @@
               relentless vision into lasting success.
             </p>
 
-            <!-- Creative Unique CTA: "To know more?" -->
+            <!-- Creative CTA: "To know more?" (3.5s Space Pull + Shake -> Trips & Achievements) -->
             <div class="knowmore-stage stagger-box" style="--delay: 2.85s">
               <button
                 type="button"
                 class="knowmore-unique-btn"
                 id="to-know-more-btn"
               >
-                <span class="knowmore-orbit" aria-hidden="true"></span>
                 <span class="knowmore-sheen" aria-hidden="true"></span>
                 <span class="knowmore-spark" aria-hidden="true">&#10022;</span>
                 <span class="knowmore-text">To know more?</span>
@@ -260,16 +258,97 @@
           </div>
 
           <!-- ==============================================================
-               PAGE 2: ACHIEVEMENTS & SOLO MEDIA SPOTLIGHT VIEW
+               PAGE 2: TRIPS & ACHIEVEMENTS (DISTANT REVEAL TARGET)
                ============================================================== -->
           <div class="view-panel achievements-view" id="achievements-view" data-page="achievements" aria-hidden="true">
             <div id="achievements-main-content">
               <div class="section-header ach-stagger" style="--delay: 0.14s">
-                <span class="section-kicker">TRACK RECORD &amp; RECOGNITION</span>
-                <h2>Achievements</h2>
+                <span class="section-kicker">TRIPS &amp; MILESTONES</span>
+                <h2>Trips &amp; Achievements</h2>
                 <p class="section-subtitle">
-                  Key entrepreneurial milestones, media recognition, and live stage moments.
+                  International passport journeys, media recognition, and leadership milestones.
                 </p>
+              </div>
+
+              <!-- Trips Quick Cards (Thailand & Malaysia) -->
+              <div class="country-stack-wrap ach-stagger" style="--delay: 0.24s">
+                <button
+                  type="button"
+                  class="country-trigger-card"
+                  id="open-thailand-from-ach-btn"
+                >
+                  <span class="flag-stage" aria-hidden="true">
+                    <span class="flag-pole"></span>
+                    <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
+                      <defs>
+                        <linearGradient id="thaiTripGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
+                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
+                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
+                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
+                        </linearGradient>
+                      </defs>
+                      <rect x="0" y="0" width="64" height="7" fill="#ED1C24" />
+                      <rect x="0" y="7" width="64" height="7" fill="#FFFFFF" />
+                      <rect x="0" y="14" width="64" height="14" fill="#241D4F" />
+                      <rect x="0" y="28" width="64" height="7" fill="#FFFFFF" />
+                      <rect x="0" y="35" width="64" height="7" fill="#ED1C24" />
+                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiTripGrad)" />
+                    </svg>
+                  </span>
+                  <span class="country-card-meta">
+                    <span class="country-card-title">Trip: Thailand</span>
+                    <span class="country-hook-line">At the age of 19, I sealed my first passport</span>
+                  </span>
+                  <span class="country-open-pill">Fly &rarr;</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="country-trigger-card"
+                  id="open-malaysia-from-ach-btn"
+                >
+                  <span class="flag-stage" aria-hidden="true">
+                    <span class="flag-pole"></span>
+                    <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
+                      <defs>
+                        <linearGradient id="myTripGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
+                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
+                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
+                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
+                        </linearGradient>
+                      </defs>
+                      <rect x="0" y="0" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="3" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="6" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="9" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="12" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="15" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="18" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="21" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="24" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="27" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="30" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="33" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="36" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="39" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="0" width="32" height="24" fill="#1E3A8A" />
+                      <circle cx="13.5" cy="12" r="7.5" fill="#FACC15" />
+                      <circle cx="16.2" cy="12" r="6" fill="#1E3A8A" />
+                      <polygon
+                        points="22.5,8.2 23.6,10.5 26.1,10.8 24.3,12.5 24.7,15 22.5,13.8 20.3,15 20.7,12.5 18.9,10.8 21.4,10.5"
+                        fill="#FACC15"
+                      />
+                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#myTripGrad)" />
+                    </svg>
+                  </span>
+                  <span class="country-card-meta">
+                    <span class="country-card-title">Trip: Malaysia</span>
+                    <span class="country-hook-line">At the age of 20, I sealed my second passport seal in Malaysia</span>
+                  </span>
+                  <span class="country-open-pill">Fly &rarr;</span>
+                </button>
               </div>
 
               <!-- Achievement Photo Gallery -->
@@ -372,16 +451,6 @@
                   </div>
                 </div>
               </div>
-
-              <button
-                type="button"
-                class="cta-back-btn ach-stagger"
-                style="--delay: 0.9s"
-                data-nav-target="home"
-              >
-                <span aria-hidden="true">&larr;</span>
-                <span>Back to Home</span>
-              </button>
             </div>
 
             <!-- SOLO SPOTLIGHT STORY VIEW (No Comets Background + Local Particles FX) -->
@@ -479,12 +548,7 @@
                 >
                   <span class="flag-stage" aria-hidden="true">
                     <span class="flag-pole"></span>
-                    <svg
-                      class="flag-svg flag-waving"
-                      viewBox="0 0 64 42"
-                      width="42"
-                      height="28"
-                    >
+                    <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
                       <defs>
                         <linearGradient id="thaiWindGradCard" x1="0%" y1="0%" x2="100%" y2="0%">
                           <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
@@ -520,12 +584,7 @@
                 >
                   <span class="flag-stage" aria-hidden="true">
                     <span class="flag-pole"></span>
-                    <svg
-                      class="flag-svg flag-waving"
-                      viewBox="0 0 64 42"
-                      width="42"
-                      height="28"
-                    >
+                    <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
                       <defs>
                         <linearGradient id="myWindGradCard" x1="0%" y1="0%" x2="100%" y2="0%">
                           <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
@@ -567,16 +626,6 @@
                   <span class="country-open-pill">Fly &rarr;</span>
                 </button>
               </div>
-
-              <button
-                type="button"
-                class="cta-back-btn ach-stagger"
-                style="--delay: 0.4s"
-                data-nav-target="home"
-              >
-                <span aria-hidden="true">&larr;</span>
-                <span>Back to Home</span>
-              </button>
             </div>
 
             <!-- SOLO THAILAND VIEW -->
@@ -585,12 +634,7 @@
                 <div class="country-drawer-badge">
                   <span class="flag-stage flag-stage--sm" aria-hidden="true">
                     <span class="flag-pole flag-pole--sm"></span>
-                    <svg
-                      class="flag-svg flag-waving"
-                      viewBox="0 0 64 42"
-                      width="30"
-                      height="20"
-                    >
+                    <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="30" height="20">
                       <defs>
                         <linearGradient id="thaiWindGradDrawer" x1="0%" y1="0%" x2="100%" y2="0%">
                           <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
@@ -691,12 +735,7 @@
                 <div class="country-drawer-badge">
                   <span class="flag-stage flag-stage--sm" aria-hidden="true">
                     <span class="flag-pole flag-pole--sm"></span>
-                    <svg
-                      class="flag-svg flag-waving"
-                      viewBox="0 0 64 42"
-                      width="30"
-                      height="20"
-                    >
+                    <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="30" height="20">
                       <defs>
                         <linearGradient id="myWindGradDrawer" x1="0%" y1="0%" x2="100%" y2="0%">
                           <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
@@ -852,7 +891,6 @@
               </p>
             </div>
 
-            <!-- Interactive Social Media Contact Buttons -->
             <div class="social-grid connect-buttons-grid ach-stagger" style="--delay: 0.28s">
               <a
                 href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
@@ -918,16 +956,6 @@
                 <small>Emil Benz Mathew</small>
               </a>
             </div>
-
-            <button
-              type="button"
-              class="cta-back-btn ach-stagger"
-              style="--delay: 0.45s"
-              data-nav-target="home"
-            >
-              <span aria-hidden="true">&larr;</span>
-              <span>Back to Home</span>
-            </button>
           </div>
         </section>
       </div>
@@ -943,6 +971,6 @@
       </div>
     </div>
 
-    <script src="app.js?v=41"></script>
+    <script src="app.js?v=42"></script>
   </body>
 </html>
