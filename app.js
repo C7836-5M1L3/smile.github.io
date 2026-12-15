@@ -2,7 +2,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
   const cardContainer = document.getElementById("tilt-card");
   const portalSweep = document.getElementById("portal-sweep");
-  const destinationSweep = document.getElementById("destination-sweep");
+  const flightStage = document.getElementById("flight-transition-stage");
+  const flightDestTag = document.getElementById("flight-dest-tag");
   const homeView = document.getElementById("home-view");
   const achievementsView = document.getElementById("achievements-view");
 
@@ -46,6 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let sequenceTimers = [];
   let typewriterInterval = null;
   let countryPhotoTimers = [];
+  let flightRevealTimer = null;
   let warpBoost = 1;
   let lastScrollY = window.scrollY || 0;
 
@@ -324,27 +326,31 @@ document.addEventListener("DOMContentLoaded", () => {
   playIdentitySequence();
 
   // ========================================================================
-  // 3. SOLO COUNTRY VIEWS (THAILAND & MALAYSIA), TRANSITION & TYPEWRITER
+  // 3. SLOW MINI-FLIGHT ZOOM TRANSITION & FASTER TYPEWRITER REVEAL
   // ========================================================================
   function stopCountryTimers() {
     if (typewriterInterval) {
       clearInterval(typewriterInterval);
       typewriterInterval = null;
     }
+    if (flightRevealTimer) {
+      clearTimeout(flightRevealTimer);
+      flightRevealTimer = null;
+    }
     countryPhotoTimers.forEach((id) => clearTimeout(id));
     countryPhotoTimers = [];
   }
 
-  function triggerDestinationSweep() {
+  function triggerSlowMiniFlight(labelText) {
     warpBoost = 4.6;
-    if (!destinationSweep) return;
-    destinationSweep.classList.remove("is-sweeping");
-    void destinationSweep.offsetWidth;
-    destinationSweep.classList.add("is-sweeping");
+    if (!flightStage) return;
+    if (flightDestTag) flightDestTag.textContent = labelText;
+    flightStage.classList.remove("is-flying");
+    void flightStage.offsetWidth;
+    flightStage.classList.add("is-flying");
   }
 
-  function runBalancedTypewriterForDrawer(drawerEl) {
-    stopCountryTimers();
+  function runFastTypewriterForDrawer(drawerEl) {
     document
       .querySelectorAll(".country-photo-reveal")
       .forEach((el) => el.classList.remove("is-shown"));
@@ -364,6 +370,7 @@ document.addEventListener("DOMContentLoaded", () => {
       copyEl.appendChild(cursorSpan);
 
       let index = 0;
+      // Faster typewriter pace (~14ms per character)
       typewriterInterval = setInterval(() => {
         textSpan.textContent += fullText.charAt(index);
         index += 1;
@@ -373,14 +380,14 @@ document.addEventListener("DOMContentLoaded", () => {
           typewriterInterval = null;
           cursorSpan.style.display = "none";
         }
-      }, 26);
+      }, 14);
     }
 
     photoEls.forEach((item, idx) => {
       countryPhotoTimers.push(
         setTimeout(() => {
           item.classList.add("is-shown");
-        }, 380 + idx * 160)
+        }, 220 + idx * 110)
       );
     });
   }
@@ -394,25 +401,29 @@ document.addEventListener("DOMContentLoaded", () => {
     if (openThailandBtn) openThailandBtn.setAttribute("aria-expanded", "false");
     if (openMalaysiaBtn) openMalaysiaBtn.setAttribute("aria-expanded", "false");
 
-    triggerDestinationSweep();
-    achievementsView.classList.add("is-country-solo");
+    const isMalaysia = countryKey === "malaysia";
+    triggerSlowMiniFlight(isMalaysia ? "MALAYSIA" : "THAILAND");
 
-    const targetDrawer =
-      countryKey === "malaysia" ? malaysiaDrawer : thailandDrawer;
-    if (targetDrawer) {
-      targetDrawer.hidden = false;
-      if (countryKey === "malaysia" && openMalaysiaBtn) {
-        openMalaysiaBtn.setAttribute("aria-expanded", "true");
-      } else if (countryKey === "thailand" && openThailandBtn) {
-        openThailandBtn.setAttribute("aria-expanded", "true");
+    // Reveal the country page smoothly as the mini-flight approaches and expands
+    flightRevealTimer = setTimeout(() => {
+      achievementsView.classList.add("is-country-solo");
+      const targetDrawer = isMalaysia ? malaysiaDrawer : thailandDrawer;
+      if (targetDrawer) {
+        targetDrawer.hidden = false;
+        if (isMalaysia && openMalaysiaBtn) {
+          openMalaysiaBtn.setAttribute("aria-expanded", "true");
+        } else if (!isMalaysia && openThailandBtn) {
+          openThailandBtn.setAttribute("aria-expanded", "true");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        runFastTypewriterForDrawer(targetDrawer);
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      runBalancedTypewriterForDrawer(targetDrawer);
-    }
+    }, 680);
   }
 
   function closeSoloCountry() {
     stopCountryTimers();
+    if (flightStage) flightStage.classList.remove("is-flying");
     if (thailandDrawer) thailandDrawer.hidden = true;
     if (malaysiaDrawer) malaysiaDrawer.hidden = true;
     if (openThailandBtn) openThailandBtn.setAttribute("aria-expanded", "false");
