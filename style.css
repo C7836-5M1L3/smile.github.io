@@ -1,7 +1,14 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v73)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v74)
+   GPU-Safe Orbiting Border Light | Zero-Glitch Flags | Explore-Only Kinetic Scroll
    Palette Synced Strictly to Cyan -> White -> Soft Indigo
    ========================================================================== */
+@property --orbit-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 :root {
   --bg-page: #03050c;
   --bg-surface: rgba(11, 17, 32, 0.58);
@@ -1114,8 +1121,7 @@ body.light-theme .site-copyright-footer {
 }
 
 /* ==========================================================================
-   UNIFORM CLASSIC CONTENT REVEAL & ZERO-BUG CONTINUOUS SCROLL DEPTH FX
-   (Cards NEVER disappear — smooth focal elevation & rim glow on up/down swipe)
+   UNIFORM CLASSIC CONTENT REVEAL (NO SCROLL FX ON OTHER PAGES)
    ========================================================================== */
 #tabs {
   position: relative;
@@ -1155,116 +1161,67 @@ body.light-theme .site-copyright-footer {
     calc(0.05s + var(--ri, 0) * 0.075s) both;
 }
 
-/* Bug-Free Focal Depth & Living Rim-Light Scroll Effect (Always 100% Visible) */
-.scroll-focal-card {
-  --focal-y: 0px;
-  --focal-scale: 1;
-  --focal-glow: 0;
-  --focal-op: 1;
-  will-change: transform;
-  transition: border-color 0.35s ease, box-shadow 0.38s ease, background 0.28s ease;
-}
-
-body.scroll-focal-ready .scroll-focal-card {
-  opacity: var(--focal-op, 1);
-  transform: translate3d(0, var(--focal-y, 0px), 0) scale(var(--focal-scale, 1));
-}
-
-body.scroll-focal-ready .scroll-focal-card.is-focal-peak {
-  border-color: rgba(56, 189, 248, 0.48);
-  box-shadow: 0 18px 40px -16px rgba(56, 189, 248, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-
-body.light-theme.scroll-focal-ready .scroll-focal-card.is-focal-peak {
-  border-color: rgba(37, 99, 235, 0.38);
-  box-shadow: 0 16px 34px -16px rgba(37, 99, 235, 0.2);
-}
-
 /* ==========================================================================
-   ORBITING BORDER LIGHT BUTTONS (CONTINUOUS ROTATING LIGHT AROUND BORDER)
-   Used identically on "Who am I?" (Achievements, Countries Visit)
-   and "Explore" (Read Full Story, Connect Me)
+   GPU-SAFE ORBITING BORDER LIGHT BUTTONS (ZERO MOBILE TEXT-HIDING BUG)
+   Pure CSS @property Conic Border — No Rotating Pseudo-Elements Over Text
+   Used identically on "Who am I?" & "Explore"
    ========================================================================== */
 .orbit-light-btn {
+  --orbit-angle: 0deg;
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.6px;
-  border-radius: 14px;
-  border: none;
-  background: rgba(56, 189, 248, 0.2);
-  cursor: pointer;
-  overflow: hidden;
-  isolation: isolate;
-  flex-shrink: 0;
-  box-shadow: 0 10px 26px -10px rgba(56, 189, 248, 0.42),
-    0 0 18px -6px rgba(129, 140, 248, 0.3);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.28s ease;
-}
-
-.orbit-light-btn::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 240%;
-  aspect-ratio: 1 / 1;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 215deg,
-    rgba(129, 140, 248, 0.72) 270deg,
-    #38bdf8 318deg,
-    #ffffff 344deg,
-    rgba(56, 189, 248, 0.45) 356deg,
-    transparent 360deg
-  );
-  transform: translate(-50%, -50%) rotate(0deg);
-  animation: orbitBtnBorderSpin 3.8s linear infinite;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.orbit-light-btn--alt::before {
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 215deg,
-    rgba(56, 189, 248, 0.75) 270deg,
-    #818cf8 318deg,
-    #ffffff 344deg,
-    rgba(129, 140, 248, 0.45) 356deg,
-    transparent 360deg
-  );
-  animation-delay: -1.9s;
-}
-
-.orbit-light-btn-inner {
-  position: relative;
-  z-index: 1;
-  width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.52rem;
-  padding: 0.7rem 1.32rem;
-  border-radius: 12.5px;
-  background: linear-gradient(
-    135deg,
-    rgba(10, 17, 34, 0.94) 0%,
-    rgba(15, 25, 48, 0.92) 100%
-  );
+  padding: 0.74rem 1.38rem;
+  border-radius: 14px;
+  border: 1.8px solid transparent;
+  background:
+    linear-gradient(135deg, #0b1428 0%, #111f3d 100%) padding-box,
+    conic-gradient(
+      from var(--orbit-angle),
+      rgba(56, 189, 248, 0.16) 0deg,
+      rgba(56, 189, 248, 0.18) 215deg,
+      rgba(129, 140, 248, 0.78) 270deg,
+      #38bdf8 318deg,
+      #ffffff 344deg,
+      rgba(56, 189, 248, 0.45) 356deg,
+      rgba(56, 189, 248, 0.16) 360deg
+    ) border-box;
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.025em;
   white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  transition: background 0.25s ease, color 0.25s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 10px 26px -10px rgba(56, 189, 248, 0.45),
+    0 0 16px -6px rgba(129, 140, 248, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  animation: orbitBorderRotate 3.6s linear infinite;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s ease;
+}
+
+.orbit-light-btn--alt {
+  background:
+    linear-gradient(135deg, #0b1428 0%, #111f3d 100%) padding-box,
+    conic-gradient(
+      from var(--orbit-angle),
+      rgba(129, 140, 248, 0.16) 0deg,
+      rgba(129, 140, 248, 0.18) 215deg,
+      rgba(56, 189, 248, 0.82) 270deg,
+      #818cf8 318deg,
+      #ffffff 344deg,
+      rgba(129, 140, 248, 0.45) 356deg,
+      rgba(129, 140, 248, 0.16) 360deg
+    ) border-box;
+  animation-delay: -1.8s;
+}
+
+.orbit-btn-label {
+  color: var(--text-primary);
 }
 
 .orbit-btn-arrow {
@@ -1275,15 +1232,8 @@ body.light-theme.scroll-focal-ready .scroll-focal-card.is-focal-peak {
 .orbit-light-btn:hover {
   transform: translateY(-2.5px);
   box-shadow: 0 14px 34px -8px rgba(56, 189, 248, 0.65),
-    0 0 24px -4px rgba(129, 140, 248, 0.42);
-}
-
-.orbit-light-btn:hover .orbit-light-btn-inner {
-  background: linear-gradient(
-    135deg,
-    rgba(14, 26, 52, 0.95) 0%,
-    rgba(22, 37, 68, 0.94) 100%
-  );
+    0 0 24px -4px rgba(129, 140, 248, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .orbit-light-btn:hover .orbit-btn-arrow {
@@ -1292,25 +1242,19 @@ body.light-theme.scroll-focal-ready .scroll-focal-card.is-focal-peak {
 }
 
 body.light-theme .orbit-light-btn {
-  background: rgba(37, 99, 235, 0.16);
-  box-shadow: 0 10px 24px -10px rgba(37, 99, 235, 0.34);
-}
-
-body.light-theme .orbit-light-btn::before {
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 215deg,
-    rgba(79, 70, 229, 0.85) 272deg,
-    #2563eb 320deg,
-    #38bdf8 346deg,
-    transparent 360deg
-  );
-}
-
-body.light-theme .orbit-light-btn-inner {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.97), rgba(241, 245, 255, 0.95));
+  background:
+    linear-gradient(135deg, #ffffff 0%, #f1f5ff 100%) padding-box,
+    conic-gradient(
+      from var(--orbit-angle),
+      rgba(37, 99, 235, 0.18) 0deg,
+      rgba(37, 99, 235, 0.2) 215deg,
+      rgba(79, 70, 229, 0.88) 272deg,
+      #2563eb 320deg,
+      #38bdf8 346deg,
+      rgba(37, 99, 235, 0.18) 360deg
+    ) border-box;
   color: #090d16;
+  box-shadow: 0 10px 24px -10px rgba(37, 99, 235, 0.34);
 }
 
 body.light-theme .orbit-light-btn:hover .orbit-btn-arrow {
@@ -1688,10 +1632,105 @@ body.light-theme .knowmore-unique-btn {
 .knowmore-unique-btn:hover .knowmore-arrow { transform: translateX(5px); }
 
 /* ==========================================================================
-   VIEW 2: EXPLORE PAGE (PERSONAL BRAND HUB)
+   VIEW 2: EXPLORE PAGE — EXCLUSIVE KINETIC LIGHT-RAIL & DIRECTIONAL EDGE GLOW
+   (Creative Up/Down Scroll Effect Strictly on This Page — Zero GPU Glitches)
    ========================================================================== */
-.explore-view { gap: 1.55rem; }
+.explore-view {
+  gap: 1.55rem;
+  padding-left: 2.15rem;
+  padding-right: 1.8rem;
+}
+
 .explore-view .section-header { margin-bottom: 0; }
+
+/* Luminous Side Scroll Rail Exclusive to Explore View */
+.explore-scroll-rail {
+  position: absolute;
+  top: 2rem;
+  bottom: 2rem;
+  left: 0.72rem;
+  width: 2.5px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.explore-scroll-rail-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 12%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #38bdf8 0%, #ffffff 55%, #818cf8 100%);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
+  transition: height 0.14s ease-out;
+}
+
+.explore-scroll-rail-node {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  box-shadow: 0 0 12px #38bdf8, 0 0 22px rgba(129, 140, 248, 0.85);
+  transition: top 0.14s ease-out;
+}
+
+/* Creative Directional Edge-Glow on Explore Cards (No Opacity Hide, No 3D Rotate) */
+.explore-kinetic-card {
+  position: relative;
+  --edge-pos: 50%;
+  transition: border-color 0.38s ease, box-shadow 0.42s ease, background 0.3s ease;
+}
+
+.explore-kinetic-card::before {
+  content: "";
+  position: absolute;
+  top: 10%;
+  bottom: 10%;
+  left: 0;
+  width: 2.5px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    #38bdf8 28%,
+    #ffffff 50%,
+    #818cf8 72%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: scaleY(0.25);
+  transform-origin: center var(--edge-pos);
+  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.explore-kinetic-card.is-kinetic-active::before {
+  opacity: 0.95;
+  transform: scaleY(1);
+}
+
+.explore-kinetic-card.is-kinetic-active {
+  border-color: rgba(56, 189, 248, 0.56);
+  box-shadow: 0 16px 38px -14px rgba(56, 189, 248, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.explore-kinetic-card.kinetic-pulse-down {
+  animation: kineticGlideDown 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.explore-kinetic-card.kinetic-pulse-up {
+  animation: kineticGlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
 
 .explore-stats-grid {
   width: 100%;
@@ -1714,9 +1753,14 @@ body.light-theme .knowmore-unique-btn {
   align-items: center;
   gap: 0.22rem;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.explore-stat-card:hover { border-color: rgba(56, 189, 248, 0.55); }
+.explore-stats-grid.is-kinetic-active .explore-stat-card {
+  border-color: rgba(56, 189, 248, 0.46);
+  box-shadow: 0 10px 24px -12px rgba(56, 189, 248, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
 
 .explore-stat-num {
   font-family: var(--font-display);
@@ -1875,17 +1919,12 @@ body.light-theme .knowmore-unique-btn {
 }
 
 /* ==========================================================================
-   VIEW 3: WHO AM I? (INNER LIVE GALAXY + CLEAR INSPIRING B&W PORTRAIT)
+   VIEW 3: WHO AM I? (INNER LIVE GALAXY + INSPIRING B&W PORTRAIT BACKDROP)
    ========================================================================== */
 .whoami-view {
   text-align: left;
-  padding: 2.25rem 1.75rem 2.3rem;
-  background: radial-gradient(
-    circle at 50% 18%,
-    rgba(56, 189, 248, 0.09) 0%,
-    rgba(129, 140, 248, 0.05) 44%,
-    rgba(3, 5, 12, 0.35) 100%
-  );
+  padding: 2.25rem 1.75rem 2.35rem;
+  background: #050a16;
 }
 
 body.light-theme .whoami-view {
@@ -1897,7 +1936,7 @@ body.light-theme .whoami-view {
   );
 }
 
-/* Inspiring Full-Height B&W Portrait Backdrop (Balanced for Clear Visibility & Text Readability) */
+/* Inspiring Full-Card B&W Portrait Framing (408139.jpg / whoami-bg.jpg) */
 .whoami-portrait-backdrop {
   position: absolute;
   inset: 0;
@@ -1906,42 +1945,48 @@ body.light-theme .whoami-view {
   overflow: hidden;
 }
 
-.whoami-portrait-backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(4, 8, 18, 0.74) 0%,
-    rgba(4, 8, 18, 0.3) 34%,
-    rgba(6, 12, 26, 0.42) 68%,
-    rgba(4, 8, 18, 0.86) 100%
-  );
-}
-
-body.light-theme .whoami-portrait-backdrop::after {
-  background: linear-gradient(
-    180deg,
-    rgba(241, 245, 255, 0.88) 0%,
-    rgba(241, 245, 255, 0.62) 45%,
-    rgba(241, 245, 255, 0.9) 100%
-  );
-}
-
 .whoami-portrait-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center bottom;
-  filter: grayscale(100%) contrast(1.12) brightness(0.95);
-  opacity: 0.46;
+  object-position: center 78%;
+  filter: grayscale(100%) contrast(1.14) brightness(0.96);
+  opacity: 0.56;
   transform-origin: center bottom;
-  animation: portraitCinematicBreathe 18s ease-in-out infinite alternate;
+  animation: portraitCinematicBreathe 20s ease-in-out infinite alternate;
 }
 
 body.light-theme .whoami-portrait-img {
-  opacity: 0.22;
+  opacity: 0.24;
   filter: grayscale(100%) contrast(1.06);
+}
+
+.whoami-portrait-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 88% 68% at 50% 62%,
+      rgba(5, 10, 22, 0.14) 0%,
+      rgba(5, 10, 22, 0.58) 72%,
+      rgba(3, 6, 15, 0.9) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 8, 18, 0.84) 0%,
+      rgba(4, 8, 18, 0.32) 32%,
+      rgba(5, 11, 24, 0.34) 68%,
+      rgba(4, 8, 18, 0.88) 100%
+    );
+}
+
+body.light-theme .whoami-portrait-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(241, 245, 255, 0.88) 0%,
+    rgba(241, 245, 255, 0.56) 46%,
+    rgba(241, 245, 255, 0.9) 100%
+  );
 }
 
 .whoami-fx-canvas {
@@ -1959,18 +2004,18 @@ body.light-theme .whoami-portrait-img {
   pointer-events: none;
   z-index: 1;
   background: radial-gradient(
-      ellipse 70% 40% at 18% 12%,
-      rgba(56, 189, 248, 0.16),
+      ellipse 70% 38% at 16% 10%,
+      rgba(56, 189, 248, 0.18),
       transparent 70%
     ),
     radial-gradient(
-      ellipse 65% 45% at 86% 28%,
-      rgba(129, 140, 248, 0.14),
+      ellipse 64% 44% at 86% 24%,
+      rgba(129, 140, 248, 0.16),
       transparent 72%
     ),
     radial-gradient(
-      ellipse 60% 35% at 50% 88%,
-      rgba(56, 189, 248, 0.12),
+      ellipse 60% 32% at 50% 92%,
+      rgba(56, 189, 248, 0.14),
       transparent 74%
     );
   animation: galaxyVeilShift 14s ease-in-out infinite alternate;
@@ -2055,14 +2100,14 @@ body.light-theme .whoami-main-title {
 .whoami-metric-card {
   padding: 0.85rem 0.7rem;
   border-radius: 16px;
-  background: rgba(7, 13, 27, 0.46);
-  border: 1px solid rgba(56, 189, 248, 0.24);
+  background: rgba(7, 13, 27, 0.44);
+  border: 1px solid rgba(56, 189, 248, 0.26);
   text-align: center;
   display: flex;
   flex-direction: column;
   gap: 0.22rem;
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 body.light-theme .whoami-metric-card {
@@ -2107,16 +2152,16 @@ body.light-theme .whoami-metric-card--accent .metric-val {
   color: var(--text-secondary);
 }
 
-/* Balanced Semi-Translucent Story Card so B&W Portrait Shines Behind Cleanly */
+/* Balanced Frosted Story Card — Inspiring Portrait Shines Through Clearly */
 .whoami-story-card {
   padding: 1.4rem 1.45rem;
   border-radius: 20px;
-  background: rgba(6, 11, 24, 0.5);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  border: 1px solid rgba(56, 189, 248, 0.26);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 18px 40px -16px rgba(0, 0, 0, 0.55);
+  background: rgba(5, 10, 22, 0.44);
+  backdrop-filter: blur(3.5px);
+  -webkit-backdrop-filter: blur(3.5px);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 18px 40px -16px rgba(0, 0, 0, 0.52);
   display: flex;
   flex-direction: column;
   gap: 0.94rem;
@@ -2130,8 +2175,8 @@ body.light-theme .whoami-story-card {
 .whoami-story-card p {
   font-size: 0.92rem;
   line-height: 1.8;
-  color: #e2e8f0;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+  color: #f1f5f9;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
 }
 
 body.light-theme .whoami-story-card p {
@@ -2152,7 +2197,7 @@ body.light-theme .whoami-story-card p {
   border-radius: 0 12px 12px 0;
   background: linear-gradient(
     90deg,
-    rgba(56, 189, 248, 0.18),
+    rgba(56, 189, 248, 0.2),
     rgba(129, 140, 248, 0.08) 65%,
     transparent
   );
@@ -2180,7 +2225,7 @@ body.light-theme .whoami-story-card p {
     rgba(129, 140, 248, 0.14)
   );
   border: 1px solid rgba(56, 189, 248, 0.42);
-  backdrop-filter: blur(7px);
+  backdrop-filter: blur(6px);
   font-family: var(--font-display);
   font-size: 0.98rem;
   font-weight: 700;
@@ -2709,14 +2754,13 @@ body.light-theme .spotlight-uniform-title {
 }
 
 /* ==========================================================================
-   VIEWS 6, 7, 8: COUNTRIES VISIT & DETAIL VIEWS
+   VIEWS 6, 7, 8: COUNTRIES VISIT & DETAIL VIEWS (GLITCH-FREE 2D FLAGS)
    ========================================================================== */
 .flag-stage {
   position: relative;
   display: inline-flex;
   align-items: center;
   padding-left: 2px;
-  perspective: 280px;
   flex-shrink: 0;
 }
 
@@ -2735,12 +2779,14 @@ body.light-theme .spotlight-uniform-title {
 .flag-svg {
   display: block;
   border-radius: 2px 5px 5px 2px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.42);
   transform-origin: left center;
 }
 
-.flag-waving { animation: flagRealisticFlutter 1.5s ease-in-out infinite; }
-.svg-wave-overlay { animation: svgGradientShift 1.5s linear infinite; }
+/* Clean 2D Wind Flutter — Zero 3D Perspective/RotateY GPU Clipping Bug */
+.flag-waving {
+  animation: flagCleanFlutter 2.2s ease-in-out infinite;
+}
 
 .country-stack-wrap {
   width: 100%;
@@ -2767,9 +2813,11 @@ body.light-theme .spotlight-uniform-title {
   color: var(--text-primary);
   cursor: pointer;
   box-shadow: 0 12px 28px -10px rgba(56, 189, 248, 0.25);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .country-trigger-card:hover {
+  transform: translateY(-2px);
   border-color: var(--accent-primary);
   background: linear-gradient(
     135deg,
@@ -2893,9 +2941,11 @@ body.light-theme .country-open-pill {
   border-radius: 16px;
   overflow: hidden;
   text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .country-media-item:hover {
+  transform: translateY(-3px);
   border-color: var(--border-strong);
   box-shadow: 0 16px 32px -12px rgba(56, 189, 248, 0.28);
 }
@@ -2941,6 +2991,7 @@ body.light-theme .country-open-pill {
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 700;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .social-card small {
@@ -2958,6 +3009,7 @@ body.light-theme .country-open-pill {
 }
 
 .social-card:hover {
+  transform: translateY(-3px);
   border-color: var(--border-strong);
   background: var(--bg-elevated-hover);
   box-shadow: 0 14px 30px -10px rgba(56, 189, 248, 0.38);
@@ -3029,9 +3081,26 @@ body.light-theme .country-open-pill {
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
-@keyframes orbitBtnBorderSpin {
-  0% { transform: translate(-50%, -50%) rotate(0deg); }
-  100% { transform: translate(-50%, -50%) rotate(360deg); }
+@keyframes orbitBorderRotate {
+  0% { --orbit-angle: 0deg; }
+  100% { --orbit-angle: 360deg; }
+}
+
+@keyframes kineticGlideDown {
+  0% { transform: translateY(12px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes kineticGlideUp {
+  0% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes flagCleanFlutter {
+  0%, 100% { transform: skewY(-3deg) scaleX(1); }
+  25% { transform: skewY(4deg) scaleX(0.95); }
+  55% { transform: skewY(-3.5deg) scaleX(1.02); }
+  80% { transform: skewY(3deg) scaleX(0.96); }
 }
 
 @keyframes feelablePageEnter {
@@ -3182,7 +3251,7 @@ body.light-theme .country-open-pill {
 
 @keyframes portraitCinematicBreathe {
   0% { transform: scale(1) translateY(0); }
-  100% { transform: scale(1.05) translateY(-6px); }
+  100% { transform: scale(1.045) translateY(-5px); }
 }
 
 @keyframes galaxyVeilShift {
@@ -3260,19 +3329,6 @@ body.light-theme .country-open-pill {
   35% { opacity: 1; transform: scale(1.06) translateY(0); }
   85% { opacity: 1; transform: scale(1) translateY(-4px); }
   100% { opacity: 0; transform: scale(1.12) translateY(-10px); }
-}
-
-@keyframes flagRealisticFlutter {
-  0%, 100% { transform: skewY(-4deg) scaleX(1) rotateY(0deg) translateY(0); }
-  18% { transform: skewY(6.5deg) scaleX(0.93) rotateY(-22deg) translateY(-1.8px); }
-  42% { transform: skewY(-5.5deg) scaleX(1.03) rotateY(14deg) translateY(1.2px); }
-  68% { transform: skewY(5deg) scaleX(0.94) rotateY(-18deg) translateY(-1.2px); }
-  86% { transform: skewY(-2.5deg) scaleX(1.01) rotateY(8deg) translateY(0.6px); }
-}
-
-@keyframes svgGradientShift {
-  0%, 100% { transform: translateX(-16px); }
-  50% { transform: translateX(16px); }
 }
 
 @keyframes cursorBlink {
@@ -3400,6 +3456,8 @@ body.light-theme .country-open-pill {
   body { padding: 0.85rem; }
   .top-header { padding: 0.85rem 1rem; }
   .view-panel { padding: 1.9rem 1.15rem 1.85rem; }
+  .explore-view { padding-left: 1.55rem; padding-right: 1.1rem; }
+  .explore-scroll-rail { left: 0.55rem; }
   .profile-avatar-stage { width: 98px; height: 98px; }
 
   .hero-heading h1 {
