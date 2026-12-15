@@ -125,9 +125,9 @@ body.no-cosmic-comets #live-bg {
 }
 
 /* ==========================================================================
-   1.0s STYLISH DIAGONAL PRISM & NEON WIPE TRANSITION ("To know more?")
+   INSTANT HYPER-GLIDE & NEON PRISM SNAP ("To know more?")
    ========================================================================== */
-.knowmore-1s-stage {
+.knowmore-snap-stage {
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -136,78 +136,49 @@ body.no-cosmic-comets #live-bg {
   pointer-events: none;
   z-index: 9999;
   opacity: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
-.knowmore-1s-prism-a {
+.knowmore-snap-beam {
   position: absolute;
-  inset: -35%;
+  left: -25%;
+  width: 150%;
+  height: 3px;
   background: linear-gradient(
-    125deg,
-    transparent 34%,
-    rgba(56, 189, 248, 0.34) 46%,
-    rgba(255, 255, 255, 0.72) 50%,
-    rgba(129, 140, 248, 0.34) 54%,
-    transparent 66%
+    90deg,
+    transparent,
+    var(--accent-primary),
+    #ffffff,
+    var(--accent-secondary),
+    transparent
   );
-  transform: translate3d(-65%, -20%, 0) skewY(-10deg);
+  box-shadow: 0 0 24px var(--accent-primary);
 }
 
-.knowmore-1s-prism-b {
-  position: absolute;
-  inset: -35%;
-  background: linear-gradient(
-    125deg,
-    transparent 38%,
-    rgba(129, 140, 248, 0.25) 50%,
-    transparent 62%
-  );
-  transform: translate3d(65%, 20%, 0) skewY(-10deg);
+.knowmore-snap-beam--top {
+  top: 32%;
+  transform: translateX(-100%) rotate(-6deg);
 }
 
-.knowmore-1s-badge {
-  position: relative;
-  z-index: 2;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  color: #ffffff;
-  background: rgba(11, 17, 32, 0.92);
-  border: 1px solid rgba(56, 189, 248, 0.85);
-  box-shadow: 0 0 28px rgba(56, 189, 248, 0.6);
-  padding: 0.42rem 1.05rem;
-  border-radius: 999px;
-  transform: scale(0.8);
+.knowmore-snap-beam--bottom {
+  top: 68%;
+  transform: translateX(100%) rotate(-6deg);
 }
 
-.knowmore-1s-stage.is-warping-1s {
-  animation: knowmore1sStageFade 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.knowmore-snap-stage.is-snapping {
+  animation: snapStageFlash 0.55s ease-out forwards;
 }
 
-.knowmore-1s-stage.is-warping-1s .knowmore-1s-prism-a {
-  animation: knowmore1sPrismSlideA 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.knowmore-snap-stage.is-snapping .knowmore-snap-beam--top {
+  animation: snapBeamLeftToRight 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.knowmore-1s-stage.is-warping-1s .knowmore-1s-prism-b {
-  animation: knowmore1sPrismSlideB 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.knowmore-1s-stage.is-warping-1s .knowmore-1s-badge {
-  animation: knowmore1sBadgePop 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-#main.is-prism-zoom-1s {
-  animation: mainPrismZoom1s 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.knowmore-snap-stage.is-snapping .knowmore-snap-beam--bottom {
+  animation: snapBeamRightToLeft 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* ==========================================================================
-   FLIGHT & GEN-Z SPOTLIGHT CELEBRATION OVERLAYS
+   FLIGHT & SPOTLIGHT CELEBRATION OVERLAYS
    ========================================================================== */
 .flight-transition-stage {
   position: fixed;
@@ -596,15 +567,15 @@ body.light-theme .nav-drawer {
 }
 
 .portal-sweep.is-sweeping-forward {
-  animation: portalCurtainForward 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: portalCurtainForward 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .portal-sweep.is-sweeping-backward {
-  animation: portalCurtainBackward 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: portalCurtainBackward 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* ==========================================================================
-   TOP NAVIGATION BAR (3-Line Menu + Small Top-Left "← Home" + Active Indicator)
+   TOP NAVIGATION BAR
    ========================================================================== */
 .top-header {
   position: relative;
@@ -743,7 +714,7 @@ body.light-theme .nav-drawer {
 }
 
 /* ==========================================================================
-   MULTI-PAGE TRANSITIONS & DISTANT REVEAL
+   MULTI-PAGE TRANSITIONS
    ========================================================================== */
 #tabs {
   position: relative;
@@ -760,10 +731,10 @@ body.light-theme .nav-drawer {
   align-items: center;
   transform-origin: center center;
   backface-visibility: hidden;
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    visibility 0.65s;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.4s;
 }
 
 .view-panel:not(.active) {
@@ -774,21 +745,21 @@ body.light-theme .nav-drawer {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  filter: blur(8px);
-  transform: translateY(24px) translateZ(-100px) scale(0.94);
+  filter: blur(6px);
+  transform: translateY(16px) scale(0.97);
 }
 
 .view-panel.active {
   position: relative;
   opacity: 1;
-  transform: translateY(0) translateZ(0) scale(1);
+  transform: translateY(0) scale(1);
   filter: blur(0);
   visibility: visible;
   pointer-events: auto;
 }
 
 .view-panel.is-distant-arrive {
-  animation: distantApproachReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fastSnapZoomIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .stagger-box {
@@ -803,13 +774,8 @@ body.light-theme .nav-drawer {
 }
 
 .ach-stagger {
-  opacity: 0;
-  transform: translateY(22px) scale(0.97);
-}
-
-.view-panel.is-view-entering .ach-stagger {
-  animation: slowBoxGlideIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: var(--delay, 0.1s);
+  opacity: 1;
+  transform: none;
 }
 
 /* ==========================================================================
@@ -1166,9 +1132,9 @@ body.light-theme .role-item {
   overflow: hidden;
   box-shadow: 0 14px 36px -8px rgba(56, 189, 248, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
   animation: knowmoreFloatPulse 3.6s ease-in-out infinite alternate;
 }
 
@@ -1202,7 +1168,7 @@ body.light-theme .knowmore-spark {
 }
 
 .knowmore-arrow {
-  transition: transform 0.28s ease;
+  transition: transform 0.2s ease;
 }
 
 .knowmore-unique-btn:hover {
@@ -1232,7 +1198,7 @@ body.light-theme .knowmore-spark {
   background: var(--bg-elevated);
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
-  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cta-back-btn:hover {
@@ -1287,28 +1253,20 @@ body.light-theme .knowmore-spark {
 }
 
 .photo-card {
-  --swipe-y: 26px;
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: 18px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  opacity: 0.15;
-  transform: translateY(var(--swipe-y)) scale(0.96);
-  will-change: transform, opacity;
-  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.25s ease,
     box-shadow 0.25s ease;
 }
 
-.photo-card.is-scroll-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.photo-card.is-scroll-visible:hover {
+.photo-card:hover {
   transform: translateY(-4px) scale(1.01);
   border-color: var(--border-strong);
   box-shadow: 0 18px 36px -12px rgba(56, 189, 248, 0.28);
@@ -1630,7 +1588,7 @@ body.light-theme .country-open-pill {
   width: 100%;
   text-align: left;
   padding: 0.55rem 0.25rem 0.35rem;
-  animation: countryPageEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: countryPageEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
   overflow: hidden;
 }
 
@@ -1843,20 +1801,14 @@ body.light-theme .country-open-pill {
   border-radius: 16px;
   overflow: hidden;
   text-align: center;
-  opacity: 0;
-  transform: translateY(18px) scale(0.97);
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.25s ease,
     box-shadow 0.25s ease;
 }
 
-.country-media-item.is-shown {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.country-media-item.is-shown:hover {
+.country-media-item:hover {
   transform: translateY(-4px);
   border-color: var(--border-strong);
   box-shadow: 0 16px 32px -12px rgba(56, 189, 248, 0.28);
@@ -1885,7 +1837,7 @@ body.light-theme .country-open-pill {
 }
 
 /* ==========================================================================
-   PAGE 4: CONNECT ME (CONTACT BUTTONS GRID)
+   PAGE 4: CONNECT ME
    ========================================================================== */
 .social-grid {
   width: 100%;
@@ -2008,94 +1960,48 @@ body.light-theme .country-open-pill {
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
-@keyframes knowmore1sStageFade {
+@keyframes snapStageFlash {
   0% {
     opacity: 0;
   }
   20% {
     opacity: 1;
   }
-  78% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes knowmore1sPrismSlideA {
-  0% {
-    opacity: 0;
-    transform: translate3d(-70%, -22%, 0) skewY(-10deg);
-  }
-  45% {
-    opacity: 1;
-    transform: translate3d(0%, 0%, 0) skewY(-10deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(70%, 22%, 0) skewY(-10deg);
-  }
-}
-
-@keyframes knowmore1sPrismSlideB {
-  0% {
-    opacity: 0;
-    transform: translate3d(70%, 22%, 0) skewY(-10deg);
-  }
-  45% {
-    opacity: 0.9;
-    transform: translate3d(0%, 0%, 0) skewY(-10deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(-70%, -22%, 0) skewY(-10deg);
-  }
-}
-
-@keyframes knowmore1sBadgePop {
-  0% {
-    opacity: 0;
-    transform: scale(0.75) translateY(8px);
-  }
-  35% {
-    opacity: 1;
-    transform: scale(1.05) translateY(0);
-  }
   80% {
     opacity: 1;
-    transform: scale(1) translateY(-2px);
   }
   100% {
     opacity: 0;
-    transform: scale(1.1) translateY(-6px);
   }
 }
 
-@keyframes mainPrismZoom1s {
+@keyframes snapBeamLeftToRight {
   0% {
-    transform: scale(1);
-    filter: blur(0px);
-  }
-  45% {
-    transform: scale(0.955);
-    filter: blur(4px);
+    transform: translateX(-100%) rotate(-6deg);
   }
   100% {
-    transform: scale(0.985);
-    filter: blur(1px);
+    transform: translateX(100%) rotate(-6deg);
   }
 }
 
-@keyframes distantApproachReveal {
+@keyframes snapBeamRightToLeft {
   0% {
-    opacity: 0;
-    transform: scale(0.86) translateZ(-120px);
-    filter: blur(4px);
+    transform: translateX(100%) rotate(-6deg);
+  }
+  100% {
+    transform: translateX(-100%) rotate(-6deg);
+  }
+}
+
+@keyframes fastSnapZoomIn {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.94);
+    filter: blur(2px);
   }
   100% {
     opacity: 1;
-    transform: scale(1) translateZ(0);
+    transform: scale(1);
     filter: blur(0);
   }
 }
@@ -2283,7 +2189,7 @@ body.light-theme .country-open-pill {
 @keyframes countryPageEnter {
   0% {
     opacity: 0;
-    transform: translateY(18px) scale(0.97);
+    transform: translateY(14px) scale(0.98);
   }
   100% {
     opacity: 1;
