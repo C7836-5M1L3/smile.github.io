@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=38" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=39" type="text/css" />
   </head>
   <body>
     <!-- Crisp Deep-Space, Comets & Nebula Live Background (Sharp Outside, Frosted Blur Inside Card) -->
@@ -400,7 +400,7 @@
               <!-- Achievement Photo Gallery with Normal-Speed Bidirectional Swipe/Scroll Glide -->
               <div class="photo-gallery-grid">
                 <figure class="photo-card scroll-photo-box" data-slot="0">
-                  <div class="photo-frame">
+                  <div class="photo-frame spotlight-image-trigger" id="media-image-trigger" title="Open Spotlight Story">
                     <img
                       src="achievement-1.jpg"
                       alt="At 20, I Made My First Mark in the Media"
@@ -420,10 +420,6 @@
                       <button type="button" class="story-trigger-chip" id="open-media-spotlight-btn">
                         Read Spotlight &rarr;
                       </button>
-                      <label class="upload-chip">
-                        <input type="file" accept="image/*" class="photo-file-input" hidden />
-                        Preview Photo
-                      </label>
                     </div>
                   </figcaption>
                 </figure>
@@ -819,8 +815,11 @@
 
             <!-- SOLO SPOTLIGHT STORY VIEW ("A Dream That Found Its Spotlight") -->
             <div class="country-solo-view spotlight-solo-view" id="media-spotlight-drawer" hidden>
+              <div class="spotlight-live-sweep" aria-hidden="true"></div>
+
               <div class="country-drawer-head">
                 <div class="country-drawer-badge">
+                  <span class="spotlight-live-dot" aria-hidden="true"></span>
                   <span>MEDIA SPOTLIGHT &bull; AGE 20</span>
                 </div>
                 <button
@@ -831,6 +830,16 @@
                 >
                   &times;
                 </button>
+              </div>
+
+              <div class="spotlight-hero-photo-box">
+                <img
+                  src="achievement-1.jpg"
+                  alt="At 20, I Made My First Mark in the Media"
+                  id="spotlight-feature-photo"
+                  onerror="this.style.display='none';"
+                />
+                <span class="spotlight-photo-tag">FIRST MEDIA INTERVIEW</span>
               </div>
 
               <h3>A Dream That Found Its Spotlight</h3>
@@ -885,6 +894,6 @@
       </div>
     </div>
 
-    <script src="app.js?v=38"></script>
+    <script src="app.js?v=39"></script>
   </body>
 </html>
