@@ -32,6 +32,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const mediaSpotlightDrawer = document.getElementById("media-spotlight-drawer");
   const spotlightFeaturePhoto = document.getElementById("spotlight-feature-photo");
 
+  // Spotlight-Only Live Canvas FX
+  const spotCanvas = document.getElementById("spotlight-fx-canvas");
+  const spotCtx = spotCanvas ? spotCanvas.getContext("2d") : null;
+  let spotDots = [];
+  let spotAnimId = null;
+
   const returnAchievementsBtns = Array.from(
     document.querySelectorAll("[data-return-achievements]")
   );
@@ -333,7 +339,65 @@ document.addEventListener("DOMContentLoaded", () => {
   playIdentitySequence();
 
   // ========================================================================
-  // 3. SOLO COUNTRY & SPOTLIGHT VIEWS + TRANSITIONS
+  // 3. SPOTLIGHT-ONLY LIVE PARTICLE DOTS FX
+  // ========================================================================
+  function stopSpotlightDotsFx() {
+    if (spotAnimId) {
+      cancelAnimationFrame(spotAnimId);
+      spotAnimId = null;
+    }
+  }
+
+  function startSpotlightDotsFx() {
+    stopSpotlightDotsFx();
+    if (!spotCanvas || !spotCtx || !mediaSpotlightDrawer) return;
+
+    const rect = mediaSpotlightDrawer.getBoundingClientRect();
+    spotCanvas.width = Math.max(260, Math.floor(rect.width));
+    spotCanvas.height = Math.max(420, Math.floor(rect.height));
+
+    spotDots = Array.from({ length: 28 }, () => ({
+      x: Math.random() * spotCanvas.width,
+      y: Math.random() * spotCanvas.height,
+      r: 1.6 + Math.random() * 2.2,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: -0.18 - Math.random() * 0.35,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.02 + Math.random() * 0.025,
+    }));
+
+    function drawDots() {
+      if (!spotCanvas || !spotCtx || mediaSpotlightDrawer.hidden) return;
+      spotCtx.clearRect(0, 0, spotCanvas.width, spotCanvas.height);
+
+      for (let i = 0; i < spotDots.length; i++) {
+        const d = spotDots[i];
+        d.x += d.vx;
+        d.y += d.vy;
+        d.phase += d.speed;
+
+        if (d.y < -10) d.y = spotCanvas.height + 10;
+        if (d.x < -10) d.x = spotCanvas.width + 10;
+        if (d.x > spotCanvas.width + 10) d.x = -10;
+
+        const glowAlpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(d.phase));
+        spotCtx.beginPath();
+        spotCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        spotCtx.fillStyle = `rgba(56, 189, 248, ${glowAlpha.toFixed(3)})`;
+        spotCtx.shadowColor = "rgba(56, 189, 248, 0.85)";
+        spotCtx.shadowBlur = 8;
+        spotCtx.fill();
+      }
+      spotCtx.shadowBlur = 0;
+
+      spotAnimId = requestAnimationFrame(drawDots);
+    }
+
+    spotAnimId = requestAnimationFrame(drawDots);
+  }
+
+  // ========================================================================
+  // 4. SOLO COUNTRY & SPOTLIGHT VIEWS + TRANSITIONS
   // ========================================================================
   function stopSoloTimers() {
     if (typewriterInterval) {
@@ -409,6 +473,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function hideAllSoloDrawers() {
+    stopSpotlightDotsFx();
     if (thailandDrawer) thailandDrawer.hidden = true;
     if (malaysiaDrawer) malaysiaDrawer.hidden = true;
     if (mediaSpotlightDrawer) mediaSpotlightDrawer.hidden = true;
@@ -445,7 +510,6 @@ document.addEventListener("DOMContentLoaded", () => {
     stopSoloTimers();
     hideAllSoloDrawers();
 
-    // Sync spotlight image source if user uploaded a local preview
     const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
     if (cardOneImg && spotlightFeaturePhoto && cardOneImg.src) {
       spotlightFeaturePhoto.src = cardOneImg.src;
@@ -459,12 +523,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (mediaSpotlightDrawer) {
         mediaSpotlightDrawer.hidden = false;
         window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(startSpotlightDotsFx, 60);
       }
     }, 540);
   }
 
   function closeSoloViews() {
     stopSoloTimers();
+    stopSpotlightDotsFx();
     if (flightStage) flightStage.classList.remove("is-flying");
     if (spotlightCelebStage) spotlightCelebStage.classList.remove("is-celebrating");
     hideAllSoloDrawers();
@@ -500,7 +566,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ========================================================================
-  // 4. NORMAL-SPEED UP/DOWN SWIPE TRANSITION FOR PHOTO BOXES
+  // 5. NORMAL-SPEED UP/DOWN SWIPE TRANSITION FOR PHOTO BOXES
   // ========================================================================
   const scrollPhotoBoxes = Array.from(document.querySelectorAll(".scroll-photo-box"));
   let scrollFrameId = null;
@@ -582,7 +648,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
 
   // ========================================================================
-  // 5. PROFILE PHOTO LOCAL PREVIEW (profile.jpg)
+  // 6. PROFILE PHOTO LOCAL PREVIEW (profile.jpg)
   // ========================================================================
   if (profileInput && profileImg) {
     profileInput.addEventListener("change", (e) => {
@@ -599,7 +665,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 6. UNIQUE 3D DIMENSIONAL PORTAL & LIGHT-SWEEP PAGE SWITCHING
+  // 7. UNIQUE 3D DIMENSIONAL PORTAL & LIGHT-SWEEP PAGE SWITCHING
   // ========================================================================
   function triggerPortalSweep(direction) {
     warpBoost = 4.4;
@@ -671,7 +737,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (backOverviewBtn) backOverviewBtn.addEventListener("click", () => showOverview(false));
 
   // ========================================================================
-  // 7. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX (Excluding Spotlight Trigger Card)
+  // 8. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX (Excluding Spotlight Trigger Card)
   // ========================================================================
   document
     .querySelectorAll('.photo-card:not([data-slot="0"]), .country-media-item')
@@ -722,7 +788,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ========================================================================
-  // 8. POINTER / TOUCH PARALLAX & ANIMATION LOOP
+  // 9. POINTER / TOUCH PARALLAX & ANIMATION LOOP
   // ========================================================================
   function handlePointer(clientX, clientY) {
     pointer.x = clientX;
@@ -793,7 +859,7 @@ document.addEventListener("DOMContentLoaded", () => {
   requestAnimationFrame(animateLoop);
 
   // ========================================================================
-  // 9. DARK / LIGHT THEME PERSISTENCE
+  // 10. DARK / LIGHT THEME PERSISTENCE
   // ========================================================================
   const savedTheme = localStorage.getItem("ebm-theme");
   if (savedTheme === "light") {
