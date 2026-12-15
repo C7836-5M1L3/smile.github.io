@@ -124,7 +124,108 @@ body {
 }
 
 /* ==========================================================================
-   FROSTED GLASS CARD SHELL & GEN-Z FLIGHT TRAVEL TRANSITION
+   FIXED FULL-SCREEN GEN-Z FLIGHT TRAVEL TRANSITION OVERLAY
+   ========================================================================== */
+.flight-transition-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(56, 189, 248, 0.22),
+    rgba(3, 5, 12, 0.92) 75%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.flight-route-arc {
+  position: absolute;
+  top: 52%;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  border-top: 2px dashed rgba(56, 189, 248, 0.85);
+  transform: translateY(-50%) rotate(-14deg) scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+}
+
+.mini-flight-craft {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  transform: translate(-170%, 60%) scale(0.35) rotate(-18deg);
+  opacity: 0;
+}
+
+.flight-plane-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-flight-craft svg {
+  filter: drop-shadow(0 0 24px rgba(56, 189, 248, 1))
+    drop-shadow(0 0 42px rgba(129, 140, 248, 0.8));
+}
+
+.flight-smoke-trail {
+  position: absolute;
+  right: 92%;
+  top: 58%;
+  width: 130px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(129, 140, 248, 0.55),
+    rgba(56, 189, 248, 0.95),
+    #ffffff
+  );
+  transform: rotate(22deg);
+}
+
+.flight-dest-tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #ffffff;
+  background: rgba(11, 17, 32, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.8);
+  box-shadow: 0 0 26px rgba(56, 189, 248, 0.5);
+  padding: 0.32rem 0.88rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.flight-transition-stage.is-flying {
+  animation: genzFlightBackdrop 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.flight-transition-stage.is-flying .flight-route-arc {
+  animation: genzFlightArcDraw 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.flight-transition-stage.is-flying .mini-flight-craft {
+  animation: genzFlightTakeoffGlide 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ==========================================================================
+   FROSTED GLASS CARD SHELL
    ========================================================================== */
 #main {
   position: relative;
@@ -205,100 +306,6 @@ body {
 
 .portal-sweep.is-sweeping-backward {
   animation: portalCurtainBackward 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Gen-Z Flight Travel Takeoff & Glide Transition */
-.flight-transition-stage {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 20;
-  opacity: 0;
-  overflow: hidden;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(56, 189, 248, 0.24),
-    rgba(6, 9, 19, 0.92) 72%
-  );
-}
-
-.flight-route-arc {
-  position: absolute;
-  top: 52%;
-  left: 8%;
-  right: 8%;
-  height: 2px;
-  border-top: 2px dashed rgba(56, 189, 248, 0.75);
-  transform: translateY(-50%) rotate(-12deg) scaleX(0);
-  transform-origin: left center;
-  opacity: 0;
-}
-
-.mini-flight-craft {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.55rem;
-  transform: translate(-165%, 55%) scale(0.35) rotate(-16deg);
-  opacity: 0;
-}
-
-.flight-plane-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.mini-flight-craft svg {
-  filter: drop-shadow(0 0 22px rgba(56, 189, 248, 1))
-    drop-shadow(0 0 38px rgba(129, 140, 248, 0.75));
-}
-
-.flight-smoke-trail {
-  position: absolute;
-  right: 92%;
-  top: 55%;
-  width: 120px;
-  height: 4px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(129, 140, 248, 0.5),
-    rgba(56, 189, 248, 0.9),
-    #ffffff
-  );
-  transform: rotate(24deg);
-}
-
-.flight-dest-tag {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: #ffffff;
-  background: rgba(11, 17, 32, 0.9);
-  border: 1px solid rgba(56, 189, 248, 0.75);
-  box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
-  padding: 0.28rem 0.8rem;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.flight-transition-stage.is-flying {
-  animation: genzFlightBackdrop 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.flight-transition-stage.is-flying .flight-route-arc {
-  animation: genzFlightArcDraw 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.flight-transition-stage.is-flying .mini-flight-craft {
-  animation: genzFlightTakeoffGlide 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* ==========================================================================
@@ -1530,10 +1537,10 @@ body.light-theme .placeholder-code {
   0% {
     opacity: 0;
   }
-  15% {
+  16% {
     opacity: 1;
   }
-  80% {
+  82% {
     opacity: 1;
   }
   100% {
@@ -1544,37 +1551,37 @@ body.light-theme .placeholder-code {
 @keyframes genzFlightArcDraw {
   0% {
     opacity: 0;
-    transform: translateY(18px) rotate(-14deg) scaleX(0.1);
+    transform: translateY(20px) rotate(-14deg) scaleX(0.05);
   }
   25% {
-    opacity: 0.9;
+    opacity: 0.95;
     transform: translateY(0) rotate(-14deg) scaleX(1);
   }
   85% {
-    opacity: 0.5;
+    opacity: 0.55;
     transform: translateY(-10px) rotate(-14deg) scaleX(1);
   }
   100% {
     opacity: 0;
-    transform: translateY(-14px) rotate(-14deg) scaleX(1);
+    transform: translateY(-16px) rotate(-14deg) scaleX(1);
   }
 }
 
 @keyframes genzFlightTakeoffGlide {
   0% {
     opacity: 0;
-    transform: translate(-155%, 52%) scale(0.38) rotate(-18deg);
+    transform: translate(-155%, 55%) scale(0.42) rotate(-18deg);
   }
   18% {
     opacity: 1;
   }
-  58% {
+  55% {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1.12) rotate(0deg);
+    transform: translate(-50%, -50%) scale(1.15) rotate(0deg);
   }
   100% {
     opacity: 0;
-    transform: translate(65%, -135%) scale(2.1) rotate(12deg);
+    transform: translate(75%, -145%) scale(2.15) rotate(14deg);
   }
 }
 
