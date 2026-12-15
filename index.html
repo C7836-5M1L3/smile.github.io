@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=62" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=70" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Comets & Nebula Live Background -->
@@ -22,28 +22,37 @@
     <div class="space-nebula space-nebula--three" aria-hidden="true"></div>
 
     <!-- ====================================================================
-         TRANSITION OVERLAY 1: MIND-BLOWING "To know more?" PRISM APERTURE JUMP
+         TRANSITION OVERLAY 1: UNIQUE 3D GLASS-SHUTTER & KINETIC DEPTH
+         ("To know more?" -> Explore Page)
          ==================================================================== -->
-    <div class="jump-aperture-stage" id="jump-aperture-stage" aria-hidden="true">
-      <div class="jump-backdrop-veil"></div>
-      <div class="jump-ring jump-ring--outer"></div>
-      <div class="jump-ring jump-ring--mid"></div>
-      <div class="jump-ring jump-ring--core"></div>
-      <div class="jump-streak jump-streak--a"></div>
-      <div class="jump-streak jump-streak--b"></div>
-      <div class="jump-pill">
-        <span class="jump-pill-dot"></span>
-        <span>ENTERING NEXT CHAPTER</span>
+    <div class="shutter-transition-stage" id="shutter-transition-stage" aria-hidden="true">
+      <div class="shutter-blade shutter-blade--1"></div>
+      <div class="shutter-blade shutter-blade--2"></div>
+      <div class="shutter-blade shutter-blade--3"></div>
+      <div class="shutter-blade shutter-blade--4"></div>
+      <div class="shutter-prism-line shutter-prism-line--a"></div>
+      <div class="shutter-prism-line shutter-prism-line--b"></div>
+      <div class="shutter-depth-badge">
+        <span class="shutter-badge-spark">&#10022;</span>
+        <span>EXPLORING THE JOURNEY</span>
       </div>
     </div>
 
     <!-- ====================================================================
-         TRANSITION OVERLAY 2: CLASSY "Who am I?" EXECUTIVE HORIZON UNVEIL
+         TRANSITION OVERLAY 2: INSPIRING CYAN-WHITE-INDIGO HORIZON BLOOM
+         ("Who am I?" Page — Synced Strictly to Theme Palette)
          ==================================================================== -->
     <div class="whoami-unveil-stage" id="whoami-unveil-stage" aria-hidden="true">
-      <div class="whoami-curtain whoami-curtain--top"></div>
-      <div class="whoami-curtain whoami-curtain--bottom"></div>
-      <div class="whoami-gold-line"></div>
+      <div class="whoami-veil-backdrop"></div>
+      <div class="whoami-bloom-glow"></div>
+      <div class="whoami-horizon-beam"></div>
+      <div class="whoami-dust-layer">
+        <span class="whoami-dust-star" style="--x:18%;--d:0.05s"></span>
+        <span class="whoami-dust-star" style="--x:34%;--d:0.14s"></span>
+        <span class="whoami-dust-star" style="--x:50%;--d:0.02s"></span>
+        <span class="whoami-dust-star" style="--x:68%;--d:0.18s"></span>
+        <span class="whoami-dust-star" style="--x:84%;--d:0.1s"></span>
+      </div>
       <div class="whoami-unveil-label">THE STORY BEHIND THE NAME</div>
     </div>
 
@@ -208,9 +217,14 @@
               </button>
             </div>
 
-            <!-- Active Page Indicator Pill -->
+            <!-- Active Page Indicator Pill (Icon Matching Menu Drawer — No Blue Dot) -->
             <div class="active-page-pill" aria-live="polite">
-              <span class="active-page-dot" aria-hidden="true"></span>
+              <span class="active-page-icon" id="active-page-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10.5 12 3l9 7.5" />
+                  <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+                </svg>
+              </span>
               <span id="active-page-label">Home</span>
             </div>
 
@@ -291,10 +305,9 @@
               </div>
             </div>
 
-            <!-- Subtle Shining Role Box: Entrepreneur & Author Only -->
+            <!-- Clean Static Role Box: Entrepreneur || Author (No White Shine Sweep) -->
             <div class="roles-wrapper stagger-box" style="--delay: 1.5s">
               <div class="role-capsule role-capsule--duo">
-                <span class="role-subtle-shine" aria-hidden="true"></span>
                 <p class="role-strip role-strip--duo">
                   <span class="role-item role-item--duo" style="--r: 0">Entrepreneur</span>
                   <span class="role-sep" aria-hidden="true">||</span>
@@ -309,7 +322,7 @@
               relentless vision into lasting success.
             </p>
 
-            <!-- Mind-Blowing Jump CTA (White Star) -->
+            <!-- CTA Button (White Star + Sheen Kept Here Only) -->
             <div class="knowmore-stage stagger-box" style="--delay: 2.1s">
               <button
                 type="button"
@@ -325,30 +338,241 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 2: WHO AM I? (ANIMATED YOUNG BUSINESSMAN PERSONAL BRAND PAGE)
+               VIEW 2: EXPLORE (NEW DEDICATED "To know more?" PERSONAL BRAND HUB)
+               ============================================================== -->
+          <div class="view-panel explore-view" id="explore-view" data-view="explore" aria-hidden="true">
+            <div class="section-header">
+              <span class="section-kicker">PERSONAL BRAND &bull; FULL OVERVIEW</span>
+              <h2>Explore My Journey</h2>
+              <p class="section-subtitle">
+                Milestones, global passport stamps, core focus, and the story behind the mission.
+              </p>
+            </div>
+
+            <!-- 1. Key Impact Snapshot -->
+            <div class="explore-stats-grid">
+              <div class="explore-stat-card">
+                <span class="explore-stat-num">19</span>
+                <span class="explore-stat-lbl">Started Early</span>
+              </div>
+              <div class="explore-stat-card">
+                <span class="explore-stat-num">&#8377;8L+</span>
+                <span class="explore-stat-lbl">Business Profit</span>
+              </div>
+              <div class="explore-stat-card">
+                <span class="explore-stat-num">2</span>
+                <span class="explore-stat-lbl">Countries Visited</span>
+              </div>
+              <div class="explore-stat-card">
+                <span class="explore-stat-num">Age 20</span>
+                <span class="explore-stat-lbl">Media Spotlight</span>
+              </div>
+            </div>
+
+            <!-- 2. Who am I? Quick Teaser -->
+            <div class="explore-teaser-card">
+              <div class="explore-teaser-text">
+                <span class="explore-block-kicker">THE STORY BEHIND THE NAME</span>
+                <h3>From zero business experience at 19 to building real momentum at 20.</h3>
+                <p>
+                  Dream Big. Start Early. Build Different — discover how consistency,
+                  leadership, and bold action shaped my path.
+                </p>
+              </div>
+              <button type="button" class="explore-action-btn" data-nav-target="whoami">
+                Read Full Story &rarr;
+              </button>
+            </div>
+
+            <!-- 3. International Trips (Thailand & Malaysia) -->
+            <div class="explore-section-block">
+              <div class="explore-block-head">
+                <span class="explore-block-kicker">GLOBAL FOOTPRINT</span>
+                <h3>International Trips</h3>
+              </div>
+
+              <div class="country-stack-wrap">
+                <button type="button" class="country-trigger-card" data-open-country="thailand">
+                  <span class="flag-stage" aria-hidden="true">
+                    <span class="flag-pole"></span>
+                    <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
+                      <defs>
+                        <linearGradient id="thaiWindGradExplore" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
+                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
+                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
+                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
+                        </linearGradient>
+                      </defs>
+                      <rect x="0" y="0" width="64" height="7" fill="#ED1C24" />
+                      <rect x="0" y="7" width="64" height="7" fill="#FFFFFF" />
+                      <rect x="0" y="14" width="64" height="14" fill="#241D4F" />
+                      <rect x="0" y="28" width="64" height="7" fill="#FFFFFF" />
+                      <rect x="0" y="35" width="64" height="7" fill="#ED1C24" />
+                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiWindGradExplore)" />
+                    </svg>
+                  </span>
+                  <span class="country-card-meta">
+                    <span class="country-card-title">Thailand</span>
+                    <span class="country-hook-line">At the age of 19, I sealed my first passport</span>
+                  </span>
+                  <span class="country-open-pill">Fly &rarr;</span>
+                </button>
+
+                <button type="button" class="country-trigger-card" data-open-country="malaysia">
+                  <span class="flag-stage" aria-hidden="true">
+                    <span class="flag-pole"></span>
+                    <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
+                      <defs>
+                        <linearGradient id="myWindGradExplore" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
+                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
+                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
+                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
+                        </linearGradient>
+                      </defs>
+                      <rect x="0" y="0" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="3" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="6" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="9" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="12" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="15" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="18" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="21" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="24" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="27" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="30" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="33" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="36" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="39" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="0" width="32" height="24" fill="#1E3A8A" />
+                      <circle cx="13.5" cy="12" r="7.5" fill="#FACC15" />
+                      <circle cx="16.2" cy="12" r="6" fill="#1E3A8A" />
+                      <polygon
+                        points="22.5,8.2 23.6,10.5 26.1,10.8 24.3,12.5 24.7,15 22.5,13.8 20.3,15 20.7,12.5 18.9,10.8 21.4,10.5"
+                        fill="#FACC15"
+                      />
+                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#myWindGradExplore)" />
+                    </svg>
+                  </span>
+                  <span class="country-card-meta">
+                    <span class="country-card-title">Malaysia</span>
+                    <span class="country-hook-line">At the age of 20, I sealed my second passport seal in Malaysia</span>
+                  </span>
+                  <span class="country-open-pill">Fly &rarr;</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. Featured Achievements (Synced with Media Spotlight) -->
+            <div class="explore-section-block">
+              <div class="explore-block-head">
+                <span class="explore-block-kicker">RECOGNITION</span>
+                <h3>Achievements</h3>
+              </div>
+
+              <div class="explore-achievements-wrap" id="explore-achievements-container">
+                <figure class="photo-card photo-card--featured">
+                  <div class="photo-frame spotlight-image-trigger" data-open-spotlight title="Open Media Spotlight">
+                    <img
+                      src="achievement-1.jpg"
+                      alt="At 20, I Made My First Mark in the Media"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">achievement-1.jpg</span>
+                      <span class="placeholder-title">Media Spotlight</span>
+                    </div>
+                    <span class="photo-badge">Media interview</span>
+                  </div>
+                  <figcaption class="photo-caption">
+                    <h3>At 20, I Made My First Mark in the Media</h3>
+                    <p>Some dreams begin quietly, but their impact speaks loudly.</p>
+                    <div class="card-action-row">
+                      <button type="button" class="story-trigger-chip" data-open-spotlight>
+                        Read Spotlight &rarr;
+                      </button>
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- 5. Core Focus (Entrepreneurship & Authorship) -->
+            <div class="explore-section-block">
+              <div class="explore-block-head">
+                <span class="explore-block-kicker">CORE FOCUS</span>
+                <h3>What Drives Me</h3>
+              </div>
+
+              <div class="explore-pillars-grid">
+                <div class="explore-pillar-card">
+                  <span class="pillar-num">01</span>
+                  <h4>Entrepreneurship</h4>
+                  <p>
+                    Building scalable ventures from the ground up, mentoring emerging
+                    leaders, and turning consistent daily action into measurable growth.
+                  </p>
+                </div>
+                <div class="explore-pillar-card">
+                  <span class="pillar-num">02</span>
+                  <h4>Authorship</h4>
+                  <p>
+                    Documenting real experiences, mindset principles, and stories designed
+                    to inspire young minds to start early and build differently.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. Quick Connect Strip -->
+            <div class="explore-connect-strip">
+              <div>
+                <h4>Ready to connect or collaborate?</h4>
+                <p>Reach out directly on Instagram, WhatsApp, LinkedIn, or GitHub.</p>
+              </div>
+              <button type="button" class="explore-action-btn" data-nav-target="connect">
+                Connect Me &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               VIEW 3: WHO AM I? (GALAXY THEME + SINGLE B&W PORTRAIT BACKDROP)
                ============================================================== -->
           <div class="view-panel whoami-view" id="whoami-view" data-view="whoami" aria-hidden="true">
-            <canvas id="whoami-fx-canvas" class="whoami-fx-canvas" aria-hidden="true"></canvas>
-            <div class="whoami-bg-grid" aria-hidden="true"></div>
-            <div class="whoami-gold-orb" aria-hidden="true"></div>
+            <!-- Full-Height Monochrome Portrait Backdrop (Upload as whoami-bg.jpg) -->
+            <div class="whoami-portrait-backdrop" aria-hidden="true">
+              <img
+                src="whoami-bg.jpg"
+                alt=""
+                class="whoami-portrait-img"
+                onerror="this.style.display='none';"
+              />
+            </div>
+
+            <!-- Live Animated Galaxy & Space Canvas (Cyan -> White -> Indigo, NO Orbital FX) -->
+            <canvas id="whoami-galaxy-canvas" class="whoami-fx-canvas" aria-hidden="true"></canvas>
+            <div class="whoami-nebula-veil" aria-hidden="true"></div>
 
             <div class="whoami-content">
               <div class="whoami-head">
                 <span class="whoami-kicker">
-                  <span class="whoami-gold-dot" aria-hidden="true"></span>
+                  <span class="whoami-theme-dot" aria-hidden="true"></span>
                   WHO AM I?
                 </span>
                 <h2 class="whoami-main-title">The Story Behind the Name.</h2>
                 <div class="whoami-title-accent" aria-hidden="true"></div>
               </div>
 
-              <!-- Key Business & Growth Highlights Strip -->
+              <!-- Key Highlights Strip (Synced Strictly to Cyan-White-Indigo Palette) -->
               <div class="whoami-metrics">
                 <div class="whoami-metric-card">
                   <span class="metric-val">19 &rarr; 20</span>
                   <span class="metric-lbl">Started Early</span>
                 </div>
-                <div class="whoami-metric-card whoami-metric-card--gold">
+                <div class="whoami-metric-card whoami-metric-card--accent">
                   <span class="metric-val">&#8377;8L+</span>
                   <span class="metric-lbl">Business Profit</span>
                 </div>
@@ -419,7 +643,7 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 3: ACHIEVEMENTS (MEDIA INTERVIEW ONLY + ADD NEW SECTION)
+               VIEW 4: ACHIEVEMENTS (MENU -> ACHIEVEMENTS ONLY + ADD NEW)
                ============================================================== -->
           <div class="view-panel achievements-view" id="achievements-view" data-view="achievements" aria-hidden="true">
             <div class="section-header">
@@ -430,10 +654,10 @@
               </p>
             </div>
 
-            <!-- Featured Achievement: Media Interview -->
+            <!-- Featured Achievement: Media Interview Only -->
             <div class="achievements-single-stage" id="achievements-cards-container">
               <figure class="photo-card photo-card--featured" data-slot="0">
-                <div class="photo-frame spotlight-image-trigger" id="media-image-trigger" title="Open Media Spotlight">
+                <div class="photo-frame spotlight-image-trigger" data-open-spotlight title="Open Media Spotlight">
                   <img
                     src="achievement-1.jpg"
                     alt="At 20, I Made My First Mark in the Media"
@@ -450,7 +674,7 @@
                   <h3>At 20, I Made My First Mark in the Media</h3>
                   <p>Some dreams begin quietly, but their impact speaks loudly.</p>
                   <div class="card-action-row">
-                    <button type="button" class="story-trigger-chip" id="open-media-spotlight-btn">
+                    <button type="button" class="story-trigger-chip" data-open-spotlight>
                       Read Spotlight &rarr;
                     </button>
                   </div>
@@ -511,7 +735,7 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 4: MEDIA SPOTLIGHT (NO COMETS + UNIFORM FONT HEADING)
+               VIEW 5: MEDIA SPOTLIGHT (NO COMETS + UNIFORM FONT HEADING)
                ============================================================== -->
           <div class="view-panel spotlight-view" id="spotlight-view" data-view="spotlight" aria-hidden="true">
             <canvas id="spotlight-fx-canvas" class="spotlight-fx-canvas" aria-hidden="true"></canvas>
@@ -570,7 +794,7 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 5: COUNTRIES VISIT
+               VIEW 6: COUNTRIES VISIT (MENU -> COUNTRIES ONLY)
                ============================================================== -->
           <div class="view-panel countries-view" id="countries-view" data-view="countries" aria-hidden="true">
             <div class="section-header">
@@ -582,7 +806,7 @@
             </div>
 
             <div class="country-stack-wrap">
-              <button type="button" class="country-trigger-card" id="open-thailand-story-btn">
+              <button type="button" class="country-trigger-card" data-open-country="thailand">
                 <span class="flag-stage" aria-hidden="true">
                   <span class="flag-pole"></span>
                   <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
@@ -611,7 +835,7 @@
                 <span class="country-open-pill">Fly &rarr;</span>
               </button>
 
-              <button type="button" class="country-trigger-card" id="open-malaysia-story-btn">
+              <button type="button" class="country-trigger-card" data-open-country="malaysia">
                 <span class="flag-stage" aria-hidden="true">
                   <span class="flag-pole"></span>
                   <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
@@ -659,7 +883,7 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 6: THAILAND STORY
+               VIEW 7: THAILAND STORY
                ============================================================== -->
           <div class="view-panel country-detail-view" id="thailand-view" data-view="thailand" aria-hidden="true">
             <div class="country-solo-inner">
@@ -747,7 +971,7 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 7: MALAYSIA STORY
+               VIEW 8: MALAYSIA STORY
                ============================================================== -->
           <div class="view-panel country-detail-view" id="malaysia-view" data-view="malaysia" aria-hidden="true">
             <div class="country-solo-inner">
@@ -883,7 +1107,7 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 8: CONNECT ME
+               VIEW 9: CONNECT ME
                ============================================================== -->
           <div class="view-panel connect-view" id="connect-view" data-view="connect" aria-hidden="true">
             <div class="section-header">
@@ -974,6 +1198,6 @@
       </div>
     </div>
 
-    <script src="app.js?v=62"></script>
+    <script src="app.js?v=70"></script>
   </body>
 </html>
