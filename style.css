@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v75)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v76)
    Theme 1: Cosmic Cyan (Default — Untouched)
    Theme 2: Royal Solaris Gold & Deep Velvet (Moon Toggle)
    ========================================================================== */
@@ -165,7 +165,7 @@ body.whoami-clean-outer #live-bg {
   transition: opacity 0.5s ease, background 0.6s ease;
 }
 
-/* Remove Outer Orbital/Nebula Background Strictly on Who am I? (Inner Galaxy Only) */
+/* Remove Outer Orbital/Nebula Background Strictly on Who am I? (Inner Rising Balls Only) */
 body.whoami-clean-outer .space-nebula {
   opacity: 0;
 }
@@ -1827,7 +1827,6 @@ body.solaris-theme .knowmore-creative-btn:hover {
   transition: border-color 0.42s ease, box-shadow 0.45s ease;
 }
 
-/* Luminous Horizontal Prism Beam that Glides Across Card Edge on Scroll */
 .explore-beam-card::before {
   content: "";
   position: absolute;
@@ -2064,7 +2063,7 @@ body.solaris-theme .explore-teaser-card {
 }
 
 /* ==========================================================================
-   VIEW 3: WHO AM I? — CRISP ZERO-BLUR B&W PORTRAIT + BALANCED RISING GALAXY
+   VIEW 3: WHO AM I? — CRISP ZERO-BLUR B&W PORTRAIT + RISING BALLS CANVAS
    ========================================================================== */
 .whoami-view {
   text-align: left;
@@ -2095,7 +2094,6 @@ body.solaris-theme .whoami-view {
   animation: portraitCinematicBreathe 22s ease-in-out infinite alternate;
 }
 
-/* Gentle Edge Vignette Only — Keeps Face & Pinstripe Suit Crisp & Clearly Visible */
 .whoami-portrait-vignette {
   position: absolute;
   inset: 0;
@@ -2132,6 +2130,7 @@ body.solaris-theme .whoami-portrait-vignette {
     );
 }
 
+/* Rising Balls Canvas (Above Portrait, Below Content — Softly Blurred Through Card) */
 .whoami-fx-canvas {
   position: absolute;
   inset: 0;
@@ -2139,37 +2138,6 @@ body.solaris-theme .whoami-portrait-vignette {
   height: 100%;
   pointer-events: none;
   z-index: 1;
-}
-
-.whoami-nebula-veil {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background: radial-gradient(
-      ellipse 68% 36% at 16% 10%,
-      rgba(56, 189, 248, 0.14),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 62% 40% at 86% 24%,
-      rgba(129, 140, 248, 0.12),
-      transparent 72%
-    );
-  animation: galaxyVeilShift 14s ease-in-out infinite alternate;
-}
-
-body.solaris-theme .whoami-nebula-veil {
-  background: radial-gradient(
-      ellipse 68% 36% at 16% 10%,
-      rgba(245, 158, 11, 0.16),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 62% 40% at 86% 24%,
-      rgba(251, 113, 133, 0.12),
-      transparent 72%
-    );
 }
 
 .whoami-content {
@@ -2240,7 +2208,6 @@ body.solaris-theme .whoami-nebula-veil {
   gap: 0.75rem;
 }
 
-/* Zero Blur on Metric & Story Cards so Portrait Behind Stays Sharp & Classic */
 .whoami-metric-card {
   padding: 0.85rem 0.7rem;
   border-radius: 16px;
@@ -2294,7 +2261,7 @@ body.solaris-theme .whoami-metric-card--accent {
   color: var(--text-secondary);
 }
 
-/* Crisp Zero-Blur Translucent Editorial Card — Portrait Visible + Text Effortlessly Readable */
+/* Crisp Zero-Blur Translucent Story Card — Portrait Visible + Rising Balls Softly Blurred Behind */
 .whoami-story-card {
   padding: 1.4rem 1.45rem;
   border-radius: 20px;
@@ -2455,7 +2422,6 @@ body.solaris-theme .photo-card:hover {
   box-shadow: 0 20px 42px -14px rgba(245, 158, 11, 0.38);
 }
 
-/* Shared Realistic Very-Slow Full-Card Live Shine (Achievements & Explore Pages) */
 .photo-card--live-shine {
   border-color: rgba(56, 189, 248, 0.36);
   animation: cardRealisticBreathe 7.5s ease-in-out infinite alternate;
@@ -3407,11 +3373,6 @@ body.solaris-theme .social-card:hover {
 @keyframes portraitCinematicBreathe {
   0% { transform: scale(1) translateY(0); }
   100% { transform: scale(1.04) translateY(-4px); }
-}
-
-@keyframes galaxyVeilShift {
-  0% { opacity: 0.72; transform: scale(1); }
-  100% { opacity: 1; transform: scale(1.06); }
 }
 
 @keyframes preludeFadeIn {
