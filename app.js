@@ -80,9 +80,9 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   let currentPage = "home";
-  let isWarping2s = false;
+  let isWarping1s = false;
   let sequenceTimers = [];
-  let warp2sTimers = [];
+  let warp1sTimers = [];
   let typewriterInterval = null;
   let countryPhotoTimers = [];
   let overlayRevealTimer = null;
@@ -202,7 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const sapphireRgb = isLight ? "37, 99, 235" : "56, 189, 248";
     const indigoRgb = isLight ? "79, 70, 229" : "129, 140, 248";
 
-    warpBoost += (1 - warpBoost) * 0.04;
+    warpBoost += (1 - warpBoost) * 0.05;
 
     for (let i = 0; i < deepStars.length; i++) {
       const s = deepStars[i];
@@ -448,43 +448,43 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
-  // 2.0-Second Cinematic Depth Pull & Light Streak -> Distant Reveal of Trips & Achievements
+  // 1.0-Second Stylish Diagonal Prism Transition -> Trips & Achievements
   if (toKnowMoreBtn) {
     toKnowMoreBtn.addEventListener("click", () => {
-      if (isWarping2s) return;
-      isWarping2s = true;
-      warpBoost = 5.4;
+      if (isWarping1s) return;
+      isWarping1s = true;
+      warpBoost = 5.5;
 
-      warp2sTimers.forEach((id) => clearTimeout(id));
-      warp2sTimers = [];
+      warp1sTimers.forEach((id) => clearTimeout(id));
+      warp1sTimers = [];
 
       if (mainEl) {
-        mainEl.classList.remove("is-space-pulling-2s");
+        mainEl.classList.remove("is-prism-zoom-1s");
         void mainEl.offsetWidth;
-        mainEl.classList.add("is-space-pulling-2s");
+        mainEl.classList.add("is-prism-zoom-1s");
       }
 
       if (spaceWarpStage) {
-        spaceWarpStage.classList.remove("is-warping-2s");
+        spaceWarpStage.classList.remove("is-warping-1s");
         void spaceWarpStage.offsetWidth;
-        spaceWarpStage.classList.add("is-warping-2s");
+        spaceWarpStage.classList.add("is-warping-1s");
       }
 
-      warp2sTimers.push(
+      warp1sTimers.push(
         setTimeout(() => {
           navigateToPage("achievements", {
             skipSweep: true,
             distantArrive: true,
           });
-        }, 1650)
+        }, 480)
       );
 
-      warp2sTimers.push(
+      warp1sTimers.push(
         setTimeout(() => {
-          if (mainEl) mainEl.classList.remove("is-space-pulling-2s");
-          if (spaceWarpStage) spaceWarpStage.classList.remove("is-warping-2s");
-          isWarping2s = false;
-        }, 2050)
+          if (mainEl) mainEl.classList.remove("is-prism-zoom-1s");
+          if (spaceWarpStage) spaceWarpStage.classList.remove("is-warping-1s");
+          isWarping1s = false;
+        }, 1020)
       );
     });
   }
@@ -940,7 +940,7 @@ document.addEventListener("DOMContentLoaded", () => {
     pointer.y = clientY;
     pointer.active = true;
 
-    if (cardContainer && window.innerWidth > 640 && !isWarping2s) {
+    if (cardContainer && window.innerWidth > 640 && !isWarping1s) {
       const rect = cardContainer.getBoundingClientRect();
       const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
       const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
@@ -977,7 +977,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function animateLoop() {
     renderCosmicBackground();
 
-    if (cardContainer && !isWarping2s) {
+    if (cardContainer && !isWarping1s) {
       cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
       cardTilt.currentY += (cardTilt.targetY - cardTilt.currentY) * 0.08;
       cardContainer.style.setProperty(
