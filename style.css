@@ -124,7 +124,7 @@ body {
 }
 
 /* ==========================================================================
-   FROSTED GLASS CARD SHELL & PAGE / COUNTRY TRANSITIONS
+   FROSTED GLASS CARD SHELL & SLOW MINI-FLIGHT TRANSITION
    ========================================================================== */
 #main {
   position: relative;
@@ -207,26 +207,76 @@ body {
   animation: portalCurtainBackward 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.destination-sweep {
+/* Slow Mini-Flight Approach & Zoom-Expand Overlay */
+.flight-transition-stage {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 7;
-  background: linear-gradient(
-    125deg,
-    transparent 15%,
-    rgba(220, 38, 38, 0.22) 34%,
-    rgba(255, 255, 255, 0.34) 48%,
-    rgba(30, 58, 138, 0.3) 58%,
-    rgba(56, 189, 248, 0.24) 70%,
-    transparent 88%
+  z-index: 8;
+  opacity: 0;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(56, 189, 248, 0.18),
+    rgba(3, 5, 12, 0.78) 75%
   );
-  transform: translateX(-135%) skewX(-10deg);
+}
+
+.flight-contrail {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(56, 189, 248, 0.55),
+    #ffffff
+  );
+  transform: translate(-110%, -50%) rotate(-12deg) scaleX(0.2);
   opacity: 0;
 }
 
-.destination-sweep.is-sweeping {
-  animation: destinationHorizonSweep 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.mini-flight-craft {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  transform: translate(-180%, 40%) scale(0.22);
+  opacity: 0;
+}
+
+.mini-flight-craft svg {
+  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.95));
+}
+
+.flight-dest-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #ffffff;
+  background: rgba(6, 9, 19, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.65);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+}
+
+.flight-transition-stage.is-flying {
+  animation: flightBackdropFade 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.flight-transition-stage.is-flying .flight-contrail {
+  animation: flightContrailStreak 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.flight-transition-stage.is-flying .mini-flight-craft {
+  animation: miniFlightSlowApproachExpand 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* ==========================================================================
@@ -886,7 +936,6 @@ body.light-theme .cta-next-btn {
   color: var(--text-secondary);
 }
 
-/* Realistic Wind-Fluttering Flag Emblem */
 .flag-stage {
   position: relative;
   display: inline-flex;
@@ -1009,7 +1058,7 @@ body.light-theme .country-open-pill {
   background: linear-gradient(135deg, #2563eb, #1d4ed8);
 }
 
-/* Solo Country View (Shows ONLY Selected Country Story & Photos) */
+/* Solo Country View */
 .country-solo-view {
   width: 100%;
   text-align: left;
@@ -1066,7 +1115,7 @@ body.light-theme .country-open-pill {
 }
 
 .country-story-copy {
-  min-height: 145px;
+  min-height: 135px;
   padding: 1rem 1.1rem;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.03);
@@ -1084,7 +1133,7 @@ body.light-theme .country-open-pill {
   margin-left: 2px;
   vertical-align: -2px;
   background: var(--accent-primary);
-  animation: cursorBlink 0.9s steps(2, start) infinite;
+  animation: cursorBlink 0.75s steps(2, start) infinite;
 }
 
 .country-media-grid {
@@ -1093,10 +1142,7 @@ body.light-theme .country-open-pill {
   margin-bottom: 1.55rem;
 }
 
-.country-media-grid--three {
-  grid-template-columns: repeat(3, 1fr);
-}
-
+.country-media-grid--three,
 .country-media-grid--five {
   grid-template-columns: repeat(3, 1fr);
 }
@@ -1109,8 +1155,8 @@ body.light-theme .country-open-pill {
   text-align: center;
   opacity: 0;
   transform: translateY(18px) scale(0.97);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.25s ease,
     box-shadow 0.25s ease;
 }
@@ -1458,6 +1504,58 @@ body.light-theme .placeholder-code {
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
+@keyframes flightBackdropFade {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes flightContrailStreak {
+  0% {
+    opacity: 0;
+    transform: translate(-150%, 35%) rotate(-14deg) scaleX(0.2);
+  }
+  35% {
+    opacity: 0.85;
+    transform: translate(-65%, 5%) rotate(-14deg) scaleX(1.1);
+  }
+  80% {
+    opacity: 0.4;
+    transform: translate(10%, -15%) rotate(-14deg) scaleX(1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(60%, -30%) rotate(-14deg) scaleX(1.8);
+  }
+}
+
+@keyframes miniFlightSlowApproachExpand {
+  0% {
+    opacity: 0;
+    transform: translate(-155%, 45%) scale(0.24) rotate(-14deg);
+  }
+  22% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.85) rotate(2deg);
+  }
+}
+
 @keyframes flagRealisticFlutter {
   0%,
   100% {
@@ -1486,20 +1584,6 @@ body.light-theme .placeholder-code {
   }
   100% {
     transform: translateX(-16px);
-  }
-}
-
-@keyframes destinationHorizonSweep {
-  0% {
-    opacity: 0;
-    transform: translateX(-135%) skewX(-10deg);
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(135%) skewX(-10deg);
   }
 }
 
