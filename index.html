@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=37" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=38" type="text/css" />
   </head>
   <body>
     <!-- Crisp Deep-Space, Comets & Nebula Live Background (Sharp Outside, Frosted Blur Inside Card) -->
@@ -41,8 +41,15 @@
           </svg>
           <span class="flight-smoke-trail"></span>
         </div>
-        <span class="flight-dest-tag" id="flight-dest-tag">FLYING → THAILAND</span>
+        <span class="flight-dest-tag" id="flight-dest-tag">FLYING &rarr; THAILAND</span>
       </div>
+    </div>
+
+    <!-- Gen-Z Spotlight Celebration Transition Overlay -->
+    <div class="spotlight-celeb-stage" id="spotlight-celeb-stage" aria-hidden="true">
+      <div class="spotlight-cone"></div>
+      <div class="spotlight-ring"></div>
+      <div class="spotlight-burst-label">SPOTLIGHT UNLOCKED</div>
     </div>
 
     <main id="main">
@@ -277,7 +284,7 @@
           </div>
 
           <!-- ==============================================================
-               PAGE 2: ACHIEVEMENTS GALLERY, THAILAND & MALAYSIA SOLO VIEWS
+               PAGE 2: ACHIEVEMENTS GALLERY, COUNTRY & SPOTLIGHT VIEWS
                ============================================================== -->
           <div class="view-panel achievements-view" id="achievements-view" aria-hidden="true">
             <div id="achievements-main-content">
@@ -396,23 +403,28 @@
                   <div class="photo-frame">
                     <img
                       src="achievement-1.jpg"
-                      alt="Executive Leadership Achievement"
+                      alt="At 20, I Made My First Mark in the Media"
                       class="achievement-img"
                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                     />
                     <div class="photo-placeholder">
                       <span class="placeholder-code">achievement-1.jpg</span>
-                      <span class="placeholder-title">Executive Leadership</span>
+                      <span class="placeholder-title">Media Spotlight</span>
                     </div>
-                    <span class="photo-badge">LEADERSHIP</span>
+                    <span class="photo-badge">MEDIA</span>
                   </div>
                   <figcaption class="photo-caption">
-                    <h3>Ruby Executive Rank</h3>
-                    <p>Achieved senior executive leadership recognition at age 20 through consistent team building and retail excellence.</p>
-                    <label class="upload-chip">
-                      <input type="file" accept="image/*" class="photo-file-input" hidden />
-                      Preview Photo
-                    </label>
+                    <h3>At 20, I Made My First Mark in the Media</h3>
+                    <p>Some dreams begin quietly, but their impact speaks loudly.</p>
+                    <div class="card-action-row">
+                      <button type="button" class="story-trigger-chip" id="open-media-spotlight-btn">
+                        Read Spotlight &rarr;
+                      </button>
+                      <label class="upload-chip">
+                        <input type="file" accept="image/*" class="photo-file-input" hidden />
+                        Preview Photo
+                      </label>
+                    </div>
                   </figcaption>
                 </figure>
 
@@ -804,6 +816,60 @@
                 <span>Back to Achievements</span>
               </button>
             </div>
+
+            <!-- SOLO SPOTLIGHT STORY VIEW ("A Dream That Found Its Spotlight") -->
+            <div class="country-solo-view spotlight-solo-view" id="media-spotlight-drawer" hidden>
+              <div class="country-drawer-head">
+                <div class="country-drawer-badge">
+                  <span>MEDIA SPOTLIGHT &bull; AGE 20</span>
+                </div>
+                <button
+                  type="button"
+                  class="country-close-btn"
+                  id="close-media-spotlight-btn"
+                  aria-label="Close spotlight story"
+                >
+                  &times;
+                </button>
+              </div>
+
+              <h3>A Dream That Found Its Spotlight</h3>
+              <div class="spotlight-story-paper">
+                <p>Some dreams begin quietly, but their impact speaks loudly.</p>
+                <p>
+                  At an age when many are still searching for direction, I chose to
+                  create my own path. With a vision bigger than my circumstances and
+                  a belief stronger than my fears, I began building my entrepreneurial
+                  journey.
+                </p>
+                <p>
+                  At just 20 years old, I achieved a special milestone &mdash; my
+                  first-ever media interview.
+                </p>
+                <p>
+                  It wasn&rsquo;t just a moment of recognition; it was a reminder
+                  that age is never a limitation when ambition meets action.
+                </p>
+                <p>
+                  I&rsquo;m not here just to chase success. I&rsquo;m here to build
+                  a story that inspires others to believe in their own possibilities.
+                </p>
+                <p>
+                  Because great journeys don&rsquo;t begin with recognition. They
+                  begin with the courage to start.
+                </p>
+                <p class="spotlight-signature">&mdash; Emil Benz Mathew</p>
+              </div>
+
+              <button
+                type="button"
+                class="cta-back-btn country-return-btn"
+                data-return-achievements
+              >
+                <span aria-hidden="true">&larr;</span>
+                <span>Back to Achievements</span>
+              </button>
+            </div>
           </div>
         </section>
       </div>
@@ -819,6 +885,6 @@
       </div>
     </div>
 
-    <script src="app.js?v=37"></script>
+    <script src="app.js?v=38"></script>
   </body>
 </html>
