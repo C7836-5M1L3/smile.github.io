@@ -68,6 +68,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const spotlightTriggers = Array.from(document.querySelectorAll("[data-open-spotlight]"));
   const spotlightFeaturePhoto = document.getElementById("spotlight-feature-photo");
 
+  // Explore-Only Kinetic Scroll Rail Elements
+  const exploreRailFill = document.getElementById("explore-scroll-rail-fill");
+  const exploreRailNode = document.getElementById("explore-scroll-rail-node");
+
   // Profile Upload Preview
   const profileInput = document.getElementById("profile-file-input");
   const profileImg = document.getElementById("profile-photo-img");
@@ -112,31 +116,18 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentView = "home";
   let navStack = [];
   let transitionTimers = [];
-  let scrollUnlockTimer = null;
+  let exploreRevealUnlockTimer = null;
   let typewriterInterval = null;
   let warpBoost = 1;
   let lastMainTimestamp = 0;
 
-  // Zero-Bug Continuous Focal Scroll Depth State
-  let scrollTicking = false;
-  let trackedFocalCards = [];
-
-  const FOCAL_CARD_SELECTOR = [
-    ".country-trigger-card",
-    ".photo-card",
-    ".explore-stat-card",
-    ".explore-teaser-card",
-    ".explore-pillar-card",
-    ".explore-connect-strip",
-    ".whoami-metric-card",
-    ".whoami-story-card",
-    ".whoami-mantra",
-    ".country-media-item",
-    ".social-card",
-    ".add-ach-section",
-    ".spotlight-story-paper",
-    ".spotlight-hero-stage",
-  ].join(", ");
+  // Explore-Only Kinetic Scroll State (Disabled on All Other Pages)
+  let exploreScrollCards = [];
+  let exploreLastScrollY = window.scrollY || 0;
+  let exploreScrollDir = "down";
+  let exploreScrollTicking = false;
+  let explorePulseReady = false;
+  let activeKineticSet = new Set();
 
   const pointer = {
     x: window.innerWidth * 0.5,
@@ -222,7 +213,7 @@ document.addEventListener("DOMContentLoaded", () => {
       initCosmicScene();
       if (currentView === "whoami") startWhoamiGalaxyFx();
       if (currentView === "spotlight") startSpotlightDotsFx();
-      updateFocalScrollDepths();
+      if (currentView === "explore") updateExploreKineticScroll(false);
     });
   }
 
@@ -248,7 +239,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!canvas || !ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Keep outer cosmic background clear on Media Spotlight & Who am I?
     if (
       body.classList.contains("no-cosmic-comets") ||
       body.classList.contains("whoami-clean-outer")
@@ -578,92 +568,125 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 4. ZERO-BUG CONTINUOUS FOCAL DEPTH & LIVING RIM-LIGHT SCROLL EFFECT
-  //    (Pure positional math — cards NEVER vanish even on ultra-fast swipes)
+  // 4. EXPLORE-ONLY CREATIVE KINETIC LIGHT-RAIL & DIRECTIONAL EDGE-GLOW SCROLL
+  //    (Runs STRICTLY on "To know more?" / Explore — ZERO scroll FX elsewhere)
   // ========================================================================
-  function updateFocalScrollDepths() {
-    if (!trackedFocalCards.length) return;
-    const vh = window.innerHeight || 800;
-    const centerY = vh * 0.5;
-    const maxRange = vh * 0.72;
+  function teardownExploreKineticScroll() {
+    if (exploreRevealUnlockTimer) {
+      clearTimeout(exploreRevealUnlockTimer);
+      exploreRevealUnlockTimer = null;
+    }
+    explorePulseReady = false;
+    activeKineticSet.clear();
+    exploreScrollCards.forEach((el) => {
+      el.classList.remove("is-kinetic-active", "kinetic-pulse-down", "kinetic-pulse-up");
+    });
+    exploreScrollCards = [];
+  }
 
-    for (let i = 0; i < trackedFocalCards.length; i++) {
-      const el = trackedFocalCards[i];
+  function triggerDirectionalCardPulse(el, direction) {
+    if (!el.classList.contains("explore-kinetic-card")) return;
+    const pulseClass = direction === "down" ? "kinetic-pulse-down" : "kinetic-pulse-up";
+    el.classList.remove("kinetic-pulse-down", "kinetic-pulse-up");
+    void el.offsetWidth;
+    el.classList.add(pulseClass);
+
+    clearTimeout(el._kineticPulseTimer);
+    el._kineticPulseTimer = setTimeout(() => {
+      el.classList.remove("kinetic-pulse-down", "kinetic-pulse-up");
+    }, 580);
+  }
+
+  function updateExploreKineticScroll(allowPulse) {
+    if (currentView !== "explore" || !VIEWS.explore) return;
+
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const maxScroll = Math.max(
+      1,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
+    const progress = Math.max(0.08, Math.min(1, 0.08 + (scrollY / maxScroll) * 0.92));
+    const pct = `${(progress * 100).toFixed(1)}%`;
+
+    if (exploreRailFill) exploreRailFill.style.height = pct;
+    if (exploreRailNode) exploreRailNode.style.top = pct;
+
+    const vh = window.innerHeight || 800;
+    const zoneTop = vh * 0.14;
+    const zoneBottom = vh * 0.86;
+    const edgeOrigin = exploreScrollDir === "down" ? "0%" : "100%";
+
+    for (let i = 0; i < exploreScrollCards.length; i++) {
+      const el = exploreScrollCards[i];
       const rect = el.getBoundingClientRect();
       if (rect.height === 0) continue;
 
-      const elemCenter = rect.top + rect.height * 0.5;
-      const dist = elemCenter - centerY;
-      const norm = Math.max(-1, Math.min(1, dist / maxRange));
-      const absNorm = Math.abs(norm);
-      const focus = Math.max(0, 1 - absNorm);
+      const centerY = rect.top + rect.height * 0.5;
+      const inFocusZone = centerY >= zoneTop && centerY <= zoneBottom;
 
-      // Subtle, realistic focal float & scale (always stays clearly visible: opacity 0.86 -> 1.0)
-      const shiftY = (norm * 8.5).toFixed(1);
-      const scale = (0.976 + focus * 0.024).toFixed(4);
-      const opacity = (0.86 + focus * 0.14).toFixed(3);
-
-      el.style.setProperty("--focal-y", `${shiftY}px`);
-      el.style.setProperty("--focal-scale", scale);
-      el.style.setProperty("--focal-glow", focus.toFixed(3));
-      el.style.setProperty("--focal-op", opacity);
-
-      // Living rim highlight when card glides through the focal center
-      el.classList.toggle("is-focal-peak", focus > 0.58);
+      if (inFocusZone) {
+        if (!activeKineticSet.has(el)) {
+          activeKineticSet.add(el);
+          el.style.setProperty("--edge-pos", edgeOrigin);
+          el.classList.add("is-kinetic-active");
+          if (allowPulse && explorePulseReady) {
+            triggerDirectionalCardPulse(el, exploreScrollDir);
+          }
+        }
+      } else if (activeKineticSet.has(el)) {
+        activeKineticSet.delete(el);
+        el.classList.remove("is-kinetic-active");
+      }
     }
   }
 
+  function initExploreKineticScroll() {
+    teardownExploreKineticScroll();
+    if (currentView !== "explore" || !VIEWS.explore) return;
+
+    exploreScrollCards = Array.from(
+      VIEWS.explore.querySelectorAll("[data-explore-scroll]")
+    );
+    exploreLastScrollY = window.scrollY || 0;
+    exploreScrollDir = "down";
+    explorePulseReady = false;
+
+    updateExploreKineticScroll(false);
+
+    // Wait for initial classic reveal to finish, then release .reveal-item on kinetic cards
+    // so directional up/down scroll pulses run cleanly without any inline style lock or glitch
+    exploreRevealUnlockTimer = setTimeout(() => {
+      if (currentView !== "explore") return;
+      exploreScrollCards.forEach((el) => {
+        if (el.classList.contains("reveal-item")) {
+          el.dataset.wasReveal = "1";
+          el.classList.remove("reveal-item");
+        }
+      });
+      explorePulseReady = true;
+    }, 1080);
+  }
+
   function handleWindowScroll() {
-    if (!scrollTicking) {
-      scrollTicking = true;
+    if (currentView !== "explore") return;
+
+    const currentY = window.scrollY || window.pageYOffset || 0;
+    if (Math.abs(currentY - exploreLastScrollY) > 1) {
+      exploreScrollDir = currentY > exploreLastScrollY ? "down" : "up";
+      exploreLastScrollY = currentY;
+    }
+
+    if (!exploreScrollTicking) {
+      exploreScrollTicking = true;
       requestAnimationFrame(() => {
-        updateFocalScrollDepths();
-        scrollTicking = false;
+        updateExploreKineticScroll(true);
+        exploreScrollTicking = false;
       });
     }
   }
 
   window.addEventListener("scroll", handleWindowScroll, { passive: true });
   window.addEventListener("touchmove", handleWindowScroll, { passive: true });
-
-  function initFocalScrollForActiveView() {
-    if (scrollUnlockTimer) {
-      clearTimeout(scrollUnlockTimer);
-      scrollUnlockTimer = null;
-    }
-
-    const activePanel = VIEWS[currentView];
-    if (!activePanel) {
-      trackedFocalCards = [];
-      return;
-    }
-
-    const cards = Array.from(activePanel.querySelectorAll(FOCAL_CARD_SELECTOR));
-    trackedFocalCards = cards;
-
-    cards.forEach((card) => {
-      card.classList.add("scroll-focal-card");
-      card.style.setProperty("--focal-y", "0px");
-      card.style.setProperty("--focal-scale", "1");
-      card.style.setProperty("--focal-op", "1");
-    });
-
-    body.classList.add("scroll-focal-ready");
-    updateFocalScrollDepths();
-
-    // Release initial classic reveal animation fill once complete so continuous scroll transform
-    // applies smoothly to every card on both down and up swipes
-    const viewAtInit = currentView;
-    scrollUnlockTimer = setTimeout(() => {
-      if (currentView !== viewAtInit) return;
-      cards.forEach((card) => {
-        if (card.classList.contains("reveal-item")) {
-          card.style.animation = "none";
-        }
-      });
-      updateFocalScrollDepths();
-    }, 980);
-  }
 
   // ========================================================================
   // 5. MENU DRAWER & SMART STACK-BASED NAVIGATION
@@ -780,6 +803,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!VIEWS[targetId]) return;
     stopSpotlightDotsFx();
     stopWhoamiGalaxyFx();
+    teardownExploreKineticScroll();
+
     if (typewriterInterval) {
       clearInterval(typewriterInterval);
       typewriterInterval = null;
@@ -802,8 +827,9 @@ document.addEventListener("DOMContentLoaded", () => {
       panel.setAttribute("aria-hidden", String(!isTarget));
 
       if (isTarget) {
-        panel.querySelectorAll(".reveal-item").forEach((el) => {
-          el.style.animation = "";
+        // Restore .reveal-item on cards that were unlocked for kinetic scroll so entry plays cleanly
+        panel.querySelectorAll("[data-was-reveal='1']").forEach((el) => {
+          el.classList.add("reveal-item");
         });
         void panel.offsetWidth;
         panel.classList.add("active");
@@ -815,11 +841,11 @@ document.addEventListener("DOMContentLoaded", () => {
     updateHeaderUI();
     window.scrollTo({ top: 0, behavior: "smooth" });
 
-    requestAnimationFrame(() => {
-      initFocalScrollForActiveView();
-    });
-
-    if (targetId === "whoami") {
+    if (targetId === "explore") {
+      requestAnimationFrame(() => {
+        initExploreKineticScroll();
+      });
+    } else if (targetId === "whoami") {
       setTimeout(startWhoamiGalaxyFx, 70);
     } else if (targetId === "spotlight") {
       const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
@@ -1010,9 +1036,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function buildCustomAchievementCard(item, allowDelete) {
+  function buildCustomAchievementCard(item, allowDelete, forExplore) {
     const fig = document.createElement("figure");
-    fig.className = "photo-card photo-card--featured photo-card--live-shine photo-card--custom";
+    fig.className =
+      "photo-card photo-card--featured photo-card--live-shine photo-card--custom" +
+      (forExplore ? " explore-kinetic-card" : "");
+    if (forExplore) {
+      fig.setAttribute("data-explore-scroll", "");
+    }
 
     const frame = document.createElement("div");
     frame.className = "photo-frame";
@@ -1081,7 +1112,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .querySelectorAll(".photo-card--custom")
         .forEach((el) => el.remove());
       items.forEach((item) => {
-        achievementsCardsContainer.appendChild(buildCustomAchievementCard(item, true));
+        achievementsCardsContainer.appendChild(buildCustomAchievementCard(item, true, false));
       });
     }
 
@@ -1090,11 +1121,13 @@ document.addEventListener("DOMContentLoaded", () => {
         .querySelectorAll(".photo-card--custom")
         .forEach((el) => el.remove());
       items.forEach((item) => {
-        exploreAchievementsContainer.appendChild(buildCustomAchievementCard(item, false));
+        exploreAchievementsContainer.appendChild(buildCustomAchievementCard(item, false, true));
       });
     }
 
-    initFocalScrollForActiveView();
+    if (currentView === "explore") {
+      initExploreKineticScroll();
+    }
   }
 
   renderCustomAchievements();
