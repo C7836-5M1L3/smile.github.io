@@ -1,8 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
+  const mainEl = document.getElementById("main");
   const cardContainer = document.getElementById("tilt-card");
   const portalSweep = document.getElementById("portal-sweep");
-  const wormholeStage = document.getElementById("knowmore-wormhole-stage");
+  const spaceWarpStage = document.getElementById("space-warp-stage");
   const flightStage = document.getElementById("flight-transition-stage");
   const flightDestTag = document.getElementById("flight-dest-tag");
   const spotlightCelebStage = document.getElementById("spotlight-celeb-stage");
@@ -13,8 +14,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const countriesView = document.getElementById("countries-view");
   const connectView = document.getElementById("connect-view");
 
-  // Top-Left 3-Line Navigation Drawer & Active Page Indicator
+  // Top-Left 3-Line Navigation Drawer, Compact Home Chip & Active Page Indicator
   const hamburgerBtn = document.getElementById("hamburger-btn");
+  const topHomeBackBtn = document.getElementById("top-home-back-btn");
   const navDrawer = document.getElementById("nav-drawer");
   const navDrawerBackdrop = document.getElementById("nav-drawer-backdrop");
   const navDrawerClose = document.getElementById("nav-drawer-close");
@@ -34,10 +36,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Solo Country & Spotlight Views
   const openThailandBtn = document.getElementById("open-thailand-story-btn");
+  const openThailandFromAchBtn = document.getElementById("open-thailand-from-ach-btn");
   const closeThailandBtn = document.getElementById("close-thailand-story-btn");
   const thailandDrawer = document.getElementById("thailand-story-drawer");
 
   const openMalaysiaBtn = document.getElementById("open-malaysia-story-btn");
+  const openMalaysiaFromAchBtn = document.getElementById("open-malaysia-from-ach-btn");
   const closeMalaysiaBtn = document.getElementById("close-malaysia-story-btn");
   const malaysiaDrawer = document.getElementById("malaysia-story-drawer");
 
@@ -58,8 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-return-countries]")
   );
 
-  // Header Controls
-  const brandHomeBtn = document.getElementById("brand-home-btn");
+  // Theme Toggle
   const themeToggleBtn = document.getElementById("theme-toggle");
 
   // Lightbox Modal
@@ -77,7 +80,9 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   let currentPage = "home";
+  let isWarping35s = false;
   let sequenceTimers = [];
+  let warp35sTimers = [];
   let typewriterInterval = null;
   let countryPhotoTimers = [];
   let overlayRevealTimer = null;
@@ -188,7 +193,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!canvas || !ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Disable cosmic comets when inside Media Spotlight solo page
     if (body.classList.contains("no-cosmic-comets")) {
       return;
     }
@@ -198,7 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const sapphireRgb = isLight ? "37, 99, 235" : "56, 189, 248";
     const indigoRgb = isLight ? "79, 70, 229" : "129, 140, 248";
 
-    warpBoost += (1 - warpBoost) * 0.045;
+    warpBoost += (1 - warpBoost) * 0.035;
 
     for (let i = 0; i < deepStars.length; i++) {
       const s = deepStars[i];
@@ -329,7 +333,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. TOP-LEFT 3-LINE MENU DRAWER & MULTI-PAGE NAVIGATION
+  // 2. TOP-LEFT 3-LINE MENU DRAWER, COMPACT HOME CHIP & PAGE NAVIGATION
   // ========================================================================
   function openNavDrawer() {
     if (!navDrawer || !navDrawerBackdrop || !hamburgerBtn) return;
@@ -357,6 +361,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  function updateTopHomeButtonVisibility(pageKey, hasSoloDrawerOpen = false) {
+    if (!topHomeBackBtn) return;
+    const showChip = pageKey !== "home" || hasSoloDrawerOpen;
+    topHomeBackBtn.hidden = !showChip;
+  }
+
   function triggerPortalSweep(direction = "forward") {
     warpBoost = 4.4;
     if (!portalSweep) return;
@@ -368,7 +378,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function navigateToPage(targetPage, options = {}) {
-    const { skipSweep = false, replayIntro = false } = options;
+    const {
+      skipSweep = false,
+      replayIntro = false,
+      distantArrive = false,
+    } = options;
+
     closeNavDrawer();
     closeSoloViews();
 
@@ -379,7 +394,6 @@ document.addEventListener("DOMContentLoaded", () => {
       connect: connectView,
     };
 
-    const nextPanel = panels[targetPage] || homeView;
     if (!skipSweep && targetPage !== currentPage) {
       triggerPortalSweep(targetPage === "home" ? "backward" : "forward");
     }
@@ -388,11 +402,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!panel) return;
       const isTarget = key === targetPage;
       panel.classList.toggle("active", isTarget);
-      panel.classList.remove("is-view-entering");
+      panel.classList.remove("is-view-entering", "is-distant-arrive");
       panel.setAttribute("aria-hidden", String(!isTarget));
       if (isTarget) {
         void panel.offsetWidth;
         panel.classList.add("is-view-entering");
+        if (distantArrive) {
+          panel.classList.add("is-distant-arrive");
+        }
       }
     });
 
@@ -405,6 +422,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     currentPage = targetPage;
     setHeaderPageLabel(PAGE_TITLES[targetPage] || "Home");
+    updateTopHomeButtonVisibility(targetPage, false);
     window.scrollTo({ top: 0, behavior: "smooth" });
 
     if (targetPage === "home" && replayIntro) {
@@ -424,24 +442,51 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  if (brandHomeBtn) {
-    brandHomeBtn.addEventListener("click", () =>
+  if (topHomeBackBtn) {
+    topHomeBackBtn.addEventListener("click", () =>
       navigateToPage("home", { replayIntro: true })
     );
   }
 
-  // Creative "To know more?" 3D Wormhole Transition -> Achievements Page
+  // 3.5-Second Blur + Slow Space-Speed Pull + Screen Shake -> Distant Arrival of Trips & Achievements
   if (toKnowMoreBtn) {
     toKnowMoreBtn.addEventListener("click", () => {
-      warpBoost = 5.6;
-      if (wormholeStage) {
-        wormholeStage.classList.remove("is-warping");
-        void wormholeStage.offsetWidth;
-        wormholeStage.classList.add("is-warping");
+      if (isWarping35s) return;
+      isWarping35s = true;
+      warpBoost = 6.2;
+
+      warp35sTimers.forEach((id) => clearTimeout(id));
+      warp35sTimers = [];
+
+      if (mainEl) {
+        mainEl.classList.remove("is-space-shaking");
+        void mainEl.offsetWidth;
+        mainEl.classList.add("is-space-shaking");
       }
-      setTimeout(() => {
-        navigateToPage("achievements", { skipSweep: true });
-      }, 580);
+
+      if (spaceWarpStage) {
+        spaceWarpStage.classList.remove("is-warping-35s");
+        void spaceWarpStage.offsetWidth;
+        spaceWarpStage.classList.add("is-warping-35s");
+      }
+
+      // Switch to Achievements (Trips & Achievements) as the 3.5s warp completes
+      warp35sTimers.push(
+        setTimeout(() => {
+          navigateToPage("achievements", {
+            skipSweep: true,
+            distantArrive: true,
+          });
+        }, 3150)
+      );
+
+      warp35sTimers.push(
+        setTimeout(() => {
+          if (mainEl) mainEl.classList.remove("is-space-shaking");
+          if (spaceWarpStage) spaceWarpStage.classList.remove("is-warping-35s");
+          isWarping35s = false;
+        }, 3550)
+      );
     });
   }
 
@@ -624,19 +669,28 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function openSoloCountry(countryKey) {
-    if (!countriesView) return;
     stopSoloTimers();
     hideAllSoloDrawers();
+
+    // Ensure countriesView is active
+    [homeView, achievementsView, countriesView, connectView].forEach((p) => {
+      if (!p) return;
+      const isC = p === countriesView;
+      p.classList.toggle("active", isC);
+      p.setAttribute("aria-hidden", String(!isC));
+    });
+    currentPage = "countries";
 
     const isMalaysia = countryKey === "malaysia";
     triggerGenzFlight(isMalaysia ? "MALAYSIA" : "THAILAND");
 
     overlayRevealTimer = setTimeout(() => {
-      countriesView.classList.add("is-country-solo");
+      if (countriesView) countriesView.classList.add("is-country-solo");
       const targetDrawer = isMalaysia ? malaysiaDrawer : thailandDrawer;
       if (targetDrawer) {
         targetDrawer.hidden = false;
         setHeaderPageLabel(isMalaysia ? "Malaysia" : "Thailand");
+        updateTopHomeButtonVisibility("countries", true);
         if (isMalaysia && openMalaysiaBtn) {
           openMalaysiaBtn.setAttribute("aria-expanded", "true");
         } else if (!isMalaysia && openThailandBtn) {
@@ -649,9 +703,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function openMediaSpotlight() {
-    if (!achievementsView) return;
     stopSoloTimers();
     hideAllSoloDrawers();
+
+    [homeView, achievementsView, countriesView, connectView].forEach((p) => {
+      if (!p) return;
+      const isA = p === achievementsView;
+      p.classList.toggle("active", isA);
+      p.setAttribute("aria-hidden", String(!isA));
+    });
+    currentPage = "achievements";
 
     const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
     if (cardOneImg && spotlightFeaturePhoto && cardOneImg.src) {
@@ -662,12 +723,12 @@ document.addEventListener("DOMContentLoaded", () => {
     triggerSpotlightCelebration();
 
     overlayRevealTimer = setTimeout(() => {
-      // Remove cosmic comets on this solo page
       body.classList.add("no-cosmic-comets");
-      achievementsView.classList.add("is-country-solo");
+      if (achievementsView) achievementsView.classList.add("is-country-solo");
       if (mediaSpotlightDrawer) {
         mediaSpotlightDrawer.hidden = false;
         setHeaderPageLabel("Media Spotlight");
+        updateTopHomeButtonVisibility("achievements", true);
         window.scrollTo({ top: 0, behavior: "smooth" });
         setTimeout(startSpotlightDotsFx, 60);
       }
@@ -684,14 +745,21 @@ document.addEventListener("DOMContentLoaded", () => {
     if (achievementsView) achievementsView.classList.remove("is-country-solo");
     if (countriesView) countriesView.classList.remove("is-country-solo");
     setHeaderPageLabel(PAGE_TITLES[currentPage] || "Home");
+    updateTopHomeButtonVisibility(currentPage, false);
     setTimeout(updatePhotoScrollTransitions, 80);
   }
 
   if (openThailandBtn) {
     openThailandBtn.addEventListener("click", () => openSoloCountry("thailand"));
   }
+  if (openThailandFromAchBtn) {
+    openThailandFromAchBtn.addEventListener("click", () => openSoloCountry("thailand"));
+  }
   if (openMalaysiaBtn) {
     openMalaysiaBtn.addEventListener("click", () => openSoloCountry("malaysia"));
+  }
+  if (openMalaysiaFromAchBtn) {
+    openMalaysiaFromAchBtn.addEventListener("click", () => openSoloCountry("malaysia"));
   }
   if (mediaImageTrigger) {
     mediaImageTrigger.addEventListener("click", openMediaSpotlight);
@@ -874,7 +942,7 @@ document.addEventListener("DOMContentLoaded", () => {
     pointer.y = clientY;
     pointer.active = true;
 
-    if (cardContainer && window.innerWidth > 640) {
+    if (cardContainer && window.innerWidth > 640 && !isWarping35s) {
       const rect = cardContainer.getBoundingClientRect();
       const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
       const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
@@ -911,7 +979,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function animateLoop() {
     renderCosmicBackground();
 
-    if (cardContainer) {
+    if (cardContainer && !isWarping35s) {
       cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * 0.08;
       cardTilt.currentY += (cardTilt.targetY - cardTilt.currentY) * 0.08;
       cardContainer.style.setProperty(
