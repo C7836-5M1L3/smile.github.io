@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v70)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v71)
    Palette Synced Strictly to Cyan -> White -> Soft Indigo
    ========================================================================== */
 :root {
@@ -1016,7 +1016,7 @@ body.light-theme .smart-back-btn {
   transform: translateX(-2.5px);
 }
 
-/* Active Page Pill with Matching Category Icon (Blue Dot Removed) */
+/* Active Page Pill with Matching Category Icon */
 .active-page-pill {
   display: inline-flex;
   align-items: center;
@@ -1069,6 +1069,30 @@ body.light-theme .smart-back-btn {
 }
 
 /* ==========================================================================
+   LIGHT COPYRIGHT FOOTER ACROSS ALL PAGES
+   ========================================================================== */
+.site-copyright-footer {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding: 0.85rem 1.25rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  opacity: 0.46;
+  user-select: none;
+}
+
+body.light-theme .site-copyright-footer {
+  border-top-color: rgba(15, 23, 42, 0.08);
+  opacity: 0.52;
+}
+
+/* ==========================================================================
    FEELABLE & SMOOTH MULTI-PAGE VIEW TRANSITIONS
    ========================================================================== */
 #tabs {
@@ -1078,7 +1102,7 @@ body.light-theme .smart-back-btn {
 
 .view-panel {
   display: none;
-  padding: 2.35rem 1.8rem 2.3rem;
+  padding: 2.35rem 1.8rem 2.15rem;
   text-align: center;
   flex-direction: column;
   align-items: center;
@@ -1103,7 +1127,6 @@ body.light-theme .smart-back-btn {
   animation: backReturnEnter 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Pure-CSS Guaranteed Home Animations */
 .home-view.active .stagger-box {
   animation: slowBoxGlideIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0.15s) both;
 }
@@ -1486,7 +1509,7 @@ body.light-theme .knowmore-unique-btn {
 }
 
 /* ==========================================================================
-   VIEW 2: EXPLORE PAGE (DEDICATED "To know more?" PERSONAL BRAND HUB)
+   VIEW 2: EXPLORE PAGE (LIVE HIGHLIGHT BUTTONS + REALISTIC SLOW SHINE CARD)
    ========================================================================== */
 .explore-view {
   gap: 1.55rem;
@@ -1576,30 +1599,97 @@ body.light-theme .knowmore-unique-btn {
   color: var(--text-secondary);
 }
 
+/* Theme-Synced Live Highlighted Action Buttons ("Read Full Story" & "Connect Me") */
 .explore-action-btn {
-  padding: 0.62rem 1.1rem;
-  border-radius: 12px;
-  border: 1px solid rgba(56, 189, 248, 0.58);
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.22));
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  padding: 0.68rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.68);
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.26),
+    rgba(129, 140, 248, 0.24)
+  );
   color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
   font-weight: 700;
+  letter-spacing: 0.03em;
   white-space: nowrap;
   cursor: pointer;
-  transition: all 0.24s ease;
+  box-shadow: 0 10px 26px -8px rgba(56, 189, 248, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+}
+
+.explore-action-btn--live {
+  animation: liveBtnGlowPulse 4.2s ease-in-out infinite alternate;
+}
+
+.explore-action-btn--connect {
+  animation-delay: 1.5s;
+}
+
+.btn-live-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 18%,
+    rgba(56, 189, 248, 0.14) 38%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(129, 140, 248, 0.14) 62%,
+    transparent 82%
+  );
+  transform: translateX(-140%);
+  animation: liveBtnSheenSweep 4.8s ease-in-out infinite;
+}
+
+.explore-action-btn--connect .btn-live-sheen {
+  animation-delay: 1.8s;
+}
+
+.btn-live-spark {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  font-size: 0.78rem;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+  animation: spinHalo 7s linear infinite;
+}
+
+.btn-live-text,
+.btn-live-arrow {
+  position: relative;
+  z-index: 2;
+}
+
+.btn-live-arrow {
+  transition: transform 0.24s ease;
 }
 
 body.light-theme .explore-action-btn {
   background: linear-gradient(135deg, #2563eb, #4f46e5);
   color: #ffffff;
-  border-color: transparent;
+  border-color: rgba(37, 99, 235, 0.45);
 }
 
 .explore-action-btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-2.5px) scale(1.03);
   border-color: #ffffff;
-  box-shadow: 0 10px 24px -8px rgba(56, 189, 248, 0.52);
+  box-shadow: 0 16px 34px -8px rgba(56, 189, 248, 0.72);
+}
+
+.explore-action-btn:hover .btn-live-arrow {
+  transform: translateX(4px);
 }
 
 .explore-section-block {
@@ -1637,6 +1727,50 @@ body.light-theme .explore-action-btn {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
+}
+
+/* Realistic Very-Slow Full-Card Live Shine on Explore Achievements Card */
+#explore-achievements-container .photo-card {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(56, 189, 248, 0.36);
+  animation: cardRealisticBreathe 7.5s ease-in-out infinite alternate;
+}
+
+#explore-achievements-container .photo-card::after {
+  content: "";
+  position: absolute;
+  top: -25%;
+  left: -135%;
+  width: 85%;
+  height: 150%;
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(
+    112deg,
+    transparent 15%,
+    rgba(56, 189, 248, 0.05) 36%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(129, 140, 248, 0.06) 64%,
+    transparent 85%
+  );
+  transform: skewX(-18deg);
+  animation: cardRealisticSlowShine 9.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+body.light-theme #explore-achievements-container .photo-card::after {
+  background: linear-gradient(
+    112deg,
+    transparent 15%,
+    rgba(37, 99, 235, 0.05) 36%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(79, 70, 229, 0.05) 64%,
+    transparent 85%
+  );
+}
+
+#explore-achievements-container .photo-card .achievement-img {
+  animation: achImgLiveDrift 15s ease-in-out infinite alternate;
 }
 
 .explore-pillars-grid {
@@ -1685,10 +1819,14 @@ body.light-theme .explore-action-btn {
 .explore-connect-strip {
   width: 100%;
   text-align: left;
-  padding: 1.1rem 1.25rem;
+  padding: 1.15rem 1.3rem;
   border-radius: 18px;
-  background: var(--bg-elevated);
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.09),
+    rgba(129, 140, 248, 0.08)
+  );
+  border: 1px solid rgba(56, 189, 248, 0.32);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1712,7 +1850,7 @@ body.light-theme .explore-action-btn {
    ========================================================================== */
 .whoami-view {
   text-align: left;
-  padding: 2.25rem 1.75rem 2.4rem;
+  padding: 2.25rem 1.75rem 2.2rem;
   background: radial-gradient(
     circle at 50% 18%,
     rgba(56, 189, 248, 0.1) 0%,
@@ -1730,7 +1868,6 @@ body.light-theme .whoami-view {
   );
 }
 
-/* Full-Height Monochrome Portrait Backdrop (whoami-bg.jpg) */
 .whoami-portrait-backdrop {
   position: absolute;
   inset: 0;
@@ -1777,7 +1914,6 @@ body.light-theme .whoami-portrait-img {
   filter: grayscale(100%) contrast(1.05);
 }
 
-/* Live Galaxy Canvas & Soft Nebula Veil (Zero Orbital Rings) */
 .whoami-fx-canvas {
   position: absolute;
   inset: 0;
@@ -2410,7 +2546,7 @@ body.light-theme .add-ach-dropzone {
    ========================================================================== */
 .spotlight-view {
   text-align: left;
-  padding: 1.8rem 1.75rem 2.2rem;
+  padding: 1.8rem 1.75rem 2.1rem;
 }
 
 .spotlight-fx-canvas {
@@ -2673,7 +2809,7 @@ body.light-theme .country-open-pill {
 
 .country-detail-view {
   text-align: left;
-  padding: 1.85rem 1.75rem 2.2rem;
+  padding: 1.85rem 1.75rem 2.1rem;
 }
 
 .country-solo-inner {
@@ -2917,6 +3053,67 @@ body.light-theme .country-open-pill {
   100% { opacity: 1; transform: translateX(0) scale(1); }
 }
 
+/* Live Highlight Buttons & Realistic Full-Card Shine Keyframes */
+@keyframes liveBtnGlowPulse {
+  0% {
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 10px 24px -8px rgba(56, 189, 248, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  }
+  100% {
+    border-color: rgba(224, 242, 254, 0.88);
+    box-shadow: 0 14px 34px -6px rgba(56, 189, 248, 0.72),
+      0 0 22px rgba(129, 140, 248, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  }
+}
+
+@keyframes liveBtnSheenSweep {
+  0%, 42% {
+    transform: translateX(-140%);
+  }
+  78%, 100% {
+    transform: translateX(145%);
+  }
+}
+
+@keyframes cardRealisticSlowShine {
+  0%, 30% {
+    left: -135%;
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  88%, 100% {
+    left: 165%;
+    opacity: 0;
+  }
+}
+
+@keyframes cardRealisticBreathe {
+  0% {
+    border-color: rgba(56, 189, 248, 0.28);
+    box-shadow: 0 16px 38px -18px rgba(56, 189, 248, 0.22);
+  }
+  100% {
+    border-color: rgba(129, 140, 248, 0.52);
+    box-shadow: 0 22px 48px -14px rgba(56, 189, 248, 0.38);
+  }
+}
+
+@keyframes achImgLiveDrift {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.045);
+  }
+}
+
 /* 3D Glass-Shutter & Kinetic Depth Keyframes */
 @keyframes shutterStageFade {
   0% { opacity: 0; }
@@ -2985,7 +3182,6 @@ body.light-theme .country-open-pill {
   100% { opacity: 0; transform: translateY(-10px) scale(1.06); }
 }
 
-/* Who am I Portrait & Galaxy Motion */
 @keyframes portraitCinematicBreathe {
   0% { transform: scale(1) translateY(0); }
   100% { transform: scale(1.05) translateY(-6px); }
@@ -2996,7 +3192,6 @@ body.light-theme .country-open-pill {
   100% { opacity: 1; transform: scale(1.06); }
 }
 
-/* Home, Flight, Spotlight & Shared Keyframes */
 @keyframes preludeFadeIn {
   0% { opacity: 0; transform: translateY(10px) scale(0.96); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -3218,7 +3413,7 @@ body.light-theme .country-open-pill {
   }
 
   .view-panel {
-    padding: 1.9rem 1.15rem 1.95rem;
+    padding: 1.9rem 1.15rem 1.85rem;
   }
 
   .profile-avatar-stage {
