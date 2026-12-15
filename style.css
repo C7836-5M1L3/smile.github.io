@@ -124,7 +124,7 @@ body {
 }
 
 /* ==========================================================================
-   FIXED FULL-SCREEN GEN-Z FLIGHT TRAVEL TRANSITION OVERLAY
+   FIXED FULL-SCREEN FLIGHT & GEN-Z SPOTLIGHT CELEBRATION OVERLAYS
    ========================================================================== */
 .flight-transition-stage {
   position: fixed;
@@ -222,6 +222,89 @@ body {
 
 .flight-transition-stage.is-flying .mini-flight-craft {
   animation: genzFlightTakeoffGlide 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Gen-Z Spotlight Celebration Burst Overlay */
+.spotlight-celeb-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(56, 189, 248, 0.28),
+    rgba(3, 5, 12, 0.9) 76%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.spotlight-cone {
+  position: absolute;
+  top: -15%;
+  width: 260px;
+  height: 115%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(56, 189, 248, 0.24) 48%,
+    rgba(129, 140, 248, 0.04) 100%
+  );
+  clip-path: polygon(36% 0%, 64% 0%, 96% 100%, 4% 100%);
+  transform: scaleY(0.2);
+  transform-origin: top center;
+}
+
+.spotlight-ring {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-primary);
+  box-shadow: 0 0 38px rgba(56, 189, 248, 0.8),
+    inset 0 0 28px rgba(129, 140, 248, 0.5);
+  transform: scale(0.35);
+  opacity: 0;
+}
+
+.spotlight-burst-label {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #ffffff;
+  background: rgba(11, 17, 32, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.85);
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.65);
+  padding: 0.45rem 1.05rem;
+  border-radius: 999px;
+  transform: scale(0.7);
+}
+
+.spotlight-celeb-stage.is-celebrating {
+  animation: spotlightStageFade 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.spotlight-celeb-stage.is-celebrating .spotlight-cone {
+  animation: spotlightConeDrop 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.spotlight-celeb-stage.is-celebrating .spotlight-ring {
+  animation: spotlightRingExpand 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.spotlight-celeb-stage.is-celebrating .spotlight-burst-label {
+  animation: spotlightLabelPop 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* ==========================================================================
@@ -927,7 +1010,7 @@ body.light-theme .cta-next-btn {
 }
 
 /* ==========================================================================
-   PAGE 2: COUNTRY STACK (THAILAND & MALAYSIA), FLAGS & SOLO VIEWS
+   PAGE 2: COUNTRY STACK, SPOTLIGHT STORY & SWIPE TRANSITION
    ========================================================================== */
 .achievements-view {
   padding: 2.35rem 1.85rem 2.35rem;
@@ -1087,7 +1170,7 @@ body.light-theme .country-open-pill {
   background: linear-gradient(135deg, #2563eb, #1d4ed8);
 }
 
-/* Solo Country View */
+/* Solo Country & Spotlight Story Views */
 .country-solo-view {
   width: 100%;
   text-align: left;
@@ -1153,6 +1236,42 @@ body.light-theme .country-open-pill {
   line-height: 1.78;
   color: var(--text-secondary);
   margin-bottom: 1.3rem;
+}
+
+.spotlight-story-paper {
+  padding: 1.2rem 1.25rem;
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(56, 189, 248, 0.08),
+    rgba(129, 140, 248, 0.06)
+  );
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  margin-bottom: 1.45rem;
+}
+
+.spotlight-story-paper p {
+  font-size: 0.9rem;
+  line-height: 1.78;
+  color: var(--text-secondary);
+  margin-bottom: 0.9rem;
+}
+
+.spotlight-story-paper p:first-child {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.spotlight-story-paper p:last-child {
+  margin-bottom: 0;
+}
+
+.spotlight-signature {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-primary) !important;
+  font-weight: 600;
 }
 
 .typewriter-cursor {
@@ -1340,22 +1459,52 @@ body.light-theme .placeholder-code {
 }
 
 .photo-caption h3 {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 700;
   margin-bottom: 0.35rem;
   color: var(--text-primary);
+  line-height: 1.35;
 }
 
 .photo-caption p {
-  font-size: 0.77rem;
-  line-height: 1.55;
+  font-size: 0.78rem;
+  line-height: 1.58;
   color: var(--text-secondary);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.8rem;
   flex: 1;
 }
 
+.card-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.story-trigger-chip {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #060913;
+  background: linear-gradient(135deg, #ffffff, #bae6fd);
+  border: none;
+  padding: 0.3rem 0.68rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.light-theme .story-trigger-chip {
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+.story-trigger-chip:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px rgba(56, 189, 248, 0.35);
+}
+
 .upload-chip {
-  align-self: flex-start;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: var(--accent-primary);
@@ -1582,6 +1731,74 @@ body.light-theme .placeholder-code {
   100% {
     opacity: 0;
     transform: translate(75%, -145%) scale(2.15) rotate(14deg);
+  }
+}
+
+@keyframes spotlightStageFade {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes spotlightConeDrop {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.15);
+  }
+  30% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  85% {
+    opacity: 0.7;
+    transform: scaleY(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(1.1);
+  }
+}
+
+@keyframes spotlightRingExpand {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.35);
+  }
+}
+
+@keyframes spotlightLabelPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) translateY(10px);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.06) translateY(0);
+  }
+  85% {
+    opacity: 1;
+    transform: scale(1) translateY(-4px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12) translateY(-10px);
   }
 }
 
