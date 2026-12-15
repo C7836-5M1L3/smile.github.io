@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=32" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=34" type="text/css" />
   </head>
   <body>
     <!-- Crisp Deep-Space, Comets & Nebula Live Background (Sharp Outside, Frosted Blur Inside Card) -->
@@ -26,6 +26,8 @@
         <div class="card-specular" aria-hidden="true"></div>
         <!-- Unique Light-Curtain Sweep for Page Transitions -->
         <div class="portal-sweep" id="portal-sweep" aria-hidden="true"></div>
+        <!-- Destination Horizon Sweep for Entering Solo Country Views -->
+        <div class="destination-sweep" id="destination-sweep" aria-hidden="true"></div>
 
         <!-- Top Navigation Bar -->
         <header class="top-header">
@@ -253,7 +255,7 @@
           </div>
 
           <!-- ==============================================================
-               PAGE 2: ACHIEVEMENTS GALLERY, THAILAND SOLO VIEW & CONNECT
+               PAGE 2: ACHIEVEMENTS GALLERY, THAILAND & MALAYSIA SOLO VIEWS
                ============================================================== -->
           <div class="view-panel achievements-view" id="achievements-view" aria-hidden="true">
             <div id="achievements-main-content">
@@ -265,19 +267,20 @@
                 </p>
               </div>
 
-              <!-- Ordered Thailand Card (Realistic Wind-Waving SVG Flag) -->
-              <div class="thailand-spotlight-wrap ach-stagger" style="--delay: 0.24s">
+              <!-- Country Stamp Cards Stack: Thailand (Age 19) & Malaysia (Age 20) -->
+              <div class="country-stack-wrap ach-stagger" style="--delay: 0.24s">
+                <!-- 1. THAILAND CARD -->
                 <button
                   type="button"
-                  class="thailand-trigger-card"
+                  class="country-trigger-card"
                   id="open-thailand-story-btn"
                   aria-haspopup="dialog"
                   aria-expanded="false"
                 >
-                  <span class="thai-flag-stage" aria-hidden="true">
-                    <span class="thai-flag-pole"></span>
+                  <span class="flag-stage" aria-hidden="true">
+                    <span class="flag-pole"></span>
                     <svg
-                      class="thai-flag-svg thai-flag-waving"
+                      class="flag-svg flag-waving"
                       viewBox="0 0 64 42"
                       width="42"
                       height="28"
@@ -295,16 +298,75 @@
                       <rect x="0" y="14" width="64" height="14" fill="#241D4F" />
                       <rect x="0" y="28" width="64" height="7" fill="#FFFFFF" />
                       <rect x="0" y="35" width="64" height="7" fill="#ED1C24" />
-                      <rect class="thai-svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiWindGradCard)" />
+                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiWindGradCard)" />
                     </svg>
                   </span>
 
-                  <span class="thai-card-meta">
-                    <span class="thai-card-title">Thailand</span>
-                    <span class="thai-click-bait">At the age of 19, I sealed my first passport</span>
+                  <span class="country-card-meta">
+                    <span class="country-card-title">Thailand</span>
+                    <span class="country-hook-line">At the age of 19, I sealed my first passport</span>
                   </span>
 
-                  <span class="thai-open-pill">Open &rarr;</span>
+                  <span class="country-open-pill">Open &rarr;</span>
+                </button>
+
+                <!-- 2. MALAYSIA CARD (Directly Below Thailand) -->
+                <button
+                  type="button"
+                  class="country-trigger-card country-trigger-card--malaysia"
+                  id="open-malaysia-story-btn"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                >
+                  <span class="flag-stage" aria-hidden="true">
+                    <span class="flag-pole"></span>
+                    <svg
+                      class="flag-svg flag-waving"
+                      viewBox="0 0 64 42"
+                      width="42"
+                      height="28"
+                    >
+                      <defs>
+                        <linearGradient id="myWindGradCard" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
+                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
+                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
+                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
+                        </linearGradient>
+                      </defs>
+                      <!-- 14 Jalur Gemilang Stripes (3px each = 42px) -->
+                      <rect x="0" y="0" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="3" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="6" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="9" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="12" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="15" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="18" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="21" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="24" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="27" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="30" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="33" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="36" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="39" width="64" height="3" fill="#FFFFFF" />
+                      <!-- Canton & Crescent + Star -->
+                      <rect x="0" y="0" width="32" height="24" fill="#1E3A8A" />
+                      <circle cx="13.5" cy="12" r="7.5" fill="#FACC15" />
+                      <circle cx="16.2" cy="12" r="6" fill="#1E3A8A" />
+                      <polygon
+                        points="22.5,8.2 23.6,10.5 26.1,10.8 24.3,12.5 24.7,15 22.5,13.8 20.3,15 20.7,12.5 18.9,10.8 21.4,10.5"
+                        fill="#FACC15"
+                      />
+                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#myWindGradCard)" />
+                    </svg>
+                  </span>
+
+                  <span class="country-card-meta">
+                    <span class="country-card-title">Malaysia</span>
+                    <span class="country-hook-line">At the age of 20, I sealed my second passport seal in Malaysia</span>
+                  </span>
+
+                  <span class="country-open-pill">Open &rarr;</span>
                 </button>
               </div>
 
@@ -463,14 +525,14 @@
               </button>
             </div>
 
-            <!-- SOLO THAILAND VIEW (Shows ONLY Thailand Story & 3 Thailand Photos When Opened) -->
-            <div class="thailand-solo-view" id="thailand-story-drawer" hidden>
-              <div class="thai-drawer-head">
-                <div class="thai-drawer-badge">
-                  <span class="thai-flag-stage thai-flag-stage--sm" aria-hidden="true">
-                    <span class="thai-flag-pole thai-flag-pole--sm"></span>
+            <!-- SOLO THAILAND VIEW (Shows ONLY Thailand Story & 3 Photos) -->
+            <div class="country-solo-view" id="thailand-story-drawer" hidden>
+              <div class="country-drawer-head">
+                <div class="country-drawer-badge">
+                  <span class="flag-stage flag-stage--sm" aria-hidden="true">
+                    <span class="flag-pole flag-pole--sm"></span>
                     <svg
-                      class="thai-flag-svg thai-flag-waving"
+                      class="flag-svg flag-waving"
                       viewBox="0 0 64 42"
                       width="30"
                       height="20"
@@ -488,14 +550,14 @@
                       <rect x="0" y="14" width="64" height="14" fill="#241D4F" />
                       <rect x="0" y="28" width="64" height="7" fill="#FFFFFF" />
                       <rect x="0" y="35" width="64" height="7" fill="#ED1C24" />
-                      <rect class="thai-svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiWindGradDrawer)" />
+                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiWindGradDrawer)" />
                     </svg>
                   </span>
-                  <span>THAILAND</span>
+                  <span>PASSPORT STAMP &bull; 19</span>
                 </div>
                 <button
                   type="button"
-                  class="thai-close-btn"
+                  class="country-close-btn"
                   id="close-thailand-story-btn"
                   aria-label="Close Thailand story"
                 >
@@ -503,24 +565,15 @@
                 </button>
               </div>
 
-              <h3>At the age of 19, I sealed my first passport</h3>
-              <p class="thai-story-copy">
-                For years, my world was measured in short trips to familiar,
-                nearby places—places within easy reach, yet worlds apart from
-                the bigger horizon living inside my chest. I had always dreamed
-                of real travel, of stepping past boundaries that only existed in
-                my head. Then came <strong>19</strong>: my very first passport in
-                hand, and the very first stamp that broke the ceiling—<strong>Thailand</strong>.
-                One passport seal didn&rsquo;t just cross a border; it
-                shattered an old ceiling. If a single leap at 19 can turn nearby
-                steps into international ground, imagine what happens when you
-                stop asking <em>&ldquo;What if?&rdquo;</em> and start owning
-                <em>&ldquo;What&rsquo;s next?&rdquo;</em>
-              </p>
+              <h3>Thailand &mdash; At the age of 19, I sealed my first passport</h3>
+              <p
+                class="country-story-copy typewriter-copy"
+                data-full-text="For years, my world was measured in short trips to familiar, nearby places—places within easy reach, yet worlds apart from the bigger horizon living inside my chest. I had always dreamed of real travel, of stepping past boundaries that only existed in my head. Then came 19: my very first passport in hand, and the very first stamp that broke the ceiling—Thailand. One passport seal didn't just cross a border; it shattered an old ceiling. If a single leap at 19 can turn nearby steps into international ground, imagine what happens when you stop asking “What if?” and start owning “What's next?”"
+              ></p>
 
-              <div class="thai-trio-grid">
-                <figure class="thai-trio-item">
-                  <div class="thai-trio-frame">
+              <div class="country-media-grid country-media-grid--three">
+                <figure class="country-media-item country-photo-reveal">
+                  <div class="country-media-frame">
                     <img
                       src="IMG-20261025-WA0009.jpg"
                       alt="Thailand flag milestone at age 19"
@@ -535,8 +588,8 @@
                   <figcaption>Thailand Flag</figcaption>
                 </figure>
 
-                <figure class="thai-trio-item">
-                  <div class="thai-trio-frame">
+                <figure class="country-media-item country-photo-reveal">
+                  <div class="country-media-frame">
                     <img
                       src="IMG-20261025-WA0003.jpg"
                       alt="Walking along the shoreline in Thailand"
@@ -551,8 +604,8 @@
                   <figcaption>Wider Horizons</figcaption>
                 </figure>
 
-                <figure class="thai-trio-item">
-                  <div class="thai-trio-frame">
+                <figure class="country-media-item country-photo-reveal">
+                  <div class="country-media-frame">
                     <img
                       src="IMG-20261025-WA0002.jpg"
                       alt="Exploring vibrant streets and culture in Thailand"
@@ -570,8 +623,162 @@
 
               <button
                 type="button"
-                class="cta-back-btn thai-return-btn"
-                id="return-achievements-btn"
+                class="cta-back-btn country-return-btn"
+                data-return-achievements
+              >
+                <span aria-hidden="true">&larr;</span>
+                <span>Back to Achievements</span>
+              </button>
+            </div>
+
+            <!-- SOLO MALAYSIA VIEW (Shows ONLY Malaysia Story & 5 Photos) -->
+            <div class="country-solo-view" id="malaysia-story-drawer" hidden>
+              <div class="country-drawer-head">
+                <div class="country-drawer-badge">
+                  <span class="flag-stage flag-stage--sm" aria-hidden="true">
+                    <span class="flag-pole flag-pole--sm"></span>
+                    <svg
+                      class="flag-svg flag-waving"
+                      viewBox="0 0 64 42"
+                      width="30"
+                      height="20"
+                    >
+                      <defs>
+                        <linearGradient id="myWindGradDrawer" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
+                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
+                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
+                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
+                        </linearGradient>
+                      </defs>
+                      <rect x="0" y="0" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="3" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="6" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="9" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="12" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="15" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="18" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="21" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="24" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="27" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="30" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="33" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="36" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="39" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="0" width="32" height="24" fill="#1E3A8A" />
+                      <circle cx="13.5" cy="12" r="7.5" fill="#FACC15" />
+                      <circle cx="16.2" cy="12" r="6" fill="#1E3A8A" />
+                      <polygon
+                        points="22.5,8.2 23.6,10.5 26.1,10.8 24.3,12.5 24.7,15 22.5,13.8 20.3,15 20.7,12.5 18.9,10.8 21.4,10.5"
+                        fill="#FACC15"
+                      />
+                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#myWindGradDrawer)" />
+                    </svg>
+                  </span>
+                  <span>SECOND STAMP &bull; 20</span>
+                </div>
+                <button
+                  type="button"
+                  class="country-close-btn"
+                  id="close-malaysia-story-btn"
+                  aria-label="Close Malaysia story"
+                >
+                  &times;
+                </button>
+              </div>
+
+              <h3>Malaysia &mdash; At the age of 20, I sealed my second passport seal in Malaysia</h3>
+              <p
+                class="country-story-copy typewriter-copy"
+                data-full-text="One stamp proves a beginning; a second stamp proves momentum. At the age of 20, I sealed my second passport seal in Malaysia—carrying the fire of a young entrepreneur who refuses to treat a milestone as a finish line. Standing before historic landmarks, mist-wrapped highways, city skylines, and grand horizons reminded me of one undeniable truth: when ambition stays hungry and disciplined, every new border isn't luck—it's earned proof of how far a relentless mind can go."
+              ></p>
+
+              <div class="country-media-grid country-media-grid--five">
+                <figure class="country-media-item country-photo-reveal">
+                  <div class="country-media-frame">
+                    <img
+                      src="malaysia-1.jpg"
+                      alt="Sultan Abdul Samad clock tower in Malaysia"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">malaysia-1.jpg</span>
+                      <span class="placeholder-title">Heritage Landmark</span>
+                    </div>
+                  </div>
+                  <figcaption>Heritage &amp; Flag</figcaption>
+                </figure>
+
+                <figure class="country-media-item country-photo-reveal">
+                  <div class="country-media-frame">
+                    <img
+                      src="malaysia-2.jpg"
+                      alt="Standing beside an orange sports car in Malaysia"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">malaysia-2.jpg</span>
+                      <span class="placeholder-title">City Drive</span>
+                    </div>
+                  </div>
+                  <figcaption>Ambition in Motion</figcaption>
+                </figure>
+
+                <figure class="country-media-item country-photo-reveal">
+                  <div class="country-media-frame">
+                    <img
+                      src="malaysia-3.jpg"
+                      alt="Standing on a misty highway in Malaysia"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">malaysia-3.jpg</span>
+                      <span class="placeholder-title">Misty Highlands</span>
+                    </div>
+                  </div>
+                  <figcaption>Above the Mist</figcaption>
+                </figure>
+
+                <figure class="country-media-item country-photo-reveal">
+                  <div class="country-media-frame">
+                    <img
+                      src="malaysia-4.jpg"
+                      alt="At the world's largest hotel in Malaysia"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">malaysia-4.jpg</span>
+                      <span class="placeholder-title">Grand Scale</span>
+                    </div>
+                  </div>
+                  <figcaption>Thinking Bigger</figcaption>
+                </figure>
+
+                <figure class="country-media-item country-photo-reveal">
+                  <div class="country-media-frame">
+                    <img
+                      src="malaysia-5.jpg"
+                      alt="Downtown Malaysia street with red sports car"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">malaysia-5.jpg</span>
+                      <span class="placeholder-title">Urban Skyline</span>
+                    </div>
+                  </div>
+                  <figcaption>Second Stamp Earned</figcaption>
+                </figure>
+              </div>
+
+              <button
+                type="button"
+                class="cta-back-btn country-return-btn"
+                data-return-achievements
               >
                 <span aria-hidden="true">&larr;</span>
                 <span>Back to Achievements</span>
@@ -592,6 +799,6 @@
       </div>
     </div>
 
-    <script src="app.js?v=32"></script>
+    <script src="app.js?v=34"></script>
   </body>
 </html>
