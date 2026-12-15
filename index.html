@@ -12,14 +12,23 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=40" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=41" type="text/css" />
   </head>
   <body>
-    <!-- Crisp Deep-Space, Comets & Nebula Live Background (Sharp Outside, Frosted Blur Inside Card) -->
+    <!-- Crisp Deep-Space, Comets & Nebula Live Background -->
     <canvas id="live-bg" aria-hidden="true"></canvas>
     <div class="space-nebula space-nebula--one" aria-hidden="true"></div>
     <div class="space-nebula space-nebula--two" aria-hidden="true"></div>
     <div class="space-nebula space-nebula--three" aria-hidden="true"></div>
+
+    <!-- Awesome 3D Wormhole / Energy-Burst Transition for "To know more?" -->
+    <div class="knowmore-wormhole-stage" id="knowmore-wormhole-stage" aria-hidden="true">
+      <div class="wormhole-ring wormhole-ring--outer"></div>
+      <div class="wormhole-ring wormhole-ring--mid"></div>
+      <div class="wormhole-ring wormhole-ring--inner"></div>
+      <div class="wormhole-beam"></div>
+      <span class="wormhole-tag">UNLOCKING ACHIEVEMENTS</span>
+    </div>
 
     <!-- Fixed Full-Screen Gen-Z Flight Travel Transition Overlay -->
     <div class="flight-transition-stage" id="flight-transition-stage" aria-hidden="true">
@@ -52,76 +61,106 @@
       <div class="spotlight-burst-label">SPOTLIGHT UNLOCKED</div>
     </div>
 
+    <!-- Top-Left 3-Line Navigation Drawer -->
+    <div class="nav-drawer-backdrop" id="nav-drawer-backdrop" hidden></div>
+    <aside class="nav-drawer" id="nav-drawer" aria-hidden="true" aria-label="Site Menu">
+      <div class="nav-drawer-header">
+        <div class="nav-drawer-brand">
+          <span class="live-indicator" aria-hidden="true"></span>
+          <span>EBM MENU</span>
+        </div>
+        <button type="button" class="nav-drawer-close" id="nav-drawer-close" aria-label="Close Menu">
+          &times;
+        </button>
+      </div>
+
+      <div class="nav-drawer-links" role="menu">
+        <button type="button" class="nav-drawer-item active" data-nav-target="home" role="menuitem">
+          <span class="nav-item-dot"></span>
+          <span>Home</span>
+        </button>
+        <button type="button" class="nav-drawer-item" data-nav-target="achievements" role="menuitem">
+          <span class="nav-item-dot"></span>
+          <span>Achievements</span>
+        </button>
+        <button type="button" class="nav-drawer-item" data-nav-target="countries" role="menuitem">
+          <span class="nav-item-dot"></span>
+          <span>Countries Visit</span>
+        </button>
+        <button type="button" class="nav-drawer-item" data-nav-target="connect" role="menuitem">
+          <span class="nav-item-dot"></span>
+          <span>Connect Me</span>
+        </button>
+      </div>
+    </aside>
+
     <main id="main">
       <div class="glass-card" id="tilt-card">
         <div class="card-specular" aria-hidden="true"></div>
         <!-- Unique Light-Curtain Sweep for Page Transitions -->
         <div class="portal-sweep" id="portal-sweep" aria-hidden="true"></div>
 
-        <!-- Top Navigation Bar -->
+        <!-- Top Navigation Bar with Top-Left 3-Line Menu & Active Page Indicator -->
         <header class="top-header">
           <nav aria-label="Primary Navigation">
-            <button
-              type="button"
-              class="brand-mark"
-              id="brand-home-btn"
-              title="Replay Intro"
-            >
-              <span class="live-indicator" aria-hidden="true"></span>
-              <span class="monogram">EBM</span>
-            </button>
-
-            <div class="header-actions">
-              <div class="page-switcher" role="tablist" aria-label="Portfolio Views">
-                <button
-                  type="button"
-                  class="switch-tab active"
-                  id="tab-overview"
-                  role="tab"
-                  aria-selected="true"
-                >
-                  Overview
-                </button>
-                <button
-                  type="button"
-                  class="switch-tab"
-                  id="tab-achievements"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  Achievements
-                </button>
-              </div>
+            <div class="header-left-group">
+              <button
+                type="button"
+                class="hamburger-btn"
+                id="hamburger-btn"
+                aria-label="Open Navigation Menu"
+                aria-expanded="false"
+                aria-controls="nav-drawer"
+              >
+                <span></span>
+                <span></span>
+                <span></span>
+              </button>
 
               <button
                 type="button"
-                class="theme-toggle"
-                id="theme-toggle"
-                aria-label="Switch Dark and Light Theme"
-                title="Switch Theme"
+                class="brand-mark"
+                id="brand-home-btn"
+                title="Go to Home"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="17"
-                  height="17"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"
-                  />
-                </svg>
+                <span class="monogram">EBM</span>
               </button>
             </div>
+
+            <!-- Current Active Page Indicator in Header -->
+            <div class="active-page-pill" aria-live="polite">
+              <span class="active-page-dot" aria-hidden="true"></span>
+              <span id="active-page-label">Home</span>
+            </div>
+
+            <button
+              type="button"
+              class="theme-toggle"
+              id="theme-toggle"
+              aria-label="Switch Dark and Light Theme"
+              title="Switch Theme"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"
+                />
+              </svg>
+            </button>
           </nav>
         </header>
 
-        <!-- Two-Page 3D Perspective Stage -->
+        <!-- Multi-Page Stage -->
         <section id="tabs" aria-live="polite">
           <!-- ==============================================================
-               PAGE 1: YOUNG ENTREPRENEUR & LEADER IDENTITY
+               PAGE 1: HOME (CLEAN IDENTITY + CREATIVE "To know more?" CTA)
                ============================================================== -->
-          <div class="view-panel home-view active" id="home-view">
+          <div class="view-panel home-view active" id="home-view" data-page="home">
             <!-- Circular Profile Avatar with Slow-Animated Verified Badge -->
             <div class="profile-avatar-stage stagger-box" style="--delay: 0.08s" id="avatar-stage">
               <div class="avatar-halo" aria-hidden="true"></div>
@@ -204,203 +243,39 @@
               relentless vision into lasting success.
             </p>
 
-            <!-- Social Media Connects (Instagram, WhatsApp, GitHub, LinkedIn) -->
-            <div class="social-grid">
-              <a
-                href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-card stagger-box"
-                style="--delay: 2.75s"
-                aria-label="Instagram"
+            <!-- Creative Unique CTA: "To know more?" -->
+            <div class="knowmore-stage stagger-box" style="--delay: 2.85s">
+              <button
+                type="button"
+                class="knowmore-unique-btn"
+                id="to-know-more-btn"
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"
-                  />
-                </svg>
-                <span>Instagram</span>
-              </a>
-
-              <a
-                href="https://wa.me/917012586026"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-card stagger-box"
-                style="--delay: 2.95s"
-                aria-label="WhatsApp"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"
-                  />
-                </svg>
-                <span>WhatsApp</span>
-              </a>
-
-              <a
-                href="https://github.com/C7836-5M1L3"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-card stagger-box"
-                style="--delay: 3.15s"
-                aria-label="GitHub"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                  />
-                </svg>
-                <span>GitHub</span>
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/emil-benz-mathew-4215a5406"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-card stagger-box"
-                style="--delay: 3.35s"
-                aria-label="LinkedIn"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
-                  />
-                </svg>
-                <span>LinkedIn</span>
-              </a>
+                <span class="knowmore-orbit" aria-hidden="true"></span>
+                <span class="knowmore-sheen" aria-hidden="true"></span>
+                <span class="knowmore-spark" aria-hidden="true">&#10022;</span>
+                <span class="knowmore-text">To know more?</span>
+                <span class="knowmore-arrow" aria-hidden="true">&rarr;</span>
+              </button>
             </div>
-
-            <!-- Next Page CTA -->
-            <button
-              type="button"
-              class="cta-next-btn stagger-box"
-              id="open-achievements-btn"
-              style="--delay: 3.6s"
-            >
-              <span>Achievements &amp; Connect</span>
-              <span class="cta-arrow" aria-hidden="true">&rarr;</span>
-            </button>
           </div>
 
           <!-- ==============================================================
-               PAGE 2: ACHIEVEMENTS GALLERY, COUNTRY & SPOTLIGHT VIEWS
+               PAGE 2: ACHIEVEMENTS & SOLO MEDIA SPOTLIGHT VIEW
                ============================================================== -->
-          <div class="view-panel achievements-view" id="achievements-view" aria-hidden="true">
+          <div class="view-panel achievements-view" id="achievements-view" data-page="achievements" aria-hidden="true">
             <div id="achievements-main-content">
               <div class="section-header ach-stagger" style="--delay: 0.14s">
                 <span class="section-kicker">TRACK RECORD &amp; RECOGNITION</span>
                 <h2>Achievements</h2>
                 <p class="section-subtitle">
-                  Key entrepreneurial milestones, leadership recognition, and live stage moments.
+                  Key entrepreneurial milestones, media recognition, and live stage moments.
                 </p>
               </div>
 
-              <!-- Country Stamp Cards Stack: Thailand (Age 19) & Malaysia (Age 20) -->
-              <div class="country-stack-wrap ach-stagger" style="--delay: 0.24s">
-                <!-- 1. THAILAND CARD -->
-                <button
-                  type="button"
-                  class="country-trigger-card"
-                  id="open-thailand-story-btn"
-                  aria-haspopup="dialog"
-                  aria-expanded="false"
-                >
-                  <span class="flag-stage" aria-hidden="true">
-                    <span class="flag-pole"></span>
-                    <svg
-                      class="flag-svg flag-waving"
-                      viewBox="0 0 64 42"
-                      width="42"
-                      height="28"
-                    >
-                      <defs>
-                        <linearGradient id="thaiWindGradCard" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
-                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
-                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
-                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
-                        </linearGradient>
-                      </defs>
-                      <rect x="0" y="0" width="64" height="7" fill="#ED1C24" />
-                      <rect x="0" y="7" width="64" height="7" fill="#FFFFFF" />
-                      <rect x="0" y="14" width="64" height="14" fill="#241D4F" />
-                      <rect x="0" y="28" width="64" height="7" fill="#FFFFFF" />
-                      <rect x="0" y="35" width="64" height="7" fill="#ED1C24" />
-                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiWindGradCard)" />
-                    </svg>
-                  </span>
-
-                  <span class="country-card-meta">
-                    <span class="country-card-title">Thailand</span>
-                    <span class="country-hook-line">At the age of 19, I sealed my first passport</span>
-                  </span>
-
-                  <span class="country-open-pill">Fly &rarr;</span>
-                </button>
-
-                <!-- 2. MALAYSIA CARD (Directly Below Thailand) -->
-                <button
-                  type="button"
-                  class="country-trigger-card country-trigger-card--malaysia"
-                  id="open-malaysia-story-btn"
-                  aria-haspopup="dialog"
-                  aria-expanded="false"
-                >
-                  <span class="flag-stage" aria-hidden="true">
-                    <span class="flag-pole"></span>
-                    <svg
-                      class="flag-svg flag-waving"
-                      viewBox="0 0 64 42"
-                      width="42"
-                      height="28"
-                    >
-                      <defs>
-                        <linearGradient id="myWindGradCard" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
-                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
-                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
-                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
-                        </linearGradient>
-                      </defs>
-                      <rect x="0" y="0" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="3" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="6" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="9" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="12" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="15" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="18" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="21" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="24" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="27" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="30" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="33" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="36" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="39" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="0" width="32" height="24" fill="#1E3A8A" />
-                      <circle cx="13.5" cy="12" r="7.5" fill="#FACC15" />
-                      <circle cx="16.2" cy="12" r="6" fill="#1E3A8A" />
-                      <polygon
-                        points="22.5,8.2 23.6,10.5 26.1,10.8 24.3,12.5 24.7,15 22.5,13.8 20.3,15 20.7,12.5 18.9,10.8 21.4,10.5"
-                        fill="#FACC15"
-                      />
-                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#myWindGradCard)" />
-                    </svg>
-                  </span>
-
-                  <span class="country-card-meta">
-                    <span class="country-card-title">Malaysia</span>
-                    <span class="country-hook-line">At the age of 20, I sealed my second passport seal in Malaysia</span>
-                  </span>
-
-                  <span class="country-open-pill">Fly &rarr;</span>
-                </button>
-              </div>
-
-              <!-- Achievement Photo Gallery with Normal-Speed Bidirectional Swipe/Scroll Glide -->
+              <!-- Achievement Photo Gallery -->
               <div class="photo-gallery-grid">
                 <figure class="photo-card scroll-photo-box" data-slot="0">
-                  <div class="photo-frame spotlight-image-trigger" id="media-image-trigger" title="Open Spotlight Story">
+                  <div class="photo-frame spotlight-image-trigger" id="media-image-trigger" title="Open Media Spotlight">
                     <img
                       src="achievement-1.jpg"
                       alt="At 20, I Made My First Mark in the Media"
@@ -411,7 +286,7 @@
                       <span class="placeholder-code">achievement-1.jpg</span>
                       <span class="placeholder-title">Media Spotlight</span>
                     </div>
-                    <span class="photo-badge">MEDIA</span>
+                    <span class="photo-badge">Media interview</span>
                   </div>
                   <figcaption class="photo-caption">
                     <h3>At 20, I Made My First Mark in the Media</h3>
@@ -475,21 +350,21 @@
 
               <!-- Young Entrepreneur & Leadership Milestones Strip -->
               <div class="milestones-row">
-                <div class="milestone-item ach-stagger" style="--delay: 0.76s">
+                <div class="milestone-item ach-stagger" style="--delay: 0.45s">
                   <span class="milestone-num">01</span>
                   <div>
                     <h4>Young Entrepreneurial Vision</h4>
                     <p>Building scalable business ventures with discipline, strategic clarity, and consistent execution.</p>
                   </div>
                 </div>
-                <div class="milestone-item ach-stagger" style="--delay: 0.92s">
+                <div class="milestone-item ach-stagger" style="--delay: 0.6s">
                   <span class="milestone-num">02</span>
                   <div>
                     <h4>Youth Leadership &amp; Mentorship</h4>
                     <p>Empowering ambitious individuals through structured mentorship and daily morning strategy sessions.</p>
                   </div>
                 </div>
-                <div class="milestone-item ach-stagger" style="--delay: 1.08s">
+                <div class="milestone-item ach-stagger" style="--delay: 0.75s">
                   <span class="milestone-num">03</span>
                   <div>
                     <h4>Stage Presence &amp; Influence</h4>
@@ -498,62 +373,213 @@
                 </div>
               </div>
 
-              <!-- Connect Me Through! Section -->
-              <div class="connect-section ach-stagger" style="--delay: 1.24s">
-                <div class="connect-divider" aria-hidden="true"></div>
-                <h3>Connect Me Through!</h3>
-                <div class="connect-grid">
-                  <a
-                    href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="connect-link"
-                  >
-                    <span class="c-platform">Instagram</span>
-                    <span class="c-handle">@emil_benz_mathew &#8599;</span>
-                  </a>
-                  <a
-                    href="https://wa.me/917012586026"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="connect-link"
-                  >
-                    <span class="c-platform">WhatsApp</span>
-                    <span class="c-handle">+91 70125 86026 &#8599;</span>
-                  </a>
-                  <a
-                    href="https://github.com/C7836-5M1L3"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="connect-link"
-                  >
-                    <span class="c-platform">GitHub</span>
-                    <span class="c-handle">C7836-5M1L3 &#8599;</span>
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/emil-benz-mathew-4215a5406"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="connect-link"
-                  >
-                    <span class="c-platform">LinkedIn</span>
-                    <span class="c-handle">Emil Benz Mathew &#8599;</span>
-                  </a>
+              <button
+                type="button"
+                class="cta-back-btn ach-stagger"
+                style="--delay: 0.9s"
+                data-nav-target="home"
+              >
+                <span aria-hidden="true">&larr;</span>
+                <span>Back to Home</span>
+              </button>
+            </div>
+
+            <!-- SOLO SPOTLIGHT STORY VIEW (No Comets Background + Local Particles FX) -->
+            <div class="country-solo-view spotlight-solo-view" id="media-spotlight-drawer" hidden>
+              <canvas id="spotlight-fx-canvas" class="spotlight-fx-canvas" aria-hidden="true"></canvas>
+
+              <div class="country-drawer-head">
+                <div class="country-drawer-badge">
+                  <span class="spotlight-live-dot" aria-hidden="true"></span>
+                  <span>MEDIA INTERVIEW &bull; AGE 20</span>
                 </div>
+                <button
+                  type="button"
+                  class="country-close-btn"
+                  id="close-media-spotlight-btn"
+                  aria-label="Close spotlight story"
+                >
+                  &times;
+                </button>
+              </div>
+
+              <div class="spotlight-hero-stage">
+                <div class="spotlight-orbit-halo" aria-hidden="true"></div>
+                <div class="spotlight-hero-photo-box">
+                  <img
+                    src="achievement-1.jpg"
+                    alt="At 20, I Made My First Mark in the Media"
+                    id="spotlight-feature-photo"
+                    onerror="this.style.display='none';"
+                  />
+                  <span class="spotlight-photo-tag">FIRST MEDIA INTERVIEW</span>
+                </div>
+              </div>
+
+              <h3>A Dream That Found Its Spotlight</h3>
+              <div class="spotlight-story-paper">
+                <p>Some dreams begin quietly, but their impact speaks loudly.</p>
+                <p>
+                  At an age when many are still searching for direction, I chose to
+                  create my own path. With a vision bigger than my circumstances and
+                  a belief stronger than my fears, I began building my entrepreneurial
+                  journey.
+                </p>
+                <p>
+                  At just 20 years old, I achieved a special milestone &mdash; my
+                  first-ever media interview.
+                </p>
+                <p>
+                  It wasn&rsquo;t just a moment of recognition; it was a reminder
+                  that age is never a limitation when ambition meets action.
+                </p>
+                <p>
+                  I&rsquo;m not here just to chase success. I&rsquo;m here to build
+                  a story that inspires others to believe in their own possibilities.
+                </p>
+                <p>
+                  Because great journeys don&rsquo;t begin with recognition. They
+                  begin with the courage to start.
+                </p>
+                <p class="spotlight-signature">&mdash; Emil Benz Mathew</p>
+              </div>
+
+              <button
+                type="button"
+                class="cta-back-btn country-return-btn"
+                id="return-from-spotlight-btn"
+              >
+                <span aria-hidden="true">&larr;</span>
+                <span>Back to Achievements</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               PAGE 3: COUNTRIES VISIT (THAILAND & MALAYSIA + SOLO VIEWS)
+               ============================================================== -->
+          <div class="view-panel countries-view" id="countries-view" data-page="countries" aria-hidden="true">
+            <div id="countries-main-content">
+              <div class="section-header ach-stagger" style="--delay: 0.14s">
+                <span class="section-kicker">GLOBAL FOOTPRINT &amp; PASSPORT SEALS</span>
+                <h2>Countries Visit</h2>
+                <p class="section-subtitle">
+                  Every passport seal marks a new horizon beyond familiar borders.
+                </p>
+              </div>
+
+              <div class="country-stack-wrap ach-stagger" style="--delay: 0.24s">
+                <!-- 1. THAILAND CARD -->
+                <button
+                  type="button"
+                  class="country-trigger-card"
+                  id="open-thailand-story-btn"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                >
+                  <span class="flag-stage" aria-hidden="true">
+                    <span class="flag-pole"></span>
+                    <svg
+                      class="flag-svg flag-waving"
+                      viewBox="0 0 64 42"
+                      width="42"
+                      height="28"
+                    >
+                      <defs>
+                        <linearGradient id="thaiWindGradCard" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
+                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
+                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
+                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
+                        </linearGradient>
+                      </defs>
+                      <rect x="0" y="0" width="64" height="7" fill="#ED1C24" />
+                      <rect x="0" y="7" width="64" height="7" fill="#FFFFFF" />
+                      <rect x="0" y="14" width="64" height="14" fill="#241D4F" />
+                      <rect x="0" y="28" width="64" height="7" fill="#FFFFFF" />
+                      <rect x="0" y="35" width="64" height="7" fill="#ED1C24" />
+                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiWindGradCard)" />
+                    </svg>
+                  </span>
+
+                  <span class="country-card-meta">
+                    <span class="country-card-title">Thailand</span>
+                    <span class="country-hook-line">At the age of 19, I sealed my first passport</span>
+                  </span>
+
+                  <span class="country-open-pill">Fly &rarr;</span>
+                </button>
+
+                <!-- 2. MALAYSIA CARD -->
+                <button
+                  type="button"
+                  class="country-trigger-card country-trigger-card--malaysia"
+                  id="open-malaysia-story-btn"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                >
+                  <span class="flag-stage" aria-hidden="true">
+                    <span class="flag-pole"></span>
+                    <svg
+                      class="flag-svg flag-waving"
+                      viewBox="0 0 64 42"
+                      width="42"
+                      height="28"
+                    >
+                      <defs>
+                        <linearGradient id="myWindGradCard" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
+                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
+                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
+                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
+                        </linearGradient>
+                      </defs>
+                      <rect x="0" y="0" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="3" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="6" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="9" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="12" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="15" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="18" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="21" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="24" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="27" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="30" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="33" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="36" width="64" height="3" fill="#DC2626" />
+                      <rect x="0" y="39" width="64" height="3" fill="#FFFFFF" />
+                      <rect x="0" y="0" width="32" height="24" fill="#1E3A8A" />
+                      <circle cx="13.5" cy="12" r="7.5" fill="#FACC15" />
+                      <circle cx="16.2" cy="12" r="6" fill="#1E3A8A" />
+                      <polygon
+                        points="22.5,8.2 23.6,10.5 26.1,10.8 24.3,12.5 24.7,15 22.5,13.8 20.3,15 20.7,12.5 18.9,10.8 21.4,10.5"
+                        fill="#FACC15"
+                      />
+                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#myWindGradCard)" />
+                    </svg>
+                  </span>
+
+                  <span class="country-card-meta">
+                    <span class="country-card-title">Malaysia</span>
+                    <span class="country-hook-line">At the age of 20, I sealed my second passport seal in Malaysia</span>
+                  </span>
+
+                  <span class="country-open-pill">Fly &rarr;</span>
+                </button>
               </div>
 
               <button
                 type="button"
                 class="cta-back-btn ach-stagger"
-                style="--delay: 1.38s"
-                id="back-overview-btn"
+                style="--delay: 0.4s"
+                data-nav-target="home"
               >
                 <span aria-hidden="true">&larr;</span>
-                <span>Back to Overview</span>
+                <span>Back to Home</span>
               </button>
             </div>
 
-            <!-- SOLO THAILAND VIEW (Shows ONLY Thailand Story & 3 Photos) -->
+            <!-- SOLO THAILAND VIEW -->
             <div class="country-solo-view" id="thailand-story-drawer" hidden>
               <div class="country-drawer-head">
                 <div class="country-drawer-badge">
@@ -652,14 +678,14 @@
               <button
                 type="button"
                 class="cta-back-btn country-return-btn"
-                data-return-achievements
+                data-return-countries
               >
                 <span aria-hidden="true">&larr;</span>
-                <span>Back to Achievements</span>
+                <span>Back to Countries Visit</span>
               </button>
             </div>
 
-            <!-- SOLO MALAYSIA VIEW (Shows ONLY Malaysia Story & 5 Photos) -->
+            <!-- SOLO MALAYSIA VIEW -->
             <div class="country-solo-view" id="malaysia-story-drawer" hidden>
               <div class="country-drawer-head">
                 <div class="country-drawer-badge">
@@ -806,82 +832,102 @@
               <button
                 type="button"
                 class="cta-back-btn country-return-btn"
-                data-return-achievements
+                data-return-countries
               >
                 <span aria-hidden="true">&larr;</span>
-                <span>Back to Achievements</span>
+                <span>Back to Countries Visit</span>
               </button>
             </div>
+          </div>
 
-            <!-- SOLO SPOTLIGHT STORY VIEW WITH UNIQUE LIVE PARTICLE & ORBIT EFFECT -->
-            <div class="country-solo-view spotlight-solo-view" id="media-spotlight-drawer" hidden>
-              <canvas id="spotlight-fx-canvas" class="spotlight-fx-canvas" aria-hidden="true"></canvas>
+          <!-- ==============================================================
+               PAGE 4: CONNECT ME (SOCIAL MEDIA & DIRECT CONTACT BUTTONS)
+               ============================================================== -->
+          <div class="view-panel connect-view" id="connect-view" data-page="connect" aria-hidden="true">
+            <div class="section-header ach-stagger" style="--delay: 0.14s">
+              <span class="section-kicker">DIRECT CHANNELS &amp; NETWORK</span>
+              <h2>Connect Me</h2>
+              <p class="section-subtitle">
+                Let&rsquo;s collaborate, build ventures, or connect directly across platforms.
+              </p>
+            </div>
 
-              <div class="country-drawer-head">
-                <div class="country-drawer-badge">
-                  <span class="spotlight-live-dot" aria-hidden="true"></span>
-                  <span>MEDIA SPOTLIGHT &bull; AGE 20</span>
-                </div>
-                <button
-                  type="button"
-                  class="country-close-btn"
-                  id="close-media-spotlight-btn"
-                  aria-label="Close spotlight story"
-                >
-                  &times;
-                </button>
-              </div>
-
-              <div class="spotlight-hero-stage">
-                <div class="spotlight-orbit-halo" aria-hidden="true"></div>
-                <div class="spotlight-hero-photo-box">
-                  <img
-                    src="achievement-1.jpg"
-                    alt="At 20, I Made My First Mark in the Media"
-                    id="spotlight-feature-photo"
-                    onerror="this.style.display='none';"
+            <!-- Interactive Social Media Contact Buttons -->
+            <div class="social-grid connect-buttons-grid ach-stagger" style="--delay: 0.28s">
+              <a
+                href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-card"
+                aria-label="Instagram"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"
                   />
-                  <span class="spotlight-photo-tag">FIRST MEDIA INTERVIEW</span>
-                </div>
-              </div>
+                </svg>
+                <span>Instagram</span>
+                <small>@emil_benz_mathew</small>
+              </a>
 
-              <h3>A Dream That Found Its Spotlight</h3>
-              <div class="spotlight-story-paper">
-                <p>Some dreams begin quietly, but their impact speaks loudly.</p>
-                <p>
-                  At an age when many are still searching for direction, I chose to
-                  create my own path. With a vision bigger than my circumstances and
-                  a belief stronger than my fears, I began building my entrepreneurial
-                  journey.
-                </p>
-                <p>
-                  At just 20 years old, I achieved a special milestone &mdash; my
-                  first-ever media interview.
-                </p>
-                <p>
-                  It wasn&rsquo;t just a moment of recognition; it was a reminder
-                  that age is never a limitation when ambition meets action.
-                </p>
-                <p>
-                  I&rsquo;m not here just to chase success. I&rsquo;m here to build
-                  a story that inspires others to believe in their own possibilities.
-                </p>
-                <p>
-                  Because great journeys don&rsquo;t begin with recognition. They
-                  begin with the courage to start.
-                </p>
-                <p class="spotlight-signature">&mdash; Emil Benz Mathew</p>
-              </div>
-
-              <button
-                type="button"
-                class="cta-back-btn country-return-btn"
-                data-return-achievements
+              <a
+                href="https://wa.me/917012586026"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-card"
+                aria-label="WhatsApp"
               >
-                <span aria-hidden="true">&larr;</span>
-                <span>Back to Achievements</span>
-              </button>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"
+                  />
+                </svg>
+                <span>WhatsApp</span>
+                <small>+91 70125 86026</small>
+              </a>
+
+              <a
+                href="https://github.com/C7836-5M1L3"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-card"
+                aria-label="GitHub"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                  />
+                </svg>
+                <span>GitHub</span>
+                <small>C7836-5M1L3</small>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/emil-benz-mathew-4215a5406"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-card"
+                aria-label="LinkedIn"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+                  />
+                </svg>
+                <span>LinkedIn</span>
+                <small>Emil Benz Mathew</small>
+              </a>
             </div>
+
+            <button
+              type="button"
+              class="cta-back-btn ach-stagger"
+              style="--delay: 0.45s"
+              data-nav-target="home"
+            >
+              <span aria-hidden="true">&larr;</span>
+              <span>Back to Home</span>
+            </button>
           </div>
         </section>
       </div>
@@ -897,6 +943,6 @@
       </div>
     </div>
 
-    <script src="app.js?v=40"></script>
+    <script src="app.js?v=41"></script>
   </body>
 </html>
