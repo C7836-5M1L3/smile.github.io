@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
   const cardContainer = document.getElementById("tilt-card");
   const portalSweep = document.getElementById("portal-sweep");
+  const destinationSweep = document.getElementById("destination-sweep");
   const homeView = document.getElementById("home-view");
   const achievementsView = document.getElementById("achievements-view");
 
@@ -14,11 +15,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const profileImg = document.getElementById("profile-photo-img");
   const avatarFallback = document.getElementById("avatar-fallback");
 
-  // Solo Thailand View Controls
+  // Solo Country Views (Thailand & Malaysia)
   const openThailandBtn = document.getElementById("open-thailand-story-btn");
   const closeThailandBtn = document.getElementById("close-thailand-story-btn");
-  const returnAchievementsBtn = document.getElementById("return-achievements-btn");
   const thailandDrawer = document.getElementById("thailand-story-drawer");
+
+  const openMalaysiaBtn = document.getElementById("open-malaysia-story-btn");
+  const closeMalaysiaBtn = document.getElementById("close-malaysia-story-btn");
+  const malaysiaDrawer = document.getElementById("malaysia-story-drawer");
+
+  const returnAchievementsBtns = Array.from(
+    document.querySelectorAll("[data-return-achievements]")
+  );
 
   // Navigation Controls
   const tabOverview = document.getElementById("tab-overview");
@@ -36,6 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxX = document.getElementById("lightbox-x");
 
   let sequenceTimers = [];
+  let typewriterInterval = null;
+  let countryPhotoTimers = [];
   let warpBoost = 1;
   let lastScrollY = window.scrollY || 0;
 
@@ -314,29 +324,120 @@ document.addEventListener("DOMContentLoaded", () => {
   playIdentitySequence();
 
   // ========================================================================
-  // 3. SOLO THAILAND VIEW TOGGLE (Shows ONLY Thailand When Opened)
+  // 3. SOLO COUNTRY VIEWS (THAILAND & MALAYSIA), TRANSITION & TYPEWRITER
   // ========================================================================
-  function setThailandSoloMode(isSolo) {
-    if (!thailandDrawer || !openThailandBtn || !achievementsView) return;
-    thailandDrawer.hidden = !isSolo;
-    achievementsView.classList.toggle("is-thailand-solo", isSolo);
-    openThailandBtn.setAttribute("aria-expanded", String(isSolo));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  function stopCountryTimers() {
+    if (typewriterInterval) {
+      clearInterval(typewriterInterval);
+      typewriterInterval = null;
+    }
+    countryPhotoTimers.forEach((id) => clearTimeout(id));
+    countryPhotoTimers = [];
   }
 
-  if (openThailandBtn && thailandDrawer) {
-    openThailandBtn.addEventListener("click", () => {
-      setThailandSoloMode(true);
+  function triggerDestinationSweep() {
+    warpBoost = 4.6;
+    if (!destinationSweep) return;
+    destinationSweep.classList.remove("is-sweeping");
+    void destinationSweep.offsetWidth;
+    destinationSweep.classList.add("is-sweeping");
+  }
+
+  function runBalancedTypewriterForDrawer(drawerEl) {
+    stopCountryTimers();
+    document
+      .querySelectorAll(".country-photo-reveal")
+      .forEach((el) => el.classList.remove("is-shown"));
+
+    if (!drawerEl) return;
+    const copyEl = drawerEl.querySelector(".typewriter-copy");
+    const photoEls = Array.from(drawerEl.querySelectorAll(".country-photo-reveal"));
+
+    if (copyEl) {
+      const fullText = copyEl.getAttribute("data-full-text") || "";
+      copyEl.textContent = "";
+
+      const textSpan = document.createElement("span");
+      const cursorSpan = document.createElement("span");
+      cursorSpan.className = "typewriter-cursor";
+      copyEl.appendChild(textSpan);
+      copyEl.appendChild(cursorSpan);
+
+      let index = 0;
+      typewriterInterval = setInterval(() => {
+        textSpan.textContent += fullText.charAt(index);
+        index += 1;
+
+        if (index >= fullText.length) {
+          clearInterval(typewriterInterval);
+          typewriterInterval = null;
+          cursorSpan.style.display = "none";
+        }
+      }, 26);
+    }
+
+    photoEls.forEach((item, idx) => {
+      countryPhotoTimers.push(
+        setTimeout(() => {
+          item.classList.add("is-shown");
+        }, 380 + idx * 160)
+      );
     });
   }
 
-  if (closeThailandBtn) {
-    closeThailandBtn.addEventListener("click", () => setThailandSoloMode(false));
+  function openSoloCountry(countryKey) {
+    if (!achievementsView) return;
+    stopCountryTimers();
+
+    if (thailandDrawer) thailandDrawer.hidden = true;
+    if (malaysiaDrawer) malaysiaDrawer.hidden = true;
+    if (openThailandBtn) openThailandBtn.setAttribute("aria-expanded", "false");
+    if (openMalaysiaBtn) openMalaysiaBtn.setAttribute("aria-expanded", "false");
+
+    triggerDestinationSweep();
+    achievementsView.classList.add("is-country-solo");
+
+    const targetDrawer =
+      countryKey === "malaysia" ? malaysiaDrawer : thailandDrawer;
+    if (targetDrawer) {
+      targetDrawer.hidden = false;
+      if (countryKey === "malaysia" && openMalaysiaBtn) {
+        openMalaysiaBtn.setAttribute("aria-expanded", "true");
+      } else if (countryKey === "thailand" && openThailandBtn) {
+        openThailandBtn.setAttribute("aria-expanded", "true");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      runBalancedTypewriterForDrawer(targetDrawer);
+    }
   }
 
-  if (returnAchievementsBtn) {
-    returnAchievementsBtn.addEventListener("click", () => setThailandSoloMode(false));
+  function closeSoloCountry() {
+    stopCountryTimers();
+    if (thailandDrawer) thailandDrawer.hidden = true;
+    if (malaysiaDrawer) malaysiaDrawer.hidden = true;
+    if (openThailandBtn) openThailandBtn.setAttribute("aria-expanded", "false");
+    if (openMalaysiaBtn) openMalaysiaBtn.setAttribute("aria-expanded", "false");
+    if (achievementsView) {
+      achievementsView.classList.remove("is-country-solo");
+    }
+    setTimeout(updatePhotoScrollTransitions, 80);
   }
+
+  if (openThailandBtn) {
+    openThailandBtn.addEventListener("click", () => openSoloCountry("thailand"));
+  }
+  if (openMalaysiaBtn) {
+    openMalaysiaBtn.addEventListener("click", () => openSoloCountry("malaysia"));
+  }
+  if (closeThailandBtn) {
+    closeThailandBtn.addEventListener("click", closeSoloCountry);
+  }
+  if (closeMalaysiaBtn) {
+    closeMalaysiaBtn.addEventListener("click", closeSoloCountry);
+  }
+  returnAchievementsBtns.forEach((btn) => {
+    btn.addEventListener("click", closeSoloCountry);
+  });
 
   // ========================================================================
   // 4. NORMAL-SPEED UP/DOWN SWIPE TRANSITION FOR PHOTO BOXES
@@ -348,7 +449,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (
       !achievementsView ||
       !achievementsView.classList.contains("active") ||
-      achievementsView.classList.contains("is-thailand-solo")
+      achievementsView.classList.contains("is-country-solo")
     ) {
       return;
     }
@@ -385,7 +486,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if ("IntersectionObserver" in window && scrollPhotoBoxes.length) {
     const observer = new IntersectionObserver(
       (entries) => {
-        if (achievementsView && achievementsView.classList.contains("is-thailand-solo")) {
+        if (achievementsView && achievementsView.classList.contains("is-country-solo")) {
           return;
         }
         const currentY = window.scrollY || 0;
@@ -455,7 +556,7 @@ document.addEventListener("DOMContentLoaded", () => {
       triggerPortalSweep("backward");
     }
 
-    setThailandSoloMode(false);
+    closeSoloCountry();
     achievementsView.classList.remove("active", "is-ach-entering");
     achievementsView.setAttribute("aria-hidden", "true");
     scrollPhotoBoxes.forEach((box) => {
@@ -483,7 +584,7 @@ document.addEventListener("DOMContentLoaded", () => {
       triggerPortalSweep("forward");
     }
 
-    setThailandSoloMode(false);
+    closeSoloCountry();
     homeView.classList.remove("active");
     homeView.setAttribute("aria-hidden", "true");
 
@@ -512,11 +613,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // ========================================================================
   // 7. ACHIEVEMENT PHOTO PREVIEW & LIGHTBOX
   // ========================================================================
-  document.querySelectorAll(".photo-card, .thai-trio-item").forEach((card) => {
+  document.querySelectorAll(".photo-card, .country-media-item").forEach((card) => {
     const fileInput = card.querySelector(".photo-file-input");
     const imgEl = card.querySelector(".achievement-img");
     const placeholderEl = card.querySelector(".photo-placeholder");
-    const frameEl = card.querySelector(".photo-frame, .thai-trio-frame");
+    const frameEl = card.querySelector(".photo-frame, .country-media-frame");
     const titleEl = card.querySelector("h3, figcaption");
 
     if (fileInput && imgEl) {
@@ -554,7 +655,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeLightbox();
-      setThailandSoloMode(false);
+      closeSoloCountry();
     }
   });
 
