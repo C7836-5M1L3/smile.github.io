@@ -224,7 +224,6 @@ body {
   animation: genzFlightTakeoffGlide 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Gen-Z Spotlight Celebration Burst Overlay */
 .spotlight-celeb-stage {
   position: fixed;
   inset: 0;
@@ -1010,7 +1009,7 @@ body.light-theme .cta-next-btn {
 }
 
 /* ==========================================================================
-   PAGE 2: COUNTRY STACK, SPOTLIGHT VIEW & SWIPE TRANSITION
+   PAGE 2: COUNTRY STACK, SPOTLIGHT LIVE FX & SWIPE TRANSITION
    ========================================================================== */
 .achievements-view {
   padding: 2.35rem 1.85rem 2.35rem;
@@ -1184,21 +1183,15 @@ body.light-theme .country-open-pill {
   display: none;
 }
 
-/* Synced Live Achievement Sweep & Beacon Inside Spotlight Page */
-.spotlight-live-sweep {
+/* Unique Canvas Particle Field Inside Spotlight Page Only */
+.spotlight-fx-canvas {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  z-index: 3;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(56, 189, 248, 0.14) 45%,
-    rgba(255, 255, 255, 0.25) 50%,
-    rgba(129, 140, 248, 0.14) 55%,
-    transparent 80%
-  );
-  animation: spotlightCardLiveSweep 5.5s ease-in-out infinite;
+  z-index: 1;
+  border-radius: 20px;
 }
 
 .spotlight-live-dot {
@@ -1210,17 +1203,37 @@ body.light-theme .country-open-pill {
   animation: pulseDot 2s ease-in-out infinite;
 }
 
+.spotlight-hero-stage {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+}
+
+.spotlight-orbit-halo {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 1px dashed rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 40px rgba(56, 189, 248, 0.16);
+  pointer-events: none;
+  animation: spotlightOrbitSpin 16s linear infinite;
+}
+
 .spotlight-hero-photo-box {
   position: relative;
+  z-index: 2;
   width: 100%;
   max-height: 360px;
   border-radius: 18px;
   overflow: hidden;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  box-shadow: 0 18px 42px -14px rgba(56, 189, 248, 0.32);
-  margin-bottom: 1.15rem;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 18px 42px -14px rgba(56, 189, 248, 0.36);
   background: rgba(15, 23, 42, 0.55);
-  animation: spotlightPhotoFloat 6s ease-in-out infinite alternate;
 }
 
 .spotlight-hero-photo-box img {
@@ -1239,16 +1252,16 @@ body.light-theme .country-open-pill {
   font-weight: 700;
   letter-spacing: 0.14em;
   color: #ffffff;
-  background: rgba(6, 9, 19, 0.8);
+  background: rgba(6, 9, 19, 0.82);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(56, 189, 248, 0.45);
+  border: 1px solid rgba(56, 189, 248, 0.5);
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
 }
 
 .country-drawer-head {
   position: relative;
-  z-index: 4;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1285,7 +1298,7 @@ body.light-theme .country-open-pill {
 
 .country-solo-view h3 {
   position: relative;
-  z-index: 4;
+  z-index: 3;
   font-family: var(--font-display);
   font-size: clamp(1.18rem, 4vw, 1.42rem);
   font-weight: 700;
@@ -1295,6 +1308,8 @@ body.light-theme .country-open-pill {
 }
 
 .country-story-copy {
+  position: relative;
+  z-index: 3;
   min-height: 135px;
   padding: 1rem 1.1rem;
   border-radius: 16px;
@@ -1308,7 +1323,7 @@ body.light-theme .country-open-pill {
 
 .spotlight-story-paper {
   position: relative;
-  z-index: 4;
+  z-index: 3;
   padding: 1.25rem 1.3rem;
   border-radius: 18px;
   background: linear-gradient(
@@ -1356,6 +1371,8 @@ body.light-theme .country-open-pill {
 }
 
 .country-media-grid {
+  position: relative;
+  z-index: 3;
   display: grid;
   gap: 0.85rem;
   margin-bottom: 1.55rem;
@@ -1409,7 +1426,7 @@ body.light-theme .country-open-pill {
 
 .country-return-btn {
   position: relative;
-  z-index: 4;
+  z-index: 3;
   margin: 0 auto;
 }
 
@@ -1759,6 +1776,15 @@ body.light-theme .story-trigger-chip {
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
+@keyframes spotlightOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes genzFlightBackdrop {
   0% {
     opacity: 0;
@@ -1876,27 +1902,6 @@ body.light-theme .story-trigger-chip {
   100% {
     opacity: 0;
     transform: scale(1.12) translateY(-10px);
-  }
-}
-
-@keyframes spotlightCardLiveSweep {
-  0% {
-    transform: translateX(-130%);
-  }
-  50% {
-    transform: translateX(130%);
-  }
-  100% {
-    transform: translateX(-130%);
-  }
-}
-
-@keyframes spotlightPhotoFloat {
-  0% {
-    transform: translateY(0) scale(1);
-  }
-  100% {
-    transform: translateY(-3px) scale(1.01);
   }
 }
 
