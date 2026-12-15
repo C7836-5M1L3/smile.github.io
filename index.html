@@ -9,25 +9,47 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=50" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=60" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
-    <!-- Crisp Deep-Space, Comets & Nebula Live Background -->
+    <!-- Deep-Space, Comets & Nebula Live Background -->
     <canvas id="live-bg" aria-hidden="true"></canvas>
     <div class="space-nebula space-nebula--one" aria-hidden="true"></div>
     <div class="space-nebula space-nebula--two" aria-hidden="true"></div>
     <div class="space-nebula space-nebula--three" aria-hidden="true"></div>
 
-    <!-- Instant Hyper-Glide & Neon Prism Snap Overlay for "To know more?" -->
-    <div class="knowmore-snap-stage" id="space-warp-stage" aria-hidden="true">
-      <div class="knowmore-snap-beam knowmore-snap-beam--top"></div>
-      <div class="knowmore-snap-beam knowmore-snap-beam--bottom"></div>
+    <!-- ====================================================================
+         TRANSITION OVERLAY 1: MIND-BLOWING "To know more?" PRISM APERTURE JUMP
+         ==================================================================== -->
+    <div class="jump-aperture-stage" id="jump-aperture-stage" aria-hidden="true">
+      <div class="jump-backdrop-veil"></div>
+      <div class="jump-ring jump-ring--outer"></div>
+      <div class="jump-ring jump-ring--mid"></div>
+      <div class="jump-ring jump-ring--core"></div>
+      <div class="jump-streak jump-streak--a"></div>
+      <div class="jump-streak jump-streak--b"></div>
+      <div class="jump-pill">
+        <span class="jump-pill-dot"></span>
+        <span>ENTERING NEXT CHAPTER</span>
+      </div>
     </div>
 
-    <!-- Fixed Full-Screen Flight Travel Transition Overlay -->
+    <!-- ====================================================================
+         TRANSITION OVERLAY 2: CLASSY "Who am I?" EXECUTIVE HORIZON UNVEIL
+         ==================================================================== -->
+    <div class="whoami-unveil-stage" id="whoami-unveil-stage" aria-hidden="true">
+      <div class="whoami-curtain whoami-curtain--top"></div>
+      <div class="whoami-curtain whoami-curtain--bottom"></div>
+      <div class="whoami-gold-line"></div>
+      <div class="whoami-unveil-label">THE STORY BEHIND THE NAME</div>
+    </div>
+
+    <!-- ====================================================================
+         TRANSITION OVERLAY 3: FLIGHT TRAVEL TRANSITION
+         ==================================================================== -->
     <div class="flight-transition-stage" id="flight-transition-stage" aria-hidden="true">
       <div class="flight-route-arc"></div>
       <div class="mini-flight-craft" id="mini-flight-craft">
@@ -51,19 +73,25 @@
       </div>
     </div>
 
-    <!-- Spotlight Celebration Transition Overlay -->
+    <!-- ====================================================================
+         TRANSITION OVERLAY 4: SPOTLIGHT CELEBRATION
+         ==================================================================== -->
     <div class="spotlight-celeb-stage" id="spotlight-celeb-stage" aria-hidden="true">
       <div class="spotlight-cone"></div>
       <div class="spotlight-ring"></div>
       <div class="spotlight-burst-label">SPOTLIGHT UNLOCKED</div>
     </div>
 
-    <!-- Top-Left 3-Line Navigation Drawer -->
+    <!-- ====================================================================
+         STYLISH AURORA EXECUTIVE 3-LINE NAVIGATION DRAWER
+         ==================================================================== -->
     <div class="nav-drawer-backdrop" id="nav-drawer-backdrop" hidden></div>
     <aside class="nav-drawer" id="nav-drawer" aria-hidden="true" aria-label="Site Menu">
+      <div class="nav-drawer-aurora" aria-hidden="true"></div>
+
       <div class="nav-drawer-header">
         <div class="nav-drawer-brand">
-          <span class="live-indicator" aria-hidden="true"></span>
+          <span class="menu-brand-orb" aria-hidden="true"></span>
           <span>Menu</span>
         </div>
         <button type="button" class="nav-drawer-close" id="nav-drawer-close" aria-label="Close Menu">
@@ -72,25 +100,76 @@
       </div>
 
       <div class="nav-drawer-links" role="menu">
-        <button type="button" class="nav-drawer-item active" data-nav-target="home" role="menuitem">
-          <span class="nav-item-dot"></span>
-          <span>Home</span>
+        <button type="button" class="nav-drawer-item active" data-nav-target="home" style="--m: 0" role="menuitem">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5 12 3l9 7.5" />
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            </svg>
+          </span>
+          <span class="nav-label">Home</span>
+          <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
-        <button type="button" class="nav-drawer-item" data-nav-target="achievements" role="menuitem">
-          <span class="nav-item-dot"></span>
-          <span>Achievements</span>
+
+        <button type="button" class="nav-drawer-item" data-nav-target="whoami" style="--m: 1" role="menuitem">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" />
+            </svg>
+          </span>
+          <span class="nav-label">Who am I?</span>
+          <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
-        <button type="button" class="nav-drawer-item" data-nav-target="countries" role="menuitem">
-          <span class="nav-item-dot"></span>
-          <span>Countries Visit</span>
+
+        <button type="button" class="nav-drawer-item" data-nav-target="achievements" style="--m: 2" role="menuitem">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 21h8" />
+              <path d="M12 17v4" />
+              <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" />
+              <path d="M7 6H4v2a3 3 0 0 0 3 3" />
+              <path d="M17 6h3v2a3 3 0 0 1-3 3" />
+            </svg>
+          </span>
+          <span class="nav-label">Achievements</span>
+          <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
-        <button type="button" class="nav-drawer-item" data-nav-target="connect" role="menuitem">
-          <span class="nav-item-dot"></span>
-          <span>Connect Me</span>
+
+        <button type="button" class="nav-drawer-item" data-nav-target="countries" style="--m: 3" role="menuitem">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3.6 9h16.8" />
+              <path d="M3.6 15h16.8" />
+              <path d="M12 3a14 14 0 0 0 0 18" />
+              <path d="M12 3a14 14 0 0 1 0 18" />
+            </svg>
+          </span>
+          <span class="nav-label">Countries Visit</span>
+          <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
+
+        <button type="button" class="nav-drawer-item" data-nav-target="connect" style="--m: 4" role="menuitem">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2 11 13" />
+              <path d="M22 2 15 22l-4-9-9-4Z" />
+            </svg>
+          </span>
+          <span class="nav-label">Connect Me</span>
+          <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
+        </button>
+      </div>
+
+      <div class="nav-drawer-footer">
+        <span>Dream Big &bull; Start Early</span>
       </div>
     </aside>
 
+    <!-- ====================================================================
+         MAIN GLASS STAGE
+         ==================================================================== -->
     <main id="main">
       <div class="glass-card" id="tilt-card">
         <div class="card-specular" aria-hidden="true"></div>
@@ -108,23 +187,28 @@
                 aria-expanded="false"
                 aria-controls="nav-drawer"
               >
-                <span></span>
-                <span></span>
-                <span></span>
+                <span class="ham-line ham-line--1"></span>
+                <span class="ham-line ham-line--2"></span>
+                <span class="ham-line ham-line--3"></span>
               </button>
 
+              <!-- Smart Previous-Page Classy Back Button -->
               <button
                 type="button"
-                class="top-home-chip"
-                id="top-home-back-btn"
-                title="Back to Home"
+                class="smart-back-btn"
+                id="smart-back-btn"
+                title="Go Back"
                 hidden
               >
-                &larr; Home
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5" />
+                  <path d="m12 19-7-7 7-7" />
+                </svg>
+                <span id="smart-back-label">Back</span>
               </button>
             </div>
 
-            <!-- Current Active Page Indicator -->
+            <!-- Active Page Indicator Pill -->
             <div class="active-page-pill" aria-live="polite">
               <span class="active-page-dot" aria-hidden="true"></span>
               <span id="active-page-label">Home</span>
@@ -137,13 +221,7 @@
               aria-label="Switch Dark and Light Theme"
               title="Switch Theme"
             >
-              <svg
-                viewBox="0 0 24 24"
-                width="17"
-                height="17"
-                fill="currentColor"
-                aria-hidden="true"
-              >
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
                 <path
                   d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"
                 />
@@ -152,12 +230,12 @@
           </nav>
         </header>
 
-        <!-- Multi-Page Stage -->
+        <!-- Multi-Page Stage (Flat Architecture — Zero Blank-Screen Conflicts) -->
         <section id="tabs" aria-live="polite">
           <!-- ==============================================================
-               PAGE 1: HOME
+               VIEW 1: HOME
                ============================================================== -->
-          <div class="view-panel home-view active" id="home-view" data-page="home">
+          <div class="view-panel home-view active" id="home-view" data-view="home">
             <div class="profile-avatar-stage stagger-box" style="--delay: 0.08s" id="avatar-stage">
               <div class="avatar-halo" aria-hidden="true"></div>
               <label class="avatar-circle" title="Emil Benz Mathew">
@@ -213,29 +291,25 @@
               </div>
             </div>
 
-            <div class="roles-wrapper stagger-box" style="--delay: 2.1s">
-              <div class="role-capsule">
-                <p class="role-strip">
-                  <span class="role-item" style="--r: 0">Entrepreneur</span>
-                  <span class="role-sep">||</span>
-                  <span class="role-item" style="--r: 1">Author</span>
-                  <span class="role-sep">||</span>
-                  <span class="role-item" style="--r: 2">Cyber security enthusiast</span>
-                  <span class="role-sep">||</span>
-                  <span class="role-item" style="--r: 3">Technophile</span>
-                  <span class="role-sep">||</span>
-                  <span class="role-item" style="--r: 4">IT Nerd</span>
+            <!-- Refined Executive Role Capsule: Entrepreneur & Author Only -->
+            <div class="roles-wrapper stagger-box" style="--delay: 2.05s">
+              <div class="role-capsule role-capsule--duo">
+                <p class="role-strip role-strip--duo">
+                  <span class="role-item role-item--duo" style="--r: 0">Entrepreneur</span>
+                  <span class="role-diamond" aria-hidden="true">&#10022;</span>
+                  <span class="role-item role-item--duo" style="--r: 1">Author</span>
                 </p>
               </div>
             </div>
 
-            <p class="ambitious-bio stagger-box" style="--delay: 2.45s">
+            <p class="ambitious-bio stagger-box" style="--delay: 2.4s">
               Driven by bold ambition and purposeful leadership—building
               impactful ventures, inspiring emerging leaders, and turning
               relentless vision into lasting success.
             </p>
 
-            <div class="knowmore-stage stagger-box" style="--delay: 2.85s">
+            <!-- Mind-Blowing Jump CTA -->
+            <div class="knowmore-stage stagger-box" style="--delay: 2.75s">
               <button
                 type="button"
                 class="knowmore-unique-btn"
@@ -250,218 +324,204 @@
           </div>
 
           <!-- ==============================================================
-               PAGE 2: TRIPS & ACHIEVEMENTS + SOLO MEDIA SPOTLIGHT
+               VIEW 2: WHO AM I? (ANIMATED YOUNG BUSINESSMAN PERSONAL BRAND PAGE)
                ============================================================== -->
-          <div class="view-panel achievements-view" id="achievements-view" data-page="achievements" aria-hidden="true">
-            <div id="achievements-main-content">
-              <div class="section-header ach-stagger" style="--delay: 0.08s">
-                <span class="section-kicker">TRIPS &amp; MILESTONES</span>
-                <h2>Trips &amp; Achievements</h2>
-                <p class="section-subtitle">
-                  International passport journeys, media recognition, and leadership milestones.
+          <div class="view-panel whoami-view" id="whoami-view" data-view="whoami" aria-hidden="true">
+            <!-- Animated Executive Background Canvas Inside Page -->
+            <canvas id="whoami-fx-canvas" class="whoami-fx-canvas" aria-hidden="true"></canvas>
+            <div class="whoami-bg-grid" aria-hidden="true"></div>
+            <div class="whoami-gold-orb" aria-hidden="true"></div>
+
+            <div class="whoami-content">
+              <div class="whoami-head">
+                <span class="whoami-kicker">
+                  <span class="whoami-gold-dot" aria-hidden="true"></span>
+                  WHO AM I?
+                </span>
+                <h2 class="whoami-main-title">The Story Behind the Name.</h2>
+                <div class="whoami-title-accent" aria-hidden="true"></div>
+              </div>
+
+              <!-- Key Business & Growth Highlights Strip -->
+              <div class="whoami-metrics">
+                <div class="whoami-metric-card">
+                  <span class="metric-val">19 &rarr; 20</span>
+                  <span class="metric-lbl">Started Early</span>
+                </div>
+                <div class="whoami-metric-card whoami-metric-card--gold">
+                  <span class="metric-val">&#8377;8L+</span>
+                  <span class="metric-lbl">Business Profit</span>
+                </div>
+                <div class="whoami-metric-card">
+                  <span class="metric-val">2 Countries</span>
+                  <span class="metric-lbl">Thailand &amp; Malaysia</span>
+                </div>
+              </div>
+
+              <!-- Full Editorial Story -->
+              <article class="whoami-story-card">
+                <p class="whoami-lead">Hello, I&rsquo;m Emil Benz Mathew.</p>
+                <p>
+                  I&rsquo;m a young entrepreneur who believes that age is just a
+                  number when ambition has no limits.
                 </p>
+                <p>
+                  My journey began at 19, with zero business experience but a
+                  vision to build something of my own. I stepped into the world
+                  of entrepreneurship, learned through real experiences,
+                  embraced challenges, and discovered the power of consistency.
+                </p>
+                <p class="whoami-highlight-block">
+                  By the age of 20, that decision had taken me further than I
+                  ever imagined &mdash; generating over
+                  <strong>&#8377;8 lakh in business profit</strong> and opening
+                  doors to international experiences, including
+                  <strong>Thailand</strong> and <strong>Malaysia</strong>.
+                </p>
+                <p>
+                  But my journey was never just about money or destinations. It
+                  was about personal growth, understanding people, building
+                  relationships, developing leadership, and becoming better
+                  every single day.
+                </p>
+                <p>
+                  I believe in starting before you&rsquo;re ready, learning
+                  while you grow, and creating opportunities instead of waiting
+                  for them.
+                </p>
+                <p>
+                  I&rsquo;m still exploring, still building, and still chasing
+                  bigger possibilities.
+                </p>
+                <p class="whoami-closing">
+                  I&rsquo;m Emil Benz Mathew. This is my journey, and the story
+                  is far from over.
+                </p>
+              </article>
+
+              <div class="whoami-mantra">
+                <span>Dream Big.</span>
+                <span class="mantra-dot">&bull;</span>
+                <span>Start Early.</span>
+                <span class="mantra-dot">&bull;</span>
+                <span>Build Different.</span>
               </div>
 
-              <!-- Trips Quick Cards -->
-              <div class="country-stack-wrap ach-stagger" style="--delay: 0.14s">
-                <button
-                  type="button"
-                  class="country-trigger-card"
-                  id="open-thailand-from-ach-btn"
-                >
-                  <span class="flag-stage" aria-hidden="true">
-                    <span class="flag-pole"></span>
-                    <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
-                      <defs>
-                        <linearGradient id="thaiTripGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
-                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
-                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
-                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
-                        </linearGradient>
-                      </defs>
-                      <rect x="0" y="0" width="64" height="7" fill="#ED1C24" />
-                      <rect x="0" y="7" width="64" height="7" fill="#FFFFFF" />
-                      <rect x="0" y="14" width="64" height="14" fill="#241D4F" />
-                      <rect x="0" y="28" width="64" height="7" fill="#FFFFFF" />
-                      <rect x="0" y="35" width="64" height="7" fill="#ED1C24" />
-                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiTripGrad)" />
-                    </svg>
-                  </span>
-                  <span class="country-card-meta">
-                    <span class="country-card-title">Trip: Thailand</span>
-                    <span class="country-hook-line">At the age of 19, I sealed my first passport</span>
-                  </span>
-                  <span class="country-open-pill">Fly &rarr;</span>
+              <div class="whoami-quick-links">
+                <button type="button" class="whoami-next-btn" data-nav-target="achievements">
+                  Achievements &rarr;
                 </button>
-
-                <button
-                  type="button"
-                  class="country-trigger-card"
-                  id="open-malaysia-from-ach-btn"
-                >
-                  <span class="flag-stage" aria-hidden="true">
-                    <span class="flag-pole"></span>
-                    <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
-                      <defs>
-                        <linearGradient id="myTripGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
-                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
-                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
-                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
-                        </linearGradient>
-                      </defs>
-                      <rect x="0" y="0" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="3" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="6" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="9" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="12" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="15" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="18" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="21" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="24" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="27" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="30" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="33" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="36" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="39" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="0" width="32" height="24" fill="#1E3A8A" />
-                      <circle cx="13.5" cy="12" r="7.5" fill="#FACC15" />
-                      <circle cx="16.2" cy="12" r="6" fill="#1E3A8A" />
-                      <polygon
-                        points="22.5,8.2 23.6,10.5 26.1,10.8 24.3,12.5 24.7,15 22.5,13.8 20.3,15 20.7,12.5 18.9,10.8 21.4,10.5"
-                        fill="#FACC15"
-                      />
-                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#myTripGrad)" />
-                    </svg>
-                  </span>
-                  <span class="country-card-meta">
-                    <span class="country-card-title">Trip: Malaysia</span>
-                    <span class="country-hook-line">At the age of 20, I sealed my second passport seal in Malaysia</span>
-                  </span>
-                  <span class="country-open-pill">Fly &rarr;</span>
+                <button type="button" class="whoami-next-btn whoami-next-btn--ghost" data-nav-target="countries">
+                  Countries Visit &rarr;
                 </button>
-              </div>
-
-              <!-- Achievement Photo Gallery -->
-              <div class="photo-gallery-grid">
-                <figure class="photo-card scroll-photo-box is-scroll-visible" data-slot="0">
-                  <div class="photo-frame spotlight-image-trigger" id="media-image-trigger" title="Open Media Spotlight">
-                    <img
-                      src="achievement-1.jpg"
-                      alt="At 20, I Made My First Mark in the Media"
-                      class="achievement-img"
-                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                    />
-                    <div class="photo-placeholder">
-                      <span class="placeholder-code">achievement-1.jpg</span>
-                      <span class="placeholder-title">Media Spotlight</span>
-                    </div>
-                    <span class="photo-badge">Media interview</span>
-                  </div>
-                  <figcaption class="photo-caption">
-                    <h3>At 20, I Made My First Mark in the Media</h3>
-                    <p>Some dreams begin quietly, but their impact speaks loudly.</p>
-                    <div class="card-action-row">
-                      <button type="button" class="story-trigger-chip" id="open-media-spotlight-btn">
-                        Read Spotlight &rarr;
-                      </button>
-                    </div>
-                  </figcaption>
-                </figure>
-
-                <figure class="photo-card scroll-photo-box is-scroll-visible" data-slot="1">
-                  <div class="photo-frame">
-                    <img
-                      src="achievement-2.jpg"
-                      alt="Public Speaking and Mentorship Session"
-                      class="achievement-img"
-                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                    />
-                    <div class="photo-placeholder">
-                      <span class="placeholder-code">achievement-2.jpg</span>
-                      <span class="placeholder-title">Live Stage &amp; Mentorship</span>
-                    </div>
-                    <span class="photo-badge">KEYNOTE</span>
-                  </div>
-                  <figcaption class="photo-caption">
-                    <h3>Live Stage &amp; Community Leadership</h3>
-                    <p>Leading business training sessions and engaging directly with industry mentors on stage before large audiences.</p>
-                    <label class="upload-chip">
-                      <input type="file" accept="image/*" class="photo-file-input" hidden />
-                      Preview Photo
-                    </label>
-                  </figcaption>
-                </figure>
-
-                <figure class="photo-card scroll-photo-box is-scroll-visible" data-slot="2">
-                  <div class="photo-frame">
-                    <img
-                      src="achievement-3.jpg"
-                      alt="Entrepreneurial Milestones and Team Growth"
-                      class="achievement-img"
-                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                    />
-                    <div class="photo-placeholder">
-                      <span class="placeholder-code">achievement-3.jpg</span>
-                      <span class="placeholder-title">Ventures &amp; Milestones</span>
-                    </div>
-                    <span class="photo-badge">MILESTONE</span>
-                  </div>
-                  <figcaption class="photo-caption">
-                    <h3>Venture Growth &amp; Mentorship</h3>
-                    <p>Building high-performing business teams and empowering young entrepreneurs through daily strategic mentorship.</p>
-                    <label class="upload-chip">
-                      <input type="file" accept="image/*" class="photo-file-input" hidden />
-                      Preview Photo
-                    </label>
-                  </figcaption>
-                </figure>
-              </div>
-
-              <!-- Milestones Strip -->
-              <div class="milestones-row">
-                <div class="milestone-item ach-stagger" style="--delay: 0.2s">
-                  <span class="milestone-num">01</span>
-                  <div>
-                    <h4>Young Entrepreneurial Vision</h4>
-                    <p>Building scalable business ventures with discipline, strategic clarity, and consistent execution.</p>
-                  </div>
-                </div>
-                <div class="milestone-item ach-stagger" style="--delay: 0.26s">
-                  <span class="milestone-num">02</span>
-                  <div>
-                    <h4>Youth Leadership &amp; Mentorship</h4>
-                    <p>Empowering ambitious individuals through structured mentorship and daily morning strategy sessions.</p>
-                  </div>
-                </div>
-                <div class="milestone-item ach-stagger" style="--delay: 0.32s">
-                  <span class="milestone-num">03</span>
-                  <div>
-                    <h4>Stage Presence &amp; Influence</h4>
-                    <p>Inspiring audiences through high-impact leadership talks, live Q&amp;A sessions, and community building.</p>
-                  </div>
-                </div>
               </div>
             </div>
+          </div>
 
-            <!-- SOLO SPOTLIGHT STORY VIEW -->
-            <div class="country-solo-view spotlight-solo-view" id="media-spotlight-drawer" hidden>
-              <canvas id="spotlight-fx-canvas" class="spotlight-fx-canvas" aria-hidden="true"></canvas>
+          <!-- ==============================================================
+               VIEW 3: ACHIEVEMENTS (MEDIA INTERVIEW ONLY + ADD NEW SECTION)
+               ============================================================== -->
+          <div class="view-panel achievements-view" id="achievements-view" data-view="achievements" aria-hidden="true">
+            <div class="section-header">
+              <span class="section-kicker">RECOGNITION &amp; MILESTONES</span>
+              <h2>Achievements</h2>
+              <p class="section-subtitle">
+                Defining moments from my entrepreneurial journey.
+              </p>
+            </div>
 
+            <!-- Featured Achievement: Media Interview -->
+            <div class="achievements-single-stage" id="achievements-cards-container">
+              <figure class="photo-card photo-card--featured" data-slot="0">
+                <div class="photo-frame spotlight-image-trigger" id="media-image-trigger" title="Open Media Spotlight">
+                  <img
+                    src="achievement-1.jpg"
+                    alt="At 20, I Made My First Mark in the Media"
+                    class="achievement-img"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="photo-placeholder">
+                    <span class="placeholder-code">achievement-1.jpg</span>
+                    <span class="placeholder-title">Media Spotlight</span>
+                  </div>
+                  <span class="photo-badge">Media interview</span>
+                </div>
+                <figcaption class="photo-caption">
+                  <h3>At 20, I Made My First Mark in the Media</h3>
+                  <p>Some dreams begin quietly, but their impact speaks loudly.</p>
+                  <div class="card-action-row">
+                    <button type="button" class="story-trigger-chip" id="open-media-spotlight-btn">
+                      Read Spotlight &rarr;
+                    </button>
+                  </div>
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- Extensible Section: Add 1–2 New Achievements / Photos -->
+            <div class="add-ach-section">
+              <div class="add-ach-header">
+                <div>
+                  <span class="add-ach-kicker">NEXT MILESTONES</span>
+                  <h3>Add New Achievement</h3>
+                </div>
+                <button type="button" class="add-ach-toggle-btn" id="toggle-add-ach-btn" aria-expanded="false">
+                  + Add Photo
+                </button>
+              </div>
+
+              <form class="add-ach-form" id="add-ach-form" hidden>
+                <label class="add-ach-dropzone" for="new-ach-photo">
+                  <input type="file" accept="image/*" id="new-ach-photo" hidden />
+                  <img id="new-ach-preview" alt="Preview" hidden />
+                  <span id="new-ach-drop-text">Tap to choose an achievement photo</span>
+                </label>
+
+                <div class="add-ach-inputs">
+                  <input
+                    type="text"
+                    id="new-ach-badge"
+                    class="add-ach-input"
+                    placeholder="Tag (e.g. Award, Stage, Feature)"
+                    maxlength="28"
+                  />
+                  <input
+                    type="text"
+                    id="new-ach-title"
+                    class="add-ach-input"
+                    placeholder="Achievement title *"
+                    maxlength="80"
+                    required
+                  />
+                  <textarea
+                    id="new-ach-desc"
+                    class="add-ach-input add-ach-textarea"
+                    placeholder="Short caption or story..."
+                    rows="2"
+                    maxlength="220"
+                  ></textarea>
+                </div>
+
+                <div class="add-ach-actions">
+                  <button type="submit" class="story-trigger-chip">Save Achievement</button>
+                  <button type="button" class="add-ach-cancel-btn" id="cancel-add-ach-btn">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               VIEW 4: MEDIA SPOTLIGHT (NO COMETS + UNIFORM FONT HEADING)
+               ============================================================== -->
+          <div class="view-panel spotlight-view" id="spotlight-view" data-view="spotlight" aria-hidden="true">
+            <canvas id="spotlight-fx-canvas" class="spotlight-fx-canvas" aria-hidden="true"></canvas>
+
+            <div class="spotlight-inner">
               <div class="country-drawer-head">
                 <div class="country-drawer-badge">
                   <span class="spotlight-live-dot" aria-hidden="true"></span>
                   <span>MEDIA INTERVIEW &bull; AGE 20</span>
                 </div>
-                <button
-                  type="button"
-                  class="country-close-btn"
-                  id="close-media-spotlight-btn"
-                  aria-label="Close spotlight story"
-                >
-                  &times;
-                </button>
               </div>
 
               <div class="spotlight-hero-stage">
@@ -477,7 +537,9 @@
                 </div>
               </div>
 
-              <h3>A Dream That Found Its Spotlight</h3>
+              <!-- Uniform Single Display Font Across Every Character -->
+              <h3 class="spotlight-uniform-title">A Dream That Found Its Spotlight</h3>
+
               <div class="spotlight-story-paper">
                 <p>Some dreams begin quietly, but their impact speaks loudly.</p>
                 <p>
@@ -504,124 +566,103 @@
                 </p>
                 <p class="spotlight-signature">&mdash; Emil Benz Mathew</p>
               </div>
+            </div>
+          </div>
 
-              <button
-                type="button"
-                class="cta-back-btn country-return-btn"
-                id="return-from-spotlight-btn"
-              >
-                <span aria-hidden="true">&larr;</span>
-                <span>Back to Achievements</span>
+          <!-- ==============================================================
+               VIEW 5: COUNTRIES VISIT
+               ============================================================== -->
+          <div class="view-panel countries-view" id="countries-view" data-view="countries" aria-hidden="true">
+            <div class="section-header">
+              <span class="section-kicker">GLOBAL FOOTPRINT &amp; PASSPORT SEALS</span>
+              <h2>Countries Visit</h2>
+              <p class="section-subtitle">
+                Every passport seal marks a new horizon beyond familiar borders.
+              </p>
+            </div>
+
+            <div class="country-stack-wrap">
+              <button type="button" class="country-trigger-card" id="open-thailand-story-btn">
+                <span class="flag-stage" aria-hidden="true">
+                  <span class="flag-pole"></span>
+                  <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
+                    <defs>
+                      <linearGradient id="thaiWindGradCard" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
+                        <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
+                        <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="0" y="0" width="64" height="7" fill="#ED1C24" />
+                    <rect x="0" y="7" width="64" height="7" fill="#FFFFFF" />
+                    <rect x="0" y="14" width="64" height="14" fill="#241D4F" />
+                    <rect x="0" y="28" width="64" height="7" fill="#FFFFFF" />
+                    <rect x="0" y="35" width="64" height="7" fill="#ED1C24" />
+                    <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiWindGradCard)" />
+                  </svg>
+                </span>
+
+                <span class="country-card-meta">
+                  <span class="country-card-title">Thailand</span>
+                  <span class="country-hook-line">At the age of 19, I sealed my first passport</span>
+                </span>
+
+                <span class="country-open-pill">Fly &rarr;</span>
+              </button>
+
+              <button type="button" class="country-trigger-card" id="open-malaysia-story-btn">
+                <span class="flag-stage" aria-hidden="true">
+                  <span class="flag-pole"></span>
+                  <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
+                    <defs>
+                      <linearGradient id="myWindGradCard" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
+                        <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
+                        <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="0" y="0" width="64" height="3" fill="#DC2626" />
+                    <rect x="0" y="3" width="64" height="3" fill="#FFFFFF" />
+                    <rect x="0" y="6" width="64" height="3" fill="#DC2626" />
+                    <rect x="0" y="9" width="64" height="3" fill="#FFFFFF" />
+                    <rect x="0" y="12" width="64" height="3" fill="#DC2626" />
+                    <rect x="0" y="15" width="64" height="3" fill="#FFFFFF" />
+                    <rect x="0" y="18" width="64" height="3" fill="#DC2626" />
+                    <rect x="0" y="21" width="64" height="3" fill="#FFFFFF" />
+                    <rect x="0" y="24" width="64" height="3" fill="#DC2626" />
+                    <rect x="0" y="27" width="64" height="3" fill="#FFFFFF" />
+                    <rect x="0" y="30" width="64" height="3" fill="#DC2626" />
+                    <rect x="0" y="33" width="64" height="3" fill="#FFFFFF" />
+                    <rect x="0" y="36" width="64" height="3" fill="#DC2626" />
+                    <rect x="0" y="39" width="64" height="3" fill="#FFFFFF" />
+                    <rect x="0" y="0" width="32" height="24" fill="#1E3A8A" />
+                    <circle cx="13.5" cy="12" r="7.5" fill="#FACC15" />
+                    <circle cx="16.2" cy="12" r="6" fill="#1E3A8A" />
+                    <polygon
+                      points="22.5,8.2 23.6,10.5 26.1,10.8 24.3,12.5 24.7,15 22.5,13.8 20.3,15 20.7,12.5 18.9,10.8 21.4,10.5"
+                      fill="#FACC15"
+                    />
+                    <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#myWindGradCard)" />
+                  </svg>
+                </span>
+
+                <span class="country-card-meta">
+                  <span class="country-card-title">Malaysia</span>
+                  <span class="country-hook-line">At the age of 20, I sealed my second passport seal in Malaysia</span>
+                </span>
+
+                <span class="country-open-pill">Fly &rarr;</span>
               </button>
             </div>
           </div>
 
           <!-- ==============================================================
-               PAGE 3: COUNTRIES VISIT (THAILAND & MALAYSIA + SOLO VIEWS)
+               VIEW 6: THAILAND STORY
                ============================================================== -->
-          <div class="view-panel countries-view" id="countries-view" data-page="countries" aria-hidden="true">
-            <div id="countries-main-content">
-              <div class="section-header ach-stagger" style="--delay: 0.08s">
-                <span class="section-kicker">GLOBAL FOOTPRINT &amp; PASSPORT SEALS</span>
-                <h2>Countries Visit</h2>
-                <p class="section-subtitle">
-                  Every passport seal marks a new horizon beyond familiar borders.
-                </p>
-              </div>
-
-              <div class="country-stack-wrap ach-stagger" style="--delay: 0.14s">
-                <!-- 1. THAILAND CARD -->
-                <button
-                  type="button"
-                  class="country-trigger-card"
-                  id="open-thailand-story-btn"
-                  aria-haspopup="dialog"
-                  aria-expanded="false"
-                >
-                  <span class="flag-stage" aria-hidden="true">
-                    <span class="flag-pole"></span>
-                    <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
-                      <defs>
-                        <linearGradient id="thaiWindGradCard" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
-                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
-                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
-                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
-                        </linearGradient>
-                      </defs>
-                      <rect x="0" y="0" width="64" height="7" fill="#ED1C24" />
-                      <rect x="0" y="7" width="64" height="7" fill="#FFFFFF" />
-                      <rect x="0" y="14" width="64" height="14" fill="#241D4F" />
-                      <rect x="0" y="28" width="64" height="7" fill="#FFFFFF" />
-                      <rect x="0" y="35" width="64" height="7" fill="#ED1C24" />
-                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#thaiWindGradCard)" />
-                    </svg>
-                  </span>
-
-                  <span class="country-card-meta">
-                    <span class="country-card-title">Thailand</span>
-                    <span class="country-hook-line">At the age of 19, I sealed my first passport</span>
-                  </span>
-
-                  <span class="country-open-pill">Fly &rarr;</span>
-                </button>
-
-                <!-- 2. MALAYSIA CARD -->
-                <button
-                  type="button"
-                  class="country-trigger-card country-trigger-card--malaysia"
-                  id="open-malaysia-story-btn"
-                  aria-haspopup="dialog"
-                  aria-expanded="false"
-                >
-                  <span class="flag-stage" aria-hidden="true">
-                    <span class="flag-pole"></span>
-                    <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
-                      <defs>
-                        <linearGradient id="myWindGradCard" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
-                          <stop offset="32%" stop-color="#ffffff" stop-opacity="0.28" />
-                          <stop offset="65%" stop-color="#000000" stop-opacity="0.16" />
-                          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
-                        </linearGradient>
-                      </defs>
-                      <rect x="0" y="0" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="3" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="6" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="9" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="12" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="15" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="18" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="21" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="24" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="27" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="30" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="33" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="36" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="39" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="0" width="32" height="24" fill="#1E3A8A" />
-                      <circle cx="13.5" cy="12" r="7.5" fill="#FACC15" />
-                      <circle cx="16.2" cy="12" r="6" fill="#1E3A8A" />
-                      <polygon
-                        points="22.5,8.2 23.6,10.5 26.1,10.8 24.3,12.5 24.7,15 22.5,13.8 20.3,15 20.7,12.5 18.9,10.8 21.4,10.5"
-                        fill="#FACC15"
-                      />
-                      <rect class="svg-wave-overlay" x="0" y="0" width="64" height="42" fill="url(#myWindGradCard)" />
-                    </svg>
-                  </span>
-
-                  <span class="country-card-meta">
-                    <span class="country-card-title">Malaysia</span>
-                    <span class="country-hook-line">At the age of 20, I sealed my second passport seal in Malaysia</span>
-                  </span>
-
-                  <span class="country-open-pill">Fly &rarr;</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- SOLO THAILAND VIEW -->
-            <div class="country-solo-view" id="thailand-story-drawer" hidden>
+          <div class="view-panel country-detail-view" id="thailand-view" data-view="thailand" aria-hidden="true">
+            <div class="country-solo-inner">
               <div class="country-drawer-head">
                 <div class="country-drawer-badge">
                   <span class="flag-stage flag-stage--sm" aria-hidden="true">
@@ -645,24 +686,16 @@
                   </span>
                   <span>PASSPORT STAMP &bull; 19</span>
                 </div>
-                <button
-                  type="button"
-                  class="country-close-btn"
-                  id="close-thailand-story-btn"
-                  aria-label="Close Thailand story"
-                >
-                  &times;
-                </button>
               </div>
 
-              <h3>Thailand &mdash; At the age of 19, I sealed my first passport</h3>
+              <h3 class="country-uniform-title">Thailand &mdash; At the age of 19, I sealed my first passport</h3>
               <p
                 class="country-story-copy typewriter-copy"
                 data-full-text="For years, my world was measured in short trips to familiar, nearby places—places within easy reach, yet worlds apart from the bigger horizon living inside my chest. I had always dreamed of real travel, of stepping past boundaries that only existed in my head. Then came 19: my very first passport in hand, and the very first stamp that broke the ceiling—Thailand. One passport seal didn't just cross a border; it shattered an old ceiling. If a single leap at 19 can turn nearby steps into international ground, imagine what happens when you stop asking “What if?” and start owning “What's next?”"
               ></p>
 
               <div class="country-media-grid country-media-grid--three">
-                <figure class="country-media-item country-photo-reveal is-shown">
+                <figure class="country-media-item">
                   <div class="country-media-frame">
                     <img
                       src="IMG-20261025-WA0009.jpg"
@@ -678,7 +711,7 @@
                   <figcaption>Thailand Flag</figcaption>
                 </figure>
 
-                <figure class="country-media-item country-photo-reveal is-shown">
+                <figure class="country-media-item">
                   <div class="country-media-frame">
                     <img
                       src="IMG-20261025-WA0003.jpg"
@@ -694,7 +727,7 @@
                   <figcaption>Wider Horizons</figcaption>
                 </figure>
 
-                <figure class="country-media-item country-photo-reveal is-shown">
+                <figure class="country-media-item">
                   <div class="country-media-frame">
                     <img
                       src="IMG-20261025-WA0002.jpg"
@@ -710,19 +743,14 @@
                   <figcaption>Beyond Familiar Borders</figcaption>
                 </figure>
               </div>
-
-              <button
-                type="button"
-                class="cta-back-btn country-return-btn"
-                data-return-countries
-              >
-                <span aria-hidden="true">&larr;</span>
-                <span>Back to Countries Visit</span>
-              </button>
             </div>
+          </div>
 
-            <!-- SOLO MALAYSIA VIEW -->
-            <div class="country-solo-view" id="malaysia-story-drawer" hidden>
+          <!-- ==============================================================
+               VIEW 7: MALAYSIA STORY
+               ============================================================== -->
+          <div class="view-panel country-detail-view" id="malaysia-view" data-view="malaysia" aria-hidden="true">
+            <div class="country-solo-inner">
               <div class="country-drawer-head">
                 <div class="country-drawer-badge">
                   <span class="flag-stage flag-stage--sm" aria-hidden="true">
@@ -762,24 +790,16 @@
                   </span>
                   <span>SECOND STAMP &bull; 20</span>
                 </div>
-                <button
-                  type="button"
-                  class="country-close-btn"
-                  id="close-malaysia-story-btn"
-                  aria-label="Close Malaysia story"
-                >
-                  &times;
-                </button>
               </div>
 
-              <h3>Malaysia &mdash; At the age of 20, I sealed my second passport seal in Malaysia</h3>
+              <h3 class="country-uniform-title">Malaysia &mdash; At the age of 20, I sealed my second passport seal in Malaysia</h3>
               <p
                 class="country-story-copy typewriter-copy"
                 data-full-text="One stamp proves a beginning; a second stamp proves momentum. At the age of 20, I sealed my second passport seal in Malaysia—carrying the fire of a young entrepreneur who refuses to treat a milestone as a finish line. Standing before historic landmarks, mist-wrapped highways, city skylines, and grand horizons reminded me of one undeniable truth: when ambition stays hungry and disciplined, every new border isn't luck—it's earned proof of how far a relentless mind can go."
               ></p>
 
               <div class="country-media-grid country-media-grid--five">
-                <figure class="country-media-item country-photo-reveal is-shown">
+                <figure class="country-media-item">
                   <div class="country-media-frame">
                     <img
                       src="malaysia-1.jpg"
@@ -795,7 +815,7 @@
                   <figcaption>Heritage &amp; Flag</figcaption>
                 </figure>
 
-                <figure class="country-media-item country-photo-reveal is-shown">
+                <figure class="country-media-item">
                   <div class="country-media-frame">
                     <img
                       src="malaysia-2.jpg"
@@ -811,7 +831,7 @@
                   <figcaption>Ambition in Motion</figcaption>
                 </figure>
 
-                <figure class="country-media-item country-photo-reveal is-shown">
+                <figure class="country-media-item">
                   <div class="country-media-frame">
                     <img
                       src="malaysia-3.jpg"
@@ -827,7 +847,7 @@
                   <figcaption>Above the Mist</figcaption>
                 </figure>
 
-                <figure class="country-media-item country-photo-reveal is-shown">
+                <figure class="country-media-item">
                   <div class="country-media-frame">
                     <img
                       src="malaysia-4.jpg"
@@ -843,7 +863,7 @@
                   <figcaption>Thinking Bigger</figcaption>
                 </figure>
 
-                <figure class="country-media-item country-photo-reveal is-shown">
+                <figure class="country-media-item">
                   <div class="country-media-frame">
                     <img
                       src="malaysia-5.jpg"
@@ -859,23 +879,14 @@
                   <figcaption>Second Stamp Earned</figcaption>
                 </figure>
               </div>
-
-              <button
-                type="button"
-                class="cta-back-btn country-return-btn"
-                data-return-countries
-              >
-                <span aria-hidden="true">&larr;</span>
-                <span>Back to Countries Visit</span>
-              </button>
             </div>
           </div>
 
           <!-- ==============================================================
-               PAGE 4: CONNECT ME
+               VIEW 8: CONNECT ME
                ============================================================== -->
-          <div class="view-panel connect-view" id="connect-view" data-page="connect" aria-hidden="true">
-            <div class="section-header ach-stagger" style="--delay: 0.08s">
+          <div class="view-panel connect-view" id="connect-view" data-view="connect" aria-hidden="true">
+            <div class="section-header">
               <span class="section-kicker">DIRECT CHANNELS &amp; NETWORK</span>
               <h2>Connect Me</h2>
               <p class="section-subtitle">
@@ -883,7 +894,7 @@
               </p>
             </div>
 
-            <div class="social-grid connect-buttons-grid ach-stagger" style="--delay: 0.16s">
+            <div class="social-grid connect-buttons-grid">
               <a
                 href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0"
                 target="_blank"
@@ -956,13 +967,13 @@
     <!-- Full-Screen Photo Lightbox Modal -->
     <div class="lightbox" id="photo-lightbox" hidden>
       <div class="lightbox-backdrop" id="lightbox-close"></div>
-      <div class="lightbox-content" role="dialog" aria-modal="true" aria-label="Achievement Photo Preview">
+      <div class="lightbox-content" role="dialog" aria-modal="true" aria-label="Photo Preview">
         <button type="button" class="lightbox-x" id="lightbox-x" aria-label="Close preview">&times;</button>
-        <img id="lightbox-img" src="" alt="Achievement full preview" />
+        <img id="lightbox-img" src="" alt="Full preview" />
         <p id="lightbox-caption"></p>
       </div>
     </div>
 
-    <script src="app.js?v=50"></script>
+    <script src="app.js?v=60"></script>
   </body>
 </html>
