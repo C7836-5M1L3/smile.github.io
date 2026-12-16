@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v79)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v80)
    Theme 1: Cosmic Cyan (Default — Untouched)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -690,7 +690,7 @@ body.solaris-theme .spotlight-burst-label {
 }
 
 /* ==========================================================================
-   STYLISH 3-LINE MENU THEME (AURORA GLASS EXECUTIVE DRAWER)
+   STYLISH 3-LINE MENU THEME + TRANSITION + 3 MENU STYLES
    ========================================================================== */
 .nav-drawer-backdrop {
   position: fixed;
@@ -704,24 +704,41 @@ body.solaris-theme .spotlight-burst-label {
 
 .nav-drawer-backdrop[hidden] { display: none; }
 
+.nav-drawer-backdrop.is-backdrop-flash {
+  animation: menuBackdropFlash 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .nav-drawer {
-  position: fixed;
-  top: 0.75rem;
-  left: 0.75rem;
-  bottom: 0.75rem;
-  width: 286px;
-  max-width: calc(100vw - 1.5rem);
-  z-index: 950;
-  border-radius: 24px;
-  background: linear-gradient(
+  --drawer-bg: linear-gradient(
     160deg,
     rgba(12, 18, 36, 0.94) 0%,
     rgba(8, 12, 26, 0.96) 60%,
     rgba(16, 22, 44, 0.95) 100%
   );
+  --drawer-border: rgba(56, 189, 248, 0.34);
+  --drawer-glow: rgba(56, 189, 248, 0.26);
+  --drawer-accent: var(--accent-primary);
+  --drawer-scan: linear-gradient(
+    90deg,
+    transparent,
+    rgba(56, 189, 248, 0.65),
+    #ffffff,
+    rgba(129, 140, 248, 0.65),
+    transparent
+  );
+
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  width: 292px;
+  max-width: calc(100vw - 1.5rem);
+  z-index: 950;
+  border-radius: 24px;
+  background: var(--drawer-bg);
   backdrop-filter: blur(30px) saturate(160%);
   -webkit-backdrop-filter: blur(30px) saturate(160%);
-  border: 1px solid rgba(56, 189, 248, 0.34);
+  border: 1px solid var(--drawer-border);
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8),
     inset 0 1px 0 rgba(255, 255, 255, 0.16);
   padding: 1.35rem 1.1rem 1.2rem;
@@ -729,21 +746,91 @@ body.solaris-theme .spotlight-burst-label {
   flex-direction: column;
   gap: 1.25rem;
   overflow: hidden;
-  transform: translateX(-115%);
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(-118%) scale(0.96);
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease,
+    border-color 0.35s ease,
+    background 0.4s ease;
 }
 
-body.solaris-theme .nav-drawer {
-  background: linear-gradient(
+/* Menu Style 1: Aurora Glass (Default Menu Style) */
+.nav-drawer.menu-style-1 {
+  --drawer-bg: linear-gradient(
+    160deg,
+    rgba(12, 18, 36, 0.94) 0%,
+    rgba(8, 12, 26, 0.96) 60%,
+    rgba(16, 22, 44, 0.95) 100%
+  );
+  --drawer-border: rgba(56, 189, 248, 0.38);
+  --drawer-glow: rgba(56, 189, 248, 0.28);
+  --drawer-accent: #38bdf8;
+}
+
+/* Menu Style 2: Obsidian Prism (Crisp Slate + Ice Cyan Edge) */
+.nav-drawer.menu-style-2 {
+  --drawer-bg: linear-gradient(
+    165deg,
+    rgba(15, 23, 42, 0.96) 0%,
+    rgba(9, 14, 28, 0.98) 55%,
+    rgba(18, 28, 52, 0.96) 100%
+  );
+  --drawer-border: rgba(224, 242, 254, 0.42);
+  --drawer-glow: rgba(129, 140, 248, 0.3);
+  --drawer-accent: #e0f2fe;
+}
+
+/* Menu Style 3: Deep Indigo Pulse (Rich Indigo & Cyan Accent) */
+.nav-drawer.menu-style-3 {
+  --drawer-bg: linear-gradient(
+    155deg,
+    rgba(18, 20, 48, 0.96) 0%,
+    rgba(8, 12, 26, 0.98) 60%,
+    rgba(12, 26, 48, 0.96) 100%
+  );
+  --drawer-border: rgba(129, 140, 248, 0.48);
+  --drawer-glow: rgba(129, 140, 248, 0.34);
+  --drawer-accent: #818cf8;
+}
+
+body.solaris-theme .nav-drawer.menu-style-1 {
+  --drawer-bg: linear-gradient(
     160deg,
     rgba(6, 28, 40, 0.96) 0%,
     rgba(3, 16, 26, 0.97) 60%,
     rgba(8, 34, 48, 0.96) 100%
   );
-  border-color: rgba(45, 212, 191, 0.38);
+  --drawer-border: rgba(45, 212, 191, 0.42);
+  --drawer-glow: rgba(45, 212, 191, 0.32);
+  --drawer-accent: #2dd4bf;
 }
 
-.nav-drawer.is-open { transform: translateX(0); }
+.nav-drawer.is-open {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+}
+
+.nav-drawer.is-drawer-entering {
+  animation: menuDrawerStylishEntrance 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.nav-drawer-scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: var(--drawer-scan);
+  box-shadow: 0 0 18px var(--drawer-accent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.nav-drawer.is-open .nav-drawer-scanline,
+.nav-drawer.is-style-switching .nav-drawer-scanline {
+  animation: menuScanlineSweep 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
 
 .nav-drawer-aurora {
   position: absolute;
@@ -754,21 +841,13 @@ body.solaris-theme .nav-drawer {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(56, 189, 248, 0.26) 0%,
-    rgba(129, 140, 248, 0.18) 48%,
+    var(--drawer-glow) 0%,
+    rgba(129, 140, 248, 0.16) 48%,
     transparent 72%
   );
   filter: blur(22px);
   pointer-events: none;
-}
-
-body.solaris-theme .nav-drawer-aurora {
-  background: radial-gradient(
-    circle,
-    rgba(45, 212, 191, 0.32) 0%,
-    rgba(56, 189, 248, 0.2) 48%,
-    transparent 72%
-  );
+  transition: background 0.35s ease;
 }
 
 .nav-drawer-header {
@@ -777,6 +856,7 @@ body.solaris-theme .nav-drawer-aurora {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.45rem;
   padding-bottom: 0.95rem;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -784,9 +864,9 @@ body.solaris-theme .nav-drawer-aurora {
 .nav-drawer-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -795,8 +875,45 @@ body.solaris-theme .nav-drawer-aurora {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ffffff, var(--accent-primary));
-  box-shadow: 0 0 14px var(--accent-primary);
+  background: linear-gradient(135deg, #ffffff, var(--drawer-accent));
+  box-shadow: 0 0 14px var(--drawer-accent);
+}
+
+/* 3-Style Switcher Pills inside Menu Drawer */
+.menu-style-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+}
+
+.menu-style-pill {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.menu-style-pill:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.menu-style-pill.is-selected {
+  background: linear-gradient(135deg, var(--drawer-accent), #ffffff);
+  color: #050914;
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 12px var(--drawer-glow);
 }
 
 .nav-drawer-close {
@@ -813,8 +930,8 @@ body.solaris-theme .nav-drawer-aurora {
 }
 
 .nav-drawer-close:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
+  border-color: var(--drawer-accent);
+  color: var(--drawer-accent);
   transform: rotate(90deg);
 }
 
@@ -843,16 +960,16 @@ body.solaris-theme .nav-drawer-aurora {
   text-align: left;
   cursor: pointer;
   opacity: 0;
-  transform: translateX(-14px);
+  transform: translateX(-18px) translateY(6px);
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
-    box-shadow 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
     opacity 0.35s ease;
 }
 
 .nav-drawer.is-open .nav-drawer-item {
   opacity: 1;
-  transform: translateX(0);
-  transition-delay: calc(0.06s + var(--m, 0) * 0.055s);
+  transform: translateX(0) translateY(0);
+  transition-delay: calc(0.08s + var(--m, 0) * 0.055s);
 }
 
 .nav-icon {
@@ -884,8 +1001,8 @@ body.solaris-theme .nav-drawer-aurora {
 }
 
 .nav-drawer-item:hover .nav-icon {
-  color: var(--accent-primary);
-  border-color: var(--border-strong);
+  color: var(--drawer-accent);
+  border-color: var(--drawer-border);
 }
 
 .nav-drawer-item:hover .nav-chevron {
@@ -900,34 +1017,48 @@ body.solaris-theme .nav-drawer-aurora {
     rgba(129, 140, 248, 0.14)
   );
   color: var(--text-primary);
-  border-color: var(--border-strong);
-  box-shadow: 0 10px 24px -10px rgba(56, 189, 248, 0.48);
+  border-color: var(--drawer-border);
+  box-shadow: 0 10px 24px -10px var(--drawer-glow);
 }
 
-body.solaris-theme .nav-drawer-item.active {
+.nav-drawer.menu-style-2 .nav-drawer-item.active {
+  background: linear-gradient(
+    135deg,
+    rgba(224, 242, 254, 0.18),
+    rgba(56, 189, 248, 0.12)
+  );
+}
+
+.nav-drawer.menu-style-3 .nav-drawer-item.active {
+  background: linear-gradient(
+    135deg,
+    rgba(129, 140, 248, 0.24),
+    rgba(56, 189, 248, 0.14)
+  );
+}
+
+body.solaris-theme .nav-drawer.menu-style-1 .nav-drawer-item.active {
   background: linear-gradient(
     135deg,
     rgba(45, 212, 191, 0.24),
     rgba(56, 189, 248, 0.16)
   );
-  box-shadow: 0 10px 24px -10px rgba(20, 184, 166, 0.48);
 }
 
 .nav-drawer-item.active .nav-icon {
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  background: linear-gradient(135deg, var(--drawer-accent), var(--accent-secondary));
   border-color: transparent;
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.45);
+  box-shadow: 0 4px 14px var(--drawer-glow);
 }
 
-body.solaris-theme .nav-drawer-item.active .nav-icon {
+body.solaris-theme .nav-drawer.menu-style-1 .nav-drawer-item.active .nav-icon {
   color: #03151d;
-  box-shadow: 0 4px 14px rgba(20, 184, 166, 0.5);
 }
 
 .nav-drawer-item.active .nav-chevron {
   opacity: 1;
-  color: var(--accent-primary);
+  color: var(--drawer-accent);
 }
 
 .nav-drawer-footer {
@@ -3176,6 +3307,46 @@ body.solaris-theme .social-card:hover {
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
+@keyframes menuBackdropFlash {
+  0% { opacity: 0; }
+  45% { opacity: 1; }
+  100% { opacity: 0.85; }
+}
+
+@keyframes menuDrawerStylishEntrance {
+  0% {
+    opacity: 0;
+    transform: translateX(-118%) scale(0.95) skewX(-2deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateX(3px) scale(1.01) skewX(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1) skewX(0deg);
+  }
+}
+
+@keyframes menuScanlineSweep {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scaleX(0.35);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0) scaleX(1);
+  }
+  85% {
+    opacity: 0.75;
+    transform: translateY(420px) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(460px) scaleX(0.6);
+  }
+}
+
 @keyframes knowmoreArrowGlide {
   0%, 100% {
     transform: translateX(0px);
