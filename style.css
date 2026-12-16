@@ -1,6 +1,6 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v83)
-   Theme 1: Cosmic Cyan (Default — Untouched)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v84)
+   Theme 1: Cosmic Cyan (Default)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
 @property --orbit-angle {
@@ -107,7 +107,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Theme Switch Smooth Aquatic Ripple Wave */
 .theme-morph-wave {
   position: fixed;
   top: 24px;
@@ -197,7 +196,6 @@ body.whoami-clean-outer .space-nebula {
   animation: orbPulseCenter 11s ease-in-out infinite alternate;
 }
 
-/* Aquatic Ocean Depth Glows */
 body.solaris-theme .space-nebula--one {
   background: radial-gradient(circle, rgba(20, 184, 166, 0.42), transparent 70%);
 }
@@ -211,7 +209,7 @@ body.solaris-theme .space-nebula--three {
 }
 
 /* ==========================================================================
-   OVERLAY 1: UNIQUE 3D GLASS-SHUTTER & KINETIC DEPTH ("To know more?")
+   OVERLAY 1: 3D GLASS-SHUTTER & KINETIC DEPTH
    ========================================================================== */
 .shutter-transition-stage {
   position: fixed;
@@ -344,7 +342,7 @@ body.solaris-theme .shutter-depth-badge {
 }
 
 /* ==========================================================================
-   OVERLAY 2: INSPIRING HORIZON BLOOM ("Who am I?")
+   OVERLAY 2: HORIZON BLOOM ("Who am I?")
    ========================================================================== */
 .whoami-unveil-stage {
   position: fixed;
@@ -690,7 +688,7 @@ body.solaris-theme .spotlight-burst-label {
 }
 
 /* ==========================================================================
-   NEW STYLISH CLASSIC 3-LINE MENU + SMOOTH CONTINUOUS TRANSITIONS
+   3-LINE MENU DRAWER
    ========================================================================== */
 .nav-drawer-backdrop {
   position: fixed;
@@ -1096,7 +1094,6 @@ body.solaris-theme .portal-sweep {
   animation: portalCurtainBackward 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Smooth Continuous Classic Back Transition Veil */
 .card-back-veil {
   position: absolute;
   inset: 0;
@@ -1370,7 +1367,7 @@ body.solaris-theme .theme-toggle {
 }
 
 /* ==========================================================================
-   GPU-SAFE ORBITING BORDER LIGHT BUTTONS ("Who am I?" & "Explore")
+   GPU-SAFE ORBITING BORDER LIGHT BUTTONS
    ========================================================================== */
 .orbit-light-btn {
   --orbit-angle: 0deg;
@@ -1468,7 +1465,7 @@ body.solaris-theme .orbit-light-btn:hover {
 }
 
 /* ==========================================================================
-   VIEW 1: HOME — STYLISH AURORA-GLASS "To know more?" + RIGHT-GLIDING ARROW
+   VIEW 1: HOME
    ========================================================================== */
 .profile-avatar-stage {
   position: relative;
@@ -1726,7 +1723,6 @@ body.solaris-theme .role-item--duo {
   margin-bottom: 2.1rem;
 }
 
-/* Stylish Aurora-Glass "To know more?" CTA + Continuous Right-Gliding Arrow */
 .knowmore-stage {
   position: relative;
   display: inline-flex;
@@ -1864,7 +1860,7 @@ body.solaris-theme .knowmore-aurora-btn:hover {
 }
 
 /* ==========================================================================
-   VIEW 2: EXPLORE PAGE — HORIZON-BEAM & ELASTIC DEPTH SCROLL TRANSITION
+   VIEW 2: EXPLORE PAGE
    ========================================================================== */
 .explore-view { gap: 1.55rem; }
 .explore-view .section-header { margin-bottom: 0; }
@@ -2110,7 +2106,7 @@ body.solaris-theme .explore-teaser-card {
 }
 
 /* ==========================================================================
-   VIEW 3: WHO AM I? — GOLDEN MILESTONE & STARLIGHT AURA + B&W PORTRAIT
+   VIEW 3: WHO AM I? — BLUE FIREFLY SPARKS + B&W PORTRAIT (BLUE THEME)
    ========================================================================== */
 .whoami-view {
   text-align: left;
@@ -2227,8 +2223,8 @@ body.solaris-theme .whoami-kicker {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #fde68a;
-  box-shadow: 0 0 12px rgba(251, 191, 36, 0.9), 0 0 10px var(--accent-primary);
+  background: #ffffff;
+  box-shadow: 0 0 10px var(--accent-primary);
   animation: pulseDot 2.2s ease-in-out infinite;
 }
 
@@ -2238,7 +2234,7 @@ body.solaris-theme .whoami-kicker {
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.2;
-  background: linear-gradient(115deg, var(--accent-primary) 0%, #ffffff 48%, #fde68a 82%, var(--accent-secondary) 100%);
+  background: linear-gradient(115deg, var(--accent-primary) 0%, #ffffff 48%, var(--accent-secondary) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -2278,7 +2274,7 @@ body.solaris-theme .whoami-metric-card {
   background: linear-gradient(
     135deg,
     rgba(56, 189, 248, 0.18),
-    rgba(251, 191, 36, 0.12)
+    rgba(129, 140, 248, 0.14)
   );
   border-color: var(--border-strong);
 }
@@ -2287,7 +2283,7 @@ body.solaris-theme .whoami-metric-card--accent {
   background: linear-gradient(
     135deg,
     rgba(45, 212, 191, 0.22),
-    rgba(251, 191, 36, 0.12)
+    rgba(56, 189, 248, 0.14)
   );
 }
 
@@ -2299,7 +2295,7 @@ body.solaris-theme .whoami-metric-card--accent {
 }
 
 .whoami-metric-card--accent .metric-val {
-  background: linear-gradient(110deg, #ffffff 10%, #fde68a 45%, var(--accent-primary) 85%, var(--accent-secondary) 100%);
+  background: linear-gradient(110deg, #ffffff 10%, var(--accent-primary) 65%, var(--accent-secondary) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -2365,7 +2361,7 @@ body.solaris-theme .whoami-highlight-block {
   );
 }
 
-.whoami-highlight-block strong { color: #fde68a; }
+.whoami-highlight-block strong { color: var(--accent-primary); }
 
 .whoami-closing {
   font-weight: 600;
@@ -3225,7 +3221,7 @@ body.solaris-theme .social-card:hover {
 }
 
 /* ==========================================================================
-   KEYFRAME ANIMATIONS (SMOOTH CONTINUOUS FLOW)
+   KEYFRAME ANIMATIONS
    ========================================================================== */
 @keyframes knowmoreArrowGlide {
   0%, 100% {
