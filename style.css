@@ -1,7 +1,7 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v77)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v79)
    Theme 1: Cosmic Cyan (Default — Untouched)
-   Theme 2: Royal Solaris Gold & Deep Velvet (Moon Toggle)
+   Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
 @property --orbit-angle {
   syntax: "<angle>";
@@ -47,36 +47,36 @@
 }
 
 /* ==========================================================================
-   THEME 2: ROYAL SOLARIS GOLD & DEEP VELVET (MOON ICON TOGGLE)
+   THEME 2: AQUATIC ACOUSTIC OCEAN (MOON ICON TOGGLE)
    ========================================================================== */
 body.solaris-theme {
-  --bg-page: #0b0704;
-  --bg-surface: rgba(24, 16, 10, 0.68);
-  --bg-elevated: rgba(251, 191, 36, 0.065);
-  --bg-elevated-hover: rgba(245, 158, 11, 0.16);
+  --bg-page: #020c14;
+  --bg-surface: rgba(6, 26, 38, 0.68);
+  --bg-elevated: rgba(45, 212, 191, 0.065);
+  --bg-elevated-hover: rgba(20, 184, 166, 0.16);
 
-  --border-subtle: rgba(251, 191, 36, 0.2);
-  --border-strong: rgba(251, 191, 36, 0.72);
+  --border-subtle: rgba(94, 234, 212, 0.2);
+  --border-strong: rgba(45, 212, 191, 0.72);
 
-  --text-primary: #fffbeb;
-  --text-secondary: #e7d7c1;
-  --accent-primary: #fbbf24;
-  --accent-ice: #fef3c7;
-  --accent-secondary: #fb7185;
-  --verified-blue: #f59e0b;
+  --text-primary: #f0fdfa;
+  --text-secondary: #bae6fd;
+  --accent-primary: #2dd4bf;
+  --accent-ice: #ccfbf1;
+  --accent-secondary: #38bdf8;
+  --verified-blue: #14b8a6;
 
   --theme-beam: linear-gradient(
     90deg,
     transparent 0%,
-    #f59e0b 22%,
-    #fef3c7 50%,
-    #fb7185 78%,
+    #14b8a6 20%,
+    #ccfbf1 50%,
+    #38bdf8 80%,
     transparent 100%
   );
 
-  --shadow-card: 0 36px 96px -18px rgba(0, 0, 0, 0.92),
-    0 0 60px rgba(245, 158, 11, 0.16),
-    inset 0 1px 0 rgba(254, 243, 199, 0.22),
+  --shadow-card: 0 36px 96px -18px rgba(0, 8, 16, 0.94),
+    0 0 62px rgba(20, 184, 166, 0.18),
+    inset 0 1px 0 rgba(204, 251, 241, 0.22),
     0 0 0 1px var(--border-subtle);
 }
 
@@ -103,11 +103,11 @@ body {
   align-items: center;
   justify-content: center;
   padding: 1.35rem;
-  transition: background-color 0.6s ease, color 0.5s ease;
+  transition: background-color 0.65s ease, color 0.5s ease;
   overflow-x: hidden;
 }
 
-/* Theme Switch Smooth Morph Wave */
+/* Theme Switch Smooth Aquatic Ripple Wave */
 .theme-morph-wave {
   position: fixed;
   top: 24px;
@@ -121,8 +121,8 @@ body {
   transform: scale(0.2);
   background: radial-gradient(
     circle,
-    rgba(251, 191, 36, 0.55) 0%,
-    rgba(251, 113, 133, 0.32) 45%,
+    rgba(45, 212, 191, 0.55) 0%,
+    rgba(56, 189, 248, 0.34) 45%,
     transparent 74%
   );
 }
@@ -162,7 +162,7 @@ body.whoami-clean-outer #live-bg {
   pointer-events: none;
   z-index: 0;
   opacity: 0.6;
-  transition: opacity 0.5s ease, background 0.6s ease;
+  transition: opacity 0.5s ease, background 0.65s ease;
 }
 
 body.whoami-clean-outer .space-nebula {
@@ -197,16 +197,17 @@ body.whoami-clean-outer .space-nebula {
   animation: orbPulseCenter 11s ease-in-out infinite alternate;
 }
 
+/* Aquatic Ocean Depth Glows */
 body.solaris-theme .space-nebula--one {
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.42), transparent 70%);
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.42), transparent 70%);
 }
 
 body.solaris-theme .space-nebula--two {
-  background: radial-gradient(circle, rgba(251, 113, 133, 0.34), transparent 70%);
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.42), transparent 70%);
 }
 
 body.solaris-theme .space-nebula--three {
-  background: radial-gradient(circle, rgba(251, 191, 36, 0.24), transparent 70%);
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.24), transparent 70%);
 }
 
 /* ==========================================================================
@@ -252,13 +253,13 @@ body.solaris-theme .space-nebula--three {
 body.solaris-theme .shutter-blade {
   background: linear-gradient(
     180deg,
-    rgba(16, 10, 5, 0.95) 0%,
-    rgba(32, 20, 10, 0.93) 50%,
-    rgba(16, 10, 5, 0.96) 100%
+    rgba(3, 16, 24, 0.95) 0%,
+    rgba(8, 36, 50, 0.93) 50%,
+    rgba(3, 16, 24, 0.96) 100%
   );
-  border-left-color: rgba(251, 191, 36, 0.42);
-  border-right-color: rgba(251, 113, 133, 0.34);
-  box-shadow: inset 0 0 36px rgba(245, 158, 11, 0.16);
+  border-left-color: rgba(45, 212, 191, 0.42);
+  border-right-color: rgba(56, 189, 248, 0.36);
+  box-shadow: inset 0 0 36px rgba(20, 184, 166, 0.18);
 }
 
 .shutter-blade--1 { left: -1%; }
@@ -276,7 +277,7 @@ body.solaris-theme .shutter-blade {
 }
 
 body.solaris-theme .shutter-prism-line {
-  box-shadow: 0 0 24px rgba(251, 191, 36, 0.85);
+  box-shadow: 0 0 24px rgba(45, 212, 191, 0.85);
 }
 
 .shutter-prism-line--a { transform: rotate(-14deg) scaleX(0); }
@@ -304,8 +305,8 @@ body.solaris-theme .shutter-prism-line {
 }
 
 body.solaris-theme .shutter-depth-badge {
-  background: rgba(20, 12, 6, 0.94);
-  box-shadow: 0 0 38px rgba(245, 158, 11, 0.5);
+  background: rgba(5, 22, 32, 0.94);
+  box-shadow: 0 0 38px rgba(20, 184, 166, 0.5);
 }
 
 .shutter-badge-spark {
@@ -375,8 +376,8 @@ body.solaris-theme .shutter-depth-badge {
 body.solaris-theme .whoami-veil-backdrop {
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(36, 22, 10, 0.94) 0%,
-    rgba(10, 6, 3, 0.97) 74%
+    rgba(8, 38, 52, 0.94) 0%,
+    rgba(2, 12, 20, 0.97) 74%
   );
 }
 
@@ -400,9 +401,9 @@ body.solaris-theme .whoami-veil-backdrop {
 body.solaris-theme .whoami-bloom-glow {
   background: radial-gradient(
     ellipse at center,
-    rgba(254, 243, 199, 0.38) 0%,
-    rgba(245, 158, 11, 0.32) 38%,
-    rgba(251, 113, 133, 0.22) 66%,
+    rgba(204, 251, 241, 0.38) 0%,
+    rgba(45, 212, 191, 0.32) 38%,
+    rgba(56, 189, 248, 0.22) 66%,
     transparent 82%
   );
 }
@@ -455,8 +456,8 @@ body.solaris-theme .whoami-bloom-glow {
 }
 
 body.solaris-theme .whoami-unveil-label {
-  background: rgba(22, 14, 7, 0.94);
-  box-shadow: 0 0 34px rgba(245, 158, 11, 0.45);
+  background: rgba(5, 23, 34, 0.94);
+  box-shadow: 0 0 34px rgba(20, 184, 166, 0.45);
 }
 
 .whoami-unveil-stage.is-unveiling {
@@ -500,8 +501,8 @@ body.solaris-theme .whoami-unveil-label {
 body.solaris-theme .flight-transition-stage {
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(245, 158, 11, 0.24),
-    rgba(10, 6, 3, 0.93) 75%
+    rgba(45, 212, 191, 0.24),
+    rgba(2, 12, 20, 0.93) 75%
   );
 }
 
@@ -573,8 +574,8 @@ body.solaris-theme .flight-transition-stage {
 }
 
 body.solaris-theme .flight-dest-tag {
-  background: rgba(24, 15, 7, 0.94);
-  box-shadow: 0 0 26px rgba(245, 158, 11, 0.5);
+  background: rgba(5, 23, 34, 0.94);
+  box-shadow: 0 0 26px rgba(20, 184, 166, 0.5);
 }
 
 .flight-transition-stage.is-flying {
@@ -612,8 +613,8 @@ body.solaris-theme .flight-dest-tag {
 body.solaris-theme .spotlight-celeb-stage {
   background: radial-gradient(
     circle at 50% 35%,
-    rgba(245, 158, 11, 0.3),
-    rgba(10, 6, 3, 0.92) 76%
+    rgba(45, 212, 191, 0.3),
+    rgba(2, 12, 20, 0.92) 76%
   );
 }
 
@@ -636,9 +637,9 @@ body.solaris-theme .spotlight-celeb-stage {
 body.solaris-theme .spotlight-cone {
   background: linear-gradient(
     180deg,
-    rgba(254, 243, 199, 0.48) 0%,
-    rgba(245, 158, 11, 0.26) 48%,
-    rgba(251, 113, 133, 0.05) 100%
+    rgba(204, 251, 241, 0.48) 0%,
+    rgba(45, 212, 191, 0.26) 48%,
+    rgba(56, 189, 248, 0.05) 100%
   );
 }
 
@@ -671,8 +672,8 @@ body.solaris-theme .spotlight-cone {
 }
 
 body.solaris-theme .spotlight-burst-label {
-  background: rgba(24, 15, 7, 0.94);
-  box-shadow: 0 0 30px rgba(245, 158, 11, 0.65);
+  background: rgba(5, 23, 34, 0.94);
+  box-shadow: 0 0 30px rgba(20, 184, 166, 0.65);
 }
 
 .spotlight-celeb-stage.is-celebrating {
@@ -735,11 +736,11 @@ body.solaris-theme .spotlight-burst-label {
 body.solaris-theme .nav-drawer {
   background: linear-gradient(
     160deg,
-    rgba(26, 17, 10, 0.96) 0%,
-    rgba(16, 10, 5, 0.97) 60%,
-    rgba(30, 18, 12, 0.96) 100%
+    rgba(6, 28, 40, 0.96) 0%,
+    rgba(3, 16, 26, 0.97) 60%,
+    rgba(8, 34, 48, 0.96) 100%
   );
-  border-color: rgba(251, 191, 36, 0.38);
+  border-color: rgba(45, 212, 191, 0.38);
 }
 
 .nav-drawer.is-open { transform: translateX(0); }
@@ -764,8 +765,8 @@ body.solaris-theme .nav-drawer {
 body.solaris-theme .nav-drawer-aurora {
   background: radial-gradient(
     circle,
-    rgba(245, 158, 11, 0.32) 0%,
-    rgba(251, 113, 133, 0.2) 48%,
+    rgba(45, 212, 191, 0.32) 0%,
+    rgba(56, 189, 248, 0.2) 48%,
     transparent 72%
   );
 }
@@ -906,10 +907,10 @@ body.solaris-theme .nav-drawer-aurora {
 body.solaris-theme .nav-drawer-item.active {
   background: linear-gradient(
     135deg,
-    rgba(245, 158, 11, 0.24),
-    rgba(251, 113, 133, 0.16)
+    rgba(45, 212, 191, 0.24),
+    rgba(56, 189, 248, 0.16)
   );
-  box-shadow: 0 10px 24px -10px rgba(245, 158, 11, 0.48);
+  box-shadow: 0 10px 24px -10px rgba(20, 184, 166, 0.48);
 }
 
 .nav-drawer-item.active .nav-icon {
@@ -920,8 +921,8 @@ body.solaris-theme .nav-drawer-item.active {
 }
 
 body.solaris-theme .nav-drawer-item.active .nav-icon {
-  color: #160c04;
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.5);
+  color: #03151d;
+  box-shadow: 0 4px 14px rgba(20, 184, 166, 0.5);
 }
 
 .nav-drawer-item.active .nav-chevron {
@@ -1001,7 +1002,7 @@ body.solaris-theme .nav-drawer-item.active .nav-icon {
 body.solaris-theme .card-specular {
   background: radial-gradient(
     520px circle at var(--spec-x) var(--spec-y),
-    rgba(251, 191, 36, 0.13),
+    rgba(45, 212, 191, 0.13),
     transparent 65%
   );
 }
@@ -1027,9 +1028,9 @@ body.solaris-theme .portal-sweep {
   background: linear-gradient(
     115deg,
     transparent 18%,
-    rgba(245, 158, 11, 0.2) 44%,
-    rgba(254, 243, 199, 0.38) 50%,
-    rgba(251, 113, 133, 0.18) 56%,
+    rgba(45, 212, 191, 0.2) 44%,
+    rgba(204, 251, 241, 0.38) 50%,
+    rgba(56, 189, 248, 0.18) 56%,
     transparent 82%
   );
 }
@@ -1074,9 +1075,9 @@ body.solaris-theme .card-back-ribbon {
   background: linear-gradient(
     260deg,
     transparent 0%,
-    rgba(251, 113, 133, 0.16) 24%,
-    rgba(245, 158, 11, 0.32) 56%,
-    rgba(254, 243, 199, 0.44) 84%,
+    rgba(56, 189, 248, 0.16) 24%,
+    rgba(45, 212, 191, 0.32) 56%,
+    rgba(204, 251, 241, 0.44) 84%,
     transparent 100%
   );
 }
@@ -1169,7 +1170,7 @@ body.solaris-theme .card-back-ribbon {
 }
 
 body.solaris-theme .hamburger-btn:hover {
-  box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
+  box-shadow: 0 0 18px rgba(20, 184, 166, 0.35);
 }
 
 .hamburger-btn:hover .ham-line {
@@ -1254,9 +1255,9 @@ body.solaris-theme .hamburger-btn:hover {
 }
 
 body.solaris-theme .theme-toggle {
-  color: #fbbf24;
-  border-color: rgba(251, 191, 36, 0.45);
-  box-shadow: 0 0 16px rgba(245, 158, 11, 0.26);
+  color: #2dd4bf;
+  border-color: rgba(45, 212, 191, 0.45);
+  box-shadow: 0 0 16px rgba(20, 184, 166, 0.28);
 }
 
 /* ==========================================================================
@@ -1377,20 +1378,20 @@ body.solaris-theme .theme-toggle {
 
 body.solaris-theme .orbit-light-btn {
   background:
-    linear-gradient(135deg, #1b1108 0%, #2a1a0c 100%) padding-box,
+    linear-gradient(135deg, #041e2b 0%, #072f42 100%) padding-box,
     conic-gradient(
       from var(--orbit-angle),
-      rgba(251, 191, 36, 0.18) 0deg,
-      rgba(251, 191, 36, 0.2) 215deg,
-      rgba(251, 113, 133, 0.82) 270deg,
-      #f59e0b 318deg,
-      #fef3c7 344deg,
-      rgba(251, 191, 36, 0.48) 356deg,
-      rgba(251, 191, 36, 0.18) 360deg
+      rgba(45, 212, 191, 0.18) 0deg,
+      rgba(45, 212, 191, 0.2) 215deg,
+      rgba(56, 189, 248, 0.82) 270deg,
+      #14b8a6 318deg,
+      #ccfbf1 344deg,
+      rgba(45, 212, 191, 0.48) 356deg,
+      rgba(45, 212, 191, 0.18) 360deg
     ) border-box;
-  box-shadow: 0 10px 26px -10px rgba(245, 158, 11, 0.48),
-    0 0 16px -6px rgba(251, 113, 133, 0.34),
-    inset 0 1px 0 rgba(254, 243, 199, 0.16);
+  box-shadow: 0 10px 26px -10px rgba(20, 184, 166, 0.48),
+    0 0 16px -6px rgba(56, 189, 248, 0.34),
+    inset 0 1px 0 rgba(204, 251, 241, 0.16);
 }
 
 .orbit-btn-label { color: var(--text-primary); }
@@ -1407,8 +1408,8 @@ body.solaris-theme .orbit-light-btn {
 }
 
 body.solaris-theme .orbit-light-btn:hover {
-  box-shadow: 0 14px 34px -8px rgba(245, 158, 11, 0.68),
-    0 0 24px -4px rgba(251, 113, 133, 0.45);
+  box-shadow: 0 14px 34px -8px rgba(20, 184, 166, 0.68),
+    0 0 24px -4px rgba(56, 189, 248, 0.45);
 }
 
 .orbit-light-btn:hover .orbit-btn-arrow {
@@ -1657,7 +1658,7 @@ body.solaris-theme .orbit-light-btn:hover {
 }
 
 body.solaris-theme .role-item--duo {
-  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.38));
+  filter: drop-shadow(0 0 8px rgba(20, 184, 166, 0.38));
 }
 
 .role-sep {
@@ -1720,18 +1721,18 @@ body.solaris-theme .role-item--duo {
 
 body.solaris-theme .knowmore-aurora-btn {
   background:
-    linear-gradient(125deg, rgba(34, 20, 9, 0.95) 0%, rgba(46, 22, 18, 0.93) 55%, rgba(30, 18, 8, 0.96) 100%) padding-box,
+    linear-gradient(125deg, rgba(5, 26, 38, 0.95) 0%, rgba(8, 38, 52, 0.93) 55%, rgba(4, 22, 34, 0.96) 100%) padding-box,
     conic-gradient(
       from var(--orbit-angle),
-      rgba(251, 191, 36, 0.25) 0deg,
-      rgba(251, 113, 133, 0.8) 150deg,
-      #f59e0b 240deg,
-      #fef3c7 310deg,
-      rgba(251, 191, 36, 0.25) 360deg
+      rgba(45, 212, 191, 0.25) 0deg,
+      rgba(56, 189, 248, 0.8) 150deg,
+      #14b8a6 240deg,
+      #ccfbf1 310deg,
+      rgba(45, 212, 191, 0.25) 360deg
     ) border-box;
-  box-shadow: 0 16px 40px -10px rgba(245, 158, 11, 0.48),
-    0 0 24px -8px rgba(251, 113, 133, 0.36),
-    inset 0 1px 0 rgba(254, 243, 199, 0.24);
+  box-shadow: 0 16px 40px -10px rgba(20, 184, 166, 0.48),
+    0 0 24px -8px rgba(56, 189, 248, 0.36),
+    inset 0 1px 0 rgba(204, 251, 241, 0.24);
 }
 
 .km-aurora-sweep {
@@ -1754,9 +1755,9 @@ body.solaris-theme .km-aurora-sweep {
   background: linear-gradient(
     115deg,
     transparent 18%,
-    rgba(251, 191, 36, 0.16) 38%,
-    rgba(254, 243, 199, 0.28) 50%,
-    rgba(251, 113, 133, 0.16) 62%,
+    rgba(45, 212, 191, 0.16) 38%,
+    rgba(204, 251, 241, 0.28) 50%,
+    rgba(56, 189, 248, 0.16) 62%,
     transparent 82%
   );
 }
@@ -1803,8 +1804,8 @@ body.solaris-theme .km-aurora-sweep {
 }
 
 body.solaris-theme .knowmore-aurora-btn:hover {
-  box-shadow: 0 22px 48px -10px rgba(245, 158, 11, 0.7),
-    0 0 30px -6px rgba(251, 113, 133, 0.48);
+  box-shadow: 0 22px 48px -10px rgba(20, 184, 166, 0.7),
+    0 0 30px -6px rgba(56, 189, 248, 0.48);
 }
 
 .knowmore-aurora-btn:hover .km-glide-arrow {
@@ -1861,8 +1862,8 @@ body.solaris-theme .knowmore-aurora-btn:hover {
 }
 
 body.solaris-theme .explore-beam-card.is-beam-focused {
-  box-shadow: 0 18px 40px -16px rgba(245, 158, 11, 0.36),
-    inset 0 1px 0 rgba(254, 243, 199, 0.2);
+  box-shadow: 0 18px 40px -16px rgba(20, 184, 166, 0.36),
+    inset 0 1px 0 rgba(204, 251, 241, 0.2);
 }
 
 .explore-beam-card.beam-sweep-down {
@@ -1937,8 +1938,8 @@ body.solaris-theme .explore-beam-card.is-beam-focused {
 body.solaris-theme .explore-teaser-card {
   background: linear-gradient(
     135deg,
-    rgba(245, 158, 11, 0.14),
-    rgba(251, 113, 133, 0.1)
+    rgba(45, 212, 191, 0.14),
+    rgba(56, 189, 248, 0.1)
   );
 }
 
@@ -2068,7 +2069,7 @@ body.solaris-theme .explore-teaser-card {
 }
 
 body.solaris-theme .whoami-view {
-  background: #0c0704;
+  background: #020e17;
 }
 
 .whoami-portrait-backdrop {
@@ -2113,16 +2114,16 @@ body.solaris-theme .whoami-portrait-vignette {
   background:
     radial-gradient(
       ellipse 80% 62% at 50% 60%,
-      rgba(16, 10, 4, 0.1) 0%,
-      rgba(14, 8, 4, 0.48) 70%,
-      rgba(10, 6, 3, 0.86) 100%
+      rgba(3, 20, 30, 0.1) 0%,
+      rgba(2, 14, 22, 0.48) 70%,
+      rgba(2, 10, 17, 0.86) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(12, 7, 3, 0.8) 0%,
-      rgba(12, 7, 3, 0.24) 30%,
-      rgba(12, 7, 3, 0.26) 70%,
-      rgba(12, 7, 3, 0.84) 100%
+      rgba(2, 14, 23, 0.8) 0%,
+      rgba(2, 14, 23, 0.24) 30%,
+      rgba(2, 14, 23, 0.26) 70%,
+      rgba(2, 14, 23, 0.84) 100%
     );
 }
 
@@ -2165,6 +2166,10 @@ body.solaris-theme .whoami-portrait-vignette {
   padding: 0.32rem 0.88rem;
   border-radius: 999px;
   margin-bottom: 0.75rem;
+}
+
+body.solaris-theme .whoami-kicker {
+  background: rgba(3, 20, 31, 0.72);
 }
 
 .whoami-theme-dot {
@@ -2215,7 +2220,7 @@ body.solaris-theme .whoami-portrait-vignette {
 }
 
 body.solaris-theme .whoami-metric-card {
-  background: rgba(20, 12, 6, 0.48);
+  background: rgba(4, 23, 35, 0.48);
 }
 
 .whoami-metric-card--accent {
@@ -2230,8 +2235,8 @@ body.solaris-theme .whoami-metric-card {
 body.solaris-theme .whoami-metric-card--accent {
   background: linear-gradient(
     135deg,
-    rgba(245, 158, 11, 0.22),
-    rgba(251, 113, 133, 0.14)
+    rgba(45, 212, 191, 0.22),
+    rgba(56, 189, 248, 0.14)
   );
 }
 
@@ -2269,8 +2274,8 @@ body.solaris-theme .whoami-metric-card--accent {
 }
 
 body.solaris-theme .whoami-story-card {
-  background: rgba(16, 10, 5, 0.46);
-  border-color: rgba(251, 191, 36, 0.22);
+  background: rgba(4, 21, 32, 0.48);
+  border-color: rgba(45, 212, 191, 0.22);
 }
 
 .whoami-story-card p {
@@ -2303,8 +2308,8 @@ body.solaris-theme .whoami-story-card {
 body.solaris-theme .whoami-highlight-block {
   background: linear-gradient(
     90deg,
-    rgba(28, 17, 7, 0.72),
-    rgba(28, 17, 7, 0.3) 72%,
+    rgba(4, 28, 40, 0.72),
+    rgba(4, 28, 40, 0.3) 72%,
     transparent
   );
 }
@@ -2334,7 +2339,7 @@ body.solaris-theme .whoami-highlight-block {
 }
 
 body.solaris-theme .whoami-mantra {
-  background: rgba(24, 14, 6, 0.64);
+  background: rgba(4, 24, 36, 0.64);
 }
 
 .mantra-dot { color: var(--accent-primary); }
@@ -2413,7 +2418,7 @@ body.solaris-theme .whoami-mantra {
 }
 
 body.solaris-theme .photo-card:hover {
-  box-shadow: 0 20px 42px -14px rgba(245, 158, 11, 0.38);
+  box-shadow: 0 20px 42px -14px rgba(20, 184, 166, 0.38);
 }
 
 .photo-card--live-shine {
@@ -2422,7 +2427,7 @@ body.solaris-theme .photo-card:hover {
 }
 
 body.solaris-theme .photo-card--live-shine {
-  border-color: rgba(251, 191, 36, 0.4);
+  border-color: rgba(45, 212, 191, 0.4);
   animation: cardRealisticBreatheSolaris 7.5s ease-in-out infinite alternate;
 }
 
@@ -2451,9 +2456,9 @@ body.solaris-theme .photo-card--live-shine::after {
   background: linear-gradient(
     112deg,
     transparent 15%,
-    rgba(245, 158, 11, 0.08) 36%,
-    rgba(254, 243, 199, 0.2) 50%,
-    rgba(251, 113, 133, 0.07) 64%,
+    rgba(45, 212, 191, 0.08) 36%,
+    rgba(204, 251, 241, 0.2) 50%,
+    rgba(56, 189, 248, 0.07) 64%,
     transparent 85%
   );
 }
@@ -2908,10 +2913,10 @@ body.solaris-theme .photo-card--live-shine::after {
 body.solaris-theme .country-trigger-card {
   background: linear-gradient(
     135deg,
-    rgba(245, 158, 11, 0.15),
-    rgba(251, 113, 133, 0.1)
+    rgba(45, 212, 191, 0.15),
+    rgba(56, 189, 248, 0.1)
   );
-  box-shadow: 0 12px 28px -10px rgba(245, 158, 11, 0.24);
+  box-shadow: 0 12px 28px -10px rgba(20, 184, 166, 0.24);
 }
 
 .country-trigger-card:hover {
@@ -3102,7 +3107,7 @@ body.solaris-theme .country-trigger-card {
 }
 
 body.solaris-theme .social-card:hover {
-  box-shadow: 0 14px 30px -10px rgba(245, 158, 11, 0.38);
+  box-shadow: 0 14px 30px -10px rgba(20, 184, 166, 0.38);
 }
 
 .social-card:hover svg {
@@ -3304,12 +3309,12 @@ body.solaris-theme .social-card:hover {
 
 @keyframes cardRealisticBreatheSolaris {
   0% {
-    border-color: rgba(251, 191, 36, 0.3);
-    box-shadow: 0 16px 38px -18px rgba(245, 158, 11, 0.24);
+    border-color: rgba(45, 212, 191, 0.3);
+    box-shadow: 0 16px 38px -18px rgba(20, 184, 166, 0.24);
   }
   100% {
-    border-color: rgba(251, 113, 133, 0.52);
-    box-shadow: 0 22px 48px -14px rgba(245, 158, 11, 0.42);
+    border-color: rgba(56, 189, 248, 0.54);
+    box-shadow: 0 22px 48px -14px rgba(20, 184, 166, 0.42);
   }
 }
 
@@ -3574,4 +3579,12 @@ body.solaris-theme .social-card:hover {
   .profile-avatar-stage { width: 98px; height: 98px; }
 
   .hero-heading h1 {
-    font-size: clamp(1.24rem,
+    font-size: clamp(1.24rem, 5.4vw, 1.85rem);
+    letter-spacing: 0.06em;
+  }
+
+  .role-capsule--duo { padding: 0.68rem 1.35rem; }
+  .role-strip--duo { font-size: 0.86rem; gap: 0.58rem; }
+  .ambitious-bio { font-size: 0.89rem; }
+  .whoami-story-card { padding: 1.15rem 1.08rem; }
+}
