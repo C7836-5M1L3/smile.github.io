@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v82)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v83)
    Theme 1: Cosmic Cyan (Default — Untouched)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -2110,7 +2110,7 @@ body.solaris-theme .explore-teaser-card {
 }
 
 /* ==========================================================================
-   VIEW 3: WHO AM I? — CRISP ZERO-BLUR B&W PORTRAIT + AUDIO-SYNCED LIVE FX
+   VIEW 3: WHO AM I? — GOLDEN MILESTONE & STARLIGHT AURA + B&W PORTRAIT
    ========================================================================== */
 .whoami-view {
   text-align: left;
@@ -2184,6 +2184,7 @@ body.solaris-theme .whoami-portrait-vignette {
   height: 100%;
   pointer-events: none;
   z-index: 1;
+  mix-blend-mode: screen;
 }
 
 .whoami-content {
@@ -2226,8 +2227,8 @@ body.solaris-theme .whoami-kicker {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 10px var(--accent-primary);
+  background: #fde68a;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.9), 0 0 10px var(--accent-primary);
   animation: pulseDot 2.2s ease-in-out infinite;
 }
 
@@ -2237,7 +2238,7 @@ body.solaris-theme .whoami-kicker {
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.2;
-  background: linear-gradient(115deg, var(--accent-primary) 0%, #ffffff 48%, var(--accent-secondary) 100%);
+  background: linear-gradient(115deg, var(--accent-primary) 0%, #ffffff 48%, #fde68a 82%, var(--accent-secondary) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -2277,7 +2278,7 @@ body.solaris-theme .whoami-metric-card {
   background: linear-gradient(
     135deg,
     rgba(56, 189, 248, 0.18),
-    rgba(129, 140, 248, 0.14)
+    rgba(251, 191, 36, 0.12)
   );
   border-color: var(--border-strong);
 }
@@ -2286,7 +2287,7 @@ body.solaris-theme .whoami-metric-card--accent {
   background: linear-gradient(
     135deg,
     rgba(45, 212, 191, 0.22),
-    rgba(56, 189, 248, 0.14)
+    rgba(251, 191, 36, 0.12)
   );
 }
 
@@ -2298,7 +2299,7 @@ body.solaris-theme .whoami-metric-card--accent {
 }
 
 .whoami-metric-card--accent .metric-val {
-  background: linear-gradient(110deg, #ffffff 10%, var(--accent-primary) 65%, var(--accent-secondary) 100%);
+  background: linear-gradient(110deg, #ffffff 10%, #fde68a 45%, var(--accent-primary) 85%, var(--accent-secondary) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -2364,7 +2365,7 @@ body.solaris-theme .whoami-highlight-block {
   );
 }
 
-.whoami-highlight-block strong { color: var(--accent-primary); }
+.whoami-highlight-block strong { color: #fde68a; }
 
 .whoami-closing {
   font-weight: 600;
