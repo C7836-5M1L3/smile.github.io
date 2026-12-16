@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     home: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" /></svg>',
     explore: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>',
     whoami: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" /></svg>',
-    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 3 0 0 1-3 3" /></svg>',
+    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 0 0 1-3 3" /></svg>',
     spotlight: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>',
     countries: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
     thailand: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
@@ -62,7 +62,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const activePageLabel = document.getElementById("active-page-label");
   const navDrawerItems = Array.from(document.querySelectorAll(".nav-drawer-item"));
   const navTriggers = Array.from(document.querySelectorAll("[data-nav-target]"));
-  const menuStylePills = Array.from(document.querySelectorAll("[data-menu-style]"));
 
   // Page Action Triggers
   const toKnowMoreBtn = document.getElementById("to-know-more-btn");
@@ -636,7 +635,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. WHO AM I? RISING BALLS EFFECT
+  // 2. WHO AM I? BLUE NEON RISING FADE-OUT EFFECT (SYNCED WITH ACHIEVEMENTS)
   // ========================================================================
   function stopWhoamiRisingBallsFx() {
     if (whoamiBallsAnimId) {
@@ -656,55 +655,70 @@ document.addEventListener("DOMContentLoaded", () => {
     whoamiBallsCanvas.width = w;
     whoamiBallsCanvas.height = h;
 
-    const isAquatic = body.classList.contains("solaris-theme");
-    const ballRgb = isAquatic ? "45, 212, 191" : "56, 189, 248";
-
-    whoamiRisingBalls = Array.from({ length: 28 }, () => ({
+    // Blue neon orbs rising from bottom and gradually fading as they reach the top
+    whoamiRisingBalls = Array.from({ length: 24 }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: 1.5 + Math.random() * 2.2,
-      vx: (Math.random() - 0.5) * 0.32,
-      vy: -0.18 - Math.random() * 0.34,
-      phase: Math.random() * Math.PI * 2,
-      speed: 0.02 + Math.random() * 0.025,
+      r: 2.2 + Math.random() * 3.4,
+      vx: (Math.random() - 0.5) * 0.24,
+      vy: -0.32 - Math.random() * 0.42,
+      swayPhase: Math.random() * Math.PI * 2,
+      swaySpeed: 0.015 + Math.random() * 0.015,
+      maxGlow: 0.45 + Math.random() * 0.42,
     }));
 
     function drawWhoamiBalls() {
       if (currentView !== "whoami") return;
       whoamiBallsCtx.clearRect(0, 0, whoamiBallsCanvas.width, whoamiBallsCanvas.height);
 
-      const storyCard = whoamiPanel.querySelector(".whoami-story-card");
-      const panelRect = whoamiBallsCanvas.getBoundingClientRect();
-      let cardTop = -9999;
-      let cardBottom = -9999;
-      if (storyCard && panelRect.height > 0) {
-        const sRect = storyCard.getBoundingClientRect();
-        const scaleY = whoamiBallsCanvas.height / panelRect.height;
-        cardTop = (sRect.top - panelRect.top) * scaleY;
-        cardBottom = (sRect.bottom - panelRect.top) * scaleY;
-      }
+      const totalH = whoamiBallsCanvas.height;
 
       for (let i = 0; i < whoamiRisingBalls.length; i++) {
         const d = whoamiRisingBalls[i];
-        d.x += d.vx;
+        d.swayPhase += d.swaySpeed;
+        d.x += d.vx + Math.sin(d.swayPhase) * 0.16;
         d.y += d.vy;
-        d.phase += d.speed;
-        if (d.y < -10) d.y = whoamiBallsCanvas.height + 10;
-        if (d.x < -10) d.x = whoamiBallsCanvas.width + 10;
-        if (d.x > whoamiBallsCanvas.width + 10) d.x = -10;
 
-        const glowAlpha = 0.24 + 0.52 * (0.5 + 0.5 * Math.sin(d.phase));
-        const overStoryCard = d.y >= cardTop && d.y <= cardBottom;
-
-        whoamiBallsCtx.save();
-        if (overStoryCard) {
-          whoamiBallsCtx.filter = "blur(3.6px)";
+        // When ball rises past top, respawn cleanly at bottom
+        if (d.y < -24) {
+          d.y = totalH + 18 + Math.random() * 26;
+          d.x = Math.random() * whoamiBallsCanvas.width;
         }
+        if (d.x < -16) d.x = whoamiBallsCanvas.width + 16;
+        if (d.x > whoamiBallsCanvas.width + 16) d.x = -16;
+
+        // Progress from bottom (0) to top (1): smooth rise-in near bottom, steady mid, fade-out near top
+        const normPos = Math.max(0, Math.min(1, 1 - d.y / totalH));
+        const bottomIn = Math.min(1, normPos / 0.16);
+        const topFade = Math.max(0, Math.min(1, (1 - normPos) / 0.34));
+        const smoothTopFade = topFade * topFade;
+        const alpha = d.maxGlow * bottomIn * smoothTopFade;
+
+        if (alpha <= 0.01) continue;
+
+        const haloRadius = d.r * 5.2;
+        const grad = whoamiBallsCtx.createRadialGradient(
+          d.x,
+          d.y,
+          0,
+          d.x,
+          d.y,
+          haloRadius
+        );
+        grad.addColorStop(0, `rgba(224, 242, 254, ${Math.min(1, alpha * 1.15).toFixed(3)})`);
+        grad.addColorStop(0.35, `rgba(56, 189, 248, ${(alpha * 0.85).toFixed(3)})`);
+        grad.addColorStop(0.72, `rgba(29, 155, 240, ${(alpha * 0.32).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+
         whoamiBallsCtx.beginPath();
-        whoamiBallsCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        whoamiBallsCtx.fillStyle = `rgba(${ballRgb}, ${glowAlpha.toFixed(3)})`;
+        whoamiBallsCtx.arc(d.x, d.y, haloRadius, 0, Math.PI * 2);
+        whoamiBallsCtx.fillStyle = grad;
         whoamiBallsCtx.fill();
-        whoamiBallsCtx.restore();
+
+        whoamiBallsCtx.beginPath();
+        whoamiBallsCtx.arc(d.x, d.y, d.r * 0.85, 0, Math.PI * 2);
+        whoamiBallsCtx.fillStyle = `rgba(186, 230, 253, ${Math.min(1, alpha * 1.25).toFixed(3)})`;
+        whoamiBallsCtx.fill();
       }
 
       whoamiBallsAnimId = requestAnimationFrame(drawWhoamiBalls);
@@ -885,42 +899,8 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("touchmove", handleWindowScroll, { passive: true });
 
   // ========================================================================
-  // 5. MENU DRAWER (STYLISH TRANSITION + 3 MENU STYLE THEMES) & NAVIGATION
+  // 5. MENU DRAWER & SMART STACK-BASED NAVIGATION
   // ========================================================================
-  const MENU_STYLE_KEY = "ebm-menu-style-v1";
-
-  function applyMenuStyle(styleNum) {
-    if (!navDrawer) return;
-    const valid = ["1", "2", "3"].includes(String(styleNum)) ? String(styleNum) : "1";
-    navDrawer.classList.remove("menu-style-1", "menu-style-2", "menu-style-3");
-    navDrawer.classList.add("menu-style-" + valid);
-
-    menuStylePills.forEach((pill) => {
-      pill.classList.toggle("is-selected", pill.getAttribute("data-menu-style") === valid);
-    });
-
-    navDrawer.classList.remove("is-style-switching");
-    void navDrawer.offsetWidth;
-    navDrawer.classList.add("is-style-switching");
-
-    try {
-      localStorage.setItem(MENU_STYLE_KEY, valid);
-    } catch (e) {}
-  }
-
-  try {
-    const savedMenuStyle = localStorage.getItem(MENU_STYLE_KEY);
-    if (savedMenuStyle) applyMenuStyle(savedMenuStyle);
-  } catch (e) {}
-
-  menuStylePills.forEach((pill) => {
-    pill.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const chosen = pill.getAttribute("data-menu-style") || "1";
-      applyMenuStyle(chosen);
-    });
-  });
-
   function openNavDrawer() {
     if (!navDrawer || !navDrawerBackdrop || !hamburgerBtn) return;
     navDrawerBackdrop.hidden = false;
@@ -937,7 +917,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function closeNavDrawer() {
     if (!navDrawer || !navDrawerBackdrop || !hamburgerBtn) return;
-    navDrawer.classList.remove("is-open", "is-drawer-entering", "is-style-switching");
+    navDrawer.classList.remove("is-open", "is-drawer-entering");
     navDrawer.setAttribute("aria-hidden", "true");
     hamburgerBtn.setAttribute("aria-expanded", "false");
     navDrawerBackdrop.classList.remove("is-backdrop-flash");
