@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v81)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v82)
    Theme 1: Cosmic Cyan (Default — Untouched)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -690,107 +690,114 @@ body.solaris-theme .spotlight-burst-label {
 }
 
 /* ==========================================================================
-   COMPACT PROFESSIONAL 3-LINE MENU + CLASSIC TRANSITION
+   NEW STYLISH CLASSIC 3-LINE MENU + SMOOTH CONTINUOUS TRANSITIONS
    ========================================================================== */
 .nav-drawer-backdrop {
   position: fixed;
   inset: 0;
   z-index: 900;
-  background: rgba(3, 5, 14, 0.68);
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
-  transition: opacity 0.32s ease;
+  background: rgba(3, 5, 14, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-drawer-backdrop[hidden] { display: none; }
 
-.nav-drawer-backdrop.is-backdrop-flash {
-  animation: menuBackdropFlash 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.nav-drawer-backdrop.is-open {
+  opacity: 1;
 }
 
 .nav-drawer {
   --drawer-accent: var(--accent-primary);
   position: fixed;
-  top: 0.85rem;
-  left: 0.85rem;
-  width: 262px;
-  max-width: calc(100vw - 1.7rem);
-  max-height: calc(100dvh - 1.7rem);
+  top: 0.9rem;
+  left: 0.9rem;
+  width: 274px;
+  max-width: calc(100vw - 1.8rem);
+  max-height: calc(100dvh - 1.8rem);
   z-index: 950;
-  border-radius: 22px;
+  border-radius: 24px;
   background: linear-gradient(
-    165deg,
-    rgba(12, 18, 36, 0.96) 0%,
-    rgba(8, 12, 26, 0.98) 100%
+    162deg,
+    rgba(13, 20, 40, 0.96) 0%,
+    rgba(7, 11, 24, 0.98) 100%
   );
-  backdrop-filter: blur(28px) saturate(155%);
-  -webkit-backdrop-filter: blur(28px) saturate(155%);
+  backdrop-filter: blur(30px) saturate(160%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
   border: 1px solid var(--border-strong);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82),
-    0 0 28px rgba(56, 189, 248, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  padding: 1rem 0.9rem 0.95rem;
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.85),
+    0 0 36px rgba(56, 189, 248, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  padding: 1.1rem 0.95rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.72rem;
+  gap: 0.82rem;
   overflow-y: auto;
-  transform: translateX(-115%) scale(0.96);
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  transform: translateX(-112%) scale(0.97);
   opacity: 0;
-  transition: transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.3s ease;
+  visibility: hidden;
+  transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.48s;
 }
 
 body.solaris-theme .nav-drawer {
   background: linear-gradient(
-    165deg,
+    162deg,
     rgba(6, 28, 40, 0.97) 0%,
-    rgba(3, 16, 26, 0.98) 100%
+    rgba(3, 15, 24, 0.99) 100%
   );
-  box-shadow: 0 24px 60px rgba(0, 8, 16, 0.86),
-    0 0 28px rgba(20, 184, 166, 0.16),
-    inset 0 1px 0 rgba(204, 251, 241, 0.2);
+  box-shadow: 0 28px 68px rgba(0, 8, 16, 0.88),
+    0 0 36px rgba(20, 184, 166, 0.18),
+    inset 0 1px 0 rgba(204, 251, 241, 0.22);
 }
 
 .nav-drawer.is-open {
   transform: translateX(0) scale(1);
   opacity: 1;
+  visibility: visible;
+  transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
 }
 
-.nav-drawer.is-drawer-entering {
-  animation: menuDrawerClassicEntrance 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.nav-drawer-scanline {
+.nav-drawer-edge-glow {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 12%;
+  bottom: 12%;
   right: 0;
-  height: 2px;
-  background: var(--theme-beam);
-  box-shadow: 0 0 14px var(--drawer-accent);
-  opacity: 0;
+  width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--drawer-accent),
+    #ffffff,
+    var(--accent-secondary),
+    transparent
+  );
+  opacity: 0.72;
   pointer-events: none;
-  z-index: 4;
-}
-
-.nav-drawer.is-open .nav-drawer-scanline {
-  animation: menuScanlineSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .nav-drawer-aurora {
   position: absolute;
-  top: -60px;
-  right: -60px;
-  width: 170px;
-  height: 170px;
+  top: -64px;
+  right: -64px;
+  width: 185px;
+  height: 185px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(56, 189, 248, 0.24) 0%,
-    rgba(129, 140, 248, 0.14) 52%,
-    transparent 74%
+    rgba(56, 189, 248, 0.25) 0%,
+    rgba(129, 140, 248, 0.14) 55%,
+    transparent 75%
   );
-  filter: blur(20px);
+  filter: blur(22px);
   pointer-events: none;
 }
 
@@ -798,8 +805,8 @@ body.solaris-theme .nav-drawer-aurora {
   background: radial-gradient(
     circle,
     rgba(45, 212, 191, 0.28) 0%,
-    rgba(56, 189, 248, 0.16) 52%,
-    transparent 74%
+    rgba(56, 189, 248, 0.16) 55%,
+    transparent 75%
   );
 }
 
@@ -809,16 +816,16 @@ body.solaris-theme .nav-drawer-aurora {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 0.7rem;
+  padding-bottom: 0.78rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .nav-drawer-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.58rem;
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 1.02rem;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -832,16 +839,18 @@ body.solaris-theme .nav-drawer-aurora {
 }
 
 .nav-drawer-close {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
+  width: 31px;
+  height: 31px;
+  border-radius: 10px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   color: var(--text-primary);
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   line-height: 1;
   cursor: pointer;
-  transition: all 0.22s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    color 0.22s ease;
 }
 
 .nav-drawer-close:hover {
@@ -855,41 +864,51 @@ body.solaris-theme .nav-drawer-aurora {
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 0.34rem;
+  gap: 0.38rem;
 }
 
 .nav-drawer-item {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.68rem;
-  padding: 0.62rem 0.74rem;
-  border-radius: 12px;
+  gap: 0.65rem;
+  padding: 0.68rem 0.78rem;
+  border-radius: 13px;
   border: 1px solid transparent;
   background: rgba(255, 255, 255, 0.02);
   color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
   opacity: 0;
-  transform: translateX(-14px);
-  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease,
-    box-shadow 0.22s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.3s ease;
+  transform: translateX(-12px);
+  transition: background 0.24s ease, color 0.24s ease, border-color 0.24s ease,
+    box-shadow 0.24s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.32s ease;
 }
 
 .nav-drawer.is-open .nav-drawer-item {
   opacity: 1;
   transform: translateX(0);
-  transition-delay: calc(0.05s + var(--m, 0) * 0.045s);
+  transition-delay: calc(0.08s + var(--m, 0) * 0.05s);
+}
+
+.nav-index {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+  opacity: 0.75;
+  min-width: 18px;
 }
 
 .nav-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
+  width: 29px;
+  height: 29px;
+  border-radius: 9px;
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   display: inline-flex;
@@ -897,15 +916,15 @@ body.solaris-theme .nav-drawer-aurora {
   justify-content: center;
   color: var(--text-secondary);
   flex-shrink: 0;
-  transition: all 0.22s ease;
+  transition: all 0.24s ease;
 }
 
 .nav-label { flex: 1; }
 
 .nav-chevron {
-  font-size: 1rem;
+  font-size: 1.05rem;
   opacity: 0.45;
-  transition: transform 0.22s ease, opacity 0.22s ease;
+  transition: transform 0.24s ease, opacity 0.24s ease;
 }
 
 .nav-drawer-item:hover {
@@ -932,7 +951,7 @@ body.solaris-theme .nav-drawer-aurora {
   );
   color: var(--text-primary);
   border-color: var(--border-strong);
-  box-shadow: 0 8px 20px -10px rgba(56, 189, 248, 0.42);
+  box-shadow: 0 8px 22px -10px rgba(56, 189, 248, 0.45);
 }
 
 body.solaris-theme .nav-drawer-item.active {
@@ -941,7 +960,12 @@ body.solaris-theme .nav-drawer-item.active {
     rgba(45, 212, 191, 0.24),
     rgba(56, 189, 248, 0.16)
   );
-  box-shadow: 0 8px 20px -10px rgba(20, 184, 166, 0.45);
+  box-shadow: 0 8px 22px -10px rgba(20, 184, 166, 0.46);
+}
+
+.nav-drawer-item.active .nav-index {
+  opacity: 1;
+  color: #ffffff;
 }
 
 .nav-drawer-item.active .nav-icon {
@@ -962,20 +986,20 @@ body.solaris-theme .nav-drawer-item.active .nav-icon {
 .nav-drawer-footer {
   position: relative;
   z-index: 2;
-  padding-top: 0.65rem;
+  padding-top: 0.72rem;
   border-top: 1px solid var(--border-subtle);
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--text-secondary);
-  opacity: 0.78;
+  opacity: 0.8;
 }
 
 /* ==========================================================================
-   FROSTED GLASS CARD SHELL, INSIDE-CARD BACK TRANSITION & TOP BAR
+   FROSTED GLASS CARD SHELL, CLASSIC BACK TRANSITION & TOP BAR
    ========================================================================== */
 #main {
   position: relative;
@@ -1072,7 +1096,7 @@ body.solaris-theme .portal-sweep {
   animation: portalCurtainBackward 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Inside-Card-Only Classic Back Transition */
+/* Smooth Continuous Classic Back Transition Veil */
 .card-back-veil {
   position: absolute;
   inset: 0;
@@ -1084,29 +1108,27 @@ body.solaris-theme .portal-sweep {
 
 .card-back-ribbon {
   position: absolute;
-  inset: -12% 0;
-  width: 68%;
-  left: 112%;
+  inset: -8% 0;
+  width: 72%;
+  left: 105%;
   background: linear-gradient(
-    260deg,
+    265deg,
     transparent 0%,
-    rgba(129, 140, 248, 0.14) 24%,
-    rgba(56, 189, 248, 0.32) 56%,
-    rgba(224, 242, 254, 0.44) 84%,
+    rgba(129, 140, 248, 0.12) 26%,
+    rgba(56, 189, 248, 0.28) 58%,
+    rgba(224, 242, 254, 0.38) 85%,
     transparent 100%
   );
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  transform: skewX(-12deg);
+  transform: skewX(-10deg);
 }
 
 body.solaris-theme .card-back-ribbon {
   background: linear-gradient(
-    260deg,
+    265deg,
     transparent 0%,
-    rgba(56, 189, 248, 0.16) 24%,
-    rgba(45, 212, 191, 0.32) 56%,
-    rgba(204, 251, 241, 0.44) 84%,
+    rgba(56, 189, 248, 0.14) 26%,
+    rgba(45, 212, 191, 0.28) 58%,
+    rgba(204, 251, 241, 0.38) 85%,
     transparent 100%
   );
 }
@@ -1115,32 +1137,31 @@ body.solaris-theme .card-back-ribbon {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 3px;
-  left: 108%;
+  width: 2.5px;
+  left: 102%;
   background: linear-gradient(
     180deg,
     transparent 0%,
-    var(--accent-primary) 22%,
+    var(--accent-primary) 24%,
     #ffffff 50%,
-    var(--accent-secondary) 78%,
+    var(--accent-secondary) 76%,
     transparent 100%
   );
-  box-shadow: 0 0 22px var(--accent-primary),
-    0 0 42px var(--accent-secondary);
+  box-shadow: 0 0 18px var(--accent-primary);
 }
 
 .card-back-veil.is-back-rewinding {
-  animation: cardBackVeilLife 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cardBackVeilSmooth 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 .card-back-veil.is-back-rewinding .card-back-ribbon {
-  animation: cardBackRibbonSweep 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cardBackRibbonSmooth 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 .card-back-veil.is-back-rewinding .card-back-edge {
-  animation: cardBackEdgeSweep 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cardBackEdgeSmooth 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .glass-card.is-card-rewinding {
-  animation: cardSoftRewindSettle 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cardSoftRewindSettle 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Top Bar */
@@ -1328,7 +1349,7 @@ body.solaris-theme .theme-toggle {
 
 .view-panel.active {
   display: flex;
-  animation: feelablePageEnter 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: feelablePageEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .view-panel.active.enter-from-shutter {
@@ -1340,7 +1361,7 @@ body.solaris-theme .theme-toggle {
 }
 
 .view-panel.active.enter-from-back {
-  animation: backReturnClassicEnter 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: backReturnClassicEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .view-panel.active .reveal-item {
@@ -2089,7 +2110,7 @@ body.solaris-theme .explore-teaser-card {
 }
 
 /* ==========================================================================
-   VIEW 3: WHO AM I? — CRISP ZERO-BLUR B&W PORTRAIT + NEON BLUE RISING FADE FX
+   VIEW 3: WHO AM I? — CRISP ZERO-BLUR B&W PORTRAIT + AUDIO-SYNCED LIVE FX
    ========================================================================== */
 .whoami-view {
   text-align: left;
@@ -3203,48 +3224,8 @@ body.solaris-theme .social-card:hover {
 }
 
 /* ==========================================================================
-   KEYFRAME ANIMATIONS
+   KEYFRAME ANIMATIONS (SMOOTH CONTINUOUS FLOW)
    ========================================================================== */
-@keyframes menuBackdropFlash {
-  0% { opacity: 0; }
-  45% { opacity: 1; }
-  100% { opacity: 0.82; }
-}
-
-@keyframes menuDrawerClassicEntrance {
-  0% {
-    opacity: 0;
-    transform: translateX(-115%) scale(0.95);
-  }
-  70% {
-    opacity: 1;
-    transform: translateX(2px) scale(1.005);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-  }
-}
-
-@keyframes menuScanlineSweep {
-  0% {
-    opacity: 0;
-    transform: translateY(0) scaleX(0.4);
-  }
-  25% {
-    opacity: 0.95;
-    transform: translateY(0) scaleX(1);
-  }
-  85% {
-    opacity: 0.65;
-    transform: translateY(340px) scaleX(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(380px) scaleX(0.6);
-  }
-}
-
 @keyframes knowmoreArrowGlide {
   0%, 100% {
     transform: translateX(0px);
@@ -3306,46 +3287,49 @@ body.solaris-theme .social-card:hover {
 }
 
 @keyframes feelablePageEnter {
-  0% { opacity: 0; transform: translateY(16px) scale(0.985); }
+  0% { opacity: 0; transform: translateY(14px) scale(0.99); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes shutterArrivalEnter {
-  0% { opacity: 0; transform: scale(0.92) translateY(18px); }
+  0% { opacity: 0; transform: scale(0.95) translateY(14px); }
   100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 @keyframes whoamiArrivalEnter {
-  0% { opacity: 0; transform: translateY(20px) scale(0.975); }
+  0% { opacity: 0; transform: translateY(16px) scale(0.985); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes backReturnClassicEnter {
-  0% { opacity: 0; transform: translateX(-20px) scale(0.988); }
+  0% { opacity: 0; transform: translateX(-16px) scale(0.99); }
   100% { opacity: 1; transform: translateX(0) scale(1); }
 }
 
 @keyframes classicContentReveal {
-  0% { opacity: 0; transform: translateY(18px) scale(0.982); }
+  0% { opacity: 0; transform: translateY(14px) scale(0.99); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@keyframes cardBackVeilLife {
+@keyframes cardBackVeilSmooth {
   0% { opacity: 0; }
-  18%, 74% { opacity: 1; }
+  22% { opacity: 1; }
+  76% { opacity: 0.9; }
   100% { opacity: 0; }
 }
 
-@keyframes cardBackRibbonSweep {
-  0% { left: 112%; opacity: 0.25; }
-  45% { opacity: 0.95; }
-  100% { left: -78%; opacity: 0; }
+@keyframes cardBackRibbonSmooth {
+  0% { left: 104%; opacity: 0; }
+  20% { opacity: 0.85; }
+  80% { opacity: 0.72; }
+  100% { left: -76%; opacity: 0; }
 }
 
-@keyframes cardBackEdgeSweep {
-  0% { left: 108%; opacity: 0; }
-  20%, 75% { opacity: 1; }
-  100% { left: -12%; opacity: 0; }
+@keyframes cardBackEdgeSmooth {
+  0% { left: 101%; opacity: 0; }
+  20% { opacity: 0.95; }
+  80% { opacity: 0.8; }
+  100% { left: -8%; opacity: 0; }
 }
 
 @keyframes cardSoftRewindSettle {
@@ -3394,68 +3378,74 @@ body.solaris-theme .social-card:hover {
 
 @keyframes shutterStageFade {
   0% { opacity: 0; }
-  14%, 78% { opacity: 1; }
+  18% { opacity: 1; }
+  78% { opacity: 1; }
   100% { opacity: 0; }
 }
 
 @keyframes shutterBladeSweep {
-  0% { opacity: 0; transform: rotateY(88deg) translateZ(-140px); }
-  36%, 58% { opacity: 0.98; transform: rotateY(0deg) translateZ(0px); }
-  100% { opacity: 0; transform: rotateY(-88deg) translateZ(140px); }
+  0% { opacity: 0; transform: rotateY(72deg) translateZ(-90px); }
+  38% { opacity: 0.96; transform: rotateY(0deg) translateZ(0px); }
+  62% { opacity: 0.96; transform: rotateY(0deg) translateZ(0px); }
+  100% { opacity: 0; transform: rotateY(-72deg) translateZ(90px); }
 }
 
 @keyframes shutterPrismA {
   0% { opacity: 0; transform: rotate(-14deg) scaleX(0); }
-  38% { opacity: 0.95; transform: rotate(-14deg) scaleX(1); }
-  100% { opacity: 0; transform: rotate(-14deg) scaleX(1.15); }
+  40% { opacity: 0.95; transform: rotate(-14deg) scaleX(1); }
+  100% { opacity: 0; transform: rotate(-14deg) scaleX(1.1); }
 }
 
 @keyframes shutterPrismB {
   0% { opacity: 0; transform: rotate(14deg) scaleX(0); }
-  38% { opacity: 0.85; transform: rotate(14deg) scaleX(1); }
-  100% { opacity: 0; transform: rotate(14deg) scaleX(1.15); }
+  40% { opacity: 0.85; transform: rotate(14deg) scaleX(1); }
+  100% { opacity: 0; transform: rotate(14deg) scaleX(1.1); }
 }
 
 @keyframes shutterBadgePop {
-  0% { opacity: 0; transform: scale(0.74) translateY(10px); }
-  34%, 70% { opacity: 1; transform: scale(1) translateY(0); }
-  100% { opacity: 0; transform: scale(1.12) translateY(-8px); }
+  0% { opacity: 0; transform: scale(0.82) translateY(8px); }
+  36% { opacity: 1; transform: scale(1) translateY(0); }
+  72% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(1.06) translateY(-6px); }
 }
 
 @keyframes kineticCardDepth {
   0% { transform: scale(1); }
-  42% { transform: scale(0.92); }
+  45% { transform: scale(0.95); }
   100% { transform: scale(1); }
 }
 
 @keyframes whoamiBloomStage {
   0% { opacity: 0; }
-  15%, 78% { opacity: 1; }
+  18% { opacity: 1; }
+  78% { opacity: 1; }
   100% { opacity: 0; }
 }
 
 @keyframes whoamiBloomExpand {
-  0% { opacity: 0; transform: scale(0.3); }
-  45% { opacity: 1; transform: scale(1.25); }
-  100% { opacity: 0; transform: scale(1.85); }
+  0% { opacity: 0; transform: scale(0.45); }
+  48% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0; transform: scale(1.7); }
 }
 
 @keyframes whoamiBeamSpread {
-  0% { opacity: 0; transform: scaleX(0); }
-  38%, 68% { opacity: 1; transform: scaleX(1); }
-  100% { opacity: 0; transform: scaleX(0.35); }
+  0% { opacity: 0; transform: scaleX(0.1); }
+  42% { opacity: 1; transform: scaleX(1); }
+  72% { opacity: 0.85; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(0.4); }
 }
 
 @keyframes whoamiDustRise {
-  0% { opacity: 0; transform: translateY(36px) scale(0.5); }
-  45% { opacity: 1; transform: translateY(-28px) scale(1.15); }
-  100% { opacity: 0; transform: translateY(-110px) scale(0.4); }
+  0% { opacity: 0; transform: translateY(28px) scale(0.6); }
+  45% { opacity: 1; transform: translateY(-24px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-95px) scale(0.45); }
 }
 
 @keyframes whoamiLabelBloom {
-  0% { opacity: 0; transform: translateY(12px) scale(0.86); }
-  36%, 72% { opacity: 1; transform: translateY(0) scale(1); }
-  100% { opacity: 0; transform: translateY(-10px) scale(1.06); }
+  0% { opacity: 0; transform: translateY(10px) scale(0.9); }
+  38% { opacity: 1; transform: translateY(0) scale(1); }
+  74% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-8px) scale(1.04); }
 }
 
 @keyframes portraitCinematicBreathe {
@@ -3481,48 +3471,50 @@ body.solaris-theme .social-card:hover {
 
 @keyframes genzFlightBackdrop {
   0% { opacity: 0; }
-  16%, 82% { opacity: 1; }
+  18% { opacity: 1; }
+  80% { opacity: 1; }
   100% { opacity: 0; }
 }
 
 @keyframes genzFlightArcDraw {
-  0% { opacity: 0; transform: translateY(20px) rotate(-14deg) scaleX(0.05); }
-  25% { opacity: 0.95; transform: translateY(0) rotate(-14deg) scaleX(1); }
-  85% { opacity: 0.55; transform: translateY(-10px) rotate(-14deg) scaleX(1); }
-  100% { opacity: 0; transform: translateY(-16px) rotate(-14deg) scaleX(1); }
+  0% { opacity: 0; transform: translateY(16px) rotate(-14deg) scaleX(0.1); }
+  28% { opacity: 0.95; transform: translateY(0) rotate(-14deg) scaleX(1); }
+  82% { opacity: 0.65; transform: translateY(-8px) rotate(-14deg) scaleX(1); }
+  100% { opacity: 0; transform: translateY(-14px) rotate(-14deg) scaleX(1); }
 }
 
 @keyframes genzFlightTakeoffGlide {
-  0% { opacity: 0; transform: translate(-155%, 55%) scale(0.42) rotate(-18deg); }
-  18% { opacity: 1; }
-  55% { opacity: 1; transform: translate(-50%, -50%) scale(1.15) rotate(0deg); }
-  100% { opacity: 0; transform: translate(75%, -145%) scale(2.15) rotate(14deg); }
+  0% { opacity: 0; transform: translate(-145%, 45%) scale(0.48) rotate(-16deg); }
+  20% { opacity: 1; }
+  58% { opacity: 1; transform: translate(-50%, -50%) scale(1.12) rotate(0deg); }
+  100% { opacity: 0; transform: translate(65%, -135%) scale(1.9) rotate(12deg); }
 }
 
 @keyframes spotlightStageFade {
   0% { opacity: 0; }
-  18%, 80% { opacity: 1; }
+  18% { opacity: 1; }
+  80% { opacity: 1; }
   100% { opacity: 0; }
 }
 
 @keyframes spotlightConeDrop {
-  0% { opacity: 0; transform: scaleY(0.15); }
-  30% { opacity: 1; transform: scaleY(1); }
-  85% { opacity: 0.7; transform: scaleY(1.05); }
-  100% { opacity: 0; transform: scaleY(1.1); }
+  0% { opacity: 0; transform: scaleY(0.2); }
+  32% { opacity: 1; transform: scaleY(1); }
+  82% { opacity: 0.75; transform: scaleY(1.04); }
+  100% { opacity: 0; transform: scaleY(1.08); }
 }
 
 @keyframes spotlightRingExpand {
-  0% { opacity: 0; transform: scale(0.3); }
-  35% { opacity: 1; transform: scale(1.05); }
-  100% { opacity: 0; transform: scale(2.35); }
+  0% { opacity: 0; transform: scale(0.35); }
+  38% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(2.2); }
 }
 
 @keyframes spotlightLabelPop {
-  0% { opacity: 0; transform: scale(0.65) translateY(10px); }
-  35% { opacity: 1; transform: scale(1.06) translateY(0); }
-  85% { opacity: 1; transform: scale(1) translateY(-4px); }
-  100% { opacity: 0; transform: scale(1.12) translateY(-10px); }
+  0% { opacity: 0; transform: scale(0.72) translateY(8px); }
+  36% { opacity: 1; transform: scale(1.04) translateY(0); }
+  82% { opacity: 1; transform: scale(1) translateY(-3px); }
+  100% { opacity: 0; transform: scale(1.08) translateY(-8px); }
 }
 
 @keyframes cursorBlink {
@@ -3546,15 +3538,15 @@ body.solaris-theme .social-card:hover {
 }
 
 @keyframes portalCurtainForward {
-  0% { opacity: 0; transform: translateX(-130%); }
-  30% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(130%); }
+  0% { opacity: 0; transform: translateX(-125%); }
+  32% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(125%); }
 }
 
 @keyframes portalCurtainBackward {
-  0% { opacity: 0; transform: translateX(130%); }
-  30% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(-130%); }
+  0% { opacity: 0; transform: translateX(125%); }
+  32% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-125%); }
 }
 
 @keyframes pulseDot {
