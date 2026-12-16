@@ -250,14 +250,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function getEnergy() {
       if (!audioEl || audioEl.paused || audioEl.ended) {
-        return 0.25;
+        return 0.28;
       }
       const t = audioEl.currentTime || 0;
-      // Smooth melodic wave cadence synced with playback time
       const phrase = Math.sin(t * 1.45) * 0.35 + 0.55;
       const pulse = Math.sin(t * 3.1) * 0.22;
       const volFactor = Math.max(0.2, Math.min(1, audioEl.volume / targetVolume));
-      return Math.max(0.18, Math.min(1.15, (phrase + pulse) * volFactor));
+      return Math.max(0.2, Math.min(1.15, (phrase + pulse) * volFactor));
     }
 
     return { start, stop, unlockIfPending, getEnergy };
@@ -452,7 +451,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", () => {
       resizeCanvas();
       initCosmicScene();
-      if (currentView === "whoami") startWhoamiAudioSyncFx();
+      if (currentView === "whoami") startWhoamiGeminiAuraFx();
       if (currentView === "spotlight") startSpotlightDotsFx();
       if (currentView === "explore") updateExploreHorizonScroll(false);
     });
@@ -646,17 +645,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. WHO AM I? AUDIO-SYNCED CLASSIC LIVE AMBIENT WAVE & GLOW EFFECT
+  // 2. WHO AM I? GEMINI-INSPIRED AMBIENT AURA & READING WAVE EFFECT
   // ========================================================================
-  function stopWhoamiAudioSyncFx() {
+  function stopWhoamiGeminiAuraFx() {
     if (whoamiAnimId) {
       cancelAnimationFrame(whoamiAnimId);
       whoamiAnimId = null;
     }
   }
 
-  function startWhoamiAudioSyncFx() {
-    stopWhoamiAudioSyncFx();
+  function startWhoamiGeminiAuraFx() {
+    stopWhoamiGeminiAuraFx();
     const whoamiPanel = VIEWS.whoami;
     if (!whoamiCanvas || !whoamiCtx || !whoamiPanel) return;
 
@@ -666,9 +665,15 @@ document.addEventListener("DOMContentLoaded", () => {
     whoamiCanvas.width = w;
     whoamiCanvas.height = h;
 
-    let phase = 0;
+    const orbs = [
+      { cx: 0.24, cy: 0.28, rx: 140, ry: 95, speed: 0.006, phase: 0.2 },
+      { cx: 0.78, cy: 0.54, rx: 165, ry: 110, speed: 0.0048, phase: 2.1 },
+      { cx: 0.42, cy: 0.82, rx: 150, ry: 90, speed: 0.0054, phase: 4.0 },
+    ];
 
-    function drawWhoamiLiveWave() {
+    let tick = 0;
+
+    function drawGeminiReadingAura() {
       if (currentView !== "whoami") return;
       whoamiCtx.clearRect(0, 0, whoamiCanvas.width, whoamiCanvas.height);
 
@@ -676,56 +681,65 @@ document.addEventListener("DOMContentLoaded", () => {
       const ch = whoamiCanvas.height;
       const energy = whoamiPiano.getEnergy();
       const isAquatic = body.classList.contains("solaris-theme");
-      const primaryColor = isAquatic ? "45, 212, 191" : "56, 189, 248";
-      const secondaryColor = isAquatic ? "56, 189, 248" : "129, 140, 248";
 
-      phase += (0.012 + energy * 0.016);
+      const c1 = isAquatic ? "45, 212, 191" : "56, 189, 248";
+      const c2 = isAquatic ? "56, 189, 248" : "129, 140, 248";
 
-      // Soft melodic glow bands synced with Whoami_audio.mp3 energy
-      const bands = [
-        { yRatio: 0.24, amp: 22 * energy, freq: 0.0085, alpha: 0.14 * energy, rgb: primaryColor },
-        { yRatio: 0.52, amp: 28 * energy, freq: 0.0065, alpha: 0.12 * energy, rgb: secondaryColor },
-        { yRatio: 0.78, amp: 24 * energy, freq: 0.0075, alpha: 0.15 * energy, rgb: primaryColor },
-      ];
+      tick += 0.012 + energy * 0.012;
 
-      bands.forEach((b, idx) => {
-        const baseY = ch * b.yRatio;
+      // Soft Gemini-style luminous aura orbs drifting gently behind the story
+      orbs.forEach((orb, idx) => {
+        const driftX = Math.sin(tick * 0.7 + orb.phase) * 34;
+        const driftY = Math.cos(tick * 0.55 + orb.phase) * 28;
+        const x = cw * orb.cx + driftX;
+        const y = ch * orb.cy + driftY;
+        const radius = Math.max(orb.rx, orb.ry) * (0.9 + energy * 0.16);
+        const rgb = idx === 1 ? c2 : c1;
+        const alpha = (0.11 + energy * 0.08) * (0.82 + 0.18 * Math.sin(tick + orb.phase));
+
+        const grad = whoamiCtx.createRadialGradient(x, y, 8, x, y, radius);
+        grad.addColorStop(0, `rgba(224, 242, 254, ${(alpha * 0.55).toFixed(3)})`);
+        grad.addColorStop(0.45, `rgba(${rgb}, ${alpha.toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${rgb}, 0)`);
+
         whoamiCtx.beginPath();
-        whoamiCtx.moveTo(0, ch);
-        for (let x = 0; x <= cw; x += 14) {
-          const wave =
-            Math.sin(x * b.freq + phase + idx * 1.4) * b.amp +
-            Math.cos(x * b.freq * 0.5 - phase * 0.7) * (b.amp * 0.45);
-          whoamiCtx.lineTo(x, baseY + wave);
-        }
-        whoamiCtx.lineTo(cw, ch);
-        whoamiCtx.closePath();
-
-        const grad = whoamiCtx.createLinearGradient(0, baseY - 45, 0, baseY + 95);
-        grad.addColorStop(0, `rgba(${b.rgb}, 0)`);
-        grad.addColorStop(0.5, `rgba(${b.rgb}, ${b.alpha.toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${b.rgb}, 0)`);
+        whoamiCtx.arc(x, y, radius, 0, Math.PI * 2);
         whoamiCtx.fillStyle = grad;
         whoamiCtx.fill();
-
-        // Crisp harmonic contour line
-        whoamiCtx.beginPath();
-        for (let x = 0; x <= cw; x += 12) {
-          const wave =
-            Math.sin(x * b.freq + phase + idx * 1.4) * b.amp +
-            Math.cos(x * b.freq * 0.5 - phase * 0.7) * (b.amp * 0.45);
-          if (x === 0) whoamiCtx.moveTo(x, baseY + wave);
-          else whoamiCtx.lineTo(x, baseY + wave);
-        }
-        whoamiCtx.strokeStyle = `rgba(${b.rgb}, ${(b.alpha * 1.85).toFixed(3)})`;
-        whoamiCtx.lineWidth = 1.25;
-        whoamiCtx.stroke();
       });
 
-      whoamiAnimId = requestAnimationFrame(drawWhoamiLiveWave);
+      // Delicate harmonic light ribbon synced with song cadence
+      const ribbonY = ch * (0.48 + Math.sin(tick * 0.45) * 0.14);
+      const ribbonAmp = 14 + energy * 16;
+      const ribbonAlpha = 0.12 + energy * 0.14;
+
+      whoamiCtx.beginPath();
+      for (let x = 0; x <= cw; x += 10) {
+        const normX = x / cw;
+        const envelope = Math.sin(normX * Math.PI);
+        const y =
+          ribbonY +
+          Math.sin(normX * Math.PI * 2.5 + tick * 1.35) * ribbonAmp * envelope +
+          Math.cos(normX * Math.PI * 4 - tick * 0.9) * (ribbonAmp * 0.35) * envelope;
+        if (x === 0) whoamiCtx.moveTo(x, y);
+        else whoamiCtx.lineTo(x, y);
+      }
+
+      const lineGrad = whoamiCtx.createLinearGradient(0, 0, cw, 0);
+      lineGrad.addColorStop(0, `rgba(${c1}, 0)`);
+      lineGrad.addColorStop(0.3, `rgba(${c1}, ${ribbonAlpha.toFixed(3)})`);
+      lineGrad.addColorStop(0.5, `rgba(255, 255, 255, ${(ribbonAlpha * 1.15).toFixed(3)})`);
+      lineGrad.addColorStop(0.7, `rgba(${c2}, ${ribbonAlpha.toFixed(3)})`);
+      lineGrad.addColorStop(1, `rgba(${c2}, 0)`);
+
+      whoamiCtx.strokeStyle = lineGrad;
+      whoamiCtx.lineWidth = 1.6;
+      whoamiCtx.stroke();
+
+      whoamiAnimId = requestAnimationFrame(drawGeminiReadingAura);
     }
 
-    whoamiAnimId = requestAnimationFrame(drawWhoamiLiveWave);
+    whoamiAnimId = requestAnimationFrame(drawGeminiReadingAura);
   }
 
   // ========================================================================
@@ -1030,7 +1044,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function activateView(targetId, enterClass) {
     if (!VIEWS[targetId]) return;
     stopSpotlightDotsFx();
-    stopWhoamiAudioSyncFx();
+    stopWhoamiGeminiAuraFx();
     teardownExploreHorizonScroll();
 
     if (targetId === "whoami") {
@@ -1077,7 +1091,7 @@ document.addEventListener("DOMContentLoaded", () => {
         initExploreHorizonScroll();
       });
     } else if (targetId === "whoami") {
-      setTimeout(startWhoamiAudioSyncFx, 70);
+      setTimeout(startWhoamiGeminiAuraFx, 70);
     } else if (targetId === "spotlight") {
       const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
       if (cardOneImg && spotlightFeaturePhoto && cardOneImg.src) {
@@ -1545,7 +1559,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } catch (e) {}
 
       if (currentView === "whoami") {
-        startWhoamiAudioSyncFx();
+        startWhoamiGeminiAuraFx();
       } else if (currentView === "spotlight") {
         startSpotlightDotsFx();
       }
