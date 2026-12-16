@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     home: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" /></svg>',
     explore: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>',
     whoami: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" /></svg>',
-    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 0 0 1-3 3" /></svg>',
+    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 3 0 0 1-3 3" /></svg>',
     spotlight: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>',
     countries: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
     thailand: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
@@ -89,10 +89,9 @@ document.addEventListener("DOMContentLoaded", () => {
   let pendingNewAchImage = "";
 
   // Local Canvases
-  const whoamiBallsCanvas = document.getElementById("whoami-galaxy-canvas");
-  const whoamiBallsCtx = whoamiBallsCanvas ? whoamiBallsCanvas.getContext("2d") : null;
-  let whoamiRisingBalls = [];
-  let whoamiBallsAnimId = null;
+  const whoamiCanvas = document.getElementById("whoami-galaxy-canvas");
+  const whoamiCtx = whoamiCanvas ? whoamiCanvas.getContext("2d") : null;
+  let whoamiAnimId = null;
 
   const spotCanvas = document.getElementById("spotlight-fx-canvas");
   const spotCtx = spotCanvas ? spotCanvas.getContext("2d") : null;
@@ -116,7 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let warpBoost = 1;
   let lastMainTimestamp = 0;
 
-  // Smooth Scroll Yield Flag (Pauses heavy canvas draw mid-scroll for zero lag)
+  // Smooth Scroll Yield Flag
   let isActivelyScrolling = false;
   let scrollIdleTimer = null;
 
@@ -128,7 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 180);
   }
 
-  // Explore-Only Horizon-Beam Scroll State (Disabled on All Other Pages)
+  // Explore-Only Horizon-Beam Scroll State
   let exploreScrollCards = [];
   let exploreLastScrollY = window.scrollY || 0;
   let exploreScrollDir = "down";
@@ -249,7 +248,19 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    return { start, stop, unlockIfPending };
+    function getEnergy() {
+      if (!audioEl || audioEl.paused || audioEl.ended) {
+        return 0.25;
+      }
+      const t = audioEl.currentTime || 0;
+      // Smooth melodic wave cadence synced with playback time
+      const phrase = Math.sin(t * 1.45) * 0.35 + 0.55;
+      const pulse = Math.sin(t * 3.1) * 0.22;
+      const volFactor = Math.max(0.2, Math.min(1, audioEl.volume / targetVolume));
+      return Math.max(0.18, Math.min(1.15, (phrase + pulse) * volFactor));
+    }
+
+    return { start, stop, unlockIfPending, getEnergy };
   })();
 
   ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) => {
@@ -441,7 +452,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", () => {
       resizeCanvas();
       initCosmicScene();
-      if (currentView === "whoami") startWhoamiRisingBallsFx();
+      if (currentView === "whoami") startWhoamiAudioSyncFx();
       if (currentView === "spotlight") startSpotlightDotsFx();
       if (currentView === "explore") updateExploreHorizonScroll(false);
     });
@@ -635,96 +646,86 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. WHO AM I? BLUE NEON RISING FADE-OUT EFFECT (SYNCED WITH ACHIEVEMENTS)
+  // 2. WHO AM I? AUDIO-SYNCED CLASSIC LIVE AMBIENT WAVE & GLOW EFFECT
   // ========================================================================
-  function stopWhoamiRisingBallsFx() {
-    if (whoamiBallsAnimId) {
-      cancelAnimationFrame(whoamiBallsAnimId);
-      whoamiBallsAnimId = null;
+  function stopWhoamiAudioSyncFx() {
+    if (whoamiAnimId) {
+      cancelAnimationFrame(whoamiAnimId);
+      whoamiAnimId = null;
     }
   }
 
-  function startWhoamiRisingBallsFx() {
-    stopWhoamiRisingBallsFx();
+  function startWhoamiAudioSyncFx() {
+    stopWhoamiAudioSyncFx();
     const whoamiPanel = VIEWS.whoami;
-    if (!whoamiBallsCanvas || !whoamiBallsCtx || !whoamiPanel) return;
+    if (!whoamiCanvas || !whoamiCtx || !whoamiPanel) return;
 
     const rect = whoamiPanel.getBoundingClientRect();
     const w = Math.max(260, Math.floor(rect.width));
     const h = Math.max(420, Math.floor(rect.height));
-    whoamiBallsCanvas.width = w;
-    whoamiBallsCanvas.height = h;
+    whoamiCanvas.width = w;
+    whoamiCanvas.height = h;
 
-    // Blue neon orbs rising from bottom and gradually fading as they reach the top
-    whoamiRisingBalls = Array.from({ length: 24 }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 2.2 + Math.random() * 3.4,
-      vx: (Math.random() - 0.5) * 0.24,
-      vy: -0.32 - Math.random() * 0.42,
-      swayPhase: Math.random() * Math.PI * 2,
-      swaySpeed: 0.015 + Math.random() * 0.015,
-      maxGlow: 0.45 + Math.random() * 0.42,
-    }));
+    let phase = 0;
 
-    function drawWhoamiBalls() {
+    function drawWhoamiLiveWave() {
       if (currentView !== "whoami") return;
-      whoamiBallsCtx.clearRect(0, 0, whoamiBallsCanvas.width, whoamiBallsCanvas.height);
+      whoamiCtx.clearRect(0, 0, whoamiCanvas.width, whoamiCanvas.height);
 
-      const totalH = whoamiBallsCanvas.height;
+      const cw = whoamiCanvas.width;
+      const ch = whoamiCanvas.height;
+      const energy = whoamiPiano.getEnergy();
+      const isAquatic = body.classList.contains("solaris-theme");
+      const primaryColor = isAquatic ? "45, 212, 191" : "56, 189, 248";
+      const secondaryColor = isAquatic ? "56, 189, 248" : "129, 140, 248";
 
-      for (let i = 0; i < whoamiRisingBalls.length; i++) {
-        const d = whoamiRisingBalls[i];
-        d.swayPhase += d.swaySpeed;
-        d.x += d.vx + Math.sin(d.swayPhase) * 0.16;
-        d.y += d.vy;
+      phase += (0.012 + energy * 0.016);
 
-        // When ball rises past top, respawn cleanly at bottom
-        if (d.y < -24) {
-          d.y = totalH + 18 + Math.random() * 26;
-          d.x = Math.random() * whoamiBallsCanvas.width;
+      // Soft melodic glow bands synced with Whoami_audio.mp3 energy
+      const bands = [
+        { yRatio: 0.24, amp: 22 * energy, freq: 0.0085, alpha: 0.14 * energy, rgb: primaryColor },
+        { yRatio: 0.52, amp: 28 * energy, freq: 0.0065, alpha: 0.12 * energy, rgb: secondaryColor },
+        { yRatio: 0.78, amp: 24 * energy, freq: 0.0075, alpha: 0.15 * energy, rgb: primaryColor },
+      ];
+
+      bands.forEach((b, idx) => {
+        const baseY = ch * b.yRatio;
+        whoamiCtx.beginPath();
+        whoamiCtx.moveTo(0, ch);
+        for (let x = 0; x <= cw; x += 14) {
+          const wave =
+            Math.sin(x * b.freq + phase + idx * 1.4) * b.amp +
+            Math.cos(x * b.freq * 0.5 - phase * 0.7) * (b.amp * 0.45);
+          whoamiCtx.lineTo(x, baseY + wave);
         }
-        if (d.x < -16) d.x = whoamiBallsCanvas.width + 16;
-        if (d.x > whoamiBallsCanvas.width + 16) d.x = -16;
+        whoamiCtx.lineTo(cw, ch);
+        whoamiCtx.closePath();
 
-        // Progress from bottom (0) to top (1): smooth rise-in near bottom, steady mid, fade-out near top
-        const normPos = Math.max(0, Math.min(1, 1 - d.y / totalH));
-        const bottomIn = Math.min(1, normPos / 0.16);
-        const topFade = Math.max(0, Math.min(1, (1 - normPos) / 0.34));
-        const smoothTopFade = topFade * topFade;
-        const alpha = d.maxGlow * bottomIn * smoothTopFade;
+        const grad = whoamiCtx.createLinearGradient(0, baseY - 45, 0, baseY + 95);
+        grad.addColorStop(0, `rgba(${b.rgb}, 0)`);
+        grad.addColorStop(0.5, `rgba(${b.rgb}, ${b.alpha.toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${b.rgb}, 0)`);
+        whoamiCtx.fillStyle = grad;
+        whoamiCtx.fill();
 
-        if (alpha <= 0.01) continue;
+        // Crisp harmonic contour line
+        whoamiCtx.beginPath();
+        for (let x = 0; x <= cw; x += 12) {
+          const wave =
+            Math.sin(x * b.freq + phase + idx * 1.4) * b.amp +
+            Math.cos(x * b.freq * 0.5 - phase * 0.7) * (b.amp * 0.45);
+          if (x === 0) whoamiCtx.moveTo(x, baseY + wave);
+          else whoamiCtx.lineTo(x, baseY + wave);
+        }
+        whoamiCtx.strokeStyle = `rgba(${b.rgb}, ${(b.alpha * 1.85).toFixed(3)})`;
+        whoamiCtx.lineWidth = 1.25;
+        whoamiCtx.stroke();
+      });
 
-        const haloRadius = d.r * 5.2;
-        const grad = whoamiBallsCtx.createRadialGradient(
-          d.x,
-          d.y,
-          0,
-          d.x,
-          d.y,
-          haloRadius
-        );
-        grad.addColorStop(0, `rgba(224, 242, 254, ${Math.min(1, alpha * 1.15).toFixed(3)})`);
-        grad.addColorStop(0.35, `rgba(56, 189, 248, ${(alpha * 0.85).toFixed(3)})`);
-        grad.addColorStop(0.72, `rgba(29, 155, 240, ${(alpha * 0.32).toFixed(3)})`);
-        grad.addColorStop(1, "rgba(56, 189, 248, 0)");
-
-        whoamiBallsCtx.beginPath();
-        whoamiBallsCtx.arc(d.x, d.y, haloRadius, 0, Math.PI * 2);
-        whoamiBallsCtx.fillStyle = grad;
-        whoamiBallsCtx.fill();
-
-        whoamiBallsCtx.beginPath();
-        whoamiBallsCtx.arc(d.x, d.y, d.r * 0.85, 0, Math.PI * 2);
-        whoamiBallsCtx.fillStyle = `rgba(186, 230, 253, ${Math.min(1, alpha * 1.25).toFixed(3)})`;
-        whoamiBallsCtx.fill();
-      }
-
-      whoamiBallsAnimId = requestAnimationFrame(drawWhoamiBalls);
+      whoamiAnimId = requestAnimationFrame(drawWhoamiLiveWave);
     }
 
-    whoamiBallsAnimId = requestAnimationFrame(drawWhoamiBalls);
+    whoamiAnimId = requestAnimationFrame(drawWhoamiLiveWave);
   }
 
   // ========================================================================
@@ -899,29 +900,39 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("touchmove", handleWindowScroll, { passive: true });
 
   // ========================================================================
-  // 5. MENU DRAWER & SMART STACK-BASED NAVIGATION
+  // 5. MENU DRAWER (NO SWIPE) & SMART STACK-BASED NAVIGATION
   // ========================================================================
+  let drawerCloseTimer = null;
+
   function openNavDrawer() {
     if (!navDrawer || !navDrawerBackdrop || !hamburgerBtn) return;
+    if (drawerCloseTimer) {
+      clearTimeout(drawerCloseTimer);
+      drawerCloseTimer = null;
+    }
     navDrawerBackdrop.hidden = false;
-    navDrawerBackdrop.classList.remove("is-backdrop-flash");
     void navDrawerBackdrop.offsetWidth;
-    navDrawerBackdrop.classList.add("is-backdrop-flash");
+    navDrawerBackdrop.classList.add("is-open");
 
-    navDrawer.classList.remove("is-drawer-entering");
-    void navDrawer.offsetWidth;
-    navDrawer.classList.add("is-open", "is-drawer-entering");
+    navDrawer.classList.add("is-open");
     navDrawer.setAttribute("aria-hidden", "false");
     hamburgerBtn.setAttribute("aria-expanded", "true");
   }
 
   function closeNavDrawer() {
     if (!navDrawer || !navDrawerBackdrop || !hamburgerBtn) return;
-    navDrawer.classList.remove("is-open", "is-drawer-entering");
+    navDrawer.classList.remove("is-open");
+    navDrawerBackdrop.classList.remove("is-open");
     navDrawer.setAttribute("aria-hidden", "true");
     hamburgerBtn.setAttribute("aria-expanded", "false");
-    navDrawerBackdrop.classList.remove("is-backdrop-flash");
-    navDrawerBackdrop.hidden = true;
+
+    if (drawerCloseTimer) clearTimeout(drawerCloseTimer);
+    drawerCloseTimer = setTimeout(() => {
+      if (navDrawer && !navDrawer.classList.contains("is-open") && navDrawerBackdrop) {
+        navDrawerBackdrop.hidden = true;
+      }
+      drawerCloseTimer = null;
+    }, 460);
   }
 
   if (hamburgerBtn) hamburgerBtn.addEventListener("click", openNavDrawer);
@@ -944,7 +955,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function triggerPortalSweep(direction) {
-    warpBoost = 4.2;
+    warpBoost = 3.8;
     if (!portalSweep) return;
     portalSweep.classList.remove("is-sweeping-forward", "is-sweeping-backward");
     void portalSweep.offsetWidth;
@@ -1019,7 +1030,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function activateView(targetId, enterClass) {
     if (!VIEWS[targetId]) return;
     stopSpotlightDotsFx();
-    stopWhoamiRisingBallsFx();
+    stopWhoamiAudioSyncFx();
     teardownExploreHorizonScroll();
 
     if (targetId === "whoami") {
@@ -1066,7 +1077,7 @@ document.addEventListener("DOMContentLoaded", () => {
         initExploreHorizonScroll();
       });
     } else if (targetId === "whoami") {
-      setTimeout(startWhoamiRisingBallsFx, 70);
+      setTimeout(startWhoamiAudioSyncFx, 70);
     } else if (targetId === "spotlight") {
       const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
       if (cardOneImg && spotlightFeaturePhoto && cardOneImg.src) {
@@ -1114,14 +1125,14 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       transitionTimers.push(
-        setTimeout(() => activateView(targetId, "enter-from-back"), 190)
+        setTimeout(() => activateView(targetId, "enter-from-back"), 210)
       );
-      transitionTimers.push(setTimeout(resetAllOverlays, 700));
+      transitionTimers.push(setTimeout(resetAllOverlays, 760));
       return;
     }
 
     if (transition === "shutter") {
-      warpBoost = 6.0;
+      warpBoost = 5.2;
       if (mainEl) {
         void mainEl.offsetWidth;
         mainEl.classList.add("is-card-shuttering");
@@ -1138,7 +1149,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (transition === "whoami") {
-      warpBoost = 4.8;
+      warpBoost = 4.4;
       if (whoamiUnveilStage) {
         void whoamiUnveilStage.offsetWidth;
         whoamiUnveilStage.classList.add("is-unveiling");
@@ -1151,7 +1162,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (transition === "flight") {
-      warpBoost = 5.4;
+      warpBoost = 4.8;
       if (flightDestTag && flightDest) {
         flightDestTag.textContent = "FLYING → " + flightDest;
       }
@@ -1534,7 +1545,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } catch (e) {}
 
       if (currentView === "whoami") {
-        startWhoamiRisingBallsFx();
+        startWhoamiAudioSyncFx();
       } else if (currentView === "spotlight") {
         startSpotlightDotsFx();
       }
