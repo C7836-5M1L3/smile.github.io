@@ -12,10 +12,10 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=77" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=79" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
-    <!-- Deep-Space, Comets & Nebula Live Background -->
+    <!-- Deep-Space, Aquatic & Nebula Live Background -->
     <canvas id="live-bg" aria-hidden="true"></canvas>
     <div class="space-nebula space-nebula--one" aria-hidden="true"></div>
     <div class="space-nebula space-nebula--two" aria-hidden="true"></div>
@@ -236,12 +236,12 @@
               <span id="active-page-label">Home</span>
             </div>
 
-            <!-- Theme Switcher: Cosmic Cyan <-> Royal Solaris Gold -->
+            <!-- Theme Switcher: Cosmic Cyan <-> Aquatic Acoustic Ocean -->
             <button
               type="button"
               class="theme-toggle"
               id="theme-toggle"
-              aria-label="Switch Between Cosmic and Solaris Gold Theme"
+              aria-label="Switch Between Cosmic and Aquatic Ocean Theme"
               title="Switch Theme"
             >
               <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
@@ -551,10 +551,10 @@
           <div class="view-panel whoami-view" id="whoami-view" data-view="whoami" aria-hidden="true">
             <div class="whoami-portrait-backdrop" aria-hidden="true">
               <img
-                src="whoami-bg.jpg"
+                src="whoami.jpg"
                 alt=""
                 class="whoami-portrait-img"
-                onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='408139.jpg';}else if(!this.dataset.f2){this.dataset.f2='1';this.src='whoami-bg.png';}else if(!this.dataset.f3){this.dataset.f3='1';this.src='whoami-bg.jpeg';}else{this.style.display='none';}"
+                onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='whoami-bg.jpg';}else if(!this.dataset.f2){this.dataset.f2='1';this.src='408139.jpg';}else if(!this.dataset.f3){this.dataset.f3='1';this.src='whoami.png';}else{this.style.display='none';}"
               />
               <div class="whoami-portrait-vignette"></div>
             </div>
@@ -1173,6 +1173,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=77"></script>
+    <audio id="whoami-piano-audio" src="Whoami_audio.mp3" loop preload="auto"></audio>
+    <script src="app.js?v=79"></script>
   </body>
 </html>
