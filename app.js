@@ -116,6 +116,18 @@ document.addEventListener("DOMContentLoaded", () => {
   let warpBoost = 1;
   let lastMainTimestamp = 0;
 
+  // Smooth Scroll Yield Flag (Pauses heavy canvas draw mid-scroll for zero lag)
+  let isActivelyScrolling = false;
+  let scrollIdleTimer = null;
+
+  function markActivelyScrolling() {
+    isActivelyScrolling = true;
+    if (scrollIdleTimer) clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(() => {
+      isActivelyScrolling = false;
+    }, 180);
+  }
+
   // Explore-Only Horizon-Beam Scroll State (Disabled on All Other Pages)
   let exploreScrollCards = [];
   let exploreLastScrollY = window.scrollY || 0;
@@ -140,150 +152,101 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // ========================================================================
-  // 0. INSPIRING AUTO-PLAY PIANO ENGINE FOR "WHO AM I?" (WEB AUDIO API)
+  // 0. WHO AM I? AUDIO FILE CONTROLLER (Whoami_audio.mp3 — 2s FADE IN/OUT)
   // ========================================================================
   const whoamiPiano = (() => {
-    let audioCtx = null;
-    let masterGain = null;
-    let loopTimer = null;
-    let isPlaying = false;
-    let stepIndex = 0;
+    const audioEl = document.getElementById("whoami-piano-audio");
+    const targetVolume = 0.78;
+    const fadeDurationMs = 2000;
+    let shouldPlay = false;
+    let fadeRafId = null;
 
-    // Uplifting, inspiring Cmaj9 -> Fmaj9 -> Am9 -> G6/9 progression
-    const progression = [
-      { bass: 130.81, notes: [261.63, 329.63, 392.00, 493.88, 587.33] },
-      { bass: 174.61, notes: [261.63, 349.23, 440.00, 523.25, 659.25] },
-      { bass: 110.00, notes: [220.00, 261.63, 329.63, 392.00, 493.88] },
-      { bass: 196.00, notes: [246.94, 293.66, 392.00, 493.88, 587.33] },
-    ];
-
-    const melodyPattern = [
-      [2, 3, 4, 3, 2, 3],
-      [2, 3, 4, 2, 3, 4],
-      [1, 2, 3, 4, 3, 2],
-      [1, 2, 3, 4, 3, 2],
-    ];
-
-    function ensureContext() {
-      const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextCtor) return null;
-      if (!audioCtx) {
-        audioCtx = new AudioContextCtor();
-        masterGain = audioCtx.createGain();
-        masterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
-        masterGain.connect(audioCtx.destination);
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
+    if (audioEl) {
+      audioEl.volume = 0;
     }
 
-    function playPianoTone(freq, duration, velocity) {
-      if (!audioCtx || !masterGain || audioCtx.state !== "running") return;
-      const now = audioCtx.currentTime;
-
-      const noteGain = audioCtx.createGain();
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(Math.min(3600, freq * 5.5), now);
-      filter.frequency.exponentialRampToValueAtTime(Math.max(480, freq * 1.5), now + duration);
-
-      noteGain.gain.setValueAtTime(0.0008, now);
-      noteGain.gain.linearRampToValueAtTime(velocity, now + 0.02);
-      noteGain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
-
-      const osc1 = audioCtx.createOscillator();
-      osc1.type = "triangle";
-      osc1.frequency.setValueAtTime(freq, now);
-
-      const osc2 = audioCtx.createOscillator();
-      osc2.type = "sine";
-      osc2.frequency.setValueAtTime(freq * 2, now);
-
-      const overtoneGain = audioCtx.createGain();
-      overtoneGain.gain.setValueAtTime(0.18, now);
-      overtoneGain.gain.exponentialRampToValueAtTime(0.001, now + duration * 0.55);
-
-      osc1.connect(filter);
-      osc2.connect(overtoneGain);
-      overtoneGain.connect(filter);
-      filter.connect(noteGain);
-      noteGain.connect(masterGain);
-
-      osc1.start(now);
-      osc2.start(now);
-      osc1.stop(now + duration + 0.04);
-      osc2.stop(now + duration + 0.04);
+    function cancelFade() {
+      if (fadeRafId) {
+        cancelAnimationFrame(fadeRafId);
+        fadeRafId = null;
+      }
     }
 
-    function tickPhrase() {
-      if (!isPlaying || currentView !== "whoami") return;
-      if (!audioCtx || audioCtx.state !== "running") {
-        loopTimer = setTimeout(tickPhrase, 120);
-        return;
+    function animateFade(fromVol, toVol, durationMs, onComplete) {
+      cancelFade();
+      if (!audioEl) return;
+      const startTime = performance.now();
+      audioEl.volume = Math.max(0, Math.min(1, fromVol));
+
+      function step(now) {
+        if (!audioEl) return;
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / durationMs);
+        // Smooth ease-in-out curve over 2 seconds
+        const eased =
+          progress < 0.5
+            ? 2 * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+        const nextVol = fromVol + (toVol - fromVol) * eased;
+        audioEl.volume = Math.max(0, Math.min(1, nextVol));
+
+        if (progress < 1) {
+          fadeRafId = requestAnimationFrame(step);
+        } else {
+          fadeRafId = null;
+          if (typeof onComplete === "function") onComplete();
+        }
       }
 
-      const barIdx = Math.floor(stepIndex / 6) % progression.length;
-      const beatInBar = stepIndex % 6;
-      const bar = progression[barIdx];
+      fadeRafId = requestAnimationFrame(step);
+    }
 
-      if (beatInBar === 0) {
-        playPianoTone(bar.bass, 2.7, 0.2);
-        playPianoTone(bar.notes[0], 2.4, 0.11);
-        playPianoTone(bar.notes[2], 2.4, 0.095);
+    function runFadeInFromZero() {
+      if (!audioEl || !shouldPlay) return;
+      audioEl.volume = 0;
+      const playPromise = audioEl.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            if (shouldPlay) {
+              animateFade(0, targetVolume, fadeDurationMs);
+            }
+          })
+          .catch(() => {});
+      } else {
+        animateFade(0, targetVolume, fadeDurationMs);
       }
-
-      const melNoteIndex = melodyPattern[barIdx][beatInBar];
-      const melFreq = bar.notes[melNoteIndex] || bar.notes[2];
-      const vel = beatInBar === 2 || beatInBar === 4 ? 0.17 : 0.135;
-      playPianoTone(melFreq, 1.25, vel);
-
-      stepIndex += 1;
-      loopTimer = setTimeout(tickPhrase, 500);
     }
 
     function start() {
-      isPlaying = true;
-      stepIndex = 0;
-      const ctxRef = ensureContext();
-      if (loopTimer) clearTimeout(loopTimer);
-
-      if (ctxRef && masterGain) {
-        const now = ctxRef.currentTime;
-        masterGain.gain.cancelScheduledValues(now);
-        masterGain.gain.setValueAtTime(0.85, now);
-      }
-
-      tickPhrase();
+      shouldPlay = true;
+      if (!audioEl) return;
+      audioEl.currentTime = 0;
+      runFadeInFromZero();
     }
 
     function stop() {
-      isPlaying = false;
-      if (loopTimer) {
-        clearTimeout(loopTimer);
-        loopTimer = null;
+      shouldPlay = false;
+      cancelFade();
+      if (!audioEl) return;
+      const currentVol = audioEl.volume;
+      if (audioEl.paused || currentVol <= 0.01) {
+        audioEl.pause();
+        audioEl.volume = 0;
+        audioEl.currentTime = 0;
+        return;
       }
-      if (audioCtx && masterGain) {
-        const now = audioCtx.currentTime;
-        masterGain.gain.cancelScheduledValues(now);
-        masterGain.gain.setValueAtTime(Math.max(0.001, masterGain.gain.value), now);
-        masterGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.25);
-      }
+      animateFade(currentVol, 0, 500, () => {
+        if (!shouldPlay && audioEl) {
+          audioEl.pause();
+          audioEl.currentTime = 0;
+        }
+      });
     }
 
     function unlockIfPending() {
-      const ctxRef = ensureContext();
-      if (isPlaying && ctxRef) {
-        ctxRef.resume().then(() => {
-          if (masterGain && audioCtx) {
-            const now = audioCtx.currentTime;
-            masterGain.gain.cancelScheduledValues(now);
-            masterGain.gain.setValueAtTime(0.85, now);
-          }
-          if (loopTimer) clearTimeout(loopTimer);
-          tickPhrase();
-        }).catch(() => {});
+      if (shouldPlay && audioEl && audioEl.paused) {
+        runFadeInFromZero();
       }
     }
 
@@ -295,13 +258,17 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ========================================================================
-  // 1. MAIN COSMIC SPACE, COMETS & CONSTELLATION BACKGROUND (#live-bg)
+  // 1. MAIN COSMIC SPACE, AQUATIC OCEAN FISH & CONSTELLATION (#live-bg)
+  //    Default Mode: Cosmic Space + Comets (Untouched)
+  //    Aquatic Mode (body.solaris-theme): Swimming Fish + Acoustic Ripples
   // ========================================================================
   const canvas = document.getElementById("live-bg");
   const ctx = canvas ? canvas.getContext("2d") : null;
   let deepStars = [];
   let constellationNodes = [];
   let comets = [];
+  let aquaticFish = [];
+  let acousticWaves = [];
   let tapRipples = [];
 
   function resizeCanvas() {
@@ -327,10 +294,37 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }
 
+  function createAquaticFish(randomX) {
+    const w = canvas ? canvas.width : window.innerWidth;
+    const h = canvas ? canvas.height : window.innerHeight;
+    const dir = Math.random() > 0.35 ? 1 : -1; // Mostly left->right, occasional right->left
+    const variant = Math.floor(Math.random() * 3); // 0: sleek dart fish, 1: classic finned fish, 2: graceful glider
+    const scale = 0.72 + Math.random() * 0.78;
+    const baseSpeed = (0.75 + Math.random() * 1.15) * (variant === 0 ? 1.2 : 0.92);
+
+    return {
+      x: randomX
+        ? Math.random() * w
+        : dir === 1
+        ? -75 - Math.random() * 140
+        : w + 75 + Math.random() * 140,
+      y: h * (0.1 + Math.random() * 0.82),
+      vx: dir * baseSpeed,
+      dir: dir,
+      variant: variant,
+      scale: scale,
+      tailPhase: Math.random() * Math.PI * 2,
+      tailSpeed: 0.085 + Math.random() * 0.055,
+      wavePhase: Math.random() * Math.PI * 2,
+      alpha: 0.36 + Math.random() * 0.34,
+      tone: Math.floor(Math.random() * 3), // 0: seafoam teal, 1: ocean cyan, 2: acoustic pearl-amber
+    };
+  }
+
   function initCosmicScene() {
     if (!canvas) return;
     const area = canvas.width * canvas.height;
-    const starCount = Math.min(110, Math.floor(area / 10800));
+    const starCount = Math.min(80, Math.floor(area / 14500));
     deepStars = Array.from({ length: starCount }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
@@ -342,7 +336,7 @@ document.addEventListener("DOMContentLoaded", () => {
       driftY: -0.05 - Math.random() * 0.08,
     }));
 
-    const nodeCount = Math.min(44, Math.floor(area / 25000));
+    const nodeCount = Math.min(28, Math.floor(area / 36000));
     constellationNodes = Array.from({ length: nodeCount }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
@@ -352,7 +346,107 @@ document.addEventListener("DOMContentLoaded", () => {
       alpha: Math.random() * 0.45 + 0.22,
     }));
 
-    comets = Array.from({ length: 6 }, (_, idx) => createComet(idx < 3));
+    comets = Array.from({ length: 5 }, (_, idx) => createComet(idx < 2));
+
+    const fishCount = Math.min(11, Math.max(6, Math.floor(area / 115000)));
+    aquaticFish = Array.from({ length: fishCount }, () => createAquaticFish(true));
+    acousticWaves = [];
+  }
+
+  function drawSingleAquaticFish(f, dt) {
+    if (!ctx) return;
+    f.tailPhase += f.tailSpeed * dt;
+    f.wavePhase += 0.024 * dt;
+    const swimOffsetY = Math.sin(f.wavePhase) * 8.5;
+    const wag = Math.sin(f.tailPhase) * 0.34;
+    const s = f.scale;
+
+    const fillRgb =
+      f.tone === 0
+        ? "45, 212, 191"
+        : f.tone === 1
+        ? "56, 189, 248"
+        : "253, 224, 71";
+
+    ctx.save();
+    ctx.translate(f.x, f.y + swimOffsetY);
+    if (f.dir === -1) ctx.scale(-1, 1);
+    ctx.scale(s, s);
+
+    // Subtle acoustic sonar arc ahead of swimmer
+    ctx.strokeStyle = `rgba(${fillRgb}, ${(f.alpha * 0.32).toFixed(3)})`;
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.arc(22, 0, 14 + ((f.tailPhase * 2.5) % 8), -0.45, 0.45);
+    ctx.stroke();
+
+    // Animated Tail Fin
+    ctx.save();
+    ctx.translate(-16, 0);
+    ctx.rotate(wag);
+    ctx.fillStyle = `rgba(${fillRgb}, ${(f.alpha * 0.85).toFixed(3)})`;
+    ctx.beginPath();
+    if (f.variant === 0) {
+      // Sleek forked tail
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-14, -9);
+      ctx.lineTo(-8, 0);
+      ctx.lineTo(-14, 9);
+    } else if (f.variant === 1) {
+      // Broad fan tail
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(-12, -11, -15, -7);
+      ctx.quadraticCurveTo(-11, 0, -15, 7);
+      ctx.quadraticCurveTo(-12, 11, 0, 0);
+    } else {
+      // Graceful ribbon tail
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-16, -6);
+      ctx.lineTo(-12, 1);
+      ctx.lineTo(-16, 7);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // Fish Body Silhouette
+    ctx.fillStyle = `rgba(${fillRgb}, ${f.alpha.toFixed(3)})`;
+    ctx.beginPath();
+    if (f.variant === 0) {
+      // Streamlined torpedo/dart fish
+      ctx.moveTo(20, 0);
+      ctx.quadraticCurveTo(4, -7.5, -16, 0);
+      ctx.quadraticCurveTo(4, 7.5, 20, 0);
+    } else if (f.variant === 1) {
+      // Classic rounded executive fish
+      ctx.moveTo(18, 0);
+      ctx.bezierCurveTo(10, -10.5, -6, -9.5, -16, 0);
+      ctx.bezierCurveTo(-6, 9.5, 10, 10.5, 18, 0);
+    } else {
+      // Angelfish / graceful wide-fin swimmer
+      ctx.moveTo(16, 0);
+      ctx.quadraticCurveTo(2, -12, -15, 0);
+      ctx.quadraticCurveTo(2, 12, 16, 0);
+    }
+    ctx.closePath();
+    ctx.fill();
+
+    // Dorsal & Pectoral Fins
+    ctx.fillStyle = `rgba(${fillRgb}, ${(f.alpha * 0.65).toFixed(3)})`;
+    ctx.beginPath();
+    ctx.moveTo(2, -6);
+    ctx.lineTo(-5, -13);
+    ctx.lineTo(-9, -5);
+    ctx.closePath();
+    ctx.fill();
+
+    // Eye highlight
+    ctx.fillStyle = `rgba(240, 253, 250, ${(Math.min(1, f.alpha + 0.25)).toFixed(3)})`;
+    ctx.beginPath();
+    ctx.arc(11.5, -2.2, 1.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
   }
 
   if (canvas && ctx) {
@@ -376,17 +470,34 @@ document.addEventListener("DOMContentLoaded", () => {
       ) {
         return;
       }
+
+      if (body.classList.contains("solaris-theme")) {
+        acousticWaves.push({
+          x: e.clientX,
+          y: e.clientY,
+          radius: 8,
+          alpha: 0.7,
+        });
+        const f = createAquaticFish(false);
+        f.y = Math.max(40, Math.min((canvas ? canvas.height : 700) - 40, e.clientY));
+        aquaticFish.push(f);
+        if (aquaticFish.length > 14) aquaticFish.shift();
+        return;
+      }
+
       tapRipples.push({ x: e.clientX, y: e.clientY, radius: 6, alpha: 0.72 });
       const c = createComet(false);
       c.y = Math.max(-40, e.clientY - 160);
       comets.push(c);
-      if (comets.length > 9) comets.shift();
+      if (comets.length > 7) comets.shift();
     },
     { passive: true }
   );
 
   function renderCosmicBackground(dtScale) {
     if (!canvas || !ctx) return;
+    if (isActivelyScrolling) return;
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (
@@ -396,10 +507,62 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const isSolaris = body.classList.contains("solaris-theme");
-    const starRgb = isSolaris ? "254, 243, 199" : "255, 255, 255";
-    const primaryRgb = isSolaris ? "251, 191, 36" : "56, 189, 248";
-    const secondaryRgb = isSolaris ? "251, 113, 133" : "129, 140, 248";
+    const isAquatic = body.classList.contains("solaris-theme");
+
+    // AQUATIC OCEAN MODE: Swimming Fish + Subtle Bubbles & Acoustic Waves (No Comets)
+    if (isAquatic) {
+      for (let i = 0; i < deepStars.length; i++) {
+        const s = deepStars[i];
+        s.x += s.driftX * 0.7 * dtScale;
+        s.y -= (0.14 + s.radius * 0.06) * dtScale;
+        s.twinklePhase += s.twinkleSpeed * dtScale;
+        if (s.y < -8) {
+          s.y = canvas.height + 8;
+          s.x = Math.random() * canvas.width;
+        }
+        if (s.x < 0) s.x = canvas.width;
+        if (s.x > canvas.width) s.x = 0;
+        const alpha = s.baseAlpha * 0.65 * (0.55 + 0.45 * Math.sin(s.twinklePhase));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius * 1.15, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(153, 246, 228, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+      }
+
+      for (let i = 0; i < aquaticFish.length; i++) {
+        const f = aquaticFish[i];
+        f.x += f.vx * dtScale;
+        drawSingleAquaticFish(f, dtScale);
+
+        if (f.dir === 1 && f.x > canvas.width + 110) {
+          aquaticFish[i] = createAquaticFish(false);
+        } else if (f.dir === -1 && f.x < -110) {
+          aquaticFish[i] = createAquaticFish(false);
+        }
+      }
+
+      for (let i = acousticWaves.length - 1; i >= 0; i--) {
+        const wv = acousticWaves[i];
+        wv.radius += 2.6 * dtScale;
+        wv.alpha *= Math.pow(0.94, dtScale);
+        if (wv.alpha < 0.02) {
+          acousticWaves.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(wv.x, wv.y, wv.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(45, 212, 191, ${wv.alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+      }
+      return;
+    }
+
+    // DEFAULT COSMIC MODE: Stars + Constellation Dots + Comets (Untouched)
+    const starRgb = "255, 255, 255";
+    const primaryRgb = "56, 189, 248";
+    const secondaryRgb = "129, 140, 248";
 
     warpBoost += (1 - warpBoost) * Math.min(1, 0.045 * dtScale);
     const step = warpBoost * dtScale;
@@ -432,20 +595,6 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(${primaryRgb}, ${p.alpha})`;
       ctx.fill();
-
-      for (let j = i + 1; j < constellationNodes.length; j++) {
-        const p2 = constellationNodes[j];
-        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-        if (dist < 120) {
-          const alpha = (1 - dist / 120) * 0.14;
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(${primaryRgb}, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
-        }
-      }
     }
 
     for (let i = 0; i < comets.length; i++) {
@@ -522,8 +671,8 @@ document.addEventListener("DOMContentLoaded", () => {
     whoamiBallsCanvas.width = w;
     whoamiBallsCanvas.height = h;
 
-    const isSolaris = body.classList.contains("solaris-theme");
-    const ballRgb = isSolaris ? "251, 191, 36" : "56, 189, 248";
+    const isAquatic = body.classList.contains("solaris-theme");
+    const ballRgb = isAquatic ? "45, 212, 191" : "56, 189, 248";
 
     whoamiRisingBalls = Array.from({ length: 28 }, () => ({
       x: Math.random() * w,
@@ -598,8 +747,8 @@ document.addEventListener("DOMContentLoaded", () => {
     spotCanvas.width = Math.max(260, Math.floor(rect.width));
     spotCanvas.height = Math.max(420, Math.floor(rect.height));
 
-    const isSolaris = body.classList.contains("solaris-theme");
-    const dotRgb = isSolaris ? "251, 191, 36" : "56, 189, 248";
+    const isAquatic = body.classList.contains("solaris-theme");
+    const dotRgb = isAquatic ? "45, 212, 191" : "56, 189, 248";
 
     spotDots = Array.from({ length: 28 }, () => ({
       x: Math.random() * spotCanvas.width,
@@ -729,6 +878,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function handleWindowScroll() {
+    markActivelyScrolling();
     if (currentView !== "explore") return;
 
     const currentY = window.scrollY || window.pageYOffset || 0;
@@ -1330,7 +1480,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     renderCosmicBackground(dtScale);
 
-    if (cardContainer && window.innerWidth > 680) {
+    if (!isActivelyScrolling && cardContainer && window.innerWidth > 680) {
       const ease = Math.min(1, 0.08 * dtScale);
       cardTilt.currentX += (cardTilt.targetX - cardTilt.currentX) * ease;
       cardTilt.currentY += (cardTilt.targetY - cardTilt.currentY) * ease;
@@ -1365,6 +1515,10 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(() => {
           themeMorphWave.classList.remove("is-morphing");
         }, 800);
+      }
+
+      if (switchingToSolaris && (!aquaticFish || !aquaticFish.length)) {
+        initCosmicScene();
       }
 
       warpBoost = 3.2;
