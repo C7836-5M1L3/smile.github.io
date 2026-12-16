@@ -62,6 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const activePageLabel = document.getElementById("active-page-label");
   const navDrawerItems = Array.from(document.querySelectorAll(".nav-drawer-item"));
   const navTriggers = Array.from(document.querySelectorAll("[data-nav-target]"));
+  const menuStylePills = Array.from(document.querySelectorAll("[data-menu-style]"));
 
   // Page Action Triggers
   const toKnowMoreBtn = document.getElementById("to-know-more-btn");
@@ -182,7 +183,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!audioEl) return;
         const elapsed = now - startTime;
         const progress = Math.min(1, elapsed / durationMs);
-        // Smooth ease-in-out curve over 2 seconds
         const eased =
           progress < 0.5
             ? 2 * progress * progress
@@ -259,8 +259,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ========================================================================
   // 1. MAIN COSMIC SPACE, AQUATIC OCEAN FISH & CONSTELLATION (#live-bg)
-  //    Default Mode: Cosmic Space + Comets (Untouched)
-  //    Aquatic Mode (body.solaris-theme): Swimming Fish + Acoustic Ripples
   // ========================================================================
   const canvas = document.getElementById("live-bg");
   const ctx = canvas ? canvas.getContext("2d") : null;
@@ -297,8 +295,8 @@ document.addEventListener("DOMContentLoaded", () => {
   function createAquaticFish(randomX) {
     const w = canvas ? canvas.width : window.innerWidth;
     const h = canvas ? canvas.height : window.innerHeight;
-    const dir = Math.random() > 0.35 ? 1 : -1; // Mostly left->right, occasional right->left
-    const variant = Math.floor(Math.random() * 3); // 0: sleek dart fish, 1: classic finned fish, 2: graceful glider
+    const dir = Math.random() > 0.35 ? 1 : -1;
+    const variant = Math.floor(Math.random() * 3);
     const scale = 0.72 + Math.random() * 0.78;
     const baseSpeed = (0.75 + Math.random() * 1.15) * (variant === 0 ? 1.2 : 0.92);
 
@@ -317,7 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
       tailSpeed: 0.085 + Math.random() * 0.055,
       wavePhase: Math.random() * Math.PI * 2,
       alpha: 0.36 + Math.random() * 0.34,
-      tone: Math.floor(Math.random() * 3), // 0: seafoam teal, 1: ocean cyan, 2: acoustic pearl-amber
+      tone: Math.floor(Math.random() * 3),
     };
   }
 
@@ -373,33 +371,28 @@ document.addEventListener("DOMContentLoaded", () => {
     if (f.dir === -1) ctx.scale(-1, 1);
     ctx.scale(s, s);
 
-    // Subtle acoustic sonar arc ahead of swimmer
     ctx.strokeStyle = `rgba(${fillRgb}, ${(f.alpha * 0.32).toFixed(3)})`;
     ctx.lineWidth = 1.1;
     ctx.beginPath();
     ctx.arc(22, 0, 14 + ((f.tailPhase * 2.5) % 8), -0.45, 0.45);
     ctx.stroke();
 
-    // Animated Tail Fin
     ctx.save();
     ctx.translate(-16, 0);
     ctx.rotate(wag);
     ctx.fillStyle = `rgba(${fillRgb}, ${(f.alpha * 0.85).toFixed(3)})`;
     ctx.beginPath();
     if (f.variant === 0) {
-      // Sleek forked tail
       ctx.moveTo(0, 0);
       ctx.lineTo(-14, -9);
       ctx.lineTo(-8, 0);
       ctx.lineTo(-14, 9);
     } else if (f.variant === 1) {
-      // Broad fan tail
       ctx.moveTo(0, 0);
       ctx.quadraticCurveTo(-12, -11, -15, -7);
       ctx.quadraticCurveTo(-11, 0, -15, 7);
       ctx.quadraticCurveTo(-12, 11, 0, 0);
     } else {
-      // Graceful ribbon tail
       ctx.moveTo(0, 0);
       ctx.lineTo(-16, -6);
       ctx.lineTo(-12, 1);
@@ -409,21 +402,17 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.fill();
     ctx.restore();
 
-    // Fish Body Silhouette
     ctx.fillStyle = `rgba(${fillRgb}, ${f.alpha.toFixed(3)})`;
     ctx.beginPath();
     if (f.variant === 0) {
-      // Streamlined torpedo/dart fish
       ctx.moveTo(20, 0);
       ctx.quadraticCurveTo(4, -7.5, -16, 0);
       ctx.quadraticCurveTo(4, 7.5, 20, 0);
     } else if (f.variant === 1) {
-      // Classic rounded executive fish
       ctx.moveTo(18, 0);
       ctx.bezierCurveTo(10, -10.5, -6, -9.5, -16, 0);
       ctx.bezierCurveTo(-6, 9.5, 10, 10.5, 18, 0);
     } else {
-      // Angelfish / graceful wide-fin swimmer
       ctx.moveTo(16, 0);
       ctx.quadraticCurveTo(2, -12, -15, 0);
       ctx.quadraticCurveTo(2, 12, 16, 0);
@@ -431,7 +420,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.closePath();
     ctx.fill();
 
-    // Dorsal & Pectoral Fins
     ctx.fillStyle = `rgba(${fillRgb}, ${(f.alpha * 0.65).toFixed(3)})`;
     ctx.beginPath();
     ctx.moveTo(2, -6);
@@ -440,7 +428,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.closePath();
     ctx.fill();
 
-    // Eye highlight
     ctx.fillStyle = `rgba(240, 253, 250, ${(Math.min(1, f.alpha + 0.25)).toFixed(3)})`;
     ctx.beginPath();
     ctx.arc(11.5, -2.2, 1.5, 0, Math.PI * 2);
@@ -509,7 +496,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const isAquatic = body.classList.contains("solaris-theme");
 
-    // AQUATIC OCEAN MODE: Swimming Fish + Subtle Bubbles & Acoustic Waves (No Comets)
     if (isAquatic) {
       for (let i = 0; i < deepStars.length; i++) {
         const s = deepStars[i];
@@ -559,7 +545,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // DEFAULT COSMIC MODE: Stars + Constellation Dots + Comets (Untouched)
     const starRgb = "255, 255, 255";
     const primaryRgb = "56, 189, 248";
     const secondaryRgb = "129, 140, 248";
@@ -651,7 +636,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. WHO AM I? RISING BALLS EFFECT (EXACT MEDIA SPOTLIGHT STYLE, QTY & SPEED)
+  // 2. WHO AM I? RISING BALLS EFFECT
   // ========================================================================
   function stopWhoamiRisingBallsFx() {
     if (whoamiBallsAnimId) {
@@ -900,21 +885,62 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("touchmove", handleWindowScroll, { passive: true });
 
   // ========================================================================
-  // 5. MENU DRAWER & SMART STACK-BASED NAVIGATION
+  // 5. MENU DRAWER (STYLISH TRANSITION + 3 MENU STYLE THEMES) & NAVIGATION
   // ========================================================================
+  const MENU_STYLE_KEY = "ebm-menu-style-v1";
+
+  function applyMenuStyle(styleNum) {
+    if (!navDrawer) return;
+    const valid = ["1", "2", "3"].includes(String(styleNum)) ? String(styleNum) : "1";
+    navDrawer.classList.remove("menu-style-1", "menu-style-2", "menu-style-3");
+    navDrawer.classList.add("menu-style-" + valid);
+
+    menuStylePills.forEach((pill) => {
+      pill.classList.toggle("is-selected", pill.getAttribute("data-menu-style") === valid);
+    });
+
+    navDrawer.classList.remove("is-style-switching");
+    void navDrawer.offsetWidth;
+    navDrawer.classList.add("is-style-switching");
+
+    try {
+      localStorage.setItem(MENU_STYLE_KEY, valid);
+    } catch (e) {}
+  }
+
+  try {
+    const savedMenuStyle = localStorage.getItem(MENU_STYLE_KEY);
+    if (savedMenuStyle) applyMenuStyle(savedMenuStyle);
+  } catch (e) {}
+
+  menuStylePills.forEach((pill) => {
+    pill.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const chosen = pill.getAttribute("data-menu-style") || "1";
+      applyMenuStyle(chosen);
+    });
+  });
+
   function openNavDrawer() {
     if (!navDrawer || !navDrawerBackdrop || !hamburgerBtn) return;
     navDrawerBackdrop.hidden = false;
-    navDrawer.classList.add("is-open");
+    navDrawerBackdrop.classList.remove("is-backdrop-flash");
+    void navDrawerBackdrop.offsetWidth;
+    navDrawerBackdrop.classList.add("is-backdrop-flash");
+
+    navDrawer.classList.remove("is-drawer-entering");
+    void navDrawer.offsetWidth;
+    navDrawer.classList.add("is-open", "is-drawer-entering");
     navDrawer.setAttribute("aria-hidden", "false");
     hamburgerBtn.setAttribute("aria-expanded", "true");
   }
 
   function closeNavDrawer() {
     if (!navDrawer || !navDrawerBackdrop || !hamburgerBtn) return;
-    navDrawer.classList.remove("is-open");
+    navDrawer.classList.remove("is-open", "is-drawer-entering", "is-style-switching");
     navDrawer.setAttribute("aria-hidden", "true");
     hamburgerBtn.setAttribute("aria-expanded", "false");
+    navDrawerBackdrop.classList.remove("is-backdrop-flash");
     navDrawerBackdrop.hidden = true;
   }
 
