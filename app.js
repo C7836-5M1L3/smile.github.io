@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     home: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" /></svg>',
     explore: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>',
     whoami: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" /></svg>',
-    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 3 0 0 1-3 3" /></svg>',
+    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 0 0 1-3 3" /></svg>',
     spotlight: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>',
     countries: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
     thailand: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
@@ -115,7 +115,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let warpBoost = 1;
   let lastMainTimestamp = 0;
 
-  // Smooth Scroll Yield Flag
   let isActivelyScrolling = false;
   let scrollIdleTimer = null;
 
@@ -127,7 +126,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 180);
   }
 
-  // Explore-Only Horizon-Beam Scroll State
   let exploreScrollCards = [];
   let exploreLastScrollY = window.scrollY || 0;
   let exploreScrollDir = "down";
@@ -373,7 +371,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ? "45, 212, 191"
         : f.tone === 1
         ? "56, 189, 248"
-        : "253, 224, 71";
+        : "125, 211, 252";
 
     ctx.save();
     ctx.translate(f.x, f.y + swimOffsetY);
@@ -451,7 +449,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", () => {
       resizeCanvas();
       initCosmicScene();
-      if (currentView === "whoami") startWhoamiGoldenMilestoneFx();
+      if (currentView === "whoami") startWhoamiBlueFireflySparksFx();
       if (currentView === "spotlight") startSpotlightDotsFx();
       if (currentView === "explore") updateExploreHorizonScroll(false);
     });
@@ -645,17 +643,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. WHO AM I? ONLY — GOLDEN MILESTONE & STARLIGHT AURA EFFECT
+  // 2. WHO AM I? ONLY — BLUE FIREFLY SPARKS RISING UPWARD (BLUE THEME)
   // ========================================================================
-  function stopWhoamiGoldenMilestoneFx() {
+  function stopWhoamiBlueFireflySparksFx() {
     if (whoamiAnimId) {
       cancelAnimationFrame(whoamiAnimId);
       whoamiAnimId = null;
     }
   }
 
-  function startWhoamiGoldenMilestoneFx() {
-    stopWhoamiGoldenMilestoneFx();
+  function startWhoamiBlueFireflySparksFx() {
+    stopWhoamiBlueFireflySparksFx();
     const whoamiPanel = VIEWS.whoami;
     if (!whoamiCanvas || !whoamiCtx || !whoamiPanel) return;
 
@@ -665,61 +663,22 @@ document.addEventListener("DOMContentLoaded", () => {
     whoamiCanvas.width = w;
     whoamiCanvas.height = h;
 
-    // Ascending champagne-gold & starlight motes
-    const motes = Array.from({ length: 34 }, (_, idx) => ({
+    const sparks = Array.from({ length: 34 }, (_, idx) => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: 1.2 + Math.random() * 2.1,
-      vy: -0.22 - Math.random() * 0.34,
-      swayAmp: 8 + Math.random() * 14,
-      swaySpeed: 0.008 + Math.random() * 0.012,
+      vy: -(0.45 + Math.random() * 0.65),
+      vxDrift: (Math.random() - 0.5) * 0.22,
+      swayAmp: 6 + Math.random() * 14,
+      swayFreq: 0.012 + Math.random() * 0.016,
+      flickerFreq: 0.035 + Math.random() * 0.045,
       phase: Math.random() * Math.PI * 2,
-      isGold: idx % 3 !== 0,
-      baseAlpha: 0.42 + Math.random() * 0.42,
+      coreSize: 1.1 + Math.random() * 1.4,
+      tailLen: 10 + Math.random() * 16,
+      brightness: 0.55 + Math.random() * 0.42,
+      secondaryTint: idx % 4 === 0,
     }));
 
-    // 4-point starlight glints placed gracefully around the margins
-    const glints = [
-      { rx: 0.14, ry: 0.18, size: 7.5, phase: 0.4, isGold: true },
-      { rx: 0.86, ry: 0.24, size: 6.5, phase: 1.7, isGold: false },
-      { rx: 0.12, ry: 0.46, size: 6.0, phase: 2.9, isGold: false },
-      { rx: 0.88, ry: 0.56, size: 8.0, phase: 4.1, isGold: true },
-      { rx: 0.18, ry: 0.78, size: 7.0, phase: 5.2, isGold: true },
-      { rx: 0.83, ry: 0.84, size: 6.5, phase: 1.1, isGold: false },
-    ];
-
-    let tick = 0;
-
-    function drawFourPointStar(cx, cy, outerR, alpha, isGold) {
-      const innerR = outerR * 0.24;
-      whoamiCtx.save();
-      whoamiCtx.translate(cx, cy);
-      whoamiCtx.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const radius = i % 2 === 0 ? outerR : innerR;
-        const angle = (i * Math.PI) / 4;
-        const px = Math.cos(angle) * radius;
-        const py = Math.sin(angle) * radius;
-        if (i === 0) whoamiCtx.moveTo(px, py);
-        else whoamiCtx.lineTo(px, py);
-      }
-      whoamiCtx.closePath();
-
-      const grad = whoamiCtx.createRadialGradient(0, 0, 0, 0, 0, outerR * 1.3);
-      grad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, alpha * 1.15).toFixed(3)})`);
-      if (isGold) {
-        grad.addColorStop(0.55, `rgba(253, 230, 138, ${(alpha * 0.88).toFixed(3)})`);
-        grad.addColorStop(1, "rgba(251, 191, 36, 0)");
-      } else {
-        grad.addColorStop(0.55, `rgba(186, 230, 253, ${(alpha * 0.88).toFixed(3)})`);
-        grad.addColorStop(1, "rgba(56, 189, 248, 0)");
-      }
-      whoamiCtx.fillStyle = grad;
-      whoamiCtx.fill();
-      whoamiCtx.restore();
-    }
-
-    function renderGoldenMilestoneScene() {
+    function drawBlueFireflySparks() {
       if (currentView !== "whoami") return;
       whoamiCtx.clearRect(0, 0, whoamiCanvas.width, whoamiCanvas.height);
 
@@ -727,108 +686,80 @@ document.addEventListener("DOMContentLoaded", () => {
       const ch = whoamiCanvas.height;
       const energy = whoamiPiano.getEnergy();
       const isAquatic = body.classList.contains("solaris-theme");
-      const accentRgb = isAquatic ? "45, 212, 191" : "56, 189, 248";
 
-      tick += 0.011 + energy * 0.008;
+      const mainRgb = isAquatic ? "45, 212, 191" : "56, 189, 248";
+      const altRgb = isAquatic ? "56, 189, 248" : "129, 140, 248";
 
-      // 1. Warm Golden & Starlight Aura Blooms (Top Crown + Mid Horizon)
-      const crownX = cw * (0.5 + Math.sin(tick * 0.35) * 0.08);
-      const crownY = ch * 0.22;
-      const crownR = Math.min(cw, ch) * (0.44 + energy * 0.06);
+      for (let i = 0; i < sparks.length; i++) {
+        const sp = sparks[i];
+        sp.phase += sp.flickerFreq;
+        sp.y += sp.vy * (0.85 + energy * 0.35);
 
-      const crownGrad = whoamiCtx.createRadialGradient(crownX, crownY, 10, crownX, crownY, crownR);
-      crownGrad.addColorStop(0, `rgba(254, 243, 199, ${(0.14 + energy * 0.05).toFixed(3)})`);
-      crownGrad.addColorStop(0.42, `rgba(251, 191, 36, ${(0.08 + energy * 0.04).toFixed(3)})`);
-      crownGrad.addColorStop(0.75, `rgba(${accentRgb}, 0.04)`);
-      crownGrad.addColorStop(1, "rgba(251, 191, 36, 0)");
-
-      whoamiCtx.beginPath();
-      whoamiCtx.arc(crownX, crownY, crownR, 0, Math.PI * 2);
-      whoamiCtx.fillStyle = crownGrad;
-      whoamiCtx.fill();
-
-      // Secondary lower starlight aura
-      const baseX = cw * (0.5 - Math.sin(tick * 0.28) * 0.09);
-      const baseY = ch * 0.74;
-      const baseR = Math.min(cw, ch) * (0.42 + energy * 0.05);
-
-      const baseGrad = whoamiCtx.createRadialGradient(baseX, baseY, 10, baseX, baseY, baseR);
-      baseGrad.addColorStop(0, `rgba(224, 242, 254, ${(0.11 + energy * 0.04).toFixed(3)})`);
-      baseGrad.addColorStop(0.5, `rgba(${accentRgb}, ${(0.07 + energy * 0.03).toFixed(3)})`);
-      baseGrad.addColorStop(1, `rgba(${accentRgb}, 0)`);
-
-      whoamiCtx.beginPath();
-      whoamiCtx.arc(baseX, baseY, baseR, 0, Math.PI * 2);
-      whoamiCtx.fillStyle = baseGrad;
-      whoamiCtx.fill();
-
-      // 2. Subtle Expanding Milestone Halo Rings around the Title Crown
-      for (let rIdx = 0; rIdx < 2; rIdx++) {
-        const ringCycle = ((tick * 0.14 + rIdx * 0.5) % 1);
-        const ringRadius = 42 + ringCycle * Math.min(cw * 0.42, 195);
-        const ringAlpha = Math.sin(ringCycle * Math.PI) * (0.14 + energy * 0.06);
-
-        whoamiCtx.beginPath();
-        whoamiCtx.arc(cw * 0.5, ch * 0.16, ringRadius, 0, Math.PI * 2);
-        whoamiCtx.strokeStyle =
-          rIdx === 0
-            ? `rgba(253, 230, 138, ${ringAlpha.toFixed(3)})`
-            : `rgba(${accentRgb}, ${ringAlpha.toFixed(3)})`;
-        whoamiCtx.lineWidth = 1.1;
-        whoamiCtx.stroke();
-      }
-
-      // 3. Ascending Golden & Starlight Dust Motes (Fade smoothly near top)
-      for (let i = 0; i < motes.length; i++) {
-        const m = motes[i];
-        m.phase += m.swaySpeed;
-        m.y += m.vy * (0.85 + energy * 0.35);
-
-        if (m.y < -14) {
-          m.y = ch + 14;
-          m.x = Math.random() * cw;
+        if (sp.y < -28) {
+          sp.y = ch + 16 + Math.random() * 24;
+          sp.x = Math.random() * cw;
         }
 
-        const drawX = m.x + Math.sin(m.phase) * m.swayAmp;
-        const normHeight = Math.max(0, Math.min(1, 1 - m.y / ch));
-        const bottomFade = Math.min(1, normHeight / 0.14);
-        const topFade = Math.max(0, Math.min(1, (1 - normHeight) / 0.26));
-        const twinkle = 0.65 + 0.35 * Math.sin(m.phase * 2.2);
-        const alpha = m.baseAlpha * bottomFade * topFade * twinkle;
+        const drawX =
+          sp.x +
+          Math.sin(sp.phase * (sp.swayFreq / sp.flickerFreq)) * sp.swayAmp +
+          sp.vxDrift * (sp.phase * 6);
+
+        const progressUp = Math.max(0, Math.min(1, 1 - sp.y / ch));
+        const bottomFade = Math.min(1, progressUp / 0.12);
+        const topFade = Math.max(0, Math.min(1, (1 - progressUp) / 0.25));
+        const fireflyPulse = 0.52 + 0.48 * Math.sin(sp.phase * 2.1);
+        const alpha =
+          sp.brightness *
+          bottomFade *
+          topFade *
+          fireflyPulse *
+          (0.75 + energy * 0.25);
 
         if (alpha <= 0.015) continue;
 
-        const glowR = m.r * 3.8;
-        const moteGrad = whoamiCtx.createRadialGradient(drawX, m.y, 0, drawX, m.y, glowR);
-        if (m.isGold) {
-          moteGrad.addColorStop(0, `rgba(255, 251, 235, ${Math.min(1, alpha * 1.15).toFixed(3)})`);
-          moteGrad.addColorStop(0.45, `rgba(251, 191, 36, ${(alpha * 0.72).toFixed(3)})`);
-          moteGrad.addColorStop(1, "rgba(251, 191, 36, 0)");
-        } else {
-          moteGrad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, alpha * 1.15).toFixed(3)})`);
-          moteGrad.addColorStop(0.45, `rgba(${accentRgb}, ${(alpha * 0.72).toFixed(3)})`);
-          moteGrad.addColorStop(1, `rgba(${accentRgb}, 0)`);
-        }
+        const rgb = sp.secondaryTint ? altRgb : mainRgb;
+        const currentTail = sp.tailLen * (0.75 + fireflyPulse * 0.45);
+
+        const streakGrad = whoamiCtx.createLinearGradient(
+          drawX,
+          sp.y + currentTail,
+          drawX,
+          sp.y
+        );
+        streakGrad.addColorStop(0, `rgba(${rgb}, 0)`);
+        streakGrad.addColorStop(0.65, `rgba(${rgb}, ${(alpha * 0.45).toFixed(3)})`);
+        streakGrad.addColorStop(1, `rgba(224, 242, 254, ${(alpha * 0.9).toFixed(3)})`);
 
         whoamiCtx.beginPath();
-        whoamiCtx.arc(drawX, m.y, glowR, 0, Math.PI * 2);
-        whoamiCtx.fillStyle = moteGrad;
+        whoamiCtx.moveTo(drawX, sp.y + currentTail);
+        whoamiCtx.lineTo(drawX, sp.y);
+        whoamiCtx.strokeStyle = streakGrad;
+        whoamiCtx.lineWidth = Math.max(1, sp.coreSize * 0.95);
+        whoamiCtx.lineCap = "round";
+        whoamiCtx.stroke();
+
+        const auraR = sp.coreSize * (4.2 + fireflyPulse * 2.2);
+        const auraGrad = whoamiCtx.createRadialGradient(drawX, sp.y, 0, drawX, sp.y, auraR);
+        auraGrad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, alpha * 1.2).toFixed(3)})`);
+        auraGrad.addColorStop(0.35, `rgba(${rgb}, ${(alpha * 0.85).toFixed(3)})`);
+        auraGrad.addColorStop(1, `rgba(${rgb}, 0)`);
+
+        whoamiCtx.beginPath();
+        whoamiCtx.arc(drawX, sp.y, auraR, 0, Math.PI * 2);
+        whoamiCtx.fillStyle = auraGrad;
+        whoamiCtx.fill();
+
+        whoamiCtx.beginPath();
+        whoamiCtx.arc(drawX, sp.y, sp.coreSize * 0.72, 0, Math.PI * 2);
+        whoamiCtx.fillStyle = `rgba(224, 242, 254, ${Math.min(1, alpha * 1.3).toFixed(3)})`;
         whoamiCtx.fill();
       }
 
-      // 4. Gentle 4-Point Starlight Glints
-      for (let g = 0; g < glints.length; g++) {
-        const st = glints[g];
-        const pulse = 0.5 + 0.5 * Math.sin(tick * 1.45 + st.phase);
-        const starAlpha = 0.22 + pulse * (0.48 + energy * 0.16);
-        const starSize = st.size * (0.75 + pulse * 0.42);
-        drawFourPointStar(cw * st.rx, ch * st.ry, starSize, starAlpha, st.isGold);
-      }
-
-      whoamiAnimId = requestAnimationFrame(renderGoldenMilestoneScene);
+      whoamiAnimId = requestAnimationFrame(drawBlueFireflySparks);
     }
 
-    whoamiAnimId = requestAnimationFrame(renderGoldenMilestoneScene);
+    whoamiAnimId = requestAnimationFrame(drawBlueFireflySparks);
   }
 
   // ========================================================================
@@ -1003,7 +934,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("touchmove", handleWindowScroll, { passive: true });
 
   // ========================================================================
-  // 5. MENU DRAWER (NO SWIPE) & SMART STACK-BASED NAVIGATION
+  // 5. MENU DRAWER & SMART STACK-BASED NAVIGATION
   // ========================================================================
   let drawerCloseTimer = null;
 
@@ -1133,7 +1064,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function activateView(targetId, enterClass) {
     if (!VIEWS[targetId]) return;
     stopSpotlightDotsFx();
-    stopWhoamiGoldenMilestoneFx();
+    stopWhoamiBlueFireflySparksFx();
     teardownExploreHorizonScroll();
 
     if (targetId === "whoami") {
@@ -1180,7 +1111,7 @@ document.addEventListener("DOMContentLoaded", () => {
         initExploreHorizonScroll();
       });
     } else if (targetId === "whoami") {
-      setTimeout(startWhoamiGoldenMilestoneFx, 70);
+      setTimeout(startWhoamiBlueFireflySparksFx, 70);
     } else if (targetId === "spotlight") {
       const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
       if (cardOneImg && spotlightFeaturePhoto && cardOneImg.src) {
@@ -1648,7 +1579,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } catch (e) {}
 
       if (currentView === "whoami") {
-        startWhoamiGoldenMilestoneFx();
+        startWhoamiBlueFireflySparksFx();
       } else if (currentView === "spotlight") {
         startSpotlightDotsFx();
       }
