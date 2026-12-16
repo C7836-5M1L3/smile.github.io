@@ -149,23 +149,34 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // ========================================================================
-  // 0. WHO AM I? AUDIO FILE CONTROLLER (Whoami_audio.mp3 — 2s FADE IN/OUT)
+  // 0. WHO AM I? AUDIO FILE CONTROLLER (Whoami_audio.mp3 — CONTINUOUS LOOP)
   // ========================================================================
   const whoamiPiano = (() => {
     const audioEl = document.getElementById("whoami-piano-audio");
     const targetVolume = 0.78;
-    const fadeDurationMs = 2000;
+    const fadeDurationMs = 1800;
     let shouldPlay = false;
+    let isFadingOut = false;
     let fadeRafId = null;
+    let watchdogTimer = null;
 
     if (audioEl) {
       audioEl.volume = 0;
+      audioEl.loop = true;
+      audioEl.muted = false;
     }
 
     function cancelFade() {
       if (fadeRafId) {
         cancelAnimationFrame(fadeRafId);
         fadeRafId = null;
+      }
+    }
+
+    function stopWatchdog() {
+      if (watchdogTimer) {
+        clearInterval(watchdogTimer);
+        watchdogTimer = null;
       }
     }
 
@@ -197,14 +208,45 @@ document.addEventListener("DOMContentLoaded", () => {
       fadeRafId = requestAnimationFrame(step);
     }
 
+    function ensurePlaying() {
+      if (!audioEl || !shouldPlay || isFadingOut) return;
+      audioEl.loop = true;
+      audioEl.muted = false;
+      if (audioEl.volume < 0.08) {
+        audioEl.volume = targetVolume;
+      }
+      if (audioEl.paused || audioEl.ended) {
+        if (audioEl.ended) {
+          try {
+            audioEl.currentTime = 0;
+          } catch (e) {}
+        }
+        const playPromise = audioEl.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+      }
+    }
+
+    function startWatchdog() {
+      stopWatchdog();
+      watchdogTimer = setInterval(() => {
+        if (shouldPlay && !isFadingOut && currentView === "whoami" && audioEl) {
+          ensurePlaying();
+        }
+      }, 900);
+    }
+
     function runFadeInFromZero() {
-      if (!audioEl || !shouldPlay) return;
+      if (!audioEl || !shouldPlay || isFadingOut) return;
+      audioEl.loop = true;
+      audioEl.muted = false;
       audioEl.volume = 0;
       const playPromise = audioEl.play();
       if (playPromise && typeof playPromise.then === "function") {
         playPromise
           .then(() => {
-            if (shouldPlay) {
+            if (shouldPlay && !isFadingOut) {
               animateFade(0, targetVolume, fadeDurationMs);
             }
           })
@@ -216,35 +258,81 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function start() {
       shouldPlay = true;
+      isFadingOut = false;
       if (!audioEl) return;
-      audioEl.currentTime = 0;
+      try {
+        audioEl.currentTime = 0;
+      } catch (e) {}
       runFadeInFromZero();
+      startWatchdog();
     }
 
     function stop() {
       shouldPlay = false;
+      isFadingOut = true;
+      stopWatchdog();
       cancelFade();
       if (!audioEl) return;
       const currentVol = audioEl.volume;
       if (audioEl.paused || currentVol <= 0.01) {
         audioEl.pause();
         audioEl.volume = 0;
-        audioEl.currentTime = 0;
+        try {
+          audioEl.currentTime = 0;
+        } catch (e) {}
+        isFadingOut = false;
         return;
       }
       animateFade(currentVol, 0, 500, () => {
         if (!shouldPlay && audioEl) {
           audioEl.pause();
-          audioEl.currentTime = 0;
+          audioEl.volume = 0;
+          try {
+            audioEl.currentTime = 0;
+          } catch (e) {}
         }
+        isFadingOut = false;
       });
     }
 
     function unlockIfPending() {
-      if (shouldPlay && audioEl && audioEl.paused) {
-        runFadeInFromZero();
+      if (shouldPlay && !isFadingOut && audioEl) {
+        ensurePlaying();
       }
     }
+
+    if (audioEl) {
+      audioEl.addEventListener("ended", () => {
+        if (shouldPlay && !isFadingOut) {
+          try {
+            audioEl.currentTime = 0;
+          } catch (e) {}
+          ensurePlaying();
+        }
+      });
+
+      audioEl.addEventListener("pause", () => {
+        if (shouldPlay && !isFadingOut && currentView === "whoami") {
+          setTimeout(() => {
+            if (shouldPlay && !isFadingOut && currentView === "whoami") {
+              ensurePlaying();
+            }
+          }, 120);
+        }
+      });
+
+      audioEl.addEventListener("stalled", () => {
+        if (shouldPlay && !isFadingOut && currentView === "whoami") {
+          ensurePlaying();
+        }
+      });
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && shouldPlay && !isFadingOut && currentView === "whoami") {
+        ensurePlaying();
+      }
+    });
 
     function getEnergy() {
       if (!audioEl || audioEl.paused || audioEl.ended) {
@@ -643,7 +731,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. WHO AM I? ONLY — BLUE FIREFLY SPARKS RISING UPWARD (BLUE THEME)
+  // 2. WHO AM I? ONLY — SLOW BLUE FIREFLY SPARKS RISING UPWARD
   // ========================================================================
   function stopWhoamiBlueFireflySparksFx() {
     if (whoamiAnimId) {
@@ -663,18 +751,19 @@ document.addEventListener("DOMContentLoaded", () => {
     whoamiCanvas.width = w;
     whoamiCanvas.height = h;
 
-    const sparks = Array.from({ length: 34 }, (_, idx) => ({
+    // Slower, calmer blue firefly sparks rising upward
+    const sparks = Array.from({ length: 30 }, (_, idx) => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      vy: -(0.45 + Math.random() * 0.65),
-      vxDrift: (Math.random() - 0.5) * 0.22,
-      swayAmp: 6 + Math.random() * 14,
-      swayFreq: 0.012 + Math.random() * 0.016,
-      flickerFreq: 0.035 + Math.random() * 0.045,
+      vy: -(0.18 + Math.random() * 0.28),
+      vxDrift: (Math.random() - 0.5) * 0.14,
+      swayAmp: 6 + Math.random() * 12,
+      swayFreq: 0.006 + Math.random() * 0.008,
+      flickerFreq: 0.022 + Math.random() * 0.025,
       phase: Math.random() * Math.PI * 2,
-      coreSize: 1.1 + Math.random() * 1.4,
-      tailLen: 10 + Math.random() * 16,
-      brightness: 0.55 + Math.random() * 0.42,
+      coreSize: 1.05 + Math.random() * 1.3,
+      tailLen: 7 + Math.random() * 11,
+      brightness: 0.52 + Math.random() * 0.4,
       secondaryTint: idx % 4 === 0,
     }));
 
@@ -693,33 +782,33 @@ document.addEventListener("DOMContentLoaded", () => {
       for (let i = 0; i < sparks.length; i++) {
         const sp = sparks[i];
         sp.phase += sp.flickerFreq;
-        sp.y += sp.vy * (0.85 + energy * 0.35);
+        sp.y += sp.vy * (0.72 + energy * 0.22);
 
-        if (sp.y < -28) {
-          sp.y = ch + 16 + Math.random() * 24;
+        if (sp.y < -24) {
+          sp.y = ch + 14 + Math.random() * 20;
           sp.x = Math.random() * cw;
         }
 
         const drawX =
           sp.x +
           Math.sin(sp.phase * (sp.swayFreq / sp.flickerFreq)) * sp.swayAmp +
-          sp.vxDrift * (sp.phase * 6);
+          sp.vxDrift * (sp.phase * 4);
 
         const progressUp = Math.max(0, Math.min(1, 1 - sp.y / ch));
         const bottomFade = Math.min(1, progressUp / 0.12);
-        const topFade = Math.max(0, Math.min(1, (1 - progressUp) / 0.25));
-        const fireflyPulse = 0.52 + 0.48 * Math.sin(sp.phase * 2.1);
+        const topFade = Math.max(0, Math.min(1, (1 - progressUp) / 0.26));
+        const fireflyPulse = 0.55 + 0.45 * Math.sin(sp.phase * 1.8);
         const alpha =
           sp.brightness *
           bottomFade *
           topFade *
           fireflyPulse *
-          (0.75 + energy * 0.25);
+          (0.78 + energy * 0.22);
 
         if (alpha <= 0.015) continue;
 
         const rgb = sp.secondaryTint ? altRgb : mainRgb;
-        const currentTail = sp.tailLen * (0.75 + fireflyPulse * 0.45);
+        const currentTail = sp.tailLen * (0.7 + fireflyPulse * 0.35);
 
         const streakGrad = whoamiCtx.createLinearGradient(
           drawX,
@@ -728,21 +817,21 @@ document.addEventListener("DOMContentLoaded", () => {
           sp.y
         );
         streakGrad.addColorStop(0, `rgba(${rgb}, 0)`);
-        streakGrad.addColorStop(0.65, `rgba(${rgb}, ${(alpha * 0.45).toFixed(3)})`);
-        streakGrad.addColorStop(1, `rgba(224, 242, 254, ${(alpha * 0.9).toFixed(3)})`);
+        streakGrad.addColorStop(0.65, `rgba(${rgb}, ${(alpha * 0.42).toFixed(3)})`);
+        streakGrad.addColorStop(1, `rgba(224, 242, 254, ${(alpha * 0.85).toFixed(3)})`);
 
         whoamiCtx.beginPath();
         whoamiCtx.moveTo(drawX, sp.y + currentTail);
         whoamiCtx.lineTo(drawX, sp.y);
         whoamiCtx.strokeStyle = streakGrad;
-        whoamiCtx.lineWidth = Math.max(1, sp.coreSize * 0.95);
+        whoamiCtx.lineWidth = Math.max(1, sp.coreSize * 0.9);
         whoamiCtx.lineCap = "round";
         whoamiCtx.stroke();
 
-        const auraR = sp.coreSize * (4.2 + fireflyPulse * 2.2);
+        const auraR = sp.coreSize * (4.0 + fireflyPulse * 1.8);
         const auraGrad = whoamiCtx.createRadialGradient(drawX, sp.y, 0, drawX, sp.y, auraR);
-        auraGrad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, alpha * 1.2).toFixed(3)})`);
-        auraGrad.addColorStop(0.35, `rgba(${rgb}, ${(alpha * 0.85).toFixed(3)})`);
+        auraGrad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, alpha * 1.15).toFixed(3)})`);
+        auraGrad.addColorStop(0.35, `rgba(${rgb}, ${(alpha * 0.8).toFixed(3)})`);
         auraGrad.addColorStop(1, `rgba(${rgb}, 0)`);
 
         whoamiCtx.beginPath();
@@ -751,8 +840,8 @@ document.addEventListener("DOMContentLoaded", () => {
         whoamiCtx.fill();
 
         whoamiCtx.beginPath();
-        whoamiCtx.arc(drawX, sp.y, sp.coreSize * 0.72, 0, Math.PI * 2);
-        whoamiCtx.fillStyle = `rgba(224, 242, 254, ${Math.min(1, alpha * 1.3).toFixed(3)})`;
+        whoamiCtx.arc(drawX, sp.y, sp.coreSize * 0.7, 0, Math.PI * 2);
+        whoamiCtx.fillStyle = `rgba(224, 242, 254, ${Math.min(1, alpha * 1.25).toFixed(3)})`;
         whoamiCtx.fill();
       }
 
