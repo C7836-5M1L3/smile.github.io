@@ -250,13 +250,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function getEnergy() {
       if (!audioEl || audioEl.paused || audioEl.ended) {
-        return 0.28;
+        return 0.35;
       }
       const t = audioEl.currentTime || 0;
-      const phrase = Math.sin(t * 1.45) * 0.35 + 0.55;
-      const pulse = Math.sin(t * 3.1) * 0.22;
-      const volFactor = Math.max(0.2, Math.min(1, audioEl.volume / targetVolume));
-      return Math.max(0.2, Math.min(1.15, (phrase + pulse) * volFactor));
+      const phrase = Math.sin(t * 1.45) * 0.32 + 0.62;
+      const pulse = Math.sin(t * 3.1) * 0.2;
+      const volFactor = Math.max(0.25, Math.min(1, audioEl.volume / targetVolume));
+      return Math.max(0.28, Math.min(1.18, (phrase + pulse) * volFactor));
     }
 
     return { start, stop, unlockIfPending, getEnergy };
@@ -451,7 +451,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", () => {
       resizeCanvas();
       initCosmicScene();
-      if (currentView === "whoami") startWhoamiGeminiAuraFx();
+      if (currentView === "whoami") startWhoamiGoldenMilestoneFx();
       if (currentView === "spotlight") startSpotlightDotsFx();
       if (currentView === "explore") updateExploreHorizonScroll(false);
     });
@@ -645,17 +645,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. WHO AM I? GEMINI-INSPIRED AMBIENT AURA & READING WAVE EFFECT
+  // 2. WHO AM I? ONLY — GOLDEN MILESTONE & STARLIGHT AURA EFFECT
   // ========================================================================
-  function stopWhoamiGeminiAuraFx() {
+  function stopWhoamiGoldenMilestoneFx() {
     if (whoamiAnimId) {
       cancelAnimationFrame(whoamiAnimId);
       whoamiAnimId = null;
     }
   }
 
-  function startWhoamiGeminiAuraFx() {
-    stopWhoamiGeminiAuraFx();
+  function startWhoamiGoldenMilestoneFx() {
+    stopWhoamiGoldenMilestoneFx();
     const whoamiPanel = VIEWS.whoami;
     if (!whoamiCanvas || !whoamiCtx || !whoamiPanel) return;
 
@@ -665,15 +665,61 @@ document.addEventListener("DOMContentLoaded", () => {
     whoamiCanvas.width = w;
     whoamiCanvas.height = h;
 
-    const orbs = [
-      { cx: 0.24, cy: 0.28, rx: 140, ry: 95, speed: 0.006, phase: 0.2 },
-      { cx: 0.78, cy: 0.54, rx: 165, ry: 110, speed: 0.0048, phase: 2.1 },
-      { cx: 0.42, cy: 0.82, rx: 150, ry: 90, speed: 0.0054, phase: 4.0 },
+    // Ascending champagne-gold & starlight motes
+    const motes = Array.from({ length: 34 }, (_, idx) => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 1.2 + Math.random() * 2.1,
+      vy: -0.22 - Math.random() * 0.34,
+      swayAmp: 8 + Math.random() * 14,
+      swaySpeed: 0.008 + Math.random() * 0.012,
+      phase: Math.random() * Math.PI * 2,
+      isGold: idx % 3 !== 0,
+      baseAlpha: 0.42 + Math.random() * 0.42,
+    }));
+
+    // 4-point starlight glints placed gracefully around the margins
+    const glints = [
+      { rx: 0.14, ry: 0.18, size: 7.5, phase: 0.4, isGold: true },
+      { rx: 0.86, ry: 0.24, size: 6.5, phase: 1.7, isGold: false },
+      { rx: 0.12, ry: 0.46, size: 6.0, phase: 2.9, isGold: false },
+      { rx: 0.88, ry: 0.56, size: 8.0, phase: 4.1, isGold: true },
+      { rx: 0.18, ry: 0.78, size: 7.0, phase: 5.2, isGold: true },
+      { rx: 0.83, ry: 0.84, size: 6.5, phase: 1.1, isGold: false },
     ];
 
     let tick = 0;
 
-    function drawGeminiReadingAura() {
+    function drawFourPointStar(cx, cy, outerR, alpha, isGold) {
+      const innerR = outerR * 0.24;
+      whoamiCtx.save();
+      whoamiCtx.translate(cx, cy);
+      whoamiCtx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const radius = i % 2 === 0 ? outerR : innerR;
+        const angle = (i * Math.PI) / 4;
+        const px = Math.cos(angle) * radius;
+        const py = Math.sin(angle) * radius;
+        if (i === 0) whoamiCtx.moveTo(px, py);
+        else whoamiCtx.lineTo(px, py);
+      }
+      whoamiCtx.closePath();
+
+      const grad = whoamiCtx.createRadialGradient(0, 0, 0, 0, 0, outerR * 1.3);
+      grad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, alpha * 1.15).toFixed(3)})`);
+      if (isGold) {
+        grad.addColorStop(0.55, `rgba(253, 230, 138, ${(alpha * 0.88).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(251, 191, 36, 0)");
+      } else {
+        grad.addColorStop(0.55, `rgba(186, 230, 253, ${(alpha * 0.88).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+      }
+      whoamiCtx.fillStyle = grad;
+      whoamiCtx.fill();
+      whoamiCtx.restore();
+    }
+
+    function renderGoldenMilestoneScene() {
       if (currentView !== "whoami") return;
       whoamiCtx.clearRect(0, 0, whoamiCanvas.width, whoamiCanvas.height);
 
@@ -681,65 +727,108 @@ document.addEventListener("DOMContentLoaded", () => {
       const ch = whoamiCanvas.height;
       const energy = whoamiPiano.getEnergy();
       const isAquatic = body.classList.contains("solaris-theme");
+      const accentRgb = isAquatic ? "45, 212, 191" : "56, 189, 248";
 
-      const c1 = isAquatic ? "45, 212, 191" : "56, 189, 248";
-      const c2 = isAquatic ? "56, 189, 248" : "129, 140, 248";
+      tick += 0.011 + energy * 0.008;
 
-      tick += 0.012 + energy * 0.012;
+      // 1. Warm Golden & Starlight Aura Blooms (Top Crown + Mid Horizon)
+      const crownX = cw * (0.5 + Math.sin(tick * 0.35) * 0.08);
+      const crownY = ch * 0.22;
+      const crownR = Math.min(cw, ch) * (0.44 + energy * 0.06);
 
-      // Soft Gemini-style luminous aura orbs drifting gently behind the story
-      orbs.forEach((orb, idx) => {
-        const driftX = Math.sin(tick * 0.7 + orb.phase) * 34;
-        const driftY = Math.cos(tick * 0.55 + orb.phase) * 28;
-        const x = cw * orb.cx + driftX;
-        const y = ch * orb.cy + driftY;
-        const radius = Math.max(orb.rx, orb.ry) * (0.9 + energy * 0.16);
-        const rgb = idx === 1 ? c2 : c1;
-        const alpha = (0.11 + energy * 0.08) * (0.82 + 0.18 * Math.sin(tick + orb.phase));
-
-        const grad = whoamiCtx.createRadialGradient(x, y, 8, x, y, radius);
-        grad.addColorStop(0, `rgba(224, 242, 254, ${(alpha * 0.55).toFixed(3)})`);
-        grad.addColorStop(0.45, `rgba(${rgb}, ${alpha.toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${rgb}, 0)`);
-
-        whoamiCtx.beginPath();
-        whoamiCtx.arc(x, y, radius, 0, Math.PI * 2);
-        whoamiCtx.fillStyle = grad;
-        whoamiCtx.fill();
-      });
-
-      // Delicate harmonic light ribbon synced with song cadence
-      const ribbonY = ch * (0.48 + Math.sin(tick * 0.45) * 0.14);
-      const ribbonAmp = 14 + energy * 16;
-      const ribbonAlpha = 0.12 + energy * 0.14;
+      const crownGrad = whoamiCtx.createRadialGradient(crownX, crownY, 10, crownX, crownY, crownR);
+      crownGrad.addColorStop(0, `rgba(254, 243, 199, ${(0.14 + energy * 0.05).toFixed(3)})`);
+      crownGrad.addColorStop(0.42, `rgba(251, 191, 36, ${(0.08 + energy * 0.04).toFixed(3)})`);
+      crownGrad.addColorStop(0.75, `rgba(${accentRgb}, 0.04)`);
+      crownGrad.addColorStop(1, "rgba(251, 191, 36, 0)");
 
       whoamiCtx.beginPath();
-      for (let x = 0; x <= cw; x += 10) {
-        const normX = x / cw;
-        const envelope = Math.sin(normX * Math.PI);
-        const y =
-          ribbonY +
-          Math.sin(normX * Math.PI * 2.5 + tick * 1.35) * ribbonAmp * envelope +
-          Math.cos(normX * Math.PI * 4 - tick * 0.9) * (ribbonAmp * 0.35) * envelope;
-        if (x === 0) whoamiCtx.moveTo(x, y);
-        else whoamiCtx.lineTo(x, y);
+      whoamiCtx.arc(crownX, crownY, crownR, 0, Math.PI * 2);
+      whoamiCtx.fillStyle = crownGrad;
+      whoamiCtx.fill();
+
+      // Secondary lower starlight aura
+      const baseX = cw * (0.5 - Math.sin(tick * 0.28) * 0.09);
+      const baseY = ch * 0.74;
+      const baseR = Math.min(cw, ch) * (0.42 + energy * 0.05);
+
+      const baseGrad = whoamiCtx.createRadialGradient(baseX, baseY, 10, baseX, baseY, baseR);
+      baseGrad.addColorStop(0, `rgba(224, 242, 254, ${(0.11 + energy * 0.04).toFixed(3)})`);
+      baseGrad.addColorStop(0.5, `rgba(${accentRgb}, ${(0.07 + energy * 0.03).toFixed(3)})`);
+      baseGrad.addColorStop(1, `rgba(${accentRgb}, 0)`);
+
+      whoamiCtx.beginPath();
+      whoamiCtx.arc(baseX, baseY, baseR, 0, Math.PI * 2);
+      whoamiCtx.fillStyle = baseGrad;
+      whoamiCtx.fill();
+
+      // 2. Subtle Expanding Milestone Halo Rings around the Title Crown
+      for (let rIdx = 0; rIdx < 2; rIdx++) {
+        const ringCycle = ((tick * 0.14 + rIdx * 0.5) % 1);
+        const ringRadius = 42 + ringCycle * Math.min(cw * 0.42, 195);
+        const ringAlpha = Math.sin(ringCycle * Math.PI) * (0.14 + energy * 0.06);
+
+        whoamiCtx.beginPath();
+        whoamiCtx.arc(cw * 0.5, ch * 0.16, ringRadius, 0, Math.PI * 2);
+        whoamiCtx.strokeStyle =
+          rIdx === 0
+            ? `rgba(253, 230, 138, ${ringAlpha.toFixed(3)})`
+            : `rgba(${accentRgb}, ${ringAlpha.toFixed(3)})`;
+        whoamiCtx.lineWidth = 1.1;
+        whoamiCtx.stroke();
       }
 
-      const lineGrad = whoamiCtx.createLinearGradient(0, 0, cw, 0);
-      lineGrad.addColorStop(0, `rgba(${c1}, 0)`);
-      lineGrad.addColorStop(0.3, `rgba(${c1}, ${ribbonAlpha.toFixed(3)})`);
-      lineGrad.addColorStop(0.5, `rgba(255, 255, 255, ${(ribbonAlpha * 1.15).toFixed(3)})`);
-      lineGrad.addColorStop(0.7, `rgba(${c2}, ${ribbonAlpha.toFixed(3)})`);
-      lineGrad.addColorStop(1, `rgba(${c2}, 0)`);
+      // 3. Ascending Golden & Starlight Dust Motes (Fade smoothly near top)
+      for (let i = 0; i < motes.length; i++) {
+        const m = motes[i];
+        m.phase += m.swaySpeed;
+        m.y += m.vy * (0.85 + energy * 0.35);
 
-      whoamiCtx.strokeStyle = lineGrad;
-      whoamiCtx.lineWidth = 1.6;
-      whoamiCtx.stroke();
+        if (m.y < -14) {
+          m.y = ch + 14;
+          m.x = Math.random() * cw;
+        }
 
-      whoamiAnimId = requestAnimationFrame(drawGeminiReadingAura);
+        const drawX = m.x + Math.sin(m.phase) * m.swayAmp;
+        const normHeight = Math.max(0, Math.min(1, 1 - m.y / ch));
+        const bottomFade = Math.min(1, normHeight / 0.14);
+        const topFade = Math.max(0, Math.min(1, (1 - normHeight) / 0.26));
+        const twinkle = 0.65 + 0.35 * Math.sin(m.phase * 2.2);
+        const alpha = m.baseAlpha * bottomFade * topFade * twinkle;
+
+        if (alpha <= 0.015) continue;
+
+        const glowR = m.r * 3.8;
+        const moteGrad = whoamiCtx.createRadialGradient(drawX, m.y, 0, drawX, m.y, glowR);
+        if (m.isGold) {
+          moteGrad.addColorStop(0, `rgba(255, 251, 235, ${Math.min(1, alpha * 1.15).toFixed(3)})`);
+          moteGrad.addColorStop(0.45, `rgba(251, 191, 36, ${(alpha * 0.72).toFixed(3)})`);
+          moteGrad.addColorStop(1, "rgba(251, 191, 36, 0)");
+        } else {
+          moteGrad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, alpha * 1.15).toFixed(3)})`);
+          moteGrad.addColorStop(0.45, `rgba(${accentRgb}, ${(alpha * 0.72).toFixed(3)})`);
+          moteGrad.addColorStop(1, `rgba(${accentRgb}, 0)`);
+        }
+
+        whoamiCtx.beginPath();
+        whoamiCtx.arc(drawX, m.y, glowR, 0, Math.PI * 2);
+        whoamiCtx.fillStyle = moteGrad;
+        whoamiCtx.fill();
+      }
+
+      // 4. Gentle 4-Point Starlight Glints
+      for (let g = 0; g < glints.length; g++) {
+        const st = glints[g];
+        const pulse = 0.5 + 0.5 * Math.sin(tick * 1.45 + st.phase);
+        const starAlpha = 0.22 + pulse * (0.48 + energy * 0.16);
+        const starSize = st.size * (0.75 + pulse * 0.42);
+        drawFourPointStar(cw * st.rx, ch * st.ry, starSize, starAlpha, st.isGold);
+      }
+
+      whoamiAnimId = requestAnimationFrame(renderGoldenMilestoneScene);
     }
 
-    whoamiAnimId = requestAnimationFrame(drawGeminiReadingAura);
+    whoamiAnimId = requestAnimationFrame(renderGoldenMilestoneScene);
   }
 
   // ========================================================================
@@ -1044,7 +1133,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function activateView(targetId, enterClass) {
     if (!VIEWS[targetId]) return;
     stopSpotlightDotsFx();
-    stopWhoamiGeminiAuraFx();
+    stopWhoamiGoldenMilestoneFx();
     teardownExploreHorizonScroll();
 
     if (targetId === "whoami") {
@@ -1091,7 +1180,7 @@ document.addEventListener("DOMContentLoaded", () => {
         initExploreHorizonScroll();
       });
     } else if (targetId === "whoami") {
-      setTimeout(startWhoamiGeminiAuraFx, 70);
+      setTimeout(startWhoamiGoldenMilestoneFx, 70);
     } else if (targetId === "spotlight") {
       const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
       if (cardOneImg && spotlightFeaturePhoto && cardOneImg.src) {
@@ -1559,7 +1648,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } catch (e) {}
 
       if (currentView === "whoami") {
-        startWhoamiGeminiAuraFx();
+        startWhoamiGoldenMilestoneFx();
       } else if (currentView === "spotlight") {
         startSpotlightDotsFx();
       }
