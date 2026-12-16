@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=79" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=80" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Aquatic & Nebula Live Background -->
@@ -94,17 +94,40 @@
     </div>
 
     <!-- ====================================================================
-         STYLISH AURORA EXECUTIVE 3-LINE NAVIGATION DRAWER
+         STYLISH 3-LINE NAVIGATION DRAWER (WITH TRANSITION PULSE & 3 MENU STYLES)
          ==================================================================== -->
     <div class="nav-drawer-backdrop" id="nav-drawer-backdrop" hidden></div>
-    <aside class="nav-drawer" id="nav-drawer" aria-hidden="true" aria-label="Site Menu">
+    <aside class="nav-drawer menu-style-1" id="nav-drawer" aria-hidden="true" aria-label="Site Menu">
       <div class="nav-drawer-aurora" aria-hidden="true"></div>
+      <div class="nav-drawer-scanline" aria-hidden="true"></div>
 
       <div class="nav-drawer-header">
         <div class="nav-drawer-brand">
           <span class="menu-brand-orb" aria-hidden="true"></span>
           <span>Menu</span>
         </div>
+
+        <div class="menu-style-switcher" role="group" aria-label="Menu Style Themes">
+          <button
+            type="button"
+            class="menu-style-pill is-selected"
+            data-menu-style="1"
+            title="Menu Style 1"
+          >1</button>
+          <button
+            type="button"
+            class="menu-style-pill"
+            data-menu-style="2"
+            title="Menu Style 2"
+          >2</button>
+          <button
+            type="button"
+            class="menu-style-pill"
+            data-menu-style="3"
+            title="Menu Style 3"
+          >3</button>
+        </div>
+
         <button type="button" class="nav-drawer-close" id="nav-drawer-close" aria-label="Close Menu">
           &times;
         </button>
@@ -1174,6 +1197,6 @@
     </div>
 
     <audio id="whoami-piano-audio" src="Whoami_audio.mp3" loop preload="auto"></audio>
-    <script src="app.js?v=79"></script>
+    <script src="app.js?v=80"></script>
   </body>
 </html>
