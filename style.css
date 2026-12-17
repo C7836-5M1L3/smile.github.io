@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v88)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v89)
    Theme 1: Cosmic Cyan (Default)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -688,17 +688,17 @@ body.solaris-theme .spotlight-burst-label {
 }
 
 /* ==========================================================================
-   FULL-HEIGHT CLASSIC MENU DRAWER + BACK TRANSITION INTO 3-LINE BUTTON
+   MINIMAL CLASSIC MENU DRAWER + BACK TRANSITION INTO 3-LINE BUTTON ONLY
    ========================================================================== */
 .nav-drawer-backdrop {
   position: fixed;
   inset: 0;
   z-index: 900;
-  background: rgba(2, 5, 13, 0.76);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(3, 6, 14, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   opacity: 0;
-  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-drawer-backdrop[hidden] { display: none; }
@@ -708,141 +708,82 @@ body.solaris-theme .spotlight-burst-label {
 }
 
 .nav-drawer {
-  --drawer-accent: var(--accent-primary);
   position: fixed;
   top: 0;
   left: 0;
   bottom: 0;
-  width: 292px;
-  max-width: calc(100vw - 2.2rem);
+  width: 268px;
+  max-width: calc(100vw - 2.4rem);
   height: 100vh;
   height: 100dvh;
   z-index: 950;
-  border-radius: 0 26px 26px 0;
-  background: linear-gradient(
-    175deg,
-    rgba(11, 18, 36, 0.98) 0%,
-    rgba(6, 10, 22, 0.99) 55%,
-    rgba(4, 8, 18, 1) 100%
-  );
-  backdrop-filter: blur(32px) saturate(165%);
-  -webkit-backdrop-filter: blur(32px) saturate(165%);
-  border-top: 1px solid var(--border-subtle);
-  border-right: 1px solid var(--border-strong);
-  border-bottom: 1px solid var(--border-subtle);
-  box-shadow: 24px 0 70px rgba(0, 0, 0, 0.9),
-    0 0 42px rgba(56, 189, 248, 0.16),
-    inset -1px 0 0 rgba(255, 255, 255, 0.14);
-  padding: 1.55rem 1.15rem 1.45rem;
+  border-radius: 0 22px 22px 0;
+  background: rgba(8, 13, 26, 0.96);
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 18px 0 56px rgba(0, 0, 0, 0.82);
+  padding: 1.45rem 1.05rem 1.3rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1.1rem;
   overflow-y: auto;
   touch-action: pan-y;
   overscroll-behavior: contain;
   transform-origin: 28px 34px;
-  transform: translateX(-104%) scale(0.96);
+  transform: translateX(-102%);
   opacity: 0;
   visibility: hidden;
-  transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 0.52s;
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.32s ease,
+    visibility 0s linear 0.42s;
 }
 
 body.solaris-theme .nav-drawer {
-  background: linear-gradient(
-    175deg,
-    rgba(5, 25, 36, 0.98) 0%,
-    rgba(3, 15, 24, 0.99) 55%,
-    rgba(2, 10, 17, 1) 100%
-  );
-  box-shadow: 24px 0 70px rgba(0, 8, 16, 0.92),
-    0 0 42px rgba(20, 184, 166, 0.2),
-    inset -1px 0 0 rgba(204, 251, 241, 0.18);
+  background: rgba(4, 20, 30, 0.97);
+  border-right-color: var(--border-subtle);
 }
 
 .nav-drawer.is-open {
-  transform: translateX(0) scale(1);
+  transform: translateX(0);
   opacity: 1;
   visibility: visible;
-  transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.32s ease,
     visibility 0s linear 0s;
 }
 
-/* Smooth back-retraction pulse when returning to the 3-line menu trigger */
-.nav-drawer.is-closing-back {
-  transform: translateX(-106%) scale(0.92) !important;
-  opacity: 0 !important;
-  transition: transform 0.44s cubic-bezier(0.32, 0.72, 0, 1),
-    opacity 0.34s ease !important;
+/* Triggered ONLY when backing/closing out of the menu back to the 3-line trigger */
+.nav-drawer.is-menu-backing {
+  transform: translateX(-104%) scale(0.94);
+  opacity: 0;
+  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.34s ease;
 }
 
-.nav-drawer-retreat-beam {
+.nav-drawer-line-accent {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: 18%;
+  bottom: 18%;
   right: 0;
-  width: 3px;
+  width: 2px;
+  border-radius: 999px;
   background: linear-gradient(
     180deg,
     transparent,
-    #ffffff,
-    var(--drawer-accent),
+    var(--accent-primary),
     transparent
   );
-  opacity: 0;
+  opacity: 0.65;
   pointer-events: none;
 }
 
-.nav-drawer.is-closing-back .nav-drawer-retreat-beam {
+.nav-drawer.is-menu-backing .nav-drawer-line-accent {
   opacity: 1;
-  box-shadow: 0 0 24px var(--drawer-accent);
-}
-
-.nav-drawer-edge-glow {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: 2.5px;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    var(--drawer-accent) 22%,
-    #ffffff 50%,
-    var(--accent-secondary) 78%,
-    transparent 100%
-  );
-  opacity: 0.85;
-  pointer-events: none;
-}
-
-.nav-drawer-aurora {
-  position: absolute;
-  top: -50px;
-  right: -50px;
-  width: 210px;
-  height: 210px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(56, 189, 248, 0.24) 0%,
-    rgba(129, 140, 248, 0.12) 55%,
-    transparent 75%
-  );
-  filter: blur(24px);
-  pointer-events: none;
-}
-
-body.solaris-theme .nav-drawer-aurora {
-  background: radial-gradient(
-    circle,
-    rgba(45, 212, 191, 0.26) 0%,
-    rgba(56, 189, 248, 0.14) 55%,
-    transparent 75%
-  );
+  box-shadow: 0 0 18px var(--accent-primary);
 }
 
 .nav-drawer-header {
@@ -851,51 +792,48 @@ body.solaris-theme .nav-drawer-aurora {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 1.05rem;
+  padding-bottom: 0.95rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .nav-drawer-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.68rem;
+  gap: 0.6rem;
+}
+
+.menu-minimal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  box-shadow: 0 0 10px var(--accent-primary);
 }
 
 .nav-drawer-heading-text {
   font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   color: var(--text-primary);
-}
-
-.menu-brand-orb {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ffffff, var(--drawer-accent));
-  box-shadow: 0 0 14px var(--drawer-accent);
-  flex-shrink: 0;
 }
 
 .nav-drawer-close {
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
   border: 1px solid var(--border-subtle);
-  background: var(--bg-elevated);
-  color: var(--text-primary);
-  font-size: 1.25rem;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
   line-height: 1;
   cursor: pointer;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.22s ease,
-    color 0.22s ease;
+  transition: transform 0.25s ease, border-color 0.22s ease, color 0.22s ease;
 }
 
 .nav-drawer-close:hover {
-  border-color: var(--drawer-accent);
-  color: var(--drawer-accent);
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
   transform: rotate(90deg);
 }
 
@@ -906,104 +844,87 @@ body.solaris-theme .nav-drawer-aurora {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.55rem;
-  padding: 0.4rem 0;
+  gap: 0.42rem;
 }
 
 .nav-drawer-item {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0.88rem 0.95rem;
-  border-radius: 15px;
+  gap: 0.78rem;
+  padding: 0.78rem 0.85rem;
+  border-radius: 13px;
   border: 1px solid transparent;
-  background: rgba(255, 255, 255, 0.02);
+  background: transparent;
   color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
   opacity: 0;
-  transform: translateX(-14px);
-  transition: background 0.24s ease, color 0.24s ease, border-color 0.24s ease,
-    box-shadow 0.24s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.34s ease;
+  transform: translateX(-10px);
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease,
+    transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
 }
 
 .nav-drawer.is-open .nav-drawer-item {
   opacity: 1;
   transform: translateX(0);
-  transition-delay: calc(0.08s + var(--m, 0) * 0.055s);
+  transition-delay: calc(0.06s + var(--m, 0) * 0.045s);
 }
 
 .nav-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent-primary);
+  color: var(--text-secondary);
   flex-shrink: 0;
-  transition: all 0.24s ease;
+  transition: all 0.22s ease;
 }
 
 .nav-label { flex: 1; }
 
 .nav-chevron {
-  font-size: 1.15rem;
-  opacity: 0.45;
-  transition: transform 0.24s ease, opacity 0.24s ease;
+  font-size: 1.1rem;
+  opacity: 0.38;
+  transition: transform 0.22s ease, opacity 0.22s ease;
 }
 
 .nav-drawer-item:hover {
   background: var(--bg-elevated-hover);
   color: var(--text-primary);
-  border-color: var(--border-subtle);
 }
 
 .nav-drawer-item:hover .nav-icon {
-  color: #ffffff;
+  color: var(--accent-primary);
   border-color: var(--border-strong);
 }
 
 .nav-drawer-item:hover .nav-chevron {
   transform: translateX(3px);
-  opacity: 0.95;
+  opacity: 0.9;
 }
 
 .nav-drawer-item.active {
-  background: linear-gradient(
-    135deg,
-    rgba(56, 189, 248, 0.22),
-    rgba(129, 140, 248, 0.14)
-  );
+  background: var(--bg-elevated-hover);
   color: var(--text-primary);
   border-color: var(--border-strong);
-  box-shadow: 0 10px 24px -10px rgba(56, 189, 248, 0.45);
-}
-
-body.solaris-theme .nav-drawer-item.active {
-  background: linear-gradient(
-    135deg,
-    rgba(45, 212, 191, 0.24),
-    rgba(56, 189, 248, 0.16)
-  );
-  box-shadow: 0 10px 24px -10px rgba(20, 184, 166, 0.46);
 }
 
 .nav-drawer-item.active .nav-icon {
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  background: var(--accent-primary);
   border-color: transparent;
-  color: #ffffff;
+  color: #03050c;
 }
 
 body.solaris-theme .nav-drawer-item.active .nav-icon {
-  color: #03151d;
+  color: #020c14;
 }
 
 .nav-drawer-item.active .nav-chevron {
@@ -1014,16 +935,15 @@ body.solaris-theme .nav-drawer-item.active .nav-icon {
 .nav-drawer-footer {
   position: relative;
   z-index: 2;
-  padding-top: 0.95rem;
+  padding-top: 0.85rem;
   border-top: 1px solid var(--border-subtle);
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   color: var(--text-secondary);
-  opacity: 0.78;
+  opacity: 0.65;
 }
 
 /* ==========================================================================
@@ -1228,10 +1148,11 @@ body.solaris-theme .card-back-ribbon {
   transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hamburger-btn.is-menu-retracting {
+/* Pulse ONLY when backing out of the menu drawer */
+.hamburger-btn.is-menu-back-focus {
   border-color: var(--accent-primary);
   box-shadow: 0 0 22px var(--accent-primary);
-  transform: scale(1.1);
+  transform: scale(1.12);
 }
 
 .ham-line {
@@ -2142,7 +2063,7 @@ body.solaris-theme .explore-teaser-card {
 }
 
 /* ==========================================================================
-   VIEW 3: WHO AM I? — SLOW BLUE FIREFLY SPARKS + B&W PORTRAIT (BLUE THEME)
+   VIEW 3: WHO AM I? — MUSIC-SYNCED STORY ATMOSPHERE + B&W PORTRAIT
    ========================================================================== */
 .whoami-view {
   text-align: left;
