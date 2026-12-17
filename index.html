@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=86" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=87" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Aquatic & Nebula Live Background -->
@@ -93,7 +93,7 @@
     </div>
 
     <!-- ====================================================================
-         COMPACT CLASSIC 3-LINE NAVIGATION DRAWER (NO SWIPE)
+         FULL-HEIGHT CLASSIC PROFESSIONAL MENU DRAWER (NO NUMBERS, NO SWIPE)
          ==================================================================== -->
     <div class="nav-drawer-backdrop" id="nav-drawer-backdrop" hidden></div>
     <aside class="nav-drawer" id="nav-drawer" aria-hidden="true" aria-label="Site Menu">
@@ -103,7 +103,10 @@
       <div class="nav-drawer-header">
         <div class="nav-drawer-brand">
           <span class="menu-brand-orb" aria-hidden="true"></span>
-          <span>Menu</span>
+          <div class="nav-drawer-title-group">
+            <span>Navigation</span>
+            <small>Emil Benz Mathew</small>
+          </div>
         </div>
         <button type="button" class="nav-drawer-close" id="nav-drawer-close" aria-label="Close Menu">
           &times;
@@ -112,9 +115,8 @@
 
       <div class="nav-drawer-links" role="menu">
         <button type="button" class="nav-drawer-item active" data-nav-target="home" style="--m: 0" role="menuitem">
-          <span class="nav-index" aria-hidden="true">01</span>
           <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 10.5 12 3l9 7.5" />
               <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
             </svg>
@@ -124,9 +126,8 @@
         </button>
 
         <button type="button" class="nav-drawer-item" data-nav-target="whoami" style="--m: 1" role="menuitem">
-          <span class="nav-index" aria-hidden="true">02</span>
           <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="8" r="4" />
               <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" />
             </svg>
@@ -136,9 +137,8 @@
         </button>
 
         <button type="button" class="nav-drawer-item" data-nav-target="achievements" style="--m: 2" role="menuitem">
-          <span class="nav-index" aria-hidden="true">03</span>
           <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M8 21h8" />
               <path d="M12 17v4" />
               <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" />
@@ -151,9 +151,8 @@
         </button>
 
         <button type="button" class="nav-drawer-item" data-nav-target="countries" style="--m: 3" role="menuitem">
-          <span class="nav-index" aria-hidden="true">04</span>
           <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9" />
               <path d="M3.6 9h16.8" />
               <path d="M3.6 15h16.8" />
@@ -166,9 +165,8 @@
         </button>
 
         <button type="button" class="nav-drawer-item" data-nav-target="connect" style="--m: 4" role="menuitem">
-          <span class="nav-index" aria-hidden="true">05</span>
           <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 2 11 13" />
               <path d="M22 2 15 22l-4-9-9-4Z" />
             </svg>
@@ -179,7 +177,7 @@
       </div>
 
       <div class="nav-drawer-footer">
-        <span>Emil Benz Mathew</span>
+        <span>Entrepreneur &bull; Author</span>
       </div>
     </aside>
 
@@ -1179,6 +1177,6 @@
     </div>
 
     <audio id="whoami-piano-audio" src="Whoami_audio.mp3" loop preload="auto"></audio>
-    <script src="app.js?v=86"></script>
+    <script src="app.js?v=87"></script>
   </body>
 </html>
