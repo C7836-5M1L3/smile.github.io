@@ -186,7 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const source = audioCtx.createMediaElementSource(audioEl);
         analyser = audioCtx.createAnalyser();
         analyser.fftSize = 256;
-        analyser.smoothingTimeConstant = 0.76;
+        analyser.smoothingTimeConstant = 0.72;
         freqData = new Uint8Array(analyser.frequencyBinCount);
         source.connect(analyser);
         analyser.connect(audioCtx.destination);
@@ -382,9 +382,9 @@ document.addEventListener("DOMContentLoaded", () => {
         ? Math.max(0.2, Math.min(1, audioEl.volume / targetVolume))
         : 0.35;
 
-      let rawBeat = 0.25;
-      let rawBass = 0.2;
-      let rawTreble = 0.2;
+      let rawBeat = 0.22;
+      let rawBass = 0.18;
+      let rawTreble = 0.18;
       let usedRealFreq = false;
 
       if (playing && analyserConnected && analyser && freqData) {
@@ -401,10 +401,10 @@ document.addEventListener("DOMContentLoaded", () => {
           for (let i = bassEnd; i < midEnd; i++) midSum += freqData[i];
           for (let i = midEnd; i < trebleEnd; i++) trebleSum += freqData[i];
 
-          rawBass = bassSum / Math.max(1, bassEnd * 255);
+          rawBass = Math.min(1.35, (bassSum / Math.max(1, bassEnd * 255)) * 1.85);
           const midAvg = midSum / Math.max(1, (midEnd - bassEnd) * 255);
-          rawTreble = trebleSum / Math.max(1, (trebleEnd - midEnd) * 255);
-          rawBeat = Math.min(1.25, (rawBass * 0.62 + midAvg * 0.38) * 1.65);
+          rawTreble = Math.min(1.35, (trebleSum / Math.max(1, (trebleEnd - midEnd) * 255)) * 1.9);
+          rawBeat = Math.min(1.5, (rawBass * 0.65 + midAvg * 1.45) * 1.25);
           if (rawBeat > 0.04 || rawBass > 0.04) {
             usedRealFreq = true;
           }
@@ -414,27 +414,35 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       if (!playing) {
-        rawBeat = 0.22 + 0.08 * Math.sin(performance.now() * 0.002);
-        rawBass = 0.2;
-        rawTreble = 0.18;
+        rawBeat = 0.2 + 0.06 * Math.sin(performance.now() * 0.002);
+        rawBass = 0.18;
+        rawTreble = 0.16;
       } else if (!usedRealFreq) {
-        // Rhythmic beat envelope synced to song playback time
-        const beatPhase = (t * 2.15) % 1;
-        const kickHit = Math.pow(Math.max(0, 1 - beatPhase * 2.4), 2.2);
-        const swell = 0.45 + 0.35 * Math.sin(t * 1.35);
-        rawBeat = Math.min(1.2, (swell + kickHit * 0.65) * volFactor);
-        rawBass = Math.min(1, (0.3 + kickHit * 0.7) * volFactor);
-        rawTreble = Math.min(1, (0.35 + 0.35 * Math.cos(t * 2.8)) * volFactor);
+        // Dynamic beat peaks & calm intervals synced to playback time
+        const barPhase = (t * 2.4) % 1;
+        const beatAccent = Math.pow(Math.max(0, 1 - barPhase * 2.1), 2.0);
+        const phraseWave = 0.55 + 0.45 * Math.sin(t * 1.65);
+        rawBeat = Math.min(1.4, (phraseWave * 0.65 + beatAccent * 0.85) * volFactor);
+        rawBass = Math.min(1.25, (0.25 + beatAccent * 0.95) * volFactor);
+        rawTreble = Math.min(1.2, (0.3 + 0.5 * Math.abs(Math.sin(t * 3.2))) * volFactor);
       }
 
-      smoothedBeat += (rawBeat - smoothedBeat) * 0.26;
-      smoothedBass += (rawBass - smoothedBass) * 0.3;
-      smoothedTreble += (rawTreble - smoothedTreble) * 0.22;
+      // Responsive smoothing so speed visibly increases on beats and eases down on soft parts
+      const rate = rawBeat > smoothedBeat ? 0.34 : 0.18;
+      smoothedBeat += (rawBeat - smoothedBeat) * rate;
+      smoothedBass += (rawBass - smoothedBass) * (rawBass > smoothedBass ? 0.38 : 0.2);
+      smoothedTreble += (rawTreble - smoothedTreble) * 0.26;
+
+      // Speed multiplier scales up smoothly with music beat energy
+      const beatSpeed = playing
+        ? Math.max(0.65, Math.min(3.2, 0.65 + smoothedBeat * 1.85))
+        : 0.45;
 
       return {
-        energy: Math.max(0.2, Math.min(1.3, smoothedBeat)),
-        bass: Math.max(0.15, Math.min(1.2, smoothedBass)),
-        treble: Math.max(0.15, Math.min(1.2, smoothedTreble)),
+        energy: Math.max(0.2, Math.min(1.5, smoothedBeat)),
+        bass: Math.max(0.15, Math.min(1.35, smoothedBass)),
+        treble: Math.max(0.15, Math.min(1.35, smoothedTreble)),
+        speed: beatSpeed,
         isPlaying: playing,
         time: t,
       };
@@ -830,7 +838,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. WHO AM I? ONLY — BEAT-SYNCED ANIMATED THEME (SONG RHYTHM MOVEMENTS)
+  // 2. WHO AM I? ONLY — BEAT-SPEED-SYNCED ANIMATED THEME
   // ========================================================================
   function stopWhoamiMusicSyncedThemeFx() {
     if (whoamiAnimId) {
@@ -850,15 +858,15 @@ document.addEventListener("DOMContentLoaded", () => {
     whoamiCanvas.width = w;
     whoamiCanvas.height = h;
 
-    const motes = Array.from({ length: 22 }, (_, i) => ({
+    const motes = Array.from({ length: 24 }, (_, i) => ({
       x: Math.random() * w,
       y: Math.random() * h,
       baseR: 1.5 + Math.random() * 2.2,
-      vy: -(0.14 + Math.random() * 0.2),
-      vx: (Math.random() - 0.5) * 0.24,
+      vy: -(0.22 + Math.random() * 0.28),
+      vx: (Math.random() - 0.5) * 0.35,
       phase: Math.random() * Math.PI * 2,
-      beatWeight: 0.4 + (i % 5) * 0.18,
-      baseAlpha: 0.18 + Math.random() * 0.24,
+      beatWeight: 0.45 + (i % 5) * 0.22,
+      baseAlpha: 0.2 + Math.random() * 0.26,
     }));
 
     const beatRings = [];
@@ -866,43 +874,44 @@ document.addEventListener("DOMContentLoaded", () => {
     let lastBeatPeak = 0;
     let wavePhase = 0;
 
-    function drawBeatSyncedTheme() {
+    function drawBeatSpeedSyncedTheme() {
       if (currentView !== "whoami") return;
       whoamiCtx.clearRect(0, 0, whoamiCanvas.width, whoamiCanvas.height);
 
       const cw = whoamiCanvas.width;
       const ch = whoamiCanvas.height;
       const beat = whoamiPiano.getBeatMetrics();
+      const spd = beat.speed;
       const isAquatic = body.classList.contains("solaris-theme");
 
       const primaryRgb = isAquatic ? "45, 212, 191" : "56, 189, 248";
       const secondaryRgb = isAquatic ? "56, 189, 248" : "129, 140, 248";
 
-      // Beat-driven movement speed & pulse
-      wavePhase += 0.015 + beat.energy * 0.042 + beat.bass * 0.025;
+      // Speed increases directly with beat.speed
+      wavePhase += 0.018 * spd;
 
-      // Spawn a soft acoustic pulse ring on beat hits
+      // Spawn beat-driven expanding pulse rings
       if (ringCooldown > 0) ringCooldown -= 1;
       if (
         beat.isPlaying &&
         ringCooldown <= 0 &&
-        beat.bass > 0.46 &&
-        beat.bass > lastBeatPeak + 0.06
+        beat.bass > 0.42 &&
+        beat.bass > lastBeatPeak + 0.05
       ) {
         beatRings.push({
           cx: cw * 0.5,
           cy: ch * 0.34,
-          radius: 26 + beat.bass * 24,
-          maxRadius: Math.min(cw, ch) * (0.58 + beat.bass * 0.22),
-          alpha: Math.min(0.45, 0.22 + beat.bass * 0.24),
+          radius: 24 + beat.bass * 26,
+          maxRadius: Math.min(cw, ch) * (0.62 + beat.bass * 0.2),
+          alpha: Math.min(0.5, 0.24 + beat.bass * 0.26),
         });
-        if (beatRings.length > 4) beatRings.shift();
-        ringCooldown = 18;
+        if (beatRings.length > 5) beatRings.shift();
+        ringCooldown = Math.max(8, Math.round(22 / spd));
       }
-      lastBeatPeak = beat.bass * 0.85;
+      lastBeatPeak = beat.bass * 0.84;
 
-      // Beat-reactive ambient aura behind the B&W portrait
-      const auraR = Math.max(cw, ch) * (0.36 + beat.bass * 0.18);
+      // Ambient beat glow behind the B&W portrait
+      const auraR = Math.max(cw, ch) * (0.34 + beat.bass * 0.22);
       const auraGrad = whoamiCtx.createRadialGradient(
         cw * 0.5,
         ch * 0.34,
@@ -913,22 +922,22 @@ document.addEventListener("DOMContentLoaded", () => {
       );
       auraGrad.addColorStop(
         0,
-        `rgba(${primaryRgb}, ${(0.06 + beat.bass * 0.12).toFixed(3)})`
+        `rgba(${primaryRgb}, ${(0.06 + beat.bass * 0.14).toFixed(3)})`
       );
       auraGrad.addColorStop(
         0.6,
-        `rgba(${secondaryRgb}, ${(0.03 + beat.energy * 0.06).toFixed(3)})`
+        `rgba(${secondaryRgb}, ${(0.03 + beat.energy * 0.07).toFixed(3)})`
       );
       auraGrad.addColorStop(1, `rgba(${primaryRgb}, 0)`);
 
       whoamiCtx.fillStyle = auraGrad;
       whoamiCtx.fillRect(0, 0, cw, ch);
 
-      // Expanding beat rings
+      // Rings expand faster when beat speed rises
       for (let rIdx = beatRings.length - 1; rIdx >= 0; rIdx--) {
         const rg = beatRings[rIdx];
-        rg.radius += 2.2 + beat.energy * 3.4;
-        rg.alpha *= 0.962;
+        rg.radius += 2.0 * spd;
+        rg.alpha *= Math.pow(0.96, Math.max(0.7, spd * 0.75));
         if (rg.alpha < 0.015 || rg.radius > rg.maxRadius) {
           beatRings.splice(rIdx, 1);
           continue;
@@ -936,28 +945,28 @@ document.addEventListener("DOMContentLoaded", () => {
         whoamiCtx.beginPath();
         whoamiCtx.arc(rg.cx, rg.cy, rg.radius, 0, Math.PI * 2);
         whoamiCtx.strokeStyle = `rgba(${primaryRgb}, ${rg.alpha.toFixed(3)})`;
-        whoamiCtx.lineWidth = 1.4;
+        whoamiCtx.lineWidth = 1.35 + beat.bass * 0.6;
         whoamiCtx.stroke();
       }
 
-      // Beat-synced harmonic wave bands
+      // Beat-speed-reactive wave bands
       const bands = [
         {
           yBase: ch * 0.23,
-          amp: 8 + beat.energy * 22 + beat.bass * 12,
+          amp: 8 + beat.energy * 24 + beat.bass * 12,
           freq: 0.0085 + beat.treble * 0.003,
           phase: wavePhase,
           rgb: primaryRgb,
-          alpha: 0.16 + beat.energy * 0.2,
+          alpha: 0.16 + beat.energy * 0.22,
           width: 1.3 + beat.bass * 1.1,
         },
         {
           yBase: ch * 0.66,
-          amp: 7 + beat.energy * 18 + beat.treble * 10,
+          amp: 7 + beat.energy * 19 + beat.treble * 10,
           freq: 0.0072,
-          phase: -wavePhase * 0.85,
+          phase: -wavePhase * 0.92,
           rgb: secondaryRgb,
-          alpha: 0.13 + beat.energy * 0.16,
+          alpha: 0.13 + beat.energy * 0.17,
           width: 1.2 + beat.energy * 0.8,
         },
       ];
@@ -980,13 +989,12 @@ document.addEventListener("DOMContentLoaded", () => {
         whoamiCtx.stroke();
       }
 
-      // Beat-responsive floating motes
+      // Motes move faster with beat.speed and react to beat weight
       for (let i = 0; i < motes.length; i++) {
         const m = motes[i];
-        m.phase += 0.02 + beat.energy * 0.035;
-        const beatLift = beat.bass * m.beatWeight * 1.35;
-        m.x += (m.vx + Math.sin(m.phase) * beat.treble * 0.55);
-        m.y += m.vy * (0.7 + beat.energy * 0.65) - beatLift * 0.22;
+        m.phase += 0.022 * spd;
+        m.x += (m.vx * spd + Math.sin(m.phase) * beat.treble * 0.65);
+        m.y += m.vy * spd - beat.bass * m.beatWeight * 0.35;
 
         if (m.y < -18) {
           m.y = ch + 14;
@@ -997,7 +1005,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const beatScale = 0.8 + beat.energy * m.beatWeight * 0.65;
         const alpha = Math.min(
-          0.85,
+          0.88,
           m.baseAlpha * (0.6 + beat.energy * m.beatWeight * 0.75)
         );
         const radius = m.baseR * beatScale;
@@ -1013,10 +1021,10 @@ document.addEventListener("DOMContentLoaded", () => {
         whoamiCtx.fill();
       }
 
-      whoamiAnimId = requestAnimationFrame(drawBeatSyncedTheme);
+      whoamiAnimId = requestAnimationFrame(drawBeatSpeedSyncedTheme);
     }
 
-    whoamiAnimId = requestAnimationFrame(drawBeatSyncedTheme);
+    whoamiAnimId = requestAnimationFrame(drawBeatSpeedSyncedTheme);
   }
 
   // ========================================================================
