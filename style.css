@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v94)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v95)
    Theme 1: Cosmic Cyan (Default)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -2081,7 +2081,6 @@ body.solaris-theme .whoami-view {
   overflow: hidden;
 }
 
-/* Zoomed-out full-fit framing so face/head isn't overly close + slow B&W animation */
 .whoami-portrait-img {
   width: 100%;
   height: 100%;
@@ -2390,8 +2389,8 @@ body.solaris-theme .whoami-mantra {
   width: 100%;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.15rem;
-  margin-bottom: 1.5rem;
+  gap: 1.25rem;
+  margin-bottom: 0.6rem;
   text-align: left;
 }
 
@@ -2484,7 +2483,8 @@ body.solaris-theme .photo-card--live-shine::after {
   cursor: zoom-in;
 }
 
-.spotlight-image-trigger { cursor: pointer; }
+.spotlight-image-trigger,
+.retail-king-trigger { cursor: pointer; }
 
 .achievement-img {
   width: 100%;
@@ -2590,138 +2590,8 @@ body.solaris-theme .photo-card--live-shine::after {
   box-shadow: 0 8px 18px rgba(56, 189, 248, 0.35);
 }
 
-.custom-ach-delete {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: #f87171;
-  background: rgba(248, 113, 113, 0.1);
-  border: 1px solid rgba(248, 113, 113, 0.28);
-  padding: 0.32rem 0.65rem;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.add-ach-section {
-  width: 100%;
-  max-width: 520px;
-  border-radius: 20px;
-  border: 1px dashed var(--border-strong);
-  background: var(--bg-elevated);
-  padding: 1.1rem 1.2rem;
-  text-align: left;
-}
-
-.add-ach-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.add-ach-kicker {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.18em;
-  color: var(--accent-primary);
-  margin-bottom: 0.18rem;
-}
-
-.add-ach-header h3 {
-  font-family: var(--font-display);
-  font-size: 0.98rem;
-  font-weight: 700;
-}
-
-.add-ach-toggle-btn {
-  padding: 0.46rem 0.9rem;
-  border-radius: 10px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-elevated-hover);
-  color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.22s ease;
-}
-
-.add-ach-toggle-btn:hover { transform: translateY(-1px); }
-
-.add-ach-form {
-  margin-top: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-}
-
-.add-ach-form[hidden] { display: none; }
-
-.add-ach-dropzone {
-  width: 100%;
-  min-height: 112px;
-  border-radius: 14px;
-  border: 1px dashed var(--border-strong);
-  background: rgba(0, 0, 0, 0.18);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  cursor: pointer;
-  padding: 0.6rem;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--accent-primary);
-}
-
-.add-ach-dropzone img {
-  width: 100%;
-  max-height: 180px;
-  object-fit: cover;
-  border-radius: 10px;
-}
-
-.add-ach-inputs {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.add-ach-input {
-  width: 100%;
-  padding: 0.65rem 0.85rem;
-  border-radius: 11px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-elevated);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  outline: none;
-}
-
-.add-ach-input:focus { border-color: var(--accent-primary); }
-.add-ach-textarea { resize: vertical; }
-
-.add-ach-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.add-ach-cancel-btn {
-  padding: 0.44rem 0.85rem;
-  border-radius: 10px;
-  border: 1px solid var(--border-subtle);
-  background: transparent;
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  cursor: pointer;
-}
-
 /* ==========================================================================
-   VIEW 5: MEDIA SPOTLIGHT
+   VIEW 5A & 5B: MEDIA SPOTLIGHT & THE RETAIL KING STORY
    ========================================================================== */
 .spotlight-view {
   text-align: left;
@@ -2776,7 +2646,7 @@ body.solaris-theme .photo-card--live-shine::after {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-height: 360px;
+  max-height: 380px;
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid var(--border-strong);
@@ -2786,8 +2656,9 @@ body.solaris-theme .photo-card--live-shine::after {
 
 .spotlight-hero-photo-box img {
   width: 100%;
-  max-height: 360px;
+  max-height: 380px;
   object-fit: cover;
+  object-position: center 22%;
   display: block;
 }
 
@@ -2841,6 +2712,11 @@ body.solaris-theme .photo-card--live-shine::after {
 .spotlight-story-paper p:first-child {
   color: var(--text-primary);
   font-weight: 600;
+}
+
+.spotlight-story-paper p strong {
+  color: var(--accent-primary);
+  letter-spacing: 0.04em;
 }
 
 .spotlight-story-paper p:last-child { margin-bottom: 0; }
