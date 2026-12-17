@@ -149,7 +149,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // ========================================================================
-  // 0. WHO AM I? AUDIO + BEAT ANALYSER (Whoami_audio.mp3)
+  // 0. WHO AM I? AUDIO + BEAT & SOUND ANALYSER (Whoami_audio.mp3)
   // ========================================================================
   const whoamiPiano = (() => {
     const audioEl = document.getElementById("whoami-piano-audio");
@@ -163,10 +163,12 @@ document.addEventListener("DOMContentLoaded", () => {
     let audioCtx = null;
     let analyser = null;
     let freqData = null;
+    let timeDomainData = null;
     let analyserConnected = false;
-    let smoothedBeat = 0;
-    let smoothedBass = 0;
-    let smoothedTreble = 0;
+
+    let beatEnvelope = 0.25;
+    let soundLevelEnvelope = 0.22;
+    let prevEnergy = 0.22;
 
     if (audioEl) {
       audioEl.volume = 0;
@@ -186,8 +188,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const source = audioCtx.createMediaElementSource(audioEl);
         analyser = audioCtx.createAnalyser();
         analyser.fftSize = 256;
-        analyser.smoothingTimeConstant = 0.72;
+        analyser.smoothingTimeConstant = 0.65;
         freqData = new Uint8Array(analyser.frequencyBinCount);
+        timeDomainData = new Uint8Array(analyser.fftSize);
         source.connect(analyser);
         analyser.connect(audioCtx.destination);
         analyserConnected = true;
@@ -375,77 +378,93 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    function getBeatMetrics() {
+    // Analyzes both beat (bass + transients) and sound loudness (RMS)
+    function getBeatAndSoundState() {
       const playing = Boolean(audioEl && !audioEl.paused && !audioEl.ended);
       const t = audioEl ? audioEl.currentTime || 0 : 0;
       const volFactor = audioEl
-        ? Math.max(0.2, Math.min(1, audioEl.volume / targetVolume))
-        : 0.35;
+        ? Math.max(0.15, Math.min(1, audioEl.volume / targetVolume))
+        : 0.25;
 
-      let rawBeat = 0.22;
-      let rawBass = 0.18;
-      let rawTreble = 0.18;
-      let usedRealFreq = false;
+      let instantBeat = 0.12;
+      let instantSound = 0.12;
+      let hasLiveSignal = false;
 
       if (playing && analyserConnected && analyser && freqData) {
         try {
           analyser.getByteFrequencyData(freqData);
-          let bassSum = 0;
+
+          let lowSum = 0;
           let midSum = 0;
-          let trebleSum = 0;
-          const bassEnd = Math.min(12, freqData.length);
-          const midEnd = Math.min(48, freqData.length);
-          const trebleEnd = Math.min(96, freqData.length);
+          const lowBins = Math.min(10, freqData.length);
+          const midBins = Math.min(44, freqData.length);
 
-          for (let i = 0; i < bassEnd; i++) bassSum += freqData[i];
-          for (let i = bassEnd; i < midEnd; i++) midSum += freqData[i];
-          for (let i = midEnd; i < trebleEnd; i++) trebleSum += freqData[i];
+          for (let i = 0; i < lowBins; i++) lowSum += freqData[i];
+          for (let i = lowBins; i < midBins; i++) midSum += freqData[i];
 
-          rawBass = Math.min(1.35, (bassSum / Math.max(1, bassEnd * 255)) * 1.85);
-          const midAvg = midSum / Math.max(1, (midEnd - bassEnd) * 255);
-          rawTreble = Math.min(1.35, (trebleSum / Math.max(1, (trebleEnd - midEnd) * 255)) * 1.9);
-          rawBeat = Math.min(1.5, (rawBass * 0.65 + midAvg * 1.45) * 1.25);
-          if (rawBeat > 0.04 || rawBass > 0.04) {
-            usedRealFreq = true;
+          const lowAvg = lowSum / Math.max(1, lowBins * 255);
+          const midAvg = midSum / Math.max(1, (midBins - lowBins) * 255);
+
+          let rmsLevel = 0;
+          if (timeDomainData) {
+            analyser.getByteTimeDomainData(timeDomainData);
+            let sqSum = 0;
+            for (let j = 0; j < timeDomainData.length; j++) {
+              const norm = (timeDomainData[j] - 128) / 128;
+              sqSum += norm * norm;
+            }
+            rmsLevel = Math.sqrt(sqSum / timeDomainData.length);
+          }
+
+          instantSound = Math.min(1.4, (rmsLevel * 3.1 + lowAvg * 0.75 + midAvg * 0.55));
+          const transientSpike = Math.max(0, instantSound - prevEnergy) * 2.6;
+          instantBeat = Math.min(1.6, lowAvg * 1.9 + transientSpike + rmsLevel * 1.4);
+          prevEnergy = instantSound;
+
+          if (instantSound > 0.025 || instantBeat > 0.025) {
+            hasLiveSignal = true;
           }
         } catch (e) {
-          usedRealFreq = false;
+          hasLiveSignal = false;
         }
       }
 
       if (!playing) {
-        rawBeat = 0.2 + 0.05 * Math.sin(performance.now() * 0.002);
-        rawBass = 0.18;
-        rawTreble = 0.16;
-      } else if (!usedRealFreq) {
-        const barPhase = (t * 2.4) % 1;
-        const beatAccent = Math.pow(Math.max(0, 1 - barPhase * 2.1), 2.0);
-        const phraseWave = 0.55 + 0.45 * Math.sin(t * 1.65);
-        rawBeat = Math.min(1.4, (phraseWave * 0.65 + beatAccent * 0.85) * volFactor);
-        rawBass = Math.min(1.25, (0.25 + beatAccent * 0.95) * volFactor);
-        rawTreble = Math.min(1.2, (0.3 + 0.5 * Math.abs(Math.sin(t * 3.2))) * volFactor);
+        // Slow idle speed when audio is not playing
+        instantBeat = 0.1;
+        instantSound = 0.1;
+      } else if (!hasLiveSignal) {
+        // Dynamic beat & sound swells/drops synced to audio currentTime
+        const beatPulse = Math.pow(Math.max(0, Math.sin(t * 2.8)), 2.5);
+        const swell = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * 1.45), 1.6);
+        const dropDip = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.cos(t * 0.85), 2.0);
+        instantSound = Math.min(1.35, swell * dropDip * 1.25 * volFactor);
+        instantBeat = Math.min(1.5, (instantSound * 0.7 + beatPulse * 0.85) * volFactor);
       }
 
-      const rate = rawBeat > smoothedBeat ? 0.34 : 0.18;
-      smoothedBeat += (rawBeat - smoothedBeat) * rate;
-      smoothedBass += (rawBass - smoothedBass) * (rawBass > smoothedBass ? 0.38 : 0.2);
-      smoothedTreble += (rawTreble - smoothedTreble) * 0.26;
+      // Fast attack when beat/sound rises, gentle slowdown when beat/sound drops
+      const beatAlpha = instantBeat > beatEnvelope ? 0.38 : 0.12;
+      const soundAlpha = instantSound > soundLevelEnvelope ? 0.34 : 0.12;
+      beatEnvelope += (instantBeat - beatEnvelope) * beatAlpha;
+      soundLevelEnvelope += (instantSound - soundLevelEnvelope) * soundAlpha;
 
-      const beatSpeed = playing
-        ? Math.max(0.65, Math.min(3.2, 0.65 + smoothedBeat * 1.85))
-        : 0.45;
+      const combinedIntensity = beatEnvelope * 0.58 + soundLevelEnvelope * 0.42;
+
+      // Speed multiplier: slows down gently on low/no beat, speeds up noticeably on strong beat/sound
+      const speedMultiplier = playing
+        ? Math.max(0.45, Math.min(3.6, 0.45 + combinedIntensity * 2.25))
+        : 0.38;
 
       return {
-        energy: Math.max(0.2, Math.min(1.5, smoothedBeat)),
-        bass: Math.max(0.15, Math.min(1.35, smoothedBass)),
-        treble: Math.max(0.15, Math.min(1.35, smoothedTreble)),
-        speed: beatSpeed,
+        speed: speedMultiplier,
+        beat: beatEnvelope,
+        sound: soundLevelEnvelope,
+        intensity: combinedIntensity,
         isPlaying: playing,
-        time: t,
       };
     }
 
-    return { start, stop, unlockIfPending, getBeatMetrics };
+    return { start, stop, unlockIfPending, getBeatAndSoundState };
   })();
 
   ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) => {
@@ -637,7 +656,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", () => {
       resizeCanvas();
       initCosmicScene();
-      if (currentView === "whoami") startWhoamiMusicSyncedThemeFx();
+      if (currentView === "whoami") startWhoamiRisingBeatFx();
       if (currentView === "spotlight") startSpotlightDotsFx();
       if (currentView === "explore") updateExploreHorizonScroll(false);
     });
@@ -831,17 +850,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. WHO AM I? ONLY — TINY RISING THEME-COLORED SPARKS SYNCED TO BEAT
+  // 2. WHO AM I? ONLY — TINY RISING PARTICLES SPEED-SYNCED TO BEAT & SOUND
   // ========================================================================
-  function stopWhoamiMusicSyncedThemeFx() {
+  function stopWhoamiRisingBeatFx() {
     if (whoamiAnimId) {
       cancelAnimationFrame(whoamiAnimId);
       whoamiAnimId = null;
     }
   }
 
-  function startWhoamiMusicSyncedThemeFx() {
-    stopWhoamiMusicSyncedThemeFx();
+  function startWhoamiRisingBeatFx() {
+    stopWhoamiRisingBeatFx();
     const whoamiPanel = VIEWS.whoami;
     if (!whoamiCanvas || !whoamiCtx || !whoamiPanel) return;
 
@@ -852,91 +871,96 @@ document.addEventListener("DOMContentLoaded", () => {
     whoamiCanvas.height = h;
 
     // Small rising particles using all theme colors (Cyan, Indigo/Violet, Ice White)
-    const tinyParticles = Array.from({ length: 34 }, (_, idx) => ({
+    const particles = Array.from({ length: 36 }, (_, idx) => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      size: 0.9 + Math.random() * 1.25, // Very small / delicate
-      baseVy: -(0.35 + Math.random() * 0.48),
-      swayAmp: 4 + Math.random() * 9,
-      swayFreq: 0.015 + Math.random() * 0.02,
+      radius: 0.85 + Math.random() * 1.15, // Very small / delicate
+      baseRise: 0.28 + Math.random() * 0.42, // Slow when beat/sound is low
+      swayAmp: 3.5 + Math.random() * 8.5,
+      swayFreq: 0.014 + Math.random() * 0.018,
       phase: Math.random() * Math.PI * 2,
       colorSlot: idx % 3, // 0 = Cyan, 1 = Indigo/Violet, 2 = Ice White
-      beatSensitivity: 0.5 + (idx % 4) * 0.25,
-      alpha: 0.5 + Math.random() * 0.42,
+      beatGain: 0.5 + (idx % 4) * 0.28,
+      baseAlpha: 0.48 + Math.random() * 0.44,
     }));
 
-    function drawTinyRisingBeatParticles() {
+    function drawRisingBeatParticles() {
       if (currentView !== "whoami") return;
       whoamiCtx.clearRect(0, 0, whoamiCanvas.width, whoamiCanvas.height);
 
       const cw = whoamiCanvas.width;
       const ch = whoamiCanvas.height;
-      const beat = whoamiPiano.getBeatMetrics();
-      const spd = beat.speed;
+      const audioState = whoamiPiano.getBeatAndSoundState();
+      const spd = audioState.speed;
       const isAquatic = body.classList.contains("solaris-theme");
 
       const palette = isAquatic
         ? ["45, 212, 191", "56, 189, 248", "204, 251, 241"]
         : ["56, 189, 248", "129, 140, 248", "224, 242, 254"];
 
-      for (let i = 0; i < tinyParticles.length; i++) {
-        const pt = tinyParticles[i];
-        pt.phase += pt.swayFreq * spd;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.phase += p.swayFreq * spd;
 
-        // Rising upward speed scales with song beat speed & bass
-        const riseSpeed = pt.baseVy * spd * (0.85 + beat.bass * 0.35 * pt.beatSensitivity);
-        pt.y += riseSpeed;
+        // Upward speed speeds up on strong beat/sound and slows down when beat/sound drops
+        const upwardVelocity =
+          p.baseRise * spd * (0.75 + audioState.beat * 0.45 * p.beatGain);
+        p.y -= upwardVelocity;
 
-        if (pt.y < -16) {
-          pt.y = ch + 10 + Math.random() * 16;
-          pt.x = Math.random() * cw;
+        if (p.y < -14) {
+          p.y = ch + 8 + Math.random() * 14;
+          p.x = Math.random() * cw;
         }
 
-        // Beat-driven horizontal sway & tilt movement
-        const swayOffset =
-          Math.sin(pt.phase) * pt.swayAmp * (0.65 + beat.energy * 0.55);
-        const drawX = pt.x + swayOffset;
+        // Beat-driven horizontal sway movement
+        const swayX =
+          Math.sin(p.phase) * p.swayAmp * (0.6 + audioState.intensity * 0.65);
+        const drawX = p.x + swayX;
 
-        const progressUp = Math.max(0, Math.min(1, 1 - pt.y / ch));
-        const edgeFade = Math.min(1, progressUp / 0.1) * Math.max(0, Math.min(1, (1 - progressUp) / 0.16));
-        const beatGlow = 0.75 + beat.energy * 0.45 * pt.beatSensitivity;
-        const alpha = Math.min(1, pt.alpha * edgeFade * beatGlow);
+        const progressUp = Math.max(0, Math.min(1, 1 - p.y / ch));
+        const edgeFade =
+          Math.min(1, progressUp / 0.1) *
+          Math.max(0, Math.min(1, (1 - progressUp) / 0.15));
 
+        const alpha = Math.min(
+          1,
+          p.baseAlpha * edgeFade * (0.72 + audioState.intensity * 0.55)
+        );
         if (alpha <= 0.02) continue;
 
-        const rgb = palette[pt.colorSlot];
-        const trailHeight = (4 + beat.energy * 7) * Math.min(1.6, spd * 0.75);
+        const rgb = palette[p.colorSlot];
+        const streakLen = (3.5 + audioState.intensity * 8) * Math.min(1.8, spd * 0.8);
 
-        // Short delicate upward trail
-        const trailGrad = whoamiCtx.createLinearGradient(
+        // Short delicate upward streak
+        const streakGrad = whoamiCtx.createLinearGradient(
           drawX,
-          pt.y + trailHeight,
+          p.y + streakLen,
           drawX,
-          pt.y
+          p.y
         );
-        trailGrad.addColorStop(0, `rgba(${rgb}, 0)`);
-        trailGrad.addColorStop(1, `rgba(${rgb}, ${(alpha * 0.65).toFixed(3)})`);
+        streakGrad.addColorStop(0, `rgba(${rgb}, 0)`);
+        streakGrad.addColorStop(1, `rgba(${rgb}, ${(alpha * 0.72).toFixed(3)})`);
 
         whoamiCtx.beginPath();
-        whoamiCtx.moveTo(drawX, pt.y + trailHeight);
-        whoamiCtx.lineTo(drawX, pt.y);
-        whoamiCtx.strokeStyle = trailGrad;
-        whoamiCtx.lineWidth = Math.max(0.8, pt.size * 0.75);
+        whoamiCtx.moveTo(drawX, p.y + streakLen);
+        whoamiCtx.lineTo(drawX, p.y);
+        whoamiCtx.strokeStyle = streakGrad;
+        whoamiCtx.lineWidth = Math.max(0.75, p.radius * 0.72);
         whoamiCtx.lineCap = "round";
         whoamiCtx.stroke();
 
         // Very small crisp dot
-        const r = pt.size * (0.85 + beat.bass * 0.25);
+        const r = p.radius * (0.85 + audioState.sound * 0.25);
         whoamiCtx.beginPath();
-        whoamiCtx.arc(drawX, pt.y, r, 0, Math.PI * 2);
+        whoamiCtx.arc(drawX, p.y, r, 0, Math.PI * 2);
         whoamiCtx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
         whoamiCtx.fill();
       }
 
-      whoamiAnimId = requestAnimationFrame(drawTinyRisingBeatParticles);
+      whoamiAnimId = requestAnimationFrame(drawRisingBeatParticles);
     }
 
-    whoamiAnimId = requestAnimationFrame(drawTinyRisingBeatParticles);
+    whoamiAnimId = requestAnimationFrame(drawRisingBeatParticles);
   }
 
   // ========================================================================
@@ -1267,7 +1291,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function activateView(targetId, enterClass) {
     if (!VIEWS[targetId]) return;
     stopSpotlightDotsFx();
-    stopWhoamiMusicSyncedThemeFx();
+    stopWhoamiRisingBeatFx();
     teardownExploreHorizonScroll();
 
     if (targetId === "whoami") {
@@ -1314,7 +1338,7 @@ document.addEventListener("DOMContentLoaded", () => {
         initExploreHorizonScroll();
       });
     } else if (targetId === "whoami") {
-      setTimeout(startWhoamiMusicSyncedThemeFx, 70);
+      setTimeout(startWhoamiRisingBeatFx, 70);
     } else if (targetId === "spotlight") {
       const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
       if (cardOneImg && spotlightFeaturePhoto && cardOneImg.src) {
@@ -1782,7 +1806,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } catch (e) {}
 
       if (currentView === "whoami") {
-        startWhoamiMusicSyncedThemeFx();
+        startWhoamiRisingBeatFx();
       } else if (currentView === "spotlight") {
         startSpotlightDotsFx();
       }
