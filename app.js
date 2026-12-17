@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
     connect: "Connect Me",
   };
 
-  // Top Header Active Pill Icons (Matching 3-Line Menu Drawer)
+  // Top Header Active Pill Icons (Matching Menu Drawer)
   const VIEW_ICONS = {
     home: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" /></svg>',
     explore: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>',
@@ -751,7 +751,6 @@ document.addEventListener("DOMContentLoaded", () => {
     whoamiCanvas.width = w;
     whoamiCanvas.height = h;
 
-    // Slower, calmer blue firefly sparks rising upward
     const sparks = Array.from({ length: 30 }, (_, idx) => ({
       x: Math.random() * w,
       y: Math.random() * h,
