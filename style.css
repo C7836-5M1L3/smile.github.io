@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v87)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v88)
    Theme 1: Cosmic Cyan (Default)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -688,7 +688,7 @@ body.solaris-theme .spotlight-burst-label {
 }
 
 /* ==========================================================================
-   FULL-HEIGHT CLASSIC PROFESSIONAL MENU DRAWER (TOP-TO-BOTTOM, NO NUMBERS)
+   FULL-HEIGHT CLASSIC MENU DRAWER + BACK TRANSITION INTO 3-LINE BUTTON
    ========================================================================== */
 .nav-drawer-backdrop {
   position: fixed;
@@ -698,7 +698,7 @@ body.solaris-theme .spotlight-burst-label {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   opacity: 0;
-  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-drawer-backdrop[hidden] { display: none; }
@@ -741,12 +741,13 @@ body.solaris-theme .spotlight-burst-label {
   overflow-y: auto;
   touch-action: pan-y;
   overscroll-behavior: contain;
-  transform: translateX(-104%);
+  transform-origin: 28px 34px;
+  transform: translateX(-104%) scale(0.96);
   opacity: 0;
   visibility: hidden;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 0.5s;
+  transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.52s;
 }
 
 body.solaris-theme .nav-drawer {
@@ -762,12 +763,42 @@ body.solaris-theme .nav-drawer {
 }
 
 .nav-drawer.is-open {
-  transform: translateX(0);
+  transform: translateX(0) scale(1);
   opacity: 1;
   visibility: visible;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0s linear 0s;
+}
+
+/* Smooth back-retraction pulse when returning to the 3-line menu trigger */
+.nav-drawer.is-closing-back {
+  transform: translateX(-106%) scale(0.92) !important;
+  opacity: 0 !important;
+  transition: transform 0.44s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.34s ease !important;
+}
+
+.nav-drawer-retreat-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 3px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    #ffffff,
+    var(--drawer-accent),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-drawer.is-closing-back .nav-drawer-retreat-beam {
+  opacity: 1;
+  box-shadow: 0 0 24px var(--drawer-accent);
 }
 
 .nav-drawer-edge-glow {
@@ -830,26 +861,12 @@ body.solaris-theme .nav-drawer-aurora {
   gap: 0.68rem;
 }
 
-.nav-drawer-title-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.14rem;
-}
-
-.nav-drawer-title-group span {
+.nav-drawer-heading-text {
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.12rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   color: var(--text-primary);
-}
-
-.nav-drawer-title-group small {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent-primary);
 }
 
 .menu-brand-orb {
@@ -1209,6 +1226,12 @@ body.solaris-theme .card-back-ribbon {
   padding: 0 9px;
   cursor: pointer;
   transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hamburger-btn.is-menu-retracting {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 22px var(--accent-primary);
+  transform: scale(1.1);
 }
 
 .ham-line {
