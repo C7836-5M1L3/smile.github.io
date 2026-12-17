@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     home: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" /></svg>',
     explore: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>',
     whoami: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" /></svg>',
-    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 3 0 0 1-3 3" /></svg>',
+    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 0 0 1-3 3" /></svg>',
     spotlight: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>',
     countries: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
     thailand: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
@@ -149,7 +149,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // ========================================================================
-  // 0. WHO AM I? AUDIO FILE CONTROLLER (Whoami_audio.mp3 — CONTINUOUS LOOP)
+  // 0. WHO AM I? AUDIO + BEAT ANALYSER (Whoami_audio.mp3)
   // ========================================================================
   const whoamiPiano = (() => {
     const audioEl = document.getElementById("whoami-piano-audio");
@@ -160,10 +160,40 @@ document.addEventListener("DOMContentLoaded", () => {
     let fadeRafId = null;
     let watchdogTimer = null;
 
+    let audioCtx = null;
+    let analyser = null;
+    let freqData = null;
+    let analyserConnected = false;
+    let smoothedBeat = 0;
+    let smoothedBass = 0;
+    let smoothedTreble = 0;
+
     if (audioEl) {
       audioEl.volume = 0;
       audioEl.loop = true;
       audioEl.muted = false;
+    }
+
+    function initBeatAnalyser() {
+      if (!audioEl || analyserConnected) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = audioCtx || new AudioContextClass();
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        const source = audioCtx.createMediaElementSource(audioEl);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.76;
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+        source.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        analyserConnected = true;
+      } catch (e) {
+        analyserConnected = false;
+      }
     }
 
     function cancelFade() {
@@ -210,6 +240,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function ensurePlaying() {
       if (!audioEl || !shouldPlay || isFadingOut) return;
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
       audioEl.loop = true;
       audioEl.muted = false;
       if (audioEl.volume < 0.08) {
@@ -239,6 +272,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function runFadeInFromZero() {
       if (!audioEl || !shouldPlay || isFadingOut) return;
+      initBeatAnalyser();
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
       audioEl.loop = true;
       audioEl.muted = false;
       audioEl.volume = 0;
@@ -296,7 +333,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function unlockIfPending() {
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
       if (shouldPlay && !isFadingOut && audioEl) {
+        initBeatAnalyser();
         ensurePlaying();
       }
     }
@@ -334,18 +375,76 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    function getEnergy() {
-      if (!audioEl || audioEl.paused || audioEl.ended) {
-        return 0.35;
+    function getBeatMetrics() {
+      const playing = Boolean(audioEl && !audioEl.paused && !audioEl.ended);
+      const t = audioEl ? audioEl.currentTime || 0 : 0;
+      const volFactor = audioEl
+        ? Math.max(0.2, Math.min(1, audioEl.volume / targetVolume))
+        : 0.35;
+
+      let rawBeat = 0.25;
+      let rawBass = 0.2;
+      let rawTreble = 0.2;
+      let usedRealFreq = false;
+
+      if (playing && analyserConnected && analyser && freqData) {
+        try {
+          analyser.getByteFrequencyData(freqData);
+          let bassSum = 0;
+          let midSum = 0;
+          let trebleSum = 0;
+          const bassEnd = Math.min(12, freqData.length);
+          const midEnd = Math.min(48, freqData.length);
+          const trebleEnd = Math.min(96, freqData.length);
+
+          for (let i = 0; i < bassEnd; i++) bassSum += freqData[i];
+          for (let i = bassEnd; i < midEnd; i++) midSum += freqData[i];
+          for (let i = midEnd; i < trebleEnd; i++) trebleSum += freqData[i];
+
+          rawBass = bassSum / Math.max(1, bassEnd * 255);
+          const midAvg = midSum / Math.max(1, (midEnd - bassEnd) * 255);
+          rawTreble = trebleSum / Math.max(1, (trebleEnd - midEnd) * 255);
+          rawBeat = Math.min(1.25, (rawBass * 0.62 + midAvg * 0.38) * 1.65);
+          if (rawBeat > 0.04 || rawBass > 0.04) {
+            usedRealFreq = true;
+          }
+        } catch (e) {
+          usedRealFreq = false;
+        }
       }
-      const t = audioEl.currentTime || 0;
-      const phrase = Math.sin(t * 1.45) * 0.32 + 0.62;
-      const pulse = Math.sin(t * 3.1) * 0.2;
-      const volFactor = Math.max(0.25, Math.min(1, audioEl.volume / targetVolume));
-      return Math.max(0.28, Math.min(1.18, (phrase + pulse) * volFactor));
+
+      if (!playing) {
+        rawBeat = 0.22 + 0.08 * Math.sin(performance.now() * 0.002);
+        rawBass = 0.2;
+        rawTreble = 0.18;
+      } else if (!usedRealFreq) {
+        // Rhythmic beat envelope synced to song playback time
+        const beatPhase = (t * 2.15) % 1;
+        const kickHit = Math.pow(Math.max(0, 1 - beatPhase * 2.4), 2.2);
+        const swell = 0.45 + 0.35 * Math.sin(t * 1.35);
+        rawBeat = Math.min(1.2, (swell + kickHit * 0.65) * volFactor);
+        rawBass = Math.min(1, (0.3 + kickHit * 0.7) * volFactor);
+        rawTreble = Math.min(1, (0.35 + 0.35 * Math.cos(t * 2.8)) * volFactor);
+      }
+
+      smoothedBeat += (rawBeat - smoothedBeat) * 0.26;
+      smoothedBass += (rawBass - smoothedBass) * 0.3;
+      smoothedTreble += (rawTreble - smoothedTreble) * 0.22;
+
+      return {
+        energy: Math.max(0.2, Math.min(1.3, smoothedBeat)),
+        bass: Math.max(0.15, Math.min(1.2, smoothedBass)),
+        treble: Math.max(0.15, Math.min(1.2, smoothedTreble)),
+        isPlaying: playing,
+        time: t,
+      };
     }
 
-    return { start, stop, unlockIfPending, getEnergy };
+    function getEnergy() {
+      return getBeatMetrics().energy;
+    }
+
+    return { start, stop, unlockIfPending, getEnergy, getBeatMetrics };
   })();
 
   ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) => {
@@ -731,7 +830,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. WHO AM I? ONLY — MUSIC-SYNCED STORY ATMOSPHERE THEME (ACOUSTIC WAVES)
+  // 2. WHO AM I? ONLY — BEAT-SYNCED ANIMATED THEME (SONG RHYTHM MOVEMENTS)
   // ========================================================================
   function stopWhoamiMusicSyncedThemeFx() {
     if (whoamiAnimId) {
@@ -751,87 +850,127 @@ document.addEventListener("DOMContentLoaded", () => {
     whoamiCanvas.width = w;
     whoamiCanvas.height = h;
 
-    // Gentle acoustic harmonic ribbons & soft floating motes synced to music
-    const motes = Array.from({ length: 18 }, () => ({
+    const motes = Array.from({ length: 22 }, (_, i) => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: 1.4 + Math.random() * 2.1,
-      vy: -(0.12 + Math.random() * 0.16),
-      vx: (Math.random() - 0.5) * 0.18,
+      baseR: 1.5 + Math.random() * 2.2,
+      vy: -(0.14 + Math.random() * 0.2),
+      vx: (Math.random() - 0.5) * 0.24,
       phase: Math.random() * Math.PI * 2,
-      freq: 0.015 + Math.random() * 0.02,
-      baseAlpha: 0.16 + Math.random() * 0.24,
+      beatWeight: 0.4 + (i % 5) * 0.18,
+      baseAlpha: 0.18 + Math.random() * 0.24,
     }));
 
-    let waveClock = 0;
+    const beatRings = [];
+    let ringCooldown = 0;
+    let lastBeatPeak = 0;
+    let wavePhase = 0;
 
-    function drawMusicSyncedStoryTheme() {
+    function drawBeatSyncedTheme() {
       if (currentView !== "whoami") return;
       whoamiCtx.clearRect(0, 0, whoamiCanvas.width, whoamiCanvas.height);
 
       const cw = whoamiCanvas.width;
       const ch = whoamiCanvas.height;
-      const energy = whoamiPiano.getEnergy();
+      const beat = whoamiPiano.getBeatMetrics();
       const isAquatic = body.classList.contains("solaris-theme");
 
       const primaryRgb = isAquatic ? "45, 212, 191" : "56, 189, 248";
       const secondaryRgb = isAquatic ? "56, 189, 248" : "129, 140, 248";
 
-      waveClock += 0.016 + energy * 0.014;
+      // Beat-driven movement speed & pulse
+      wavePhase += 0.015 + beat.energy * 0.042 + beat.bass * 0.025;
 
-      // Soft ambient harmonic glow behind portrait & story
-      const glowRadius = Math.max(cw, ch) * (0.42 + energy * 0.08);
-      const ambientGlow = whoamiCtx.createRadialGradient(
+      // Spawn a soft acoustic pulse ring on beat hits
+      if (ringCooldown > 0) ringCooldown -= 1;
+      if (
+        beat.isPlaying &&
+        ringCooldown <= 0 &&
+        beat.bass > 0.46 &&
+        beat.bass > lastBeatPeak + 0.06
+      ) {
+        beatRings.push({
+          cx: cw * 0.5,
+          cy: ch * 0.34,
+          radius: 26 + beat.bass * 24,
+          maxRadius: Math.min(cw, ch) * (0.58 + beat.bass * 0.22),
+          alpha: Math.min(0.45, 0.22 + beat.bass * 0.24),
+        });
+        if (beatRings.length > 4) beatRings.shift();
+        ringCooldown = 18;
+      }
+      lastBeatPeak = beat.bass * 0.85;
+
+      // Beat-reactive ambient aura behind the B&W portrait
+      const auraR = Math.max(cw, ch) * (0.36 + beat.bass * 0.18);
+      const auraGrad = whoamiCtx.createRadialGradient(
         cw * 0.5,
-        ch * 0.36,
-        10,
+        ch * 0.34,
+        8,
         cw * 0.5,
-        ch * 0.36,
-        glowRadius
+        ch * 0.34,
+        auraR
       );
-      ambientGlow.addColorStop(
+      auraGrad.addColorStop(
         0,
-        `rgba(${primaryRgb}, ${(0.07 + energy * 0.06).toFixed(3)})`
+        `rgba(${primaryRgb}, ${(0.06 + beat.bass * 0.12).toFixed(3)})`
       );
-      ambientGlow.addColorStop(
-        0.55,
-        `rgba(${secondaryRgb}, ${(0.04 + energy * 0.03).toFixed(3)})`
+      auraGrad.addColorStop(
+        0.6,
+        `rgba(${secondaryRgb}, ${(0.03 + beat.energy * 0.06).toFixed(3)})`
       );
-      ambientGlow.addColorStop(1, `rgba(${primaryRgb}, 0)`);
+      auraGrad.addColorStop(1, `rgba(${primaryRgb}, 0)`);
 
-      whoamiCtx.fillStyle = ambientGlow;
+      whoamiCtx.fillStyle = auraGrad;
       whoamiCtx.fillRect(0, 0, cw, ch);
 
-      // Two smooth sinusoidal acoustic wave lines breathing with the melody
-      const waveBands = [
+      // Expanding beat rings
+      for (let rIdx = beatRings.length - 1; rIdx >= 0; rIdx--) {
+        const rg = beatRings[rIdx];
+        rg.radius += 2.2 + beat.energy * 3.4;
+        rg.alpha *= 0.962;
+        if (rg.alpha < 0.015 || rg.radius > rg.maxRadius) {
+          beatRings.splice(rIdx, 1);
+          continue;
+        }
+        whoamiCtx.beginPath();
+        whoamiCtx.arc(rg.cx, rg.cy, rg.radius, 0, Math.PI * 2);
+        whoamiCtx.strokeStyle = `rgba(${primaryRgb}, ${rg.alpha.toFixed(3)})`;
+        whoamiCtx.lineWidth = 1.4;
+        whoamiCtx.stroke();
+      }
+
+      // Beat-synced harmonic wave bands
+      const bands = [
         {
-          yBase: ch * 0.24,
-          amp: 12 + energy * 14,
-          freq: 0.0085,
-          speed: waveClock,
+          yBase: ch * 0.23,
+          amp: 8 + beat.energy * 22 + beat.bass * 12,
+          freq: 0.0085 + beat.treble * 0.003,
+          phase: wavePhase,
           rgb: primaryRgb,
-          alpha: 0.18 + energy * 0.14,
-          width: 1.5,
+          alpha: 0.16 + beat.energy * 0.2,
+          width: 1.3 + beat.bass * 1.1,
         },
         {
-          yBase: ch * 0.68,
-          amp: 10 + energy * 12,
-          freq: 0.007,
-          speed: -waveClock * 0.78,
+          yBase: ch * 0.66,
+          amp: 7 + beat.energy * 18 + beat.treble * 10,
+          freq: 0.0072,
+          phase: -wavePhase * 0.85,
           rgb: secondaryRgb,
-          alpha: 0.14 + energy * 0.11,
-          width: 1.25,
+          alpha: 0.13 + beat.energy * 0.16,
+          width: 1.2 + beat.energy * 0.8,
         },
       ];
 
-      for (let b = 0; b < waveBands.length; b++) {
-        const wb = waveBands[b];
+      for (let b = 0; b < bands.length; b++) {
+        const wb = bands[b];
         whoamiCtx.beginPath();
-        for (let x = 0; x <= cw; x += 14) {
-          const edgeEnvelope = Math.sin((x / cw) * Math.PI);
-          const y =
-            wb.yBase +
-            Math.sin(x * wb.freq + wb.speed) * wb.amp * edgeEnvelope;
+        for (let x = 0; x <= cw; x += 12) {
+          const envelope = Math.sin((x / cw) * Math.PI);
+          const harmonic =
+            Math.sin(x * wb.freq + wb.phase) * 0.72 +
+            Math.cos(x * wb.freq * 2.1 - wb.phase * 1.3) * 0.28 * beat.treble;
+          const y = wb.yBase + harmonic * wb.amp * envelope;
           if (x === 0) whoamiCtx.moveTo(x, y);
           else whoamiCtx.lineTo(x, y);
         }
@@ -841,39 +980,43 @@ document.addEventListener("DOMContentLoaded", () => {
         whoamiCtx.stroke();
       }
 
-      // Soft floating story motes pulsing gently with music energy
+      // Beat-responsive floating motes
       for (let i = 0; i < motes.length; i++) {
         const m = motes[i];
-        m.phase += m.freq;
-        m.x += m.vx;
-        m.y += m.vy * (0.75 + energy * 0.35);
+        m.phase += 0.02 + beat.energy * 0.035;
+        const beatLift = beat.bass * m.beatWeight * 1.35;
+        m.x += (m.vx + Math.sin(m.phase) * beat.treble * 0.55);
+        m.y += m.vy * (0.7 + beat.energy * 0.65) - beatLift * 0.22;
 
-        if (m.y < -16) {
+        if (m.y < -18) {
           m.y = ch + 14;
           m.x = Math.random() * cw;
         }
-        if (m.x < -16) m.x = cw + 16;
-        if (m.x > cw + 16) m.x = -16;
+        if (m.x < -18) m.x = cw + 18;
+        if (m.x > cw + 18) m.x = -18;
 
-        const pulse = 0.55 + 0.45 * Math.sin(m.phase);
-        const alpha = m.baseAlpha * pulse * (0.7 + energy * 0.45);
-        const radius = m.r * (0.85 + energy * 0.25);
+        const beatScale = 0.8 + beat.energy * m.beatWeight * 0.65;
+        const alpha = Math.min(
+          0.85,
+          m.baseAlpha * (0.6 + beat.energy * m.beatWeight * 0.75)
+        );
+        const radius = m.baseR * beatScale;
 
-        const moteGrad = whoamiCtx.createRadialGradient(m.x, m.y, 0, m.x, m.y, radius * 3.4);
-        moteGrad.addColorStop(0, `rgba(224, 242, 254, ${Math.min(0.75, alpha * 1.1).toFixed(3)})`);
+        const moteGrad = whoamiCtx.createRadialGradient(m.x, m.y, 0, m.x, m.y, radius * 3.5);
+        moteGrad.addColorStop(0, `rgba(224, 242, 254, ${Math.min(0.85, alpha * 1.15).toFixed(3)})`);
         moteGrad.addColorStop(0.5, `rgba(${primaryRgb}, ${alpha.toFixed(3)})`);
         moteGrad.addColorStop(1, `rgba(${primaryRgb}, 0)`);
 
         whoamiCtx.beginPath();
-        whoamiCtx.arc(m.x, m.y, radius * 3.4, 0, Math.PI * 2);
+        whoamiCtx.arc(m.x, m.y, radius * 3.5, 0, Math.PI * 2);
         whoamiCtx.fillStyle = moteGrad;
         whoamiCtx.fill();
       }
 
-      whoamiAnimId = requestAnimationFrame(drawMusicSyncedStoryTheme);
+      whoamiAnimId = requestAnimationFrame(drawBeatSyncedTheme);
     }
 
-    whoamiAnimId = requestAnimationFrame(drawMusicSyncedStoryTheme);
+    whoamiAnimId = requestAnimationFrame(drawBeatSyncedTheme);
   }
 
   // ========================================================================
@@ -1070,7 +1213,6 @@ document.addEventListener("DOMContentLoaded", () => {
     hamburgerBtn.setAttribute("aria-expanded", "true");
   }
 
-  // Triggered ONLY when backing/closing out of the menu drawer back to the 3-line menu trigger
   function backFromMenuToTrigger() {
     if (!navDrawer || !navDrawerBackdrop || !hamburgerBtn) return;
     if (!navDrawer.classList.contains("is-open") && navDrawerBackdrop.hidden) return;
@@ -1096,7 +1238,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 450);
   }
 
-  // Immediate hide when selecting a menu item to open another view
   function hideMenuForNavigation() {
     if (!navDrawer || !navDrawerBackdrop || !hamburgerBtn) return;
     if (drawerCloseTimer) {
@@ -1290,7 +1431,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // Standard page back transition (does NOT trigger menu-back transition)
     if (transition === "back") {
       if (cardBackVeil) {
         void cardBackVeil.offsetWidth;
