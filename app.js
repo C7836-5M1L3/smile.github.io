@@ -414,11 +414,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       if (!playing) {
-        rawBeat = 0.2 + 0.06 * Math.sin(performance.now() * 0.002);
+        rawBeat = 0.2 + 0.05 * Math.sin(performance.now() * 0.002);
         rawBass = 0.18;
         rawTreble = 0.16;
       } else if (!usedRealFreq) {
-        // Dynamic beat peaks & calm intervals synced to playback time
         const barPhase = (t * 2.4) % 1;
         const beatAccent = Math.pow(Math.max(0, 1 - barPhase * 2.1), 2.0);
         const phraseWave = 0.55 + 0.45 * Math.sin(t * 1.65);
@@ -427,13 +426,11 @@ document.addEventListener("DOMContentLoaded", () => {
         rawTreble = Math.min(1.2, (0.3 + 0.5 * Math.abs(Math.sin(t * 3.2))) * volFactor);
       }
 
-      // Responsive smoothing so speed visibly increases on beats and eases down on soft parts
       const rate = rawBeat > smoothedBeat ? 0.34 : 0.18;
       smoothedBeat += (rawBeat - smoothedBeat) * rate;
       smoothedBass += (rawBass - smoothedBass) * (rawBass > smoothedBass ? 0.38 : 0.2);
       smoothedTreble += (rawTreble - smoothedTreble) * 0.26;
 
-      // Speed multiplier scales up smoothly with music beat energy
       const beatSpeed = playing
         ? Math.max(0.65, Math.min(3.2, 0.65 + smoothedBeat * 1.85))
         : 0.45;
@@ -448,11 +445,7 @@ document.addEventListener("DOMContentLoaded", () => {
       };
     }
 
-    function getEnergy() {
-      return getBeatMetrics().energy;
-    }
-
-    return { start, stop, unlockIfPending, getEnergy, getBeatMetrics };
+    return { start, stop, unlockIfPending, getBeatMetrics };
   })();
 
   ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) => {
@@ -838,7 +831,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. WHO AM I? ONLY — BEAT-SPEED-SYNCED ANIMATED THEME
+  // 2. WHO AM I? ONLY — TINY RISING THEME-COLORED SPARKS SYNCED TO BEAT
   // ========================================================================
   function stopWhoamiMusicSyncedThemeFx() {
     if (whoamiAnimId) {
@@ -858,23 +851,21 @@ document.addEventListener("DOMContentLoaded", () => {
     whoamiCanvas.width = w;
     whoamiCanvas.height = h;
 
-    const motes = Array.from({ length: 24 }, (_, i) => ({
+    // Small rising particles using all theme colors (Cyan, Indigo/Violet, Ice White)
+    const tinyParticles = Array.from({ length: 34 }, (_, idx) => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      baseR: 1.5 + Math.random() * 2.2,
-      vy: -(0.22 + Math.random() * 0.28),
-      vx: (Math.random() - 0.5) * 0.35,
+      size: 0.9 + Math.random() * 1.25, // Very small / delicate
+      baseVy: -(0.35 + Math.random() * 0.48),
+      swayAmp: 4 + Math.random() * 9,
+      swayFreq: 0.015 + Math.random() * 0.02,
       phase: Math.random() * Math.PI * 2,
-      beatWeight: 0.45 + (i % 5) * 0.22,
-      baseAlpha: 0.2 + Math.random() * 0.26,
+      colorSlot: idx % 3, // 0 = Cyan, 1 = Indigo/Violet, 2 = Ice White
+      beatSensitivity: 0.5 + (idx % 4) * 0.25,
+      alpha: 0.5 + Math.random() * 0.42,
     }));
 
-    const beatRings = [];
-    let ringCooldown = 0;
-    let lastBeatPeak = 0;
-    let wavePhase = 0;
-
-    function drawBeatSpeedSyncedTheme() {
+    function drawTinyRisingBeatParticles() {
       if (currentView !== "whoami") return;
       whoamiCtx.clearRect(0, 0, whoamiCanvas.width, whoamiCanvas.height);
 
@@ -884,147 +875,68 @@ document.addEventListener("DOMContentLoaded", () => {
       const spd = beat.speed;
       const isAquatic = body.classList.contains("solaris-theme");
 
-      const primaryRgb = isAquatic ? "45, 212, 191" : "56, 189, 248";
-      const secondaryRgb = isAquatic ? "56, 189, 248" : "129, 140, 248";
+      const palette = isAquatic
+        ? ["45, 212, 191", "56, 189, 248", "204, 251, 241"]
+        : ["56, 189, 248", "129, 140, 248", "224, 242, 254"];
 
-      // Speed increases directly with beat.speed
-      wavePhase += 0.018 * spd;
+      for (let i = 0; i < tinyParticles.length; i++) {
+        const pt = tinyParticles[i];
+        pt.phase += pt.swayFreq * spd;
 
-      // Spawn beat-driven expanding pulse rings
-      if (ringCooldown > 0) ringCooldown -= 1;
-      if (
-        beat.isPlaying &&
-        ringCooldown <= 0 &&
-        beat.bass > 0.42 &&
-        beat.bass > lastBeatPeak + 0.05
-      ) {
-        beatRings.push({
-          cx: cw * 0.5,
-          cy: ch * 0.34,
-          radius: 24 + beat.bass * 26,
-          maxRadius: Math.min(cw, ch) * (0.62 + beat.bass * 0.2),
-          alpha: Math.min(0.5, 0.24 + beat.bass * 0.26),
-        });
-        if (beatRings.length > 5) beatRings.shift();
-        ringCooldown = Math.max(8, Math.round(22 / spd));
-      }
-      lastBeatPeak = beat.bass * 0.84;
+        // Rising upward speed scales with song beat speed & bass
+        const riseSpeed = pt.baseVy * spd * (0.85 + beat.bass * 0.35 * pt.beatSensitivity);
+        pt.y += riseSpeed;
 
-      // Ambient beat glow behind the B&W portrait
-      const auraR = Math.max(cw, ch) * (0.34 + beat.bass * 0.22);
-      const auraGrad = whoamiCtx.createRadialGradient(
-        cw * 0.5,
-        ch * 0.34,
-        8,
-        cw * 0.5,
-        ch * 0.34,
-        auraR
-      );
-      auraGrad.addColorStop(
-        0,
-        `rgba(${primaryRgb}, ${(0.06 + beat.bass * 0.14).toFixed(3)})`
-      );
-      auraGrad.addColorStop(
-        0.6,
-        `rgba(${secondaryRgb}, ${(0.03 + beat.energy * 0.07).toFixed(3)})`
-      );
-      auraGrad.addColorStop(1, `rgba(${primaryRgb}, 0)`);
-
-      whoamiCtx.fillStyle = auraGrad;
-      whoamiCtx.fillRect(0, 0, cw, ch);
-
-      // Rings expand faster when beat speed rises
-      for (let rIdx = beatRings.length - 1; rIdx >= 0; rIdx--) {
-        const rg = beatRings[rIdx];
-        rg.radius += 2.0 * spd;
-        rg.alpha *= Math.pow(0.96, Math.max(0.7, spd * 0.75));
-        if (rg.alpha < 0.015 || rg.radius > rg.maxRadius) {
-          beatRings.splice(rIdx, 1);
-          continue;
+        if (pt.y < -16) {
+          pt.y = ch + 10 + Math.random() * 16;
+          pt.x = Math.random() * cw;
         }
-        whoamiCtx.beginPath();
-        whoamiCtx.arc(rg.cx, rg.cy, rg.radius, 0, Math.PI * 2);
-        whoamiCtx.strokeStyle = `rgba(${primaryRgb}, ${rg.alpha.toFixed(3)})`;
-        whoamiCtx.lineWidth = 1.35 + beat.bass * 0.6;
-        whoamiCtx.stroke();
-      }
 
-      // Beat-speed-reactive wave bands
-      const bands = [
-        {
-          yBase: ch * 0.23,
-          amp: 8 + beat.energy * 24 + beat.bass * 12,
-          freq: 0.0085 + beat.treble * 0.003,
-          phase: wavePhase,
-          rgb: primaryRgb,
-          alpha: 0.16 + beat.energy * 0.22,
-          width: 1.3 + beat.bass * 1.1,
-        },
-        {
-          yBase: ch * 0.66,
-          amp: 7 + beat.energy * 19 + beat.treble * 10,
-          freq: 0.0072,
-          phase: -wavePhase * 0.92,
-          rgb: secondaryRgb,
-          alpha: 0.13 + beat.energy * 0.17,
-          width: 1.2 + beat.energy * 0.8,
-        },
-      ];
+        // Beat-driven horizontal sway & tilt movement
+        const swayOffset =
+          Math.sin(pt.phase) * pt.swayAmp * (0.65 + beat.energy * 0.55);
+        const drawX = pt.x + swayOffset;
 
-      for (let b = 0; b < bands.length; b++) {
-        const wb = bands[b];
+        const progressUp = Math.max(0, Math.min(1, 1 - pt.y / ch));
+        const edgeFade = Math.min(1, progressUp / 0.1) * Math.max(0, Math.min(1, (1 - progressUp) / 0.16));
+        const beatGlow = 0.75 + beat.energy * 0.45 * pt.beatSensitivity;
+        const alpha = Math.min(1, pt.alpha * edgeFade * beatGlow);
+
+        if (alpha <= 0.02) continue;
+
+        const rgb = palette[pt.colorSlot];
+        const trailHeight = (4 + beat.energy * 7) * Math.min(1.6, spd * 0.75);
+
+        // Short delicate upward trail
+        const trailGrad = whoamiCtx.createLinearGradient(
+          drawX,
+          pt.y + trailHeight,
+          drawX,
+          pt.y
+        );
+        trailGrad.addColorStop(0, `rgba(${rgb}, 0)`);
+        trailGrad.addColorStop(1, `rgba(${rgb}, ${(alpha * 0.65).toFixed(3)})`);
+
         whoamiCtx.beginPath();
-        for (let x = 0; x <= cw; x += 12) {
-          const envelope = Math.sin((x / cw) * Math.PI);
-          const harmonic =
-            Math.sin(x * wb.freq + wb.phase) * 0.72 +
-            Math.cos(x * wb.freq * 2.1 - wb.phase * 1.3) * 0.28 * beat.treble;
-          const y = wb.yBase + harmonic * wb.amp * envelope;
-          if (x === 0) whoamiCtx.moveTo(x, y);
-          else whoamiCtx.lineTo(x, y);
-        }
-        whoamiCtx.strokeStyle = `rgba(${wb.rgb}, ${wb.alpha.toFixed(3)})`;
-        whoamiCtx.lineWidth = wb.width;
+        whoamiCtx.moveTo(drawX, pt.y + trailHeight);
+        whoamiCtx.lineTo(drawX, pt.y);
+        whoamiCtx.strokeStyle = trailGrad;
+        whoamiCtx.lineWidth = Math.max(0.8, pt.size * 0.75);
         whoamiCtx.lineCap = "round";
         whoamiCtx.stroke();
-      }
 
-      // Motes move faster with beat.speed and react to beat weight
-      for (let i = 0; i < motes.length; i++) {
-        const m = motes[i];
-        m.phase += 0.022 * spd;
-        m.x += (m.vx * spd + Math.sin(m.phase) * beat.treble * 0.65);
-        m.y += m.vy * spd - beat.bass * m.beatWeight * 0.35;
-
-        if (m.y < -18) {
-          m.y = ch + 14;
-          m.x = Math.random() * cw;
-        }
-        if (m.x < -18) m.x = cw + 18;
-        if (m.x > cw + 18) m.x = -18;
-
-        const beatScale = 0.8 + beat.energy * m.beatWeight * 0.65;
-        const alpha = Math.min(
-          0.88,
-          m.baseAlpha * (0.6 + beat.energy * m.beatWeight * 0.75)
-        );
-        const radius = m.baseR * beatScale;
-
-        const moteGrad = whoamiCtx.createRadialGradient(m.x, m.y, 0, m.x, m.y, radius * 3.5);
-        moteGrad.addColorStop(0, `rgba(224, 242, 254, ${Math.min(0.85, alpha * 1.15).toFixed(3)})`);
-        moteGrad.addColorStop(0.5, `rgba(${primaryRgb}, ${alpha.toFixed(3)})`);
-        moteGrad.addColorStop(1, `rgba(${primaryRgb}, 0)`);
-
+        // Very small crisp dot
+        const r = pt.size * (0.85 + beat.bass * 0.25);
         whoamiCtx.beginPath();
-        whoamiCtx.arc(m.x, m.y, radius * 3.5, 0, Math.PI * 2);
-        whoamiCtx.fillStyle = moteGrad;
+        whoamiCtx.arc(drawX, pt.y, r, 0, Math.PI * 2);
+        whoamiCtx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
         whoamiCtx.fill();
       }
 
-      whoamiAnimId = requestAnimationFrame(drawBeatSpeedSyncedTheme);
+      whoamiAnimId = requestAnimationFrame(drawTinyRisingBeatParticles);
     }
 
-    whoamiAnimId = requestAnimationFrame(drawBeatSpeedSyncedTheme);
+    whoamiAnimId = requestAnimationFrame(drawTinyRisingBeatParticles);
   }
 
   // ========================================================================
