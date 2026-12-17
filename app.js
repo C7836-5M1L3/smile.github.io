@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     home: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" /></svg>',
     explore: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>',
     whoami: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" /></svg>',
-    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 0 0 1-3 3" /></svg>',
+    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 3 0 0 1-3 3" /></svg>',
     spotlight: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>',
     countries: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
     thailand: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
@@ -537,7 +537,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", () => {
       resizeCanvas();
       initCosmicScene();
-      if (currentView === "whoami") startWhoamiBlueFireflySparksFx();
+      if (currentView === "whoami") startWhoamiMusicSyncedThemeFx();
       if (currentView === "spotlight") startSpotlightDotsFx();
       if (currentView === "explore") updateExploreHorizonScroll(false);
     });
@@ -731,17 +731,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2. WHO AM I? ONLY — SLOW BLUE FIREFLY SPARKS RISING UPWARD
+  // 2. WHO AM I? ONLY — MUSIC-SYNCED STORY ATMOSPHERE THEME (ACOUSTIC WAVES)
   // ========================================================================
-  function stopWhoamiBlueFireflySparksFx() {
+  function stopWhoamiMusicSyncedThemeFx() {
     if (whoamiAnimId) {
       cancelAnimationFrame(whoamiAnimId);
       whoamiAnimId = null;
     }
   }
 
-  function startWhoamiBlueFireflySparksFx() {
-    stopWhoamiBlueFireflySparksFx();
+  function startWhoamiMusicSyncedThemeFx() {
+    stopWhoamiMusicSyncedThemeFx();
     const whoamiPanel = VIEWS.whoami;
     if (!whoamiCanvas || !whoamiCtx || !whoamiPanel) return;
 
@@ -751,22 +751,21 @@ document.addEventListener("DOMContentLoaded", () => {
     whoamiCanvas.width = w;
     whoamiCanvas.height = h;
 
-    const sparks = Array.from({ length: 30 }, (_, idx) => ({
+    // Gentle acoustic harmonic ribbons & soft floating motes synced to music
+    const motes = Array.from({ length: 18 }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      vy: -(0.18 + Math.random() * 0.28),
-      vxDrift: (Math.random() - 0.5) * 0.14,
-      swayAmp: 6 + Math.random() * 12,
-      swayFreq: 0.006 + Math.random() * 0.008,
-      flickerFreq: 0.022 + Math.random() * 0.025,
+      r: 1.4 + Math.random() * 2.1,
+      vy: -(0.12 + Math.random() * 0.16),
+      vx: (Math.random() - 0.5) * 0.18,
       phase: Math.random() * Math.PI * 2,
-      coreSize: 1.05 + Math.random() * 1.3,
-      tailLen: 7 + Math.random() * 11,
-      brightness: 0.52 + Math.random() * 0.4,
-      secondaryTint: idx % 4 === 0,
+      freq: 0.015 + Math.random() * 0.02,
+      baseAlpha: 0.16 + Math.random() * 0.24,
     }));
 
-    function drawBlueFireflySparks() {
+    let waveClock = 0;
+
+    function drawMusicSyncedStoryTheme() {
       if (currentView !== "whoami") return;
       whoamiCtx.clearRect(0, 0, whoamiCanvas.width, whoamiCanvas.height);
 
@@ -775,79 +774,106 @@ document.addEventListener("DOMContentLoaded", () => {
       const energy = whoamiPiano.getEnergy();
       const isAquatic = body.classList.contains("solaris-theme");
 
-      const mainRgb = isAquatic ? "45, 212, 191" : "56, 189, 248";
-      const altRgb = isAquatic ? "56, 189, 248" : "129, 140, 248";
+      const primaryRgb = isAquatic ? "45, 212, 191" : "56, 189, 248";
+      const secondaryRgb = isAquatic ? "56, 189, 248" : "129, 140, 248";
 
-      for (let i = 0; i < sparks.length; i++) {
-        const sp = sparks[i];
-        sp.phase += sp.flickerFreq;
-        sp.y += sp.vy * (0.72 + energy * 0.22);
+      waveClock += 0.016 + energy * 0.014;
 
-        if (sp.y < -24) {
-          sp.y = ch + 14 + Math.random() * 20;
-          sp.x = Math.random() * cw;
-        }
+      // Soft ambient harmonic glow behind portrait & story
+      const glowRadius = Math.max(cw, ch) * (0.42 + energy * 0.08);
+      const ambientGlow = whoamiCtx.createRadialGradient(
+        cw * 0.5,
+        ch * 0.36,
+        10,
+        cw * 0.5,
+        ch * 0.36,
+        glowRadius
+      );
+      ambientGlow.addColorStop(
+        0,
+        `rgba(${primaryRgb}, ${(0.07 + energy * 0.06).toFixed(3)})`
+      );
+      ambientGlow.addColorStop(
+        0.55,
+        `rgba(${secondaryRgb}, ${(0.04 + energy * 0.03).toFixed(3)})`
+      );
+      ambientGlow.addColorStop(1, `rgba(${primaryRgb}, 0)`);
 
-        const drawX =
-          sp.x +
-          Math.sin(sp.phase * (sp.swayFreq / sp.flickerFreq)) * sp.swayAmp +
-          sp.vxDrift * (sp.phase * 4);
+      whoamiCtx.fillStyle = ambientGlow;
+      whoamiCtx.fillRect(0, 0, cw, ch);
 
-        const progressUp = Math.max(0, Math.min(1, 1 - sp.y / ch));
-        const bottomFade = Math.min(1, progressUp / 0.12);
-        const topFade = Math.max(0, Math.min(1, (1 - progressUp) / 0.26));
-        const fireflyPulse = 0.55 + 0.45 * Math.sin(sp.phase * 1.8);
-        const alpha =
-          sp.brightness *
-          bottomFade *
-          topFade *
-          fireflyPulse *
-          (0.78 + energy * 0.22);
+      // Two smooth sinusoidal acoustic wave lines breathing with the melody
+      const waveBands = [
+        {
+          yBase: ch * 0.24,
+          amp: 12 + energy * 14,
+          freq: 0.0085,
+          speed: waveClock,
+          rgb: primaryRgb,
+          alpha: 0.18 + energy * 0.14,
+          width: 1.5,
+        },
+        {
+          yBase: ch * 0.68,
+          amp: 10 + energy * 12,
+          freq: 0.007,
+          speed: -waveClock * 0.78,
+          rgb: secondaryRgb,
+          alpha: 0.14 + energy * 0.11,
+          width: 1.25,
+        },
+      ];
 
-        if (alpha <= 0.015) continue;
-
-        const rgb = sp.secondaryTint ? altRgb : mainRgb;
-        const currentTail = sp.tailLen * (0.7 + fireflyPulse * 0.35);
-
-        const streakGrad = whoamiCtx.createLinearGradient(
-          drawX,
-          sp.y + currentTail,
-          drawX,
-          sp.y
-        );
-        streakGrad.addColorStop(0, `rgba(${rgb}, 0)`);
-        streakGrad.addColorStop(0.65, `rgba(${rgb}, ${(alpha * 0.42).toFixed(3)})`);
-        streakGrad.addColorStop(1, `rgba(224, 242, 254, ${(alpha * 0.85).toFixed(3)})`);
-
+      for (let b = 0; b < waveBands.length; b++) {
+        const wb = waveBands[b];
         whoamiCtx.beginPath();
-        whoamiCtx.moveTo(drawX, sp.y + currentTail);
-        whoamiCtx.lineTo(drawX, sp.y);
-        whoamiCtx.strokeStyle = streakGrad;
-        whoamiCtx.lineWidth = Math.max(1, sp.coreSize * 0.9);
+        for (let x = 0; x <= cw; x += 14) {
+          const edgeEnvelope = Math.sin((x / cw) * Math.PI);
+          const y =
+            wb.yBase +
+            Math.sin(x * wb.freq + wb.speed) * wb.amp * edgeEnvelope;
+          if (x === 0) whoamiCtx.moveTo(x, y);
+          else whoamiCtx.lineTo(x, y);
+        }
+        whoamiCtx.strokeStyle = `rgba(${wb.rgb}, ${wb.alpha.toFixed(3)})`;
+        whoamiCtx.lineWidth = wb.width;
         whoamiCtx.lineCap = "round";
         whoamiCtx.stroke();
+      }
 
-        const auraR = sp.coreSize * (4.0 + fireflyPulse * 1.8);
-        const auraGrad = whoamiCtx.createRadialGradient(drawX, sp.y, 0, drawX, sp.y, auraR);
-        auraGrad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, alpha * 1.15).toFixed(3)})`);
-        auraGrad.addColorStop(0.35, `rgba(${rgb}, ${(alpha * 0.8).toFixed(3)})`);
-        auraGrad.addColorStop(1, `rgba(${rgb}, 0)`);
+      // Soft floating story motes pulsing gently with music energy
+      for (let i = 0; i < motes.length; i++) {
+        const m = motes[i];
+        m.phase += m.freq;
+        m.x += m.vx;
+        m.y += m.vy * (0.75 + energy * 0.35);
+
+        if (m.y < -16) {
+          m.y = ch + 14;
+          m.x = Math.random() * cw;
+        }
+        if (m.x < -16) m.x = cw + 16;
+        if (m.x > cw + 16) m.x = -16;
+
+        const pulse = 0.55 + 0.45 * Math.sin(m.phase);
+        const alpha = m.baseAlpha * pulse * (0.7 + energy * 0.45);
+        const radius = m.r * (0.85 + energy * 0.25);
+
+        const moteGrad = whoamiCtx.createRadialGradient(m.x, m.y, 0, m.x, m.y, radius * 3.4);
+        moteGrad.addColorStop(0, `rgba(224, 242, 254, ${Math.min(0.75, alpha * 1.1).toFixed(3)})`);
+        moteGrad.addColorStop(0.5, `rgba(${primaryRgb}, ${alpha.toFixed(3)})`);
+        moteGrad.addColorStop(1, `rgba(${primaryRgb}, 0)`);
 
         whoamiCtx.beginPath();
-        whoamiCtx.arc(drawX, sp.y, auraR, 0, Math.PI * 2);
-        whoamiCtx.fillStyle = auraGrad;
-        whoamiCtx.fill();
-
-        whoamiCtx.beginPath();
-        whoamiCtx.arc(drawX, sp.y, sp.coreSize * 0.7, 0, Math.PI * 2);
-        whoamiCtx.fillStyle = `rgba(224, 242, 254, ${Math.min(1, alpha * 1.25).toFixed(3)})`;
+        whoamiCtx.arc(m.x, m.y, radius * 3.4, 0, Math.PI * 2);
+        whoamiCtx.fillStyle = moteGrad;
         whoamiCtx.fill();
       }
 
-      whoamiAnimId = requestAnimationFrame(drawBlueFireflySparks);
+      whoamiAnimId = requestAnimationFrame(drawMusicSyncedStoryTheme);
     }
 
-    whoamiAnimId = requestAnimationFrame(drawBlueFireflySparks);
+    whoamiAnimId = requestAnimationFrame(drawMusicSyncedStoryTheme);
   }
 
   // ========================================================================
@@ -1022,7 +1048,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("touchmove", handleWindowScroll, { passive: true });
 
   // ========================================================================
-  // 5. MENU DRAWER + BACK TRANSITION INTO 3-LINE MENU TRIGGER
+  // 5. MENU DRAWER + BACK TRANSITION INTO 3-LINE TRIGGER ONLY
   // ========================================================================
   let drawerCloseTimer = null;
 
@@ -1032,8 +1058,8 @@ document.addEventListener("DOMContentLoaded", () => {
       clearTimeout(drawerCloseTimer);
       drawerCloseTimer = null;
     }
-    navDrawer.classList.remove("is-closing-back");
-    hamburgerBtn.classList.remove("is-menu-retracting");
+    navDrawer.classList.remove("is-menu-backing");
+    hamburgerBtn.classList.remove("is-menu-back-focus");
 
     navDrawerBackdrop.hidden = false;
     void navDrawerBackdrop.offsetWidth;
@@ -1044,34 +1070,50 @@ document.addEventListener("DOMContentLoaded", () => {
     hamburgerBtn.setAttribute("aria-expanded", "true");
   }
 
-  function closeNavDrawer() {
+  // Triggered ONLY when backing/closing out of the menu drawer back to the 3-line menu trigger
+  function backFromMenuToTrigger() {
     if (!navDrawer || !navDrawerBackdrop || !hamburgerBtn) return;
-    if (!navDrawer.classList.contains("is-open") && navDrawer.hidden) return;
+    if (!navDrawer.classList.contains("is-open") && navDrawerBackdrop.hidden) return;
 
-    navDrawer.classList.add("is-closing-back");
+    navDrawer.classList.add("is-menu-backing");
     navDrawer.classList.remove("is-open");
     navDrawerBackdrop.classList.remove("is-open");
     navDrawer.setAttribute("aria-hidden", "true");
     hamburgerBtn.setAttribute("aria-expanded", "false");
 
-    hamburgerBtn.classList.remove("is-menu-retracting");
+    hamburgerBtn.classList.remove("is-menu-back-focus");
     void hamburgerBtn.offsetWidth;
-    hamburgerBtn.classList.add("is-menu-retracting");
+    hamburgerBtn.classList.add("is-menu-back-focus");
 
     if (drawerCloseTimer) clearTimeout(drawerCloseTimer);
     drawerCloseTimer = setTimeout(() => {
-      navDrawer.classList.remove("is-closing-back");
-      hamburgerBtn.classList.remove("is-menu-retracting");
-      if (navDrawer && !navDrawer.classList.contains("is-open") && navDrawerBackdrop) {
+      navDrawer.classList.remove("is-menu-backing");
+      hamburgerBtn.classList.remove("is-menu-back-focus");
+      if (navDrawerBackdrop) {
         navDrawerBackdrop.hidden = true;
       }
       drawerCloseTimer = null;
     }, 450);
   }
 
+  // Immediate hide when selecting a menu item to open another view
+  function hideMenuForNavigation() {
+    if (!navDrawer || !navDrawerBackdrop || !hamburgerBtn) return;
+    if (drawerCloseTimer) {
+      clearTimeout(drawerCloseTimer);
+      drawerCloseTimer = null;
+    }
+    navDrawer.classList.remove("is-open", "is-menu-backing");
+    hamburgerBtn.classList.remove("is-menu-back-focus");
+    navDrawerBackdrop.classList.remove("is-open");
+    navDrawerBackdrop.hidden = true;
+    navDrawer.setAttribute("aria-hidden", "true");
+    hamburgerBtn.setAttribute("aria-expanded", "false");
+  }
+
   if (hamburgerBtn) hamburgerBtn.addEventListener("click", openNavDrawer);
-  if (navDrawerClose) navDrawerClose.addEventListener("click", closeNavDrawer);
-  if (navDrawerBackdrop) navDrawerBackdrop.addEventListener("click", closeNavDrawer);
+  if (navDrawerClose) navDrawerClose.addEventListener("click", backFromMenuToTrigger);
+  if (navDrawerBackdrop) navDrawerBackdrop.addEventListener("click", backFromMenuToTrigger);
 
   function clearTransitionTimers() {
     transitionTimers.forEach((id) => clearTimeout(id));
@@ -1164,7 +1206,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function activateView(targetId, enterClass) {
     if (!VIEWS[targetId]) return;
     stopSpotlightDotsFx();
-    stopWhoamiBlueFireflySparksFx();
+    stopWhoamiMusicSyncedThemeFx();
     teardownExploreHorizonScroll();
 
     if (targetId === "whoami") {
@@ -1211,7 +1253,7 @@ document.addEventListener("DOMContentLoaded", () => {
         initExploreHorizonScroll();
       });
     } else if (targetId === "whoami") {
-      setTimeout(startWhoamiBlueFireflySparksFx, 70);
+      setTimeout(startWhoamiMusicSyncedThemeFx, 70);
     } else if (targetId === "spotlight") {
       const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
       if (cardOneImg && spotlightFeaturePhoto && cardOneImg.src) {
@@ -1230,7 +1272,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const pushHistory = opts.pushHistory !== false;
     const flightDest = opts.flightDest || "";
 
-    closeNavDrawer();
+    hideMenuForNavigation();
     if (targetId === currentView) return;
 
     if (targetId === "whoami") {
@@ -1248,6 +1290,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    // Standard page back transition (does NOT trigger menu-back transition)
     if (transition === "back") {
       if (cardBackVeil) {
         void cardBackVeil.offsetWidth;
@@ -1591,7 +1634,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (lightbox && !lightbox.hidden) closeLightbox();
-      else if (navDrawer && navDrawer.classList.contains("is-open")) closeNavDrawer();
+      else if (navDrawer && navDrawer.classList.contains("is-open")) backFromMenuToTrigger();
       else if (currentView !== "home") goBack();
     }
   });
@@ -1679,7 +1722,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } catch (e) {}
 
       if (currentView === "whoami") {
-        startWhoamiBlueFireflySparksFx();
+        startWhoamiMusicSyncedThemeFx();
       } else if (currentView === "spotlight") {
         startSpotlightDotsFx();
       }
