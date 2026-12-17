@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=88" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=89" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Aquatic & Nebula Live Background -->
@@ -93,17 +93,15 @@
     </div>
 
     <!-- ====================================================================
-         FULL-HEIGHT CLASSIC MENU DRAWER (NO NUMBERS, NO SWIPE)
+         MINIMAL CLASSIC MENU DRAWER (NO COUNTS, NO SWIPE)
          ==================================================================== -->
     <div class="nav-drawer-backdrop" id="nav-drawer-backdrop" hidden></div>
     <aside class="nav-drawer" id="nav-drawer" aria-hidden="true" aria-label="Menu">
-      <div class="nav-drawer-aurora" aria-hidden="true"></div>
-      <div class="nav-drawer-edge-glow" aria-hidden="true"></div>
-      <div class="nav-drawer-retreat-beam" aria-hidden="true"></div>
+      <div class="nav-drawer-line-accent" aria-hidden="true"></div>
 
       <div class="nav-drawer-header">
         <div class="nav-drawer-brand">
-          <span class="menu-brand-orb" aria-hidden="true"></span>
+          <span class="menu-minimal-dot" aria-hidden="true"></span>
           <span class="nav-drawer-heading-text">Menu</span>
         </div>
         <button type="button" class="nav-drawer-close" id="nav-drawer-close" aria-label="Close Menu">
@@ -141,7 +139,7 @@
               <path d="M12 17v4" />
               <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" />
               <path d="M7 6H4v2a3 3 0 0 0 3 3" />
-              <path d="M17 6h3v2a3 3 0 0 1-3 3" />
+              <path d="M17 6h3v2a3 0 0 1-3 3" />
             </svg>
           </span>
           <span class="nav-label">Achievements</span>
@@ -547,7 +545,7 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 3: WHO AM I? (B&W PORTRAIT + BLUE FIREFLY SPARKS)
+               VIEW 3: WHO AM I? (B&W PORTRAIT + MUSIC-SYNCED ANIMATED THEME)
                ============================================================== -->
           <div class="view-panel whoami-view" id="whoami-view" data-view="whoami" aria-hidden="true">
             <div class="whoami-portrait-backdrop" aria-hidden="true">
@@ -1175,6 +1173,6 @@
     </div>
 
     <audio id="whoami-piano-audio" src="Whoami_audio.mp3" loop preload="auto"></audio>
-    <script src="app.js?v=88"></script>
+    <script src="app.js?v=89"></script>
   </body>
 </html>
