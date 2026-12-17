@@ -20,6 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
     whoami: document.getElementById("whoami-view"),
     achievements: document.getElementById("achievements-view"),
     spotlight: document.getElementById("spotlight-view"),
+    retailking: document.getElementById("retail-king-view"),
     countries: document.getElementById("countries-view"),
     thailand: document.getElementById("thailand-view"),
     malaysia: document.getElementById("malaysia-view"),
@@ -32,6 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     whoami: "Who am I?",
     achievements: "Achievements",
     spotlight: "Media Spotlight",
+    retailking: "The Retail King",
     countries: "Countries Visit",
     thailand: "Thailand",
     malaysia: "Malaysia",
@@ -43,8 +45,9 @@ document.addEventListener("DOMContentLoaded", () => {
     home: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" /></svg>',
     explore: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>',
     whoami: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" /></svg>',
-    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 0 0 1-3 3" /></svg>',
+    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 3 0 0 1-3 3" /></svg>',
     spotlight: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>',
+    retailking: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 0 0 1-3 3" /></svg>',
     countries: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
     thailand: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
     malaysia: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
@@ -67,26 +70,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const toKnowMoreBtn = document.getElementById("to-know-more-btn");
   const countryTriggers = Array.from(document.querySelectorAll("[data-open-country]"));
   const spotlightTriggers = Array.from(document.querySelectorAll("[data-open-spotlight]"));
+  const retailKingTriggers = Array.from(document.querySelectorAll("[data-open-retailking]"));
   const spotlightFeaturePhoto = document.getElementById("spotlight-feature-photo");
+  const retailKingFeaturePhoto = document.getElementById("retailking-feature-photo");
 
   // Profile Upload Preview
   const profileInput = document.getElementById("profile-file-input");
   const profileImg = document.getElementById("profile-photo-img");
   const avatarFallback = document.getElementById("avatar-fallback");
-
-  // Achievements Add-New Controls & Synced Explore Container
-  const achievementsCardsContainer = document.getElementById("achievements-cards-container");
-  const exploreAchievementsContainer = document.getElementById("explore-achievements-container");
-  const toggleAddAchBtn = document.getElementById("toggle-add-ach-btn");
-  const addAchForm = document.getElementById("add-ach-form");
-  const cancelAddAchBtn = document.getElementById("cancel-add-ach-btn");
-  const newAchPhotoInput = document.getElementById("new-ach-photo");
-  const newAchPreview = document.getElementById("new-ach-preview");
-  const newAchDropText = document.getElementById("new-ach-drop-text");
-  const newAchBadgeInput = document.getElementById("new-ach-badge");
-  const newAchTitleInput = document.getElementById("new-ach-title");
-  const newAchDescInput = document.getElementById("new-ach-desc");
-  let pendingNewAchImage = "";
 
   // Local Canvases
   const whoamiCanvas = document.getElementById("whoami-galaxy-canvas");
@@ -95,6 +86,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const spotCanvas = document.getElementById("spotlight-fx-canvas");
   const spotCtx = spotCanvas ? spotCanvas.getContext("2d") : null;
+  const retailCanvas = document.getElementById("retailking-fx-canvas");
+  const retailCtx = retailCanvas ? retailCanvas.getContext("2d") : null;
   let spotDots = [];
   let spotAnimId = null;
 
@@ -431,7 +424,6 @@ document.addEventListener("DOMContentLoaded", () => {
         instantBeat = 0.16;
         instantVolume = 0.16;
       } else if (!liveSignal) {
-        // Realistic musical flow: gentle lull/slowdown between phrases, strong swell on beat & volume
         const beatHit = Math.pow(Math.max(0, Math.sin(t * 2.5)), 2.4);
         const volSwell = 0.22 + 0.78 * Math.pow(0.5 + 0.5 * Math.sin(t * 1.3), 1.5);
         const quietDip = 0.3 + 0.7 * Math.pow(0.5 + 0.5 * Math.cos(t * 0.75), 2.2);
@@ -439,7 +431,6 @@ document.addEventListener("DOMContentLoaded", () => {
         instantBeat = Math.min(1.5, (instantVolume * 0.65 + beatHit * 0.88) * volFactor);
       }
 
-      // Smoothly eases into slowdowns and picks up realistically on beats/volume peaks
       const beatLerp = instantBeat > beatEnvelope ? 0.28 : 0.11;
       const volLerp = instantVolume > volumeEnvelope ? 0.24 : 0.1;
       beatEnvelope += (instantBeat - beatEnvelope) * beatLerp;
@@ -447,7 +438,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const combined = beatEnvelope * 0.56 + volumeEnvelope * 0.44;
 
-      // Neither sluggishly slow nor overly fast by default; eases down slightly on quiet beats & rises on beats/volume
       const speed = playing
         ? Math.max(0.52, Math.min(3.1, 0.52 + combined * 1.92))
         : 0.45;
@@ -654,7 +644,7 @@ document.addEventListener("DOMContentLoaded", () => {
       resizeCanvas();
       initCosmicScene();
       if (currentView === "whoami") startWhoamiInspiringBeatFx();
-      if (currentView === "spotlight") startSpotlightDotsFx();
+      if (currentView === "spotlight" || currentView === "retailking") startSpotlightDotsFx();
       if (currentView === "explore") updateExploreHorizonScroll(false);
     });
   }
@@ -867,16 +857,15 @@ document.addEventListener("DOMContentLoaded", () => {
     whoamiCanvas.width = w;
     whoamiCanvas.height = h;
 
-    // Small, inspiring rising motes in full page theme colors (Cyan, Indigo/Violet, Ice White)
     const motes = Array.from({ length: 32 }, (_, idx) => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      radius: 0.9 + Math.random() * 1.2, // Very small & delicate
-      baseVy: -(0.34 + Math.random() * 0.42), // Balanced (neither too slow nor too fast)
+      radius: 0.9 + Math.random() * 1.2,
+      baseVy: -(0.34 + Math.random() * 0.42),
       swayAmp: 4 + Math.random() * 9,
       swayFreq: 0.013 + Math.random() * 0.016,
       phase: Math.random() * Math.PI * 2,
-      colorIndex: idx % 3, // 0: Cyan, 1: Indigo/Violet, 2: Ice White
+      colorIndex: idx % 3,
       sensitivity: 0.55 + (idx % 4) * 0.24,
       baseAlpha: 0.46 + Math.random() * 0.4,
     }));
@@ -899,7 +888,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const m = motes[i];
         m.phase += m.swayFreq * (0.65 + spd * 0.65);
 
-        // Realistic rise: eases down when beat/volume dips, speeds up when beat/volume swells
         const riseRate =
           m.baseVy * spd * (0.72 + state.beat * 0.42 * m.sensitivity);
         m.y += riseRate;
@@ -909,7 +897,6 @@ document.addEventListener("DOMContentLoaded", () => {
           m.x = Math.random() * cw;
         }
 
-        // Dynamic wave/drift movement increases with volume & beat
         const driftX =
           Math.sin(m.phase) *
           m.swayAmp *
@@ -930,7 +917,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const rgb = themeColors[m.colorIndex];
         const trailLen = (3.5 + state.combined * 8.5) * Math.min(1.85, spd * 0.85);
 
-        // Delicate upward light trail
         const trailGrad = whoamiCtx.createLinearGradient(
           drawX,
           m.y + trailLen,
@@ -948,7 +934,6 @@ document.addEventListener("DOMContentLoaded", () => {
         whoamiCtx.lineCap = "round";
         whoamiCtx.stroke();
 
-        // Crisp tiny dot
         const r = m.radius * (0.85 + state.volume * 0.25);
         whoamiCtx.beginPath();
         whoamiCtx.arc(drawX, m.y, r, 0, Math.PI * 2);
@@ -963,7 +948,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 3. SPOTLIGHT-ONLY LOCAL DOTS CANVAS
+  // 3. SPOTLIGHT & RETAIL KING LOCAL DOTS CANVAS
   // ========================================================================
   function stopSpotlightDotsFx() {
     if (spotAnimId) {
@@ -974,19 +959,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function startSpotlightDotsFx() {
     stopSpotlightDotsFx();
-    const spotlightPanel = VIEWS.spotlight;
-    if (!spotCanvas || !spotCtx || !spotlightPanel) return;
+    const activePanel =
+      currentView === "retailking" ? VIEWS.retailking : VIEWS.spotlight;
+    const activeCanvas =
+      currentView === "retailking" ? retailCanvas : spotCanvas;
+    const activeCtx =
+      currentView === "retailking" ? retailCtx : spotCtx;
 
-    const rect = spotlightPanel.getBoundingClientRect();
-    spotCanvas.width = Math.max(260, Math.floor(rect.width));
-    spotCanvas.height = Math.max(420, Math.floor(rect.height));
+    if (!activeCanvas || !activeCtx || !activePanel) return;
+
+    const rect = activePanel.getBoundingClientRect();
+    activeCanvas.width = Math.max(260, Math.floor(rect.width));
+    activeCanvas.height = Math.max(420, Math.floor(rect.height));
 
     const isAquatic = body.classList.contains("solaris-theme");
     const dotRgb = isAquatic ? "45, 212, 191" : "56, 189, 248";
 
     spotDots = Array.from({ length: 28 }, () => ({
-      x: Math.random() * spotCanvas.width,
-      y: Math.random() * spotCanvas.height,
+      x: Math.random() * activeCanvas.width,
+      y: Math.random() * activeCanvas.height,
       r: 1.5 + Math.random() * 2.2,
       vx: (Math.random() - 0.5) * 0.32,
       vy: -0.18 - Math.random() * 0.34,
@@ -995,21 +986,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }));
 
     function drawDots() {
-      if (currentView !== "spotlight") return;
-      spotCtx.clearRect(0, 0, spotCanvas.width, spotCanvas.height);
+      if (currentView !== "spotlight" && currentView !== "retailking") return;
+      activeCtx.clearRect(0, 0, activeCanvas.width, activeCanvas.height);
       for (let i = 0; i < spotDots.length; i++) {
         const d = spotDots[i];
         d.x += d.vx;
         d.y += d.vy;
         d.phase += d.speed;
-        if (d.y < -10) d.y = spotCanvas.height + 10;
-        if (d.x < -10) d.x = spotCanvas.width + 10;
-        if (d.x > spotCanvas.width + 10) d.x = -10;
+        if (d.y < -10) d.y = activeCanvas.height + 10;
+        if (d.x < -10) d.x = activeCanvas.width + 10;
+        if (d.x > activeCanvas.width + 10) d.x = -10;
         const glowAlpha = 0.24 + 0.52 * (0.5 + 0.5 * Math.sin(d.phase));
-        spotCtx.beginPath();
-        spotCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        spotCtx.fillStyle = `rgba(${dotRgb}, ${glowAlpha.toFixed(3)})`;
-        spotCtx.fill();
+        activeCtx.beginPath();
+        activeCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        activeCtx.fillStyle = `rgba(${dotRgb}, ${glowAlpha.toFixed(3)})`;
+        activeCtx.fill();
       }
       spotAnimId = requestAnimationFrame(drawDots);
     }
@@ -1233,7 +1224,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const drawerHighlight =
-      currentView === "spotlight"
+      currentView === "spotlight" || currentView === "retailking"
         ? "achievements"
         : currentView === "thailand" || currentView === "malaysia"
         ? "countries"
@@ -1304,7 +1295,8 @@ document.addEventListener("DOMContentLoaded", () => {
       typewriterInterval = null;
     }
 
-    body.classList.toggle("no-cosmic-comets", targetId === "spotlight" || targetId === "whoami");
+    const isSpotlightLike = targetId === "spotlight" || targetId === "retailking";
+    body.classList.toggle("no-cosmic-comets", isSpotlightLike || targetId === "whoami");
     body.classList.toggle("whoami-clean-outer", targetId === "whoami");
 
     Object.entries(VIEWS).forEach(([key, panel]) => {
@@ -1343,6 +1335,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (cardOneImg && spotlightFeaturePhoto && cardOneImg.src) {
         spotlightFeaturePhoto.src = cardOneImg.src;
         spotlightFeaturePhoto.style.display = "block";
+      }
+      setTimeout(startSpotlightDotsFx, 70);
+    } else if (targetId === "retailking") {
+      const cardTwoImg = document.querySelector('.photo-card[data-slot="1"] .achievement-img');
+      if (cardTwoImg && retailKingFeaturePhoto && cardTwoImg.src) {
+        retailKingFeaturePhoto.src = cardTwoImg.src;
+        retailKingFeaturePhoto.style.display = "block";
       }
       setTimeout(startSpotlightDotsFx, 70);
     } else if (targetId === "thailand" || targetId === "malaysia") {
@@ -1492,28 +1491,17 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   });
 
+  retailKingTriggers.forEach((el) => {
+    el.addEventListener("click", () =>
+      navigateTo("retailking", { transition: "spotlight", pushHistory: true })
+    );
+  });
+
   updateHeaderUI();
 
   // ========================================================================
-  // 6. ADD NEW ACHIEVEMENT SECTION (SYNCED WITH BOTH ACHIEVEMENTS & EXPLORE)
+  // 6. PROFILE PREVIEW, LIGHTBOX, DESKTOP TILT, THEME TOGGLE & MAIN LOOP
   // ========================================================================
-  const CUSTOM_ACH_KEY = "ebm-custom-achievements-v1";
-
-  function loadCustomAchievements() {
-    try {
-      const raw = localStorage.getItem(CUSTOM_ACH_KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function saveCustomAchievements(list) {
-    try {
-      localStorage.setItem(CUSTOM_ACH_KEY, JSON.stringify(list));
-    } catch (e) {}
-  }
-
   function bindLightboxToFrame(frameEl, imgEl, titleText) {
     if (!frameEl || !imgEl || !lightbox || !lightboxImg) return;
     frameEl.addEventListener("click", () => {
@@ -1524,169 +1512,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function buildCustomAchievementCard(item, allowDelete, forExplore) {
-    const fig = document.createElement("figure");
-    fig.className =
-      "photo-card photo-card--featured photo-card--live-shine photo-card--custom" +
-      (forExplore ? " explore-beam-card" : "");
-    if (forExplore) {
-      fig.setAttribute("data-explore-scroll", "");
-    }
-
-    const frame = document.createElement("div");
-    frame.className = "photo-frame";
-
-    if (item.photo) {
-      const img = document.createElement("img");
-      img.src = item.photo;
-      img.alt = item.title;
-      img.className = "achievement-img";
-      frame.appendChild(img);
-      bindLightboxToFrame(frame, img, item.title);
-    } else {
-      const ph = document.createElement("div");
-      ph.className = "photo-placeholder";
-      ph.style.display = "flex";
-      const phTitle = document.createElement("span");
-      phTitle.className = "placeholder-title";
-      phTitle.textContent = item.badge || "MILESTONE";
-      ph.appendChild(phTitle);
-      frame.appendChild(ph);
-    }
-
-    const badge = document.createElement("span");
-    badge.className = "photo-badge";
-    badge.textContent = item.badge || "Milestone";
-    frame.appendChild(badge);
-
-    const cap = document.createElement("figcaption");
-    cap.className = "photo-caption";
-
-    const h3 = document.createElement("h3");
-    h3.textContent = item.title;
-    cap.appendChild(h3);
-
-    if (item.desc) {
-      const p = document.createElement("p");
-      p.textContent = item.desc;
-      cap.appendChild(p);
-    }
-
-    if (allowDelete) {
-      const row = document.createElement("div");
-      row.className = "card-action-row";
-      const delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className = "custom-ach-delete";
-      delBtn.textContent = "Remove";
-      delBtn.addEventListener("click", () => {
-        saveCustomAchievements(loadCustomAchievements().filter((x) => x.id !== item.id));
-        renderCustomAchievements();
-      });
-      row.appendChild(delBtn);
-      cap.appendChild(row);
-    }
-
-    fig.appendChild(frame);
-    fig.appendChild(cap);
-    return fig;
-  }
-
-  function renderCustomAchievements() {
-    const items = loadCustomAchievements();
-
-    if (achievementsCardsContainer) {
-      achievementsCardsContainer
-        .querySelectorAll(".photo-card--custom")
-        .forEach((el) => el.remove());
-      items.forEach((item) => {
-        achievementsCardsContainer.appendChild(buildCustomAchievementCard(item, true, false));
-      });
-    }
-
-    if (exploreAchievementsContainer) {
-      exploreAchievementsContainer
-        .querySelectorAll(".photo-card--custom")
-        .forEach((el) => el.remove());
-      items.forEach((item) => {
-        exploreAchievementsContainer.appendChild(buildCustomAchievementCard(item, false, true));
-      });
-    }
-
-    if (currentView === "explore") {
-      initExploreHorizonScroll();
-    }
-  }
-
-  renderCustomAchievements();
-
-  if (toggleAddAchBtn && addAchForm) {
-    toggleAddAchBtn.addEventListener("click", () => {
-      const isHidden = addAchForm.hidden;
-      addAchForm.hidden = !isHidden;
-      toggleAddAchBtn.setAttribute("aria-expanded", String(isHidden));
-      toggleAddAchBtn.textContent = isHidden ? "Close" : "+ Add Photo";
-    });
-  }
-
-  if (cancelAddAchBtn && addAchForm && toggleAddAchBtn) {
-    cancelAddAchBtn.addEventListener("click", () => {
-      addAchForm.hidden = true;
-      addAchForm.reset();
-      pendingNewAchImage = "";
-      if (newAchPreview) newAchPreview.hidden = true;
-      if (newAchDropText) newAchDropText.hidden = false;
-      toggleAddAchBtn.setAttribute("aria-expanded", "false");
-      toggleAddAchBtn.textContent = "+ Add Photo";
-    });
-  }
-
-  if (newAchPhotoInput) {
-    newAchPhotoInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        pendingNewAchImage = ev.target.result;
-        if (newAchPreview) {
-          newAchPreview.src = pendingNewAchImage;
-          newAchPreview.hidden = false;
-        }
-        if (newAchDropText) newAchDropText.hidden = true;
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  if (addAchForm) {
-    addAchForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const title = newAchTitleInput ? newAchTitleInput.value.trim() : "";
-      if (!title) return;
-      const badge =
-        newAchBadgeInput && newAchBadgeInput.value.trim()
-          ? newAchBadgeInput.value.trim()
-          : "Milestone";
-      const desc = newAchDescInput ? newAchDescInput.value.trim() : "";
-      const list = loadCustomAchievements();
-      list.push({ id: Date.now(), title, badge, desc, photo: pendingNewAchImage });
-      saveCustomAchievements(list);
-      renderCustomAchievements();
-      addAchForm.reset();
-      addAchForm.hidden = true;
-      pendingNewAchImage = "";
-      if (newAchPreview) newAchPreview.hidden = true;
-      if (newAchDropText) newAchDropText.hidden = false;
-      if (toggleAddAchBtn) {
-        toggleAddAchBtn.setAttribute("aria-expanded", "false");
-        toggleAddAchBtn.textContent = "+ Add Photo";
-      }
-    });
-  }
-
-  // ========================================================================
-  // 7. PROFILE PREVIEW, LIGHTBOX, DESKTOP TILT, THEME TOGGLE & MAIN LOOP
-  // ========================================================================
   if (profileInput && profileImg) {
     profileInput.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
@@ -1806,7 +1631,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (currentView === "whoami") {
         startWhoamiInspiringBeatFx();
-      } else if (currentView === "spotlight") {
+      } else if (currentView === "spotlight" || currentView === "retailking") {
         startSpotlightDotsFx();
       }
     });
