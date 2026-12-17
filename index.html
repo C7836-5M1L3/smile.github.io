@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=89" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=95" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Aquatic & Nebula Live Background -->
@@ -139,7 +139,7 @@
               <path d="M12 17v4" />
               <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" />
               <path d="M7 6H4v2a3 3 0 0 0 3 3" />
-              <path d="M17 6h3v2a3 0 0 1-3 3" />
+              <path d="M17 6h3v2a3 3 0 0 1-3 3" />
             </svg>
           </span>
           <span class="nav-label">Achievements</span>
@@ -496,6 +496,31 @@
                     </div>
                   </figcaption>
                 </figure>
+
+                <figure class="photo-card photo-card--featured photo-card--live-shine explore-beam-card" data-explore-scroll>
+                  <div class="photo-frame retail-king-trigger" data-open-retailking title="Open Retail King Story">
+                    <img
+                      src="1000152832.jpg"
+                      alt="THE RETAIL KING — Signature Tolvan"
+                      class="achievement-img"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="photo-placeholder">
+                      <span class="placeholder-code">1000152832.jpg</span>
+                      <span class="placeholder-title">The Retail King</span>
+                    </div>
+                    <span class="photo-badge">Signature Tolvan</span>
+                  </div>
+                  <figcaption class="photo-caption">
+                    <h3>THE RETAIL KING</h3>
+                    <p>A Title Earned Through Courage, Consistency &amp; The Power of Learning.</p>
+                    <div class="card-action-row">
+                      <button type="button" class="story-trigger-chip" data-open-retailking>
+                        Read Story &rarr;
+                      </button>
+                    </div>
+                  </figcaption>
+                </figure>
               </div>
             </div>
 
@@ -545,7 +570,7 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 3: WHO AM I? (B&W PORTRAIT + MUSIC-SYNCED ANIMATED THEME)
+               VIEW 3: WHO AM I? (B&W PORTRAIT + INSPIRING BEAT-SYNCED FX)
                ============================================================== -->
           <div class="view-panel whoami-view" id="whoami-view" data-view="whoami" aria-hidden="true">
             <div class="whoami-portrait-backdrop" aria-hidden="true">
@@ -662,7 +687,7 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 4: ACHIEVEMENTS (SAME REALISTIC SLOW LIVE SHINE ON CARD)
+               VIEW 4: ACHIEVEMENTS (FIRST IMAGE + RETAIL KING BELOW, NO ADD FORM)
                ============================================================== -->
           <div class="view-panel achievements-view" id="achievements-view" data-view="achievements" aria-hidden="true">
             <div class="section-header reveal-item" style="--ri: 0">
@@ -698,61 +723,36 @@
                   </div>
                 </figcaption>
               </figure>
-            </div>
 
-            <div class="add-ach-section reveal-item" style="--ri: 2">
-              <div class="add-ach-header">
-                <div>
-                  <span class="add-ach-kicker">NEXT MILESTONES</span>
-                  <h3>Add New Achievement</h3>
-                </div>
-                <button type="button" class="add-ach-toggle-btn" id="toggle-add-ach-btn" aria-expanded="false">
-                  + Add Photo
-                </button>
-              </div>
-
-              <form class="add-ach-form" id="add-ach-form" hidden>
-                <label class="add-ach-dropzone" for="new-ach-photo">
-                  <input type="file" accept="image/*" id="new-ach-photo" hidden />
-                  <img id="new-ach-preview" alt="Preview" hidden />
-                  <span id="new-ach-drop-text">Tap to choose an achievement photo</span>
-                </label>
-
-                <div class="add-ach-inputs">
-                  <input
-                    type="text"
-                    id="new-ach-badge"
-                    class="add-ach-input"
-                    placeholder="Tag (e.g. Award, Stage, Feature)"
-                    maxlength="28"
+              <figure class="photo-card photo-card--featured photo-card--live-shine" data-slot="1">
+                <div class="photo-frame retail-king-trigger" data-open-retailking title="Open Retail King Story">
+                  <img
+                    src="1000152832.jpg"
+                    alt="THE RETAIL KING — Signature Tolvan"
+                    class="achievement-img"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
-                  <input
-                    type="text"
-                    id="new-ach-title"
-                    class="add-ach-input"
-                    placeholder="Achievement title *"
-                    maxlength="80"
-                    required
-                  />
-                  <textarea
-                    id="new-ach-desc"
-                    class="add-ach-input add-ach-textarea"
-                    placeholder="Short caption or story..."
-                    rows="2"
-                    maxlength="220"
-                  ></textarea>
+                  <div class="photo-placeholder">
+                    <span class="placeholder-code">1000152832.jpg</span>
+                    <span class="placeholder-title">The Retail King</span>
+                  </div>
+                  <span class="photo-badge">Signature Tolvan</span>
                 </div>
-
-                <div class="add-ach-actions">
-                  <button type="submit" class="story-trigger-chip">Save Achievement</button>
-                  <button type="button" class="add-ach-cancel-btn" id="cancel-add-ach-btn">Cancel</button>
-                </div>
-              </form>
+                <figcaption class="photo-caption">
+                  <h3>THE RETAIL KING</h3>
+                  <p>A Title Earned Through Courage, Consistency &amp; The Power of Learning.</p>
+                  <div class="card-action-row">
+                    <button type="button" class="story-trigger-chip" data-open-retailking>
+                      Read Story &rarr;
+                    </button>
+                  </div>
+                </figcaption>
+              </figure>
             </div>
           </div>
 
           <!-- ==============================================================
-               VIEW 5: MEDIA SPOTLIGHT (NO COMETS + UNIFORM FONT HEADING)
+               VIEW 5A: MEDIA SPOTLIGHT
                ============================================================== -->
           <div class="view-panel spotlight-view" id="spotlight-view" data-view="spotlight" aria-hidden="true">
             <canvas id="spotlight-fx-canvas" class="spotlight-fx-canvas" aria-hidden="true"></canvas>
@@ -803,6 +803,116 @@
                 <p>
                   Because great journeys don&rsquo;t begin with recognition. They
                   begin with the courage to start.
+                </p>
+                <p class="spotlight-signature">&mdash; Emil Benz Mathew</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               VIEW 5B: THE RETAIL KING STORY VIEW
+               ============================================================== -->
+          <div class="view-panel spotlight-view retail-king-view" id="retail-king-view" data-view="retailking" aria-hidden="true">
+            <canvas id="retailking-fx-canvas" class="spotlight-fx-canvas" aria-hidden="true"></canvas>
+
+            <div class="spotlight-inner">
+              <div class="country-drawer-head reveal-item" style="--ri: 0">
+                <div class="country-drawer-badge">
+                  <span class="spotlight-live-dot" aria-hidden="true"></span>
+                  <span>SIGNATURE TOLVAN &bull; AGE 20</span>
+                </div>
+              </div>
+
+              <div class="spotlight-hero-stage reveal-item" style="--ri: 1">
+                <div class="spotlight-orbit-halo" aria-hidden="true"></div>
+                <div class="spotlight-hero-photo-box">
+                  <img
+                    src="1000152832.jpg"
+                    alt="THE RETAIL KING — Signature Tolvan"
+                    id="retailking-feature-photo"
+                    onerror="this.style.display='none';"
+                  />
+                  <span class="spotlight-photo-tag">THE RETAIL KING</span>
+                </div>
+              </div>
+
+              <h3 class="spotlight-uniform-title reveal-item" style="--ri: 2">THE RETAIL KING</h3>
+
+              <div class="spotlight-story-paper reveal-item" style="--ri: 3">
+                <p>A Title Earned Through Courage, Consistency &amp; The Power of Learning.</p>
+                <p>
+                  What happens when someone with absolutely no experience in sales dares to step into a world he has never explored before?
+                </p>
+                <p>
+                  For me, the answer became a story I will always be proud to tell.
+                </p>
+                <p>
+                  When I first stepped into the world of business, I had no professional background in sales. I had never mastered the art of selling, never understood the deeper psychology of a customer, and had no extraordinary experience to rely on.
+                </p>
+                <p>
+                  I was simply a young individual with a willingness to learn, a determination to grow, and a belief that my starting point would never define my destination.
+                </p>
+                <p>
+                  I soon realised that sales was never just about selling a product. It was about understanding people, building trust, communicating value, overcoming hesitation, and creating relationships that go beyond a transaction.
+                </p>
+                <p>
+                  There were lessons to learn, challenges to face, conversations to initiate, and countless opportunities to improve. Every interaction became a classroom. Every rejection became a lesson. Every small success gave me another reason to keep moving forward.
+                </p>
+                <p>
+                  I didn&rsquo;t begin as an expert. I became better by showing up, learning consistently, and refusing to let my lack of experience become an excuse.
+                </p>
+                <p>
+                  I didn&rsquo;t wait until I was experienced to pursue excellence. I allowed the journey itself to teach me what experience could.
+                </p>
+                <p>
+                  And then came a moment that made the entire journey even more meaningful.
+                </p>
+                <p><strong>THE MOMENT THAT MADE IT SPECIAL</strong></p>
+                <p>
+                  At just 20 years of age, I was honoured with the prestigious title of &ldquo;RETAIL KING&rdquo; at Signature Tolvan, a grand business awards show attended by approximately 1,500 people.
+                </p>
+                <p>
+                  Standing on a prestigious platform, surrounded by an audience of around 1,500 people, and receiving recognition for being the Highest Product Seller in the Organisation became one of the most unforgettable milestones of my entrepreneurial journey.
+                </p>
+                <p>
+                  For someone who once had absolutely no professional experience in sales, this recognition meant far more than a title or an award.
+                </p>
+                <p>
+                  It represented countless conversations, the courage to approach people, the discipline to keep learning, the challenges I overcame, and the consistency that shaped my journey.
+                </p>
+                <p>
+                  It was a reminder that extraordinary beginnings are not a requirement for extraordinary outcomes.
+                </p>
+                <p>
+                  I didn&rsquo;t wait for the perfect moment. I didn&rsquo;t wait for years of experience. I started with what I had, learned along the way, and allowed consistency to shape my progress.
+                </p>
+                <p><strong>BEYOND THE TITLE</strong></p>
+                <p>
+                  Today, the title RETAIL KING is more than an achievement displayed on a stage. It is a reminder of what becomes possible when ambition meets action.
+                </p>
+                <p>
+                  I am still learning. Still growing. Still exploring bigger possibilities.
+                </p>
+                <p>
+                  Because I believe the greatest achievement is not winning a title at 20. It is developing the mindset that will continue creating greater achievements at 21, 25, 30, and beyond.
+                </p>
+                <p>
+                  Your beginning doesn&rsquo;t have to be extraordinary. Your decision to keep growing does.
+                </p>
+                <p>
+                  And if there is one message I want someone reading my story to take away, it is this:
+                </p>
+                <p>
+                  Never allow your lack of experience to become the reason you never discover your potential.
+                </p>
+                <p>
+                  You don&rsquo;t have to be an expert to begin. You just have to be willing to become one.
+                </p>
+                <p>
+                  Sometimes, the person who starts with no experience becomes the person nobody expected.
+                </p>
+                <p>
+                  This is not the end of my story. It is only another beginning.
                 </p>
                 <p class="spotlight-signature">&mdash; Emil Benz Mathew</p>
               </div>
@@ -1173,6 +1283,6 @@
     </div>
 
     <audio id="whoami-piano-audio" src="Whoami_audio.mp3" loop preload="auto"></audio>
-    <script src="app.js?v=89"></script>
+    <script src="app.js?v=95"></script>
   </body>
 </html>
