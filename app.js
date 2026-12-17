@@ -1022,7 +1022,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("touchmove", handleWindowScroll, { passive: true });
 
   // ========================================================================
-  // 5. MENU DRAWER & SMART STACK-BASED NAVIGATION
+  // 5. MENU DRAWER + BACK TRANSITION INTO 3-LINE MENU TRIGGER
   // ========================================================================
   let drawerCloseTimer = null;
 
@@ -1032,6 +1032,9 @@ document.addEventListener("DOMContentLoaded", () => {
       clearTimeout(drawerCloseTimer);
       drawerCloseTimer = null;
     }
+    navDrawer.classList.remove("is-closing-back");
+    hamburgerBtn.classList.remove("is-menu-retracting");
+
     navDrawerBackdrop.hidden = false;
     void navDrawerBackdrop.offsetWidth;
     navDrawerBackdrop.classList.add("is-open");
@@ -1043,18 +1046,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function closeNavDrawer() {
     if (!navDrawer || !navDrawerBackdrop || !hamburgerBtn) return;
+    if (!navDrawer.classList.contains("is-open") && navDrawer.hidden) return;
+
+    navDrawer.classList.add("is-closing-back");
     navDrawer.classList.remove("is-open");
     navDrawerBackdrop.classList.remove("is-open");
     navDrawer.setAttribute("aria-hidden", "true");
     hamburgerBtn.setAttribute("aria-expanded", "false");
 
+    hamburgerBtn.classList.remove("is-menu-retracting");
+    void hamburgerBtn.offsetWidth;
+    hamburgerBtn.classList.add("is-menu-retracting");
+
     if (drawerCloseTimer) clearTimeout(drawerCloseTimer);
     drawerCloseTimer = setTimeout(() => {
+      navDrawer.classList.remove("is-closing-back");
+      hamburgerBtn.classList.remove("is-menu-retracting");
       if (navDrawer && !navDrawer.classList.contains("is-open") && navDrawerBackdrop) {
         navDrawerBackdrop.hidden = true;
       }
       drawerCloseTimer = null;
-    }, 460);
+    }, 450);
   }
 
   if (hamburgerBtn) hamburgerBtn.addEventListener("click", openNavDrawer);
